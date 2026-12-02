@@ -417,7 +417,7 @@ test('runNotebookSweep stops querying an entity after its first failed lookup in
     },
     {
       isDryRun: false,
-      maxQuestionsToInject: 3,
+      maxQuestionsToInject: 5,
       questionManifestPath: path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'question-manifest-')), 'manifest.json'),
       generateQuestionBattery: () => ({
         entropy: 4,
@@ -425,14 +425,16 @@ test('runNotebookSweep stops querying an entity after its first failed lookup in
         questions: [
           { id: 'q1', entityId: 'missing-entity', text: 'Look up its missing source file.' },
           { id: 'q2', entityId: 'missing-entity', text: 'Try the dead tag again.' },
+          { id: 'artifact-720d6142-1787571571-16da', tag: 'artifact-720d6142-1787571571-16da', text: 'Look up the dead artifact tag.' },
+          { id: 'dead-tag-repeat', tag: 'artifact-720d6142-1787571571-16da', text: 'Try the dead artifact tag again.' },
           { id: 'q3', entityId: 'live-entity', text: 'Query an unrelated entity.' },
         ],
       }),
       queryNotebookFn: async (notebookId, qText) => {
         injectedCalls.push(qText);
-        return injectedCalls.length === 1
-          ? { ok: false, status: 1, stderr: 'ENOENT: source file not found' }
-          : { ok: true, status: 0 };
+        if (qText.includes('missing source file')) return { ok: false, status: 1, stderr: 'ENOENT: source file not found' };
+        if (qText.includes('dead artifact tag')) return { ok: false, status: 1, stderr: 'tag not found' };
+        return { ok: true, status: 0 };
       },
     }
   );
@@ -440,6 +442,7 @@ test('runNotebookSweep stops querying an entity after its first failed lookup in
   assert.equal(summary.questionsInjected, 1);
   assert.deepEqual(injectedCalls, [
     'Look up its missing source file.',
+    'Look up the dead artifact tag.',
     'Query an unrelated entity.',
   ]);
 });
