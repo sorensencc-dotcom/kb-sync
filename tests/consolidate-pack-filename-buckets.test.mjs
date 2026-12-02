@@ -160,3 +160,39 @@ test('consolidatePacks blocks kb-sync script and entity leaks from pack_daily an
   assert.equal(isSoftwareEntityLeak('wiki/research/ok.md', 'scripts/notebooklm/ingest-notebooklm.sh', { sourceRepository: 'kb-sync' }), true);
   assert.equal(isSoftwareEntityLeak('wiki/research/ok.md', '1908 Piquette', {}), false);
 });
+
+test('buildPacks routes governance and rolling-ledger entity inventories to their notebook packs', () => {
+  const rootDir = fs.mkdtempSync(path.join(os.tmpdir(), 'kb-ops-pack-routing-'));
+  const entitiesDir = path.join(rootDir, 'wiki', 'entities');
+  fs.mkdirSync(entitiesDir, { recursive: true });
+  const entities = [
+    ['kb-sync--scripts-notebooklm-scan-nlm-deletion-policy.mjs--69b1ef1b.md', 'utilities', 'scripts/notebooklm/scan-nlm-deletion-policy.mjs', 'governance'],
+    ['kb-sync--tests-notebooklm-deletion-policy.test.mjs--68b0435b.md', 'scaffolds', 'tests/notebooklm-deletion-policy.test.mjs', 'governance'],
+    ['kb-sync--scripts-pipeline-sync-rolling-ledgers.mjs.md', 'utilities', 'scripts/pipeline/sync-rolling-ledgers.mjs', 'operations'],
+    ['kb-sync--tests-sync-rolling-ledgers.test.mjs.md', 'scaffolds', 'tests/sync-rolling-ledgers.test.mjs', 'operations'],
+  ];
+  try {
+    for (const [filename, category, sourceFile] of entities) {
+      fs.writeFileSync(
+        path.join(entitiesDir, filename),
+        `---\ntitle: ${path.basename(sourceFile)}\ncategory: ${category}\nstatus: active\nsourceFile: ${sourceFile}\n---\nMetadata inventory for \`${sourceFile}\`.\n`,
+        'utf8'
+      );
+    }
+
+    const outDir = path.join(rootDir, '.nlm_pack');
+    buildPacks({ rootDir, outDir });
+
+    const governance = fs.readFileSync(path.join(outDir, 'pack_governance.txt'), 'utf8');
+    const operations = fs.readFileSync(path.join(outDir, 'pack_operations.txt'), 'utf8');
+    assert.match(governance, /scripts\/notebooklm\/scan-nlm-deletion-policy\.mjs/);
+    assert.match(governance, /tests\/notebooklm-deletion-policy\.test\.mjs/);
+    assert.match(operations, /scripts\/pipeline\/sync-rolling-ledgers\.mjs/);
+    assert.match(operations, /tests\/sync-rolling-ledgers\.test\.mjs/);
+    assert.doesNotMatch(governance, /sync-rolling-ledgers/);
+    assert.doesNotMatch(operations, /scan-nlm-deletion-policy/);
+    assert.doesNotMatch(fs.readFileSync(path.join(outDir, 'pack_daily.txt'), 'utf8'), /kb-sync--/);
+  } finally {
+    fs.rmSync(rootDir, { recursive: true, force: true });
+  }
+});

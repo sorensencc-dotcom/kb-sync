@@ -89,8 +89,27 @@ export const THEMATIC_PACK_MAP = [
     filename: 'pack_personal_os.txt',
     notebookId: NOTEBOOK_TARGETS['personal-os'],
     title: 'Personal OS (Household, Utilities, Florida Logistics)'
+  },
+  {
+    category: 'governance',
+    filename: 'pack_governance.txt',
+    notebookId: NOTEBOOK_TARGETS.governance,
+    title: 'KB - Governance'
+  },
+  {
+    category: 'operations',
+    filename: 'pack_operations.txt',
+    notebookId: NOTEBOOK_TARGETS.operations,
+    title: 'KB - Operations'
   }
 ];
+
+const SOURCE_FILE_PACK_CATEGORIES = new Map([
+  ['scripts/notebooklm/scan-nlm-deletion-policy.mjs', 'governance'],
+  ['tests/notebooklm-deletion-policy.test.mjs', 'governance'],
+  ['scripts/pipeline/sync-rolling-ledgers.mjs', 'operations'],
+  ['tests/sync-rolling-ledgers.test.mjs', 'operations'],
+]);
 
 // Filename patterns for packs whose notes are rarely tagged with their own
 // frontmatter category. Those notes ship as `research`, which resolves to daily.
@@ -116,8 +135,13 @@ const EXPLICIT_BUCKETS = new Set([
 ]);
 
 const SOFTWARE_ENTITY_RE = /\b(?:kb-sync|toolforge|sigil|rewrite-mcp|ironledger)--[a-z0-9._-]+/i;
-const SOFTWARE_SCRIPT_PATH_RE = /\b(?:kb-sync\/)?(?:scripts|modules|core|sync-tools)\/[a-z0-9._/-]+\.(?:mjs|cjs|js|ts|ps1|sh|py)\b/i;
+const SOFTWARE_SCRIPT_PATH_RE = /\b(?:kb-sync\/)?(?:scripts|modules|core|tests|sync-tools)\/[a-z0-9._/-]+\.(?:mjs|cjs|js|ts|ps1|sh|py)\b/i;
 const SOFTWARE_ENTITY_DOC_RE = /\bwiki\/entities\/[a-z0-9._/-]+\.md\b/i;
+
+export function isSoftwareEntityReference(relPath, content) {
+  const searchText = `${String(relPath || '').replace(/\\/g, '/')}\n${typeof content === 'string' ? content : ''}`;
+  return SOFTWARE_ENTITY_RE.test(searchText) || SOFTWARE_SCRIPT_PATH_RE.test(searchText);
+}
 
 /**
  * Detects software script paths and entity-inventory notes that must never
@@ -129,8 +153,7 @@ export function isSoftwareEntityLeak(relPath, content, _frontmatter = {}) {
   if (normPath.startsWith('wiki/entities/')) return true;
   if (typeof content !== 'string') return false;
   return (
-    SOFTWARE_ENTITY_RE.test(content) ||
-    SOFTWARE_SCRIPT_PATH_RE.test(content) ||
+    isSoftwareEntityReference(normPath, content) ||
     SOFTWARE_ENTITY_DOC_RE.test(content)
   );
 }
@@ -413,7 +436,9 @@ export function consolidatePacks(options = {}) {
     'assembly-line': [],
     'daily': [],
     'master-kb': [],
-    'personal-os': []
+    'personal-os': [],
+    governance: [],
+    operations: []
   };
 
   let partitionBlocks = 0;
@@ -423,7 +448,8 @@ export function consolidatePacks(options = {}) {
       const relPath = path.relative(rootDir, filePath).replace(/\\/g, '/');
       const content = fs.readFileSync(filePath, 'utf8');
       const fm = extractFrontmatter(content);
-      const cat = resolveCategoryKey(fm.category || '');
+      const sourceFile = String(fm.sourceFile || '').replace(/\\/g, '/').replace(/^\.\//, '');
+      const cat = SOURCE_FILE_PACK_CATEGORIES.get(sourceFile) || resolveCategoryKey(fm.category || '');
 
       const item = { relPath, filePath, content, frontmatter: fm };
       const softwareLeak = isSoftwareEntityLeak(relPath, content, fm);

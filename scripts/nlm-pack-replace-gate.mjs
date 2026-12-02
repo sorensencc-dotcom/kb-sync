@@ -49,7 +49,7 @@ export const HISTORICAL_NOTEBOOK_IDS = new Set([
   '1b4861a3-931f-4632-8fc1-343a8dd37df8', // daily
 ]);
 
-export const SOFTWARE_PACK_PATTERN = /^(repo[_-]?knowledge[_-]?pack|pack_agent_harness|pack_ironledger|pack_sigil|pack_rewrite_labs|agent_harness|ironledger|sigil)|\brepo\b.*pack/i;
+export const SOFTWARE_PACK_PATTERN = /^(repo[_-]?knowledge[_-]?pack|pack_agent_harness|pack_ironledger|pack_sigil|pack_rewrite_labs|pack_kb[a-z0-9._-]*|pack_toolforge[a-z0-9._-]*|agent_harness|ironledger|sigil|kb[-_]?sync[a-z0-9._-]*|toolforge[a-z0-9._-]*)|\brepo\b.*pack/i;
 
 export function isSoftwarePack(packFileOrCategory) {
   const str = path.basename(String(packFileOrCategory || '')).toLowerCase();
@@ -63,7 +63,7 @@ export function assertAllowedPackNotebook(notebookId, packFile, category) {
   if (isHistorical && isSoftware) {
     throw new Error(
       `ROUTING_GUARD_VIOLATION: Refusing to upload software pack "${packFile || category}" to historical notebook "${notebookId}". ` +
-      `Software packs belong in Core Software notebooks (IronLedger, Sigil, or Agent Harness), never historical notebooks.`
+      `Software packs belong in their matching software notebook, never a historical notebook.`
     );
   }
 }

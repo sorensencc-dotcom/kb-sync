@@ -17,12 +17,13 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import {
+  HISTORICAL_NOTEBOOK_IDS,
   replacePackFamilyAtomic,
   probeExistingPackSource,
   pollFamilyUntilActive,
   listNotebookSources
 } from '../nlm-pack-replace-gate.mjs';
-import { consolidatePacks } from '../consolidate-pack.mjs';
+import { consolidatePacks, isSoftwareEntityReference } from '../consolidate-pack.mjs';
 import { updateJsonLocked } from '../../modules/trm/storage/transaction-manager.mjs';
 import {
   DEFAULT_MINING_QUESTION_MANIFEST_PATH,
@@ -409,7 +410,15 @@ export async function runNotebookSweep(notebook, options = {}) {
       }
     }
     const battery = batteryFn(notebook.key);
-    const questionsList = Array.isArray(battery.questions) ? battery.questions : [];
+    const rawQuestionsList = Array.isArray(battery.questions) ? battery.questions : [];
+    const isHistorical = HISTORICAL_NOTEBOOK_IDS.has(String(notebook.uuid || '').toLowerCase());
+    const questionsList = isHistorical
+      ? rawQuestionsList.filter((question) => {
+        const source = typeof question === 'string' ? question : question.sourcePath || question.entityId || '';
+        const text = typeof question === 'string' ? question : question.text || '';
+        return !isSoftwareEntityReference(source, text);
+      })
+      : rawQuestionsList;
     summary.questionsMined = questionsList.length;
     summary.batteryEntropy = battery.entropy;
     logInfo(`Mined ${summary.questionsMined} question(s) with entropy ${battery.entropy} (source: ${battery.source})`);

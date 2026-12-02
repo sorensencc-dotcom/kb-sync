@@ -16,6 +16,8 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
 import { fileURLToPath } from 'node:url';
+import { isSoftwareEntityReference } from '../consolidate-pack.mjs';
+import { HISTORICAL_NOTEBOOK_IDS } from '../nlm-pack-replace-gate.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -202,7 +204,7 @@ export function queryRecentlyModifiedEntities(notebookMeta, dbPath = DEFAULT_DB_
     const matchParams = searchPatterns.flatMap((pattern) => [pattern, pattern, pattern]);
 
     const query = `
-      SELECT id, topic, file_path, abstract, substr(content, 1, 300) AS excerpt, last_updated
+      SELECT id, topic, file_path, abstract, content, substr(content, 1, 300) AS excerpt, last_updated
       FROM kb_documents
       WHERE (
         file_path LIKE 'wiki/entities/%'
@@ -216,7 +218,10 @@ export function queryRecentlyModifiedEntities(notebookMeta, dbPath = DEFAULT_DB_
     const stmt = db.prepare(query);
     const results = stmt.all(...matchParams, limit);
     db.close();
-    return results || [];
+    const isHistorical = HISTORICAL_NOTEBOOK_IDS.has(String(notebookMeta.uuid || '').toLowerCase());
+    return (results || [])
+      .filter((entity) => !isHistorical || !isSoftwareEntityReference(entity.file_path, entity.content))
+      .map(({ content, ...entity }) => entity);
   } catch (err) {
     if (db) {
       try { db.close(); } catch (_) {}
@@ -293,6 +298,7 @@ export function generateDynamicQuestionBattery(target, options = {}) {
       return {
         id: `ast-entity-${idx + 1}-${crypto.createHash('md5').update(topicName).digest('hex').slice(0, 6)}`,
         entityId: ent.id,
+        sourcePath: ent.file_path,
         text: `Investigate recently modified entity "${topicName}" in ${notebookMeta.title}: resolve open technical questions and verify empirical citations against primary records: ${snippet}`,
       };
     });

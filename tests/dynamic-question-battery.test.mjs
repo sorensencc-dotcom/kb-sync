@@ -71,8 +71,8 @@ test('queryRecentlyModifiedEntities selects active entity pages and honors alias
       (id, category, topic, file_path, abstract, content, sha256, last_updated)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?)
   `);
-  insert.run('active-aviation', 'research', 'b24-tooling', 'wiki/entities/kb-sync--aviation.md', 'aviation entity', '---\nstatus: active\n---\naviation', 'a', '2026-10-25T02:00:00Z');
-  insert.run('active-b24', 'research', 'b24-wing', 'wiki/entities/kb-sync--b24.md', 'b24 entity', '---\nstatus: active\n---\nb24', 'b', '2026-10-25T01:00:00Z');
+  insert.run('active-aviation', 'research', 'b24-tooling', 'wiki/entities/cic--aviation.md', 'aviation entity', '---\nstatus: active\n---\naviation', 'a', '2026-10-25T02:00:00Z');
+  insert.run('active-b24', 'research', 'b24-wing', 'wiki/entities/cic--b24.md', 'b24 entity', '---\nstatus: active\n---\nb24', 'b', '2026-10-25T01:00:00Z');
   insert.run('inactive-aviation', 'research', 'old-aviation', 'wiki/entities/kb-sync--old-aviation.md', 'inactive entity', '---\nstatus: draft\n---\naviation', 'c', '2026-10-25T03:00:00Z');
   insert.run('plain-aviation', 'research', 'plain-aviation', 'wiki/research/plain-aviation.md', 'plain document', '---\nstatus: active\n---\naviation', 'd', '2026-10-25T04:00:00Z');
   db.close();
@@ -90,6 +90,56 @@ test('queryRecentlyModifiedEntities selects active entity pages and honors alias
     gapsPath: path.join(tempDir, 'missing-gaps.md'),
   });
   assert.deepEqual(battery.questions.map((question) => question.entityId), ['active-aviation', 'active-b24']);
+});
+
+test('historical batteries filter the exact kb-sync script entities and fall back to domain questions', () => {
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'dynamic-battery-routing-'));
+  const dbPath = path.join(tempDir, 'knowledge.db');
+  const db = new DatabaseSync(dbPath);
+  db.exec(`
+    CREATE TABLE kb_documents (
+      id TEXT PRIMARY KEY,
+      category TEXT NOT NULL,
+      topic TEXT NOT NULL,
+      file_path TEXT NOT NULL,
+      abstract TEXT,
+      content TEXT NOT NULL,
+      sha256 TEXT NOT NULL,
+      last_updated TEXT NOT NULL
+    )
+  `);
+  const insert = db.prepare(`
+    INSERT INTO kb_documents
+      (id, category, topic, file_path, abstract, content, sha256, last_updated)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+  `);
+  const leakedEntities = [
+    'scripts-schedule-task-wrapper-KB-Sync-Research.ps1--00d8ca28',
+    'scripts-lint-invariants.mjs',
+    'scripts-nlm-pack-count-check.mjs--5932fba4',
+    'scripts-pipeline-cluster-sync-runner.mjs--b492b5c3',
+    'scripts-schedule-task-wrapper-KB-Sync-Research-Audit.ps1--44709308',
+  ];
+  leakedEntities.forEach((name, index) => {
+    const entityId = `kb-sync--${name}`;
+    const sourcePath = `wiki/entities/${entityId}.md`;
+    insert.run(entityId, 'research', name, sourcePath, 'software entity',
+      `---\nstatus: active\n---\nCIC Daily Research and Willow Run routing metadata for ${sourcePath}`,
+      String(index), `2026-11-30T0${index}:00:00Z`);
+  });
+  db.close();
+
+  for (const notebook of ['daily', 'willow-run']) {
+    const metadata = resolveNotebookMetadata(notebook);
+    assert.deepEqual(queryRecentlyModifiedEntities(metadata, dbPath, 3), []);
+    const battery = generateDynamicQuestionBattery(notebook, {
+      dbPath,
+      gapsPath: path.join(tempDir, 'missing-gaps.md'),
+    });
+    assert.equal(battery.source, 'domain_fallback');
+    assert.ok(battery.questions.length >= 2);
+    assert.doesNotMatch(JSON.stringify(battery.questions), /kb-sync--|scripts\/|modules\/|core\//i);
+  }
 });
 
 test('open-gap loading accepts pending and in-progress gaps for aliases', () => {
