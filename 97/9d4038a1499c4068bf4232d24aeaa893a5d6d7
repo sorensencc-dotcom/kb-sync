@@ -1,0 +1,21 @@
+tests/cluster-sync-staging.test.mjs
+  s_c95191cfc54212::t_1d42f3d154d714 409-446
+scripts/pipeline/cluster-sync-runner.mjs
+  s_c95191cfc54212::t_f15800fafdabcc 424,428-429,437
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "979d4038a1499c4068bf4232d24aeaa893a5d6d7",
+  "prompts": {},
+  "sessions": {
+    "s_c95191cfc54212": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2347e-8ef2-7620-8e39-d65f8993bbbd",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
