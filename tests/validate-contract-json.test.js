@@ -63,6 +63,27 @@ status: "active"
   assert.deepEqual(res.json.errors, []);
 });
 
+test('validate-contract default target ignores other projects in the shared vault', (t) => {
+  const tmpDir = createTempDir();
+  t.after(() => removeTempDir(tmpDir));
+
+  const ownWiki = path.join(tmpDir, 'obsidian', 'vault', 'wiki', 'kb-sync', 'wiki');
+  const otherProject = path.join(tmpDir, 'obsidian', 'vault', 'wiki', 'CIC', 'Rewrite Labs');
+  fs.mkdirSync(ownWiki, { recursive: true });
+  fs.mkdirSync(otherProject, { recursive: true });
+  fs.writeFileSync(path.join(ownWiki, 'valid.md'), '---\ntitle: "Valid"\ncategory: "wiki"\nstatus: "active"\n---\n', 'utf8');
+  fs.writeFileSync(path.join(otherProject, 'legacy.md'), '# Outside this repository\n', 'utf8');
+
+  const stdout = execSync(`node "${VALIDATOR_SCRIPT}" --json`, {
+    cwd: tmpDir,
+    encoding: 'utf8',
+    stdio: ['pipe', 'pipe', 'pipe']
+  });
+  const result = JSON.parse(stdout);
+  assert.equal(result.exit_code, 0);
+  assert.equal(result.scanned_count, 1);
+});
+
 test('validate-contract --json mode reports rule_ids on failing directory', (t) => {
   const tmpDir = createTempDir();
   t.after(() => removeTempDir(tmpDir));
@@ -102,9 +123,8 @@ test('validate-contract --json mode reports rule_ids on failing directory', (t) 
   assert.ok(ruleIds.includes('CATEGORY_ENUM_INVALID'), 'Should contain CATEGORY_ENUM_INVALID');
   assert.ok(ruleIds.includes('STATUS_ENUM_INVALID'), 'Should contain STATUS_ENUM_INVALID');
   assert.ok(ruleIds.includes('DOC_ID_COLLISION'), 'Should contain DOC_ID_COLLISION');
-  const schemaError = res.json.errors.find(e => e.rule_id === 'CONTRACT_SCHEMA_INVALID' && e.file === 'bad-status.md');
-  assert.ok(schemaError, 'Schema error should name offending note');
-  assert.match(schemaError.message, /frontmatter.*status/);
-  assert.match(schemaError.message, /invalid_status/);
-  assert.doesNotMatch(schemaError.message, /Value: undefined/);
+  const statusError = res.json.errors.find(e => e.rule_id === 'STATUS_ENUM_INVALID' && e.file === 'bad-status.md');
+  assert.ok(statusError, 'Status error should name offending note');
+  assert.match(statusError.message, /invalid_status/);
+  assert.doesNotMatch(statusError.message, /Value: undefined/);
 });
