@@ -406,6 +406,44 @@ test('runNotebookSweep deduplicates repeated entity questions within and across 
   assert.equal(manifest.last_mined_answer_keys.length, 2);
 });
 
+test('runNotebookSweep stops querying an entity after its first failed lookup in the run', async () => {
+  const injectedCalls = [];
+  const summary = await runNotebookSweep(
+    {
+      key: 'dev_triage',
+      uuid: 'cb0498ce-1ea5-4668-9f65-ac368753404e',
+      pack_family: 'pack_dev_triage',
+      has_pack: false,
+    },
+    {
+      isDryRun: false,
+      maxQuestionsToInject: 3,
+      questionManifestPath: path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'question-manifest-')), 'manifest.json'),
+      generateQuestionBattery: () => ({
+        entropy: 4,
+        source: 'ast_entities',
+        questions: [
+          { id: 'q1', entityId: 'missing-entity', text: 'Look up its missing source file.' },
+          { id: 'q2', entityId: 'missing-entity', text: 'Try the dead tag again.' },
+          { id: 'q3', entityId: 'live-entity', text: 'Query an unrelated entity.' },
+        ],
+      }),
+      queryNotebookFn: async (notebookId, qText) => {
+        injectedCalls.push(qText);
+        return injectedCalls.length === 1
+          ? { ok: false, status: 1, stderr: 'ENOENT: source file not found' }
+          : { ok: true, status: 0 };
+      },
+    }
+  );
+
+  assert.equal(summary.questionsInjected, 1);
+  assert.deepEqual(injectedCalls, [
+    'Look up its missing source file.',
+    'Query an unrelated entity.',
+  ]);
+});
+
 test('runNotebookSweep reports INJECTION_FAILED when every question injection fails', async () => {
   const summary = await runNotebookSweep(
     {

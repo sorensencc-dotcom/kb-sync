@@ -421,9 +421,12 @@ export async function runNotebookSweep(notebook, options = {}) {
       const toInject = filterUnminedQuestions(notebook.uuid, questionsList, questionManifestPath)
         .slice(0, Math.max(1, maxQuestionsToInject));
       let attempted = 0;
+      const failedEntityIds = new Set();
       for (const qItem of toInject) {
         const qText = typeof qItem === 'string' ? qItem : qItem.text;
         if (!qText) continue;
+        const entityId = typeof qItem === 'string' ? '' : String(qItem.entityId || qItem.tag || qItem.id || '');
+        if (entityId && failedEntityIds.has(entityId)) continue;
         attempted++;
         const qRes = await activeQueryFn(notebook.uuid, qText);
         if (qRes && qRes.ok) {
@@ -431,6 +434,7 @@ export async function runNotebookSweep(notebook, options = {}) {
           recordMinedQuestion(notebook.uuid, qItem, questionManifestPath);
           logInfo(`  ✓ Injected dynamic question into ${notebook.key}: "${qText.slice(0, 80)}..."`);
         } else {
+          if (entityId) failedEntityIds.add(entityId);
           logWarn(`  ⚠ Failed to inject question into ${notebook.key}: ${qRes?.stderr || 'non-zero exit'}`);
         }
       }
