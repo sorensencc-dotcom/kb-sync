@@ -89,7 +89,7 @@ if (isMainScript) {
   // Load command-line target directory or default to the live wiki source.
   // Filter out flags like --json from positional args.
   const positionalArgs = process.argv.slice(2).filter(arg => arg !== '--json');
-  const targetDir = positionalArgs[0] || path.resolve(process.cwd(), 'obsidian/vault/wiki/');
+  const targetDir = positionalArgs[0] || path.resolve(process.cwd(), 'obsidian/vault/wiki/kb-sync/wiki');
   log(`${BOLD}Target Directory:${RESET} ${targetDir}`);
 
   // Fallback JSON Schema check
