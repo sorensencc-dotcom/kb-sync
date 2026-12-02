@@ -368,6 +368,47 @@ test('runNotebookSweep injects dynamic question battery via queryNotebookFn duri
   assert.equal(injectedCalls[0].qText, 'Investigate recent CI triage failure in Open Dev Issues.');
 });
 
+test('runNotebookSweep blocks software entity questions before injecting into historical notebooks', async () => {
+  const injectedCalls = [];
+  const questionManifestPath = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'historical-question-manifest-')), 'manifest.json');
+  const summary = await runNotebookSweep(
+    {
+      key: 'daily',
+      uuid: '1b4861a3-931f-4632-8fc1-343a8dd37df8',
+      pack_family: 'pack_daily',
+      has_pack: false,
+    },
+    {
+      isDryRun: false,
+      maxQuestionsToInject: 3,
+      questionManifestPath,
+      generateQuestionBattery: () => ({
+        entropy: 4.312,
+        source: 'ast_entities',
+        questions: [
+          {
+            id: 'leaked-entity',
+            entityId: 'kb-sync--scripts-schedule-task-wrapper-KB-Sync-Research.ps1--00d8ca28',
+            sourcePath: 'wiki/entities/kb-sync--scripts-schedule-task-wrapper-KB-Sync-Research.ps1--00d8ca28.md',
+            text: 'Investigate a recently modified software entity.',
+          },
+          { id: 'leaked-path', text: 'Investigate scripts/lint-invariants.mjs in CIC Daily Research.' },
+          { id: 'domain', text: 'Analyze primary documentary sources for CIC Daily Research.' },
+        ],
+      }),
+      queryNotebookFn: async (notebookId, qText) => {
+        injectedCalls.push({ notebookId, qText });
+        return { ok: true };
+      },
+    }
+  );
+
+  assert.equal(summary.status, 'SUCCESS');
+  assert.equal(summary.questionsMined, 1);
+  assert.equal(summary.questionsInjected, 1);
+  assert.deepEqual(injectedCalls.map((call) => call.qText), ['Analyze primary documentary sources for CIC Daily Research.']);
+});
+
 test('runNotebookSweep deduplicates repeated entity questions within and across runs', async () => {
   const questionManifestPath = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'question-manifest-')), 'manifest.json');
   const injectedCalls = [];

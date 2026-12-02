@@ -408,6 +408,25 @@ test('assertAllowedPackNotebook blocks all 19 multipart parts from historical no
   }
 });
 
+test('assertAllowedPackNotebook blocks kb-sync and Toolforge pack families from historical notebooks', () => {
+  const historicalId = '1b4861a3-931f-4632-8fc1-343a8dd37df8';
+  for (const pack of [
+    'pack_kb_sync.txt',
+    'pack_kb-governance.txt',
+    'pack_kbsync_operations.txt',
+    'pack_toolforge.txt',
+    'toolforge-knowledge-pack.txt',
+    'kb-sync-pack.txt',
+    'kb_sync-pack.txt',
+  ]) {
+    assert.throws(
+      () => assertAllowedPackNotebook(historicalId, pack),
+      /ROUTING_GUARD_VIOLATION/,
+      `Historical notebook must reject ${pack}`
+    );
+  }
+});
+
 test('matchesPackFamily recognizes legacy aliases and standardized filenames', () => {
   assert.equal(matchesPackFamily('CIC - Ford Executive Dynamics & Politics Pack', 'pack_ford_politics'), true);
   assert.equal(matchesPackFamily('CIC - Ford Executive Dynamics & Politics Pack', 'pack_ford_politics.txt'), true);

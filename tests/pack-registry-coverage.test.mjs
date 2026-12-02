@@ -24,3 +24,22 @@ test('every research-sync notebook that expects a pack has a builder in THEMATIC
   }
   assert.deepEqual(missing, [], `notebooks expect packs no builder emits:\n${missing.join('\n')}`);
 });
+
+test('governance and operations notebooks are enabled and map to generated pack families', () => {
+  const packs = new Map(THEMATIC_PACK_MAP.map((pack) => [pack.category, pack]));
+  for (const [key, uuid] of [
+    ['governance', 'b42534be-a208-437e-828e-dad645631c66'],
+    ['operations', '1ab8f1a2-f066-4246-8489-75f223d5f9d2'],
+  ]) {
+    const notebook = Object.values(registry.clusters || {})
+      .flatMap((cluster) => cluster.notebooks || [])
+      .find((entry) => entry.key === key);
+    const pack = packs.get(key);
+    assert.ok(notebook, `missing ${key} notebook registry entry`);
+    assert.equal(notebook.uuid, uuid);
+    assert.equal(notebook.has_pack, true);
+    assert.ok(pack, `missing ${key} pack builder`);
+    assert.equal(pack.filename, `pack_${key}.txt`);
+    assert.equal(pack.notebookId, uuid);
+  }
+});
