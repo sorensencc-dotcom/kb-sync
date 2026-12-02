@@ -406,6 +406,47 @@ test('runNotebookSweep deduplicates repeated entity questions within and across 
   assert.equal(manifest.last_mined_answer_keys.length, 2);
 });
 
+test('runNotebookSweep stops querying an entity after its first failed lookup in the run', async () => {
+  const injectedCalls = [];
+  const summary = await runNotebookSweep(
+    {
+      key: 'dev_triage',
+      uuid: 'cb0498ce-1ea5-4668-9f65-ac368753404e',
+      pack_family: 'pack_dev_triage',
+      has_pack: false,
+    },
+    {
+      isDryRun: false,
+      maxQuestionsToInject: 5,
+      questionManifestPath: path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'question-manifest-')), 'manifest.json'),
+      generateQuestionBattery: () => ({
+        entropy: 4,
+        source: 'ast_entities',
+        questions: [
+          { id: 'q1', entityId: 'missing-entity', text: 'Look up its missing source file.' },
+          { id: 'q2', entityId: 'missing-entity', text: 'Try the dead tag again.' },
+          { id: 'artifact-720d6142-1787571571-16da', tag: 'artifact-720d6142-1787571571-16da', text: 'Look up the dead artifact tag.' },
+          { id: 'dead-tag-repeat', tag: 'artifact-720d6142-1787571571-16da', text: 'Try the dead artifact tag again.' },
+          { id: 'q3', entityId: 'live-entity', text: 'Query an unrelated entity.' },
+        ],
+      }),
+      queryNotebookFn: async (notebookId, qText) => {
+        injectedCalls.push(qText);
+        if (qText.includes('missing source file')) return { ok: false, status: 1, stderr: 'ENOENT: source file not found' };
+        if (qText.includes('dead artifact tag')) return { ok: false, status: 1, stderr: 'tag not found' };
+        return { ok: true, status: 0 };
+      },
+    }
+  );
+
+  assert.equal(summary.questionsInjected, 1);
+  assert.deepEqual(injectedCalls, [
+    'Look up its missing source file.',
+    'Look up the dead artifact tag.',
+    'Query an unrelated entity.',
+  ]);
+});
+
 test('runNotebookSweep reports INJECTION_FAILED when every question injection fails', async () => {
   const summary = await runNotebookSweep(
     {
