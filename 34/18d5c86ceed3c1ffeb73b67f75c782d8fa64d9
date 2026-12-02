@@ -1,0 +1,22 @@
+tests/validate-contract-json.test.js
+  s_f265093430ff0c::t_872b3550164338 126-129
+  s_f265093430ff0c::t_3982b0b3445789 66-86
+modules/wiki/validate-contract.mjs
+  s_f265093430ff0c::t_11848c47c0572e 92
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3418d5c86ceed3c1ffeb73b67f75c782d8fa64d9",
+  "prompts": {},
+  "sessions": {
+    "s_f265093430ff0c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2347e-9104-7342-8d2b-17e634b9aaff",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
