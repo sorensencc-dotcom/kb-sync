@@ -24,9 +24,10 @@ const REPO_ROOT = path.resolve(__dirname, '..');
 
 describe('Chat Injection Runner & Cluster Parity Audit Suite', () => {
   describe('loadClusterRegistry()', () => {
-    it('loads all 26 notebooks defined in configs/notebooklm.yaml', () => {
+    it('omits retired notebooks from the active synthesis registry', () => {
       const registry = loadClusterRegistry();
-      assert.equal(registry.length, 26);
+      assert.equal(registry.length, 25);
+      assert.equal(registry.some((n) => n.uuid === '39a71593-eb5b-4605-a4a4-f212ae010da2'), false);
     });
 
     it('correctly maps canonical notebooks vs operational buffers', () => {
@@ -35,12 +36,12 @@ describe('Chat Injection Runner & Cluster Parity Audit Suite', () => {
       const buffers = registry.filter((n) => !n.isCanonical);
 
       assert.equal(canonical.length, 22);
-      assert.equal(buffers.length, 4);
+      assert.equal(buffers.length, 3);
 
       const bufferSlugs = buffers.map((b) => b.slug);
       assert.ok(bufferSlugs.includes('grok-bot'));
       assert.ok(bufferSlugs.includes('ai-news'));
-      assert.ok(bufferSlugs.includes('toolforge-eco'));
+      assert.ok(!bufferSlugs.includes('toolforge-eco'));
     });
 
     it('identifies large source threshold on Ford Executive Dynamics', () => {
@@ -93,7 +94,7 @@ describe('Chat Injection Runner & Cluster Parity Audit Suite', () => {
   });
 
   describe('synthesizeDynamicQuestions() & Zero-Boilerplate Guarantee', () => {
-    it('never emits any of the 4 banned boilerplate fallback questions across all 26 notebooks', () => {
+    it('never emits any of the 4 banned boilerplate fallback questions across active notebooks', () => {
       const registry = loadClusterRegistry();
 
       for (const nb of registry) {
@@ -159,7 +160,8 @@ describe('Chat Injection Runner & Cluster Parity Audit Suite', () => {
       const registry = loadClusterRegistry();
       const audit = auditClusterLatency(registry);
 
-      assert.equal(audit.length, 26);
+      assert.equal(audit.length, 25);
+      assert.equal(audit.some((item) => item.uuid === '39a71593-eb5b-4605-a4a4-f212ae010da2'), false);
       for (const item of audit) {
         assert.ok(item.slug);
         assert.ok(item.uuid);
