@@ -36,6 +36,24 @@ export function resolveTopicTargetDir({ topic, date, KB_SYNC_ROOT, conversations
   }
 }
 
+function qualifyActionId(frontmatter, slug, filename) {
+  if (frontmatter.action_id) return String(frontmatter.action_id);
+  const id = String(frontmatter.id || '');
+  if (!/^ACT-0[1-9]$/i.test(id)) return '';
+
+  let created = new Date(frontmatter.created);
+  if (Number.isNaN(created.getTime())) {
+    const filenameTimestamp = filename.match(/^(\d{4}-\d{2}-\d{2})T(\d{6})Z/i);
+    created = filenameTimestamp
+      ? new Date(`${filenameTimestamp[1]}T${filenameTimestamp[2].slice(0, 2)}:${filenameTimestamp[2].slice(2, 4)}:${filenameTimestamp[2].slice(4)}Z`)
+      : new Date(NaN);
+  }
+  if (Number.isNaN(created.getTime())) return null;
+  const intent = String(frontmatter.intent || frontmatter.title || slug)
+    .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  return `${id.toUpperCase()}-${intent}-${created.toISOString().replace(/[-:]/g, '').replace('.000', '')}`;
+}
+
 export function hashFile(filePath) {
   try {
     const stat = fs.statSync(filePath);
@@ -403,6 +421,11 @@ export async function ingestDriveFindings(options = {}) {
       }
 
       const { date, slug, frontmatter, body, content_sha256 } = validation;
+      const actionId = qualifyActionId(frontmatter, slug, filename);
+      if (actionId === null) {
+        fs.renameSync(filePath, path.join(archiveRejectedDir, `${filename}.${utcSuffix}`));
+        continue;
+      }
       const targetTopic = frontmatter.topic || 'default';
       const targetDir = resolveTopicTargetDir({
         topic: targetTopic,
@@ -431,7 +454,7 @@ export async function ingestDriveFindings(options = {}) {
         targetFile = path.join(targetDir, `${slug}.${timeSuffix}.md`);
       }
 
-      const docContent = `---\nsource: ${frontmatter.source || 'grok'}\nskill: ${frontmatter.skill || 'drive-it'}\ntopic: ${frontmatter.topic || 'general'}\naction_type: ${frontmatter.action_type || 'antigravity_triage'}\ntitle: "${(frontmatter.title || slug).replace(/"/g, '\\"')}"\ncreated: ${frontmatter.created || new Date().toISOString()}\nfolder_id: ${frontmatter.folder_id || ''}\nstatus: drop\nprovenance_type: mobile_inbox_drop\ncontent_sha256: ${content_sha256}\n---\n\n${body}\n`;
+      const docContent = `---\nsource: ${frontmatter.source || 'grok'}\nskill: ${frontmatter.skill || 'drive-it'}\ntopic: ${frontmatter.topic || 'general'}\naction_type: ${frontmatter.action_type || 'antigravity_triage'}\ntitle: "${(frontmatter.title || slug).replace(/"/g, '\\"')}"\n${actionId ? `id: ${JSON.stringify(actionId)}\naction_id: ${JSON.stringify(actionId)}\n` : ''}created: ${frontmatter.created || new Date().toISOString()}\nfolder_id: ${frontmatter.folder_id || ''}\nstatus: drop\nprovenance_type: mobile_inbox_drop\ncontent_sha256: ${content_sha256}\n---\n\n${body}\n`;
 
       fs.writeFileSync(targetFile, docContent, 'utf8');
       touchedFiles.push(targetFile);

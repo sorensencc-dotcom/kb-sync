@@ -107,6 +107,55 @@ Primary findings on FCSC decisions [1].
   fs.rmSync(tmpDir, { recursive: true, force: true });
 });
 
+test('bare ACT cards are qualified by intent and timestamp across consecutive ingestion runs', async () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'trm-act-id-test-'));
+  const driveRoot = path.join(tmpDir, 'TRM-Research');
+  const mobileInboxDir = path.join(driveRoot, 'mobile-inbox');
+  const archiveDir = path.join(driveRoot, '04_archive', 'mobile-inbox');
+  const targetDir = path.join(tmpDir, 'research');
+  fs.mkdirSync(mobileInboxDir, { recursive: true });
+
+  for (const [file, intent, created] of [
+    ['first-action.md', 'remediate_quarantine_enobufs', '2026-11-29T18:01:16Z'],
+    ['second-action.md', 'investigate_ci_failure', '2026-11-30T18:18:54Z']
+  ]) {
+    fs.writeFileSync(path.join(mobileInboxDir, file), `---
+id: ACT-02
+intent: ${intent}
+source: mobile-gemini-gdoc
+skill: operational-ideas-harvest
+topic: trm
+title: ${intent}
+created: ${created}
+status: drop
+---
+
+Action payload for ${intent}.
+`);
+
+    const result = await ingestDriveFindings({
+      driveRoot,
+      mobileInboxDir,
+      archiveMobileInboxDir: archiveDir,
+      completedDir: path.join(tmpDir, 'no-completed-files'),
+      repoRoot: tmpDir,
+      conversationsDir: path.join(tmpDir, 'conversations'),
+      topicTargets: { trm: targetDir },
+      logPath: path.join(tmpDir, 'Log.md'),
+      debounceMs: 0,
+      commit: false
+    });
+
+    assert.equal(result.mobileIngestedCount, 1);
+  }
+
+  const output = fs.readdirSync(targetDir).map(file => fs.readFileSync(path.join(targetDir, file), 'utf8'));
+  assert.equal(output.length, 2);
+  assert.ok(output.some(content => content.includes('id: "ACT-02-remediate-quarantine-enobufs-20261129T180116Z"')));
+  assert.ok(output.some(content => content.includes('action_id: "ACT-02-investigate-ci-failure-20261130T181854Z"')));
+  fs.rmSync(tmpDir, { recursive: true, force: true });
+});
+
 test('ingestDriveFindings routes multi-topic drops to designated target subdirectories', async () => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'trm-topic-routing-test-'));
   const driveRoot = path.join(tmpDir, 'TRM-Research');
