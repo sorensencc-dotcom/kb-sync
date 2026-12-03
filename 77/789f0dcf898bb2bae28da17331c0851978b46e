@@ -1,0 +1,22 @@
+tests/chat-injection-runner.test.mjs
+  s_545bb1f10537f5::t_4cdb29ff2c5f54 27,29-30,39,44,163-164
+  s_545bb1f10537f5::t_1f41a4a4ce62dd 97
+scripts/notebooklm/chat-injection-runner.mjs
+  s_545bb1f10537f5::t_1fc6367c4df106 28,90-95
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "77789f0dcf898bb2bae28da17331c0851978b46e",
+  "prompts": {},
+  "sessions": {
+    "s_545bb1f10537f5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23b80-1082-7470-b3fa-57074d3842ca",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
