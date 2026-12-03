@@ -25,6 +25,7 @@ export { KB_TESTING_SANDBOX_UUID, KB_TESTING_FIXTURE_SOURCE_ID } from './sandbox
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '../..');
 const CONFIG_PATH = path.join(REPO_ROOT, 'configs', 'notebooklm.yaml');
+const NOTEBOOK_MANIFEST_PATH = path.join(REPO_ROOT, 'state', 'knowledge-plane-notebooks.json');
 const DRIVE_ROOT = fs.existsSync('G:\\My Drive\\notebooklm')
   ? 'G:\\My Drive\\notebooklm'
   : (fs.existsSync(path.join(process.env.USERPROFILE || '', 'Google Drive', 'My Drive', 'notebooklm'))
@@ -86,7 +87,12 @@ export function loadClusterRegistry(configPath = CONFIG_PATH) {
     }
   }
 
-  return notebooks;
+  if (configPath !== CONFIG_PATH || !fs.existsSync(NOTEBOOK_MANIFEST_PATH)) return notebooks;
+  const manifest = JSON.parse(fs.readFileSync(NOTEBOOK_MANIFEST_PATH, 'utf8'));
+  const retiredIds = new Set((manifest.clusters?.excluded_not_swept || [])
+    .filter((item) => item.sweep_status === 'EXCLUDED_RETIRED')
+    .map((item) => String(item.uuid).toLowerCase()));
+  return notebooks.filter((notebook) => !retiredIds.has(String(notebook.uuid).toLowerCase()));
 }
 
 export function selectChatTargets(registry, target) {
