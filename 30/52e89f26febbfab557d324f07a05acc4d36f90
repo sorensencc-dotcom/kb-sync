@@ -1,0 +1,33 @@
+tests/trm-drive-mobile-inbox.test.mjs
+  s_2d95e252396c39::t_c91a63d3508869 110-158
+scripts/trm-ingest-drive.mjs
+  s_2d95e252396c39::t_c79eb677f7571a 43,52-56,457
+  s_2d95e252396c39::t_3fececaf072f52 39,44-51,424-428
+  s_2d95e252396c39::t_50e671c8228194 40-42
+.trail/learnings/2026-12-03-bare-mobile-action-ids-need-intent-chris.md
+  s_545bb1f10537f5::t_fd1903b15b53e6 1-27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3052e89f26febbfab557d324f07a05acc4d36f90",
+  "prompts": {},
+  "sessions": {
+    "s_2d95e252396c39": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23b80-1082-7470-b3fa-56fec15497c8",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    },
+    "s_545bb1f10537f5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23b80-1082-7470-b3fa-57074d3842ca",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
