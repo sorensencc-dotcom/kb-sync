@@ -1,6 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -28,6 +29,39 @@ describe('Chat Injection Runner & Cluster Parity Audit Suite', () => {
       const registry = loadClusterRegistry();
       assert.equal(registry.length, 25);
       assert.equal(registry.some((n) => n.uuid === '39a71593-eb5b-4605-a4a4-f212ae010da2'), false);
+    });
+
+    it('filters retired notebooks for equivalent config paths and missing manifests', () => {
+      const equivPath = path.join(REPO_ROOT, 'configs', '..', 'configs', 'notebooklm.yaml');
+      const missingManifest = path.join(os.tmpdir(), `missing-manifest-${Date.now()}.json`);
+      const registry = loadClusterRegistry(equivPath, missingManifest);
+      assert.equal(registry.length, 25);
+      assert.equal(registry.some((n) => n.uuid === '39a71593-eb5b-4605-a4a4-f212ae010da2'), false);
+    });
+
+    it('does not abort when the manifest is partially written and filters EXCLUDED_RETIRED across all clusters', () => {
+      const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'kbsync-manifest-'));
+      try {
+        const partialManifest = path.join(tmpDir, 'partial.json');
+        fs.writeFileSync(partialManifest, '{"clusters": {');
+        const fromPartial = loadClusterRegistry(undefined, partialManifest);
+        assert.equal(fromPartial.length, 25);
+
+        const clusterManifest = path.join(tmpDir, 'clusters.json');
+        fs.writeFileSync(clusterManifest, JSON.stringify({
+          clusters: {
+            cluster_e_automation_ecosystem: {
+              notebooks: [
+                { key: 'grok-bot', uuid: '52332bef-552c-427a-afb5-8cc48e6f0079', sweep_status: 'EXCLUDED_RETIRED' },
+              ],
+            },
+          },
+        }));
+        const fromCluster = loadClusterRegistry(undefined, clusterManifest);
+        assert.equal(fromCluster.some((n) => n.uuid === '52332bef-552c-427a-afb5-8cc48e6f0079'), false);
+      } finally {
+        fs.rmSync(tmpDir, { recursive: true, force: true });
+      }
     });
 
     it('correctly maps canonical notebooks vs operational buffers', () => {
