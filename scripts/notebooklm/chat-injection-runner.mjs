@@ -63,7 +63,44 @@ function sleep(ms) {
 // -----------------------------------------------------------------------------
 // 1. Load Registry from configs/notebooklm.yaml
 // -----------------------------------------------------------------------------
-export function loadClusterRegistry(configPath = CONFIG_PATH) {
+function normalizePathForCompare(targetPath) {
+  const resolved = path.resolve(targetPath);
+  return process.platform === 'win32' ? resolved.toLowerCase() : resolved;
+}
+
+function readRetiredNotebookIds(manifestPath) {
+  const retiredIds = new Set();
+  if (!manifestPath || !fs.existsSync(manifestPath)) return retiredIds;
+
+  let manifest = null;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+      break;
+    } catch (err) {
+      if (attempt === 2) {
+        console.warn(`[REGISTRY] Unable to parse ${manifestPath} (${err.message}); falling back to YAML retirement metadata.`);
+        return retiredIds;
+      }
+    }
+  }
+
+  for (const cluster of Object.values(manifest?.clusters || {})) {
+    const entries = Array.isArray(cluster)
+      ? cluster
+      : Array.isArray(cluster?.notebooks)
+        ? cluster.notebooks
+        : [];
+    for (const item of entries) {
+      if (item?.sweep_status === 'EXCLUDED_RETIRED' && item?.uuid) {
+        retiredIds.add(String(item.uuid).toLowerCase());
+      }
+    }
+  }
+  return retiredIds;
+}
+
+export function loadClusterRegistry(configPath = CONFIG_PATH, manifestPath = NOTEBOOK_MANIFEST_PATH) {
   if (!fs.existsSync(configPath)) {
     throw new Error(`Cluster configuration file not found at: ${configPath}`);
   }
@@ -79,6 +116,7 @@ export function loadClusterRegistry(configPath = CONFIG_PATH) {
   for (const sec of sections) {
     const list = doc.notebook_registry[sec] || [];
     for (const item of list) {
+      if (item?.retired === true || item?.sweep_status === 'EXCLUDED_RETIRED') continue;
       notebooks.push({
         ...item,
         section: sec,
@@ -87,11 +125,8 @@ export function loadClusterRegistry(configPath = CONFIG_PATH) {
     }
   }
 
-  if (configPath !== CONFIG_PATH || !fs.existsSync(NOTEBOOK_MANIFEST_PATH)) return notebooks;
-  const manifest = JSON.parse(fs.readFileSync(NOTEBOOK_MANIFEST_PATH, 'utf8'));
-  const retiredIds = new Set((manifest.clusters?.excluded_not_swept || [])
-    .filter((item) => item.sweep_status === 'EXCLUDED_RETIRED')
-    .map((item) => String(item.uuid).toLowerCase()));
+  if (normalizePathForCompare(configPath) !== normalizePathForCompare(CONFIG_PATH)) return notebooks;
+  const retiredIds = readRetiredNotebookIds(manifestPath);
   return notebooks.filter((notebook) => !retiredIds.has(String(notebook.uuid).toLowerCase()));
 }
 
