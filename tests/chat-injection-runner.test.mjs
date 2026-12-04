@@ -2,6 +2,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
+import { spawn } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -59,6 +60,34 @@ describe('Chat Injection Runner & Cluster Parity Audit Suite', () => {
         }));
         const fromCluster = loadClusterRegistry(undefined, clusterManifest);
         assert.equal(fromCluster.some((n) => n.uuid === '52332bef-552c-427a-afb5-8cc48e6f0079'), false);
+      } finally {
+        fs.rmSync(tmpDir, { recursive: true, force: true });
+      }
+    });
+
+    it('waits for a concurrent writer to finish the manifest before falling back', () => {
+      const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'kbsync-manifest-'));
+      try {
+        const manifest = path.join(tmpDir, 'racing.json');
+        fs.writeFileSync(manifest, '{"clusters": {');
+        const full = JSON.stringify({
+          clusters: {
+            cluster_e_automation_ecosystem: {
+              notebooks: [
+                { key: 'grok-bot', uuid: '52332bef-552c-427a-afb5-8cc48e6f0079', sweep_status: 'EXCLUDED_RETIRED' },
+              ],
+            },
+          },
+        });
+        const writer = spawn(process.execPath, [
+          '-e',
+          `setTimeout(() => require('fs').writeFileSync(${JSON.stringify(manifest)}, ${JSON.stringify(full)}), 30)`,
+        ]);
+        // Give the writer process time to start before the first read.
+        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 10);
+        const registry = loadClusterRegistry(undefined, manifest);
+        writer.kill();
+        assert.equal(registry.some((n) => n.uuid === '52332bef-552c-427a-afb5-8cc48e6f0079'), false);
       } finally {
         fs.rmSync(tmpDir, { recursive: true, force: true });
       }

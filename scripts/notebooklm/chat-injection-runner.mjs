@@ -63,6 +63,12 @@ function sleep(ms) {
 // -----------------------------------------------------------------------------
 // 1. Load Registry from configs/notebooklm.yaml
 // -----------------------------------------------------------------------------
+const MANIFEST_RETRY_DELAY_MS = 100;
+
+function sleepSync(ms) {
+  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+}
+
 function normalizePathForCompare(targetPath) {
   const resolved = path.resolve(targetPath);
   return process.platform === 'win32' ? resolved.toLowerCase() : resolved;
@@ -82,6 +88,9 @@ function readRetiredNotebookIds(manifestPath) {
         console.warn(`[REGISTRY] Unable to parse ${manifestPath} (${err.message}); falling back to YAML retirement metadata.`);
         return retiredIds;
       }
+      // Give a concurrent writer time to finish; back-to-back reads land in the
+      // same microsecond and see the same partial file.
+      sleepSync(MANIFEST_RETRY_DELAY_MS * (attempt + 1));
     }
   }
 
