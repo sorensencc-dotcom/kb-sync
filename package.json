@@ -174,8 +174,8 @@
     "kb:lint": "node scripts/kb-content-lint.mjs"
   },
   "dependencies": {
-    "@modelcontextprotocol/node": "2.1.1",
-    "@modelcontextprotocol/server": "^2.3.1"
+    "@modelcontextprotocol/node": "2.1.2",
+    "@modelcontextprotocol/server": "2.4.0"
   },
   "optionalDependencies": {
     "@anthropic-ai/sdk": "^0.24.0",
