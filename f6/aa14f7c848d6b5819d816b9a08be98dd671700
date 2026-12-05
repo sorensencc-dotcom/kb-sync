@@ -1,0 +1,14 @@
+package-lock.json
+  h_5c172e9b435f5a 517-519,522,525
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f6aa14f7c848d6b5819d816b9a08be98dd671700",
+  "prompts": {},
+  "humans": {
+    "h_5c172e9b435f5a": {
+      "author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
