@@ -30,6 +30,10 @@ if ! node "$REPO_ROOT/scripts/notebooklm/scan-nlm-deletion-policy.mjs" --staged;
   exit 1
 fi
 
+if ! node "$REPO_ROOT/scripts/lint-invariants.mjs" || ! node "$REPO_ROOT/scripts/lint-invariants.mjs" --check-staging; then
+  exit 1
+fi
+
 ### Staged markdown files (added/copied/modified). Exclude vault staging tree
 ### and human wiki (obsidian/vault), which have a separate lifecycle.
 CHANGED_MD=$(

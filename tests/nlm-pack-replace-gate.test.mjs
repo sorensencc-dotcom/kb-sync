@@ -20,6 +20,9 @@ import {
   resolveCliInvocation,
   readPackFileCount,
   isPackEmpty,
+  isErrorSourceStatus,
+  isInFlightSourceStatus,
+  isActiveSourceStatus,
 } from '../scripts/nlm-pack-replace-gate.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -1241,4 +1244,23 @@ test('Windows .cmd CLI invocation does not emit DEP0190 deprecation warning', ()
   });
   assert.equal(res.status, 0, `Expected exit 0 without DEP0190, got ${res.status}: ${res.stderr}`);
   assert.doesNotMatch(res.stderr || '', /DEP0190/);
+});
+
+test('shared source status predicates classify active, inflight, and error statuses', () => {
+  for (const s of [2, '2', 'ACTIVE', 'STATUS_ACTIVE']) {
+    assert.equal(isActiveSourceStatus(s), true);
+    assert.equal(isInFlightSourceStatus(s), false);
+    assert.equal(isErrorSourceStatus(s), false);
+  }
+  for (const s of [1, '1', 5, '5', 'PROCESSING', 'UPLOADING', 'INDEXING', 'PENDING', 'PREPARING']) {
+    assert.equal(isInFlightSourceStatus(s), true);
+    assert.equal(isActiveSourceStatus(s), false);
+    assert.equal(isErrorSourceStatus(s), false);
+  }
+  for (const s of [3, '3', 'ERROR', 'FAILED', 'STATUS_ERROR', 'STATUS_FAILED']) {
+    assert.equal(isErrorSourceStatus(s), true);
+    assert.equal(isActiveSourceStatus(s), false);
+    assert.equal(isInFlightSourceStatus(s), false);
+  }
+  assert.equal(isActiveSourceStatus('READY'), false);
 });

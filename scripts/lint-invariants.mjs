@@ -7,6 +7,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 
@@ -154,9 +155,43 @@ function collectRecursive(dir, out) {
   }
 }
 
+export function checkImmutableStagingChanges(diffNameStatusOutput) {
+  const violations = [];
+  for (const rawLine of String(diffNameStatusOutput || '').split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line) continue;
+    const [status, ...rest] = line.split(/\s+/);
+    const filePath = rest.join(' ').replace(/\\/g, '/');
+    if (filePath.startsWith('_kb-sync-staging/') && /^[MD]/i.test(status)) {
+      violations.push({
+        rule: 'immutable-staging',
+        file: filePath,
+        message: `[LINT_IMMUTABLE_STAGING] ${filePath}: Staging is immutable (${status}). Add new stagings instead of modifying or deleting existing ones.`,
+      });
+    }
+  }
+  return violations;
+}
+
 if (process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(__filename)) {
-  const targetFiles = process.argv.slice(2).length > 0
-    ? process.argv.slice(2).map((p) => path.resolve(p))
+  const args = process.argv.slice(2);
+  if (args.includes('--check-staging')) {
+    const diffOut = execFileSync('git', ['diff', '--cached', '--name-status'], {
+      cwd: REPO_ROOT,
+      encoding: 'utf8',
+      windowsHide: true,
+    });
+    const stagingViolations = checkImmutableStagingChanges(diffOut);
+    if (stagingViolations.length > 0) {
+      for (const v of stagingViolations) console.error(v.message);
+      process.exit(1);
+    }
+    console.log('PASS: No immutable staging modifications staged.');
+    process.exit(0);
+  }
+
+  const targetFiles = args.length > 0
+    ? args.map((p) => path.resolve(p))
     : collectDefaultFiles();
 
   const violations = lintFiles(targetFiles);

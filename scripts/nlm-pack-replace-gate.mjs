@@ -519,6 +519,26 @@ export async function pollFamilyUntilActive(notebookId, expectedSourceIds, timeo
   throw new Error(`Timeout (${timeoutMs / 1000}s) waiting for pack family in ${notebookId} to reach status 2.`);
 }
 
+export function isErrorSourceStatus(status) {
+  return status === 3 ||
+    status === '3' ||
+    /^(3|ERROR|FAILED|STATUS_ERROR|STATUS_FAILED)$/i.test(String(status ?? ''));
+}
+
+export function isInFlightSourceStatus(status) {
+  return status === 1 ||
+    status === '1' ||
+    status === 5 ||
+    status === '5' ||
+    /^(1|5|PROCESSING|UPLOADING|INDEXING|PENDING|PREPARING)$/i.test(String(status ?? ''));
+}
+
+export function isActiveSourceStatus(status) {
+  return status === 2 ||
+    status === '2' ||
+    /^(2|ACTIVE|STATUS_ACTIVE)$/i.test(String(status ?? ''));
+}
+
 /**
  * Probes existing sources to detect if matching part is already present and active.
  * Only reports EXISTS_ACTIVE for actually ACTIVE sources (2 / ACTIVE / STATUS_ACTIVE).
@@ -539,12 +559,7 @@ export function probeExistingPackSource(liveSources, filename, contentHash = nul
   if (matches.length === 0) return { exists: false };
 
   for (const s of matches) {
-    const status = s.status;
-    const isError =
-      status === 3 ||
-      status === '3' ||
-      /^(3|ERROR|FAILED|STATUS_ERROR|STATUS_FAILED)$/i.test(String(status ?? ''));
-    if (isError) {
+    if (isErrorSourceStatus(s.status)) {
       return {
         exists: true,
         status: 'EXISTS_ERROR',
@@ -557,14 +572,7 @@ export function probeExistingPackSource(liveSources, filename, contentHash = nul
   }
 
   for (const s of matches) {
-    const status = s.status;
-    const isInFlight =
-      status === 1 ||
-      status === '1' ||
-      status === 5 ||
-      status === '5' ||
-      /^(1|5|PROCESSING|UPLOADING|INDEXING|PENDING|PREPARING)$/i.test(String(status ?? ''));
-    if (isInFlight) {
+    if (isInFlightSourceStatus(s.status)) {
       return {
         exists: true,
         status: 'EXISTS_IN_FLIGHT',
@@ -579,10 +587,7 @@ export function probeExistingPackSource(liveSources, filename, contentHash = nul
   if (matches.length === 1) {
     const s = matches[0];
     const status = s.status;
-    const isActive =
-      status === 2 ||
-      status === '2' ||
-      /^(2|ACTIVE|STATUS_ACTIVE)$/i.test(String(status ?? ''));
+    const isActive = isActiveSourceStatus(status);
     if (isActive) {
       return {
         exists: true,

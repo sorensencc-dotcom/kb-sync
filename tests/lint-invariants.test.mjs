@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { lintSourceFile } from '../scripts/lint-invariants.mjs';
+import { lintSourceFile, checkImmutableStagingChanges } from '../scripts/lint-invariants.mjs';
 
 test('lintSourceFile: catches shell: true in execFile and spawn calls', () => {
   const badSource = `
@@ -57,4 +57,18 @@ test('lintSourceFile: exempts dedicated lock managers from raw state write rule'
   `;
   const violations = lintSourceFile('core/pid-lock.mjs', lockManagerSource);
   assert.equal(violations.length, 0);
+});
+
+test('checkImmutableStagingChanges: blocks M/D on _kb-sync-staging/ and allows A', () => {
+  const diff = [
+    'A\t_kb-sync-staging/trm/2026-12-04/note.md',
+    'M\t_kb-sync-staging/trm/old/note.md',
+    'D\t_kb-sync-staging/trm/old/other.md',
+    'M\tscripts/lint-invariants.mjs',
+  ].join('\n');
+  const violations = checkImmutableStagingChanges(diff);
+  assert.equal(violations.length, 2);
+  assert.equal(violations[0].rule, 'immutable-staging');
+  assert.match(violations[0].message, /Staging is immutable/);
+  assert.equal(violations[1].file, '_kb-sync-staging/trm/old/other.md');
 });
