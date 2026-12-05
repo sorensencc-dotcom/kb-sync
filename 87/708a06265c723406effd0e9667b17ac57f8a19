@@ -1,0 +1,28 @@
+package.json
+  s_d72c35bddd733d::t_7d747cbdcabe59 98
+  s_d72c35bddd733d::t_cfb0a69a1c8c37 177-178
+scripts/lint-invariants.mjs
+  s_d72c35bddd733d::t_873c8ee7258d9f 10,158-175,177-194
+scripts/nlm-pack-replace-gate.mjs
+  s_d72c35bddd733d::t_e92f81ed024633 522-541,562,575,590
+tests/lint-invariants.test.mjs
+  s_d72c35bddd733d::t_12cd1380630e05 3,61-74
+tests/nlm-pack-replace-gate.test.mjs
+  s_d72c35bddd733d::t_bdf9b8ec927b43 23-25,1248-1266
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "87708a06265c723406effd0e9667b17ac57f8a19",
+  "prompts": {},
+  "sessions": {
+    "s_d72c35bddd733d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2060f-78be-77f0-88fd-7fd63b7fea29",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
