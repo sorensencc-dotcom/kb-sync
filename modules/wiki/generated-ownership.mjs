@@ -14,6 +14,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { writeFileAtomic } from '../../core/atomic-write.mjs';
 
 export const OWNERSHIP_MANIFEST_VERSION = 1;
 /** Written inside a published wiki checkout; records files the publisher wrote. */
@@ -37,12 +38,8 @@ export function sha256File(filePath) {
   }
 }
 
-/** Atomic JSON write: temp file in the same directory, then rename. */
 export function writeJsonAtomic(filePath, value) {
-  fs.mkdirSync(path.dirname(filePath), { recursive: true });
-  const tmp = `${filePath}.tmp-${process.pid}-${Date.now()}`;
-  fs.writeFileSync(tmp, JSON.stringify(value, null, 2) + '\n', 'utf8');
-  fs.renameSync(tmp, filePath);
+  writeFileAtomic(filePath, JSON.stringify(value, null, 2) + '\n');
 }
 
 /**

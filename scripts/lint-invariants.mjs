@@ -4,6 +4,7 @@
  * Enforces structural invariants to make repeated mistakes impossible:
  *   1. no-shell-true: Banning shell: true in child_process calls (DEP0190 & injection).
  *   2. no-unlocked-state-rmw: Banning raw writes to state files without locks.
+ *   3. no-inline-atomic-write: Banning hand-rolled temp-file + rename outside core/atomic-write.mjs.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -30,6 +31,17 @@ const EXEMPT_STATE_FILES = new Set([
   'queue.mjs',
 ]);
 
+const ATOMIC_WRITE_MODULE = 'core/atomic-write.mjs';
+
+// Exceptions need a reason, an expiry, and Chris's approval on the PR that adds them.
+const INLINE_ATOMIC_WRITE_EXCEPTIONS = new Map([
+  ['modules/trm/storage/transaction-manager.mjs', 'replaceJsonFile falls back to a non-atomic copy on EPERM/EBUSY/EXDEV; migrate after deciding whether to keep that fallback (expires 2027-01-31)'],
+]);
+
+function toRepoPath(filePath) {
+  return path.relative(REPO_ROOT, path.resolve(REPO_ROOT, filePath)).split(path.sep).join('/');
+}
+
 export function lintSourceFile(filePath, content) {
   const violations = [];
   const fileName = path.basename(filePath);
@@ -55,7 +67,43 @@ export function lintSourceFile(filePath, content) {
   }
 
   walk(sourceFile);
+  if (!isTest) checkInlineAtomicWrite(sourceFile, filePath, violations);
   return violations;
+}
+
+function checkInlineAtomicWrite(sourceFile, filePath, violations) {
+  const repoPath = toRepoPath(filePath);
+  if (repoPath === ATOMIC_WRITE_MODULE || INLINE_ATOMIC_WRITE_EXCEPTIONS.has(repoPath)) return;
+
+  function visitScope(scope) {
+    const written = new Set();
+    function walk(node) {
+      if (node !== scope && ts.isFunctionLike(node)) {
+        visitScope(node);
+        return;
+      }
+      if (ts.isCallExpression(node) && node.arguments.length > 0) {
+        const name = node.expression.getText(sourceFile).replace(/^(?:fs|fsp|fs\.promises|promises)\./, '');
+        const target = node.arguments[0].getText(sourceFile);
+        if (/^(?:writeFileSync|writeFile|copyFileSync|copyFile)$/.test(name)) {
+          written.add(target);
+        } else if (/^(?:renameSync|rename)$/.test(name) && written.has(target)) {
+          const { line, character } = sourceFile.getLineAndCharacterOfPosition(node.getStart(sourceFile));
+          violations.push({
+            rule: 'no-inline-atomic-write',
+            file: filePath,
+            line: line + 1,
+            col: character + 1,
+            message: `[LINT_NO_INLINE_ATOMIC_WRITE] ${filePath}:${line + 1}:${character + 1}: Hand-rolled temp-file + rename. Use writeFileAtomic from ${ATOMIC_WRITE_MODULE}; inline copies drift (fixed '.tmp' names that clobber concurrent writers, no Windows EPERM/EBUSY rename retry).`,
+          });
+        }
+      }
+      ts.forEachChild(node, walk);
+    }
+    walk(scope);
+  }
+
+  visitScope(sourceFile);
 }
 
 function checkChildProcessCall(node, sourceFile, filePath, violations) {
@@ -133,6 +181,9 @@ export function collectDefaultFiles(repoRoot = REPO_ROOT) {
   const files = [];
   const scanDirs = ['scripts', 'modules', 'core'];
 
+  for (const entry of fs.readdirSync(repoRoot, { withFileTypes: true })) {
+    if (entry.isFile() && /\.(?:mjs|ts|js|cjs)$/.test(entry.name)) files.push(path.join(repoRoot, entry.name));
+  }
   for (const dir of scanDirs) {
     const fullDir = path.join(repoRoot, dir);
     if (!fs.existsSync(fullDir)) continue;
