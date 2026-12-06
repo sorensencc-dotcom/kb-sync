@@ -218,6 +218,25 @@ try {
     Write-LogWarn "Stage 3B NotebookLM pack-count check encountered error: $_"
 }
 
+# --- STAGE 3C: NOTEBOOKLM CHAT INJECTION & DAILY SYNTHESIS LOGS ---
+Write-LogInfo "================================================================================"
+Write-LogInfo "STAGE 3C: NotebookLM Chat Injection & Daily Synthesis Logs"
+Write-LogInfo "================================================================================"
+
+try {
+    Write-LogInfo "Running NotebookLM chat injection runner..."
+    & cmd /c "npm run nlm:chat:inject" 2>&1 | Tee-Object -FilePath $LogFile -Append | Out-Null
+    if ($LASTEXITCODE -ne 0) {
+        Write-LogError "NotebookLM chat injection runner exited with code $LASTEXITCODE"
+        $OverallStatus = 1
+    } else {
+        Write-LogInfo "NotebookLM chat injection & Daily Synthesis Logs completed."
+    }
+} catch {
+    Write-LogError "Stage 3C chat injection runner failed: $_"
+    $OverallStatus = 1
+}
+
 # --- STAGE 4: DRIFT & FRESHNESS AUDIT ---
 Write-LogInfo "================================================================================"
 Write-LogInfo "STAGE 4: Drift & Freshness Audit"
