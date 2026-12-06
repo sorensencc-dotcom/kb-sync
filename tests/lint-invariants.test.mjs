@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { lintSourceFile, checkImmutableStagingChanges } from '../scripts/lint-invariants.mjs';
+import fs from 'node:fs';
 
 test('lintSourceFile: catches shell: true in execFile and spawn calls', () => {
   const badSource = `
@@ -98,4 +99,28 @@ test('lintSourceFile: allows the atomic-write module, plain moves, and writes sp
   assert.deepEqual(lintSourceFile('scripts/archive.mjs', move), []);
   const split = `function a(tmp) { fs.writeFileSync(tmp, 'x'); } function b(tmp, d) { fs.renameSync(tmp, d); }`;
   assert.deepEqual(lintSourceFile('scripts/split.mjs', split), []);
+});
+
+test('lintSourceFile: no inline-atomic-write exemptions remain; the old replaceJsonFile copy is now flagged', () => {
+  const lintSource = fs.readFileSync(new URL('../scripts/lint-invariants.mjs', import.meta.url), 'utf8');
+  assert.equal(lintSource.includes('INLINE_ATOMIC_WRITE_EXCEPTIONS'), false);
+
+  const oldReplaceJsonFile = `
+    function replaceJsonFile(filePath, data) {
+      fs.mkdirSync(path.dirname(filePath), { recursive: true });
+      const tmpPath = \`\${filePath}.tmp.\${process.pid}.\${Date.now()}\`;
+      fs.writeFileSync(tmpPath, \`\${JSON.stringify(data, null, 2)}\\n\`, 'utf8');
+      fs.renameSync(tmpPath, filePath);
+    }
+  `;
+  const past = lintSourceFile('modules/trm/storage/transaction-manager.mjs', oldReplaceJsonFile)
+    .filter((v) => v.rule === 'no-inline-atomic-write');
+  assert.equal(past.length, 1);
+  assert.match(past[0].message, /writeFileAtomic from core\/atomic-write\.mjs/);
+
+  const current = lintSourceFile(
+    'modules/trm/storage/transaction-manager.mjs',
+    fs.readFileSync(new URL('../modules/trm/storage/transaction-manager.mjs', import.meta.url), 'utf8'),
+  ).filter((v) => v.rule === 'no-inline-atomic-write');
+  assert.equal(current.length, 0);
 });

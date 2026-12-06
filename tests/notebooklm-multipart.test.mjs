@@ -18,7 +18,7 @@ function run(t, options = {}) {
   fs.mkdirSync(cache, { recursive: true });
   const dir = fs.mkdtempSync(path.join(cache, 'multipart-regression-'));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
-  for (const file of ['flatten.sh', 'config-loader.mjs', 'validate.sh', 'chunk.sh', 'rollback.sh']) {
+  for (const file of ['flatten.sh', 'config-loader.mjs', 'validate.sh', 'chunk.sh', 'rollback.sh', 'atomic-write.mjs']) {
     fs.mkdirSync(path.join(dir, 'core'), { recursive: true });
     fs.copyFileSync(path.join(repo, 'core', file), path.join(dir, 'core', file));
   }

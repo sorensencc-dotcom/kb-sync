@@ -29,7 +29,7 @@ test('atomicWriteJson writes valid json with a lock-safe rename path', () => {
   atomicWriteJson(target, { ok: true });
 
   assert.deepEqual(JSON.parse(fs.readFileSync(target, 'utf8')), { ok: true });
-  assert.equal(fs.readdirSync(tmpDir).some((name) => name.includes('.tmp.')), false);
+  assert.equal(fs.readdirSync(tmpDir).some((name) => name.includes('.tmp')), false);
   fs.rmSync(tmpDir, { recursive: true, force: true });
 });
 

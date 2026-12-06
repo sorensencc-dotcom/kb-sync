@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { writeFileAtomic } from '../../../core/atomic-write.mjs';
 
 function sleepSpin(ms) {
   const start = Date.now();
@@ -38,31 +39,10 @@ export function acquireLock(lockPath, options = {}) {
   throw new Error(`Failed to acquire lock on ${lockPath} within ${timeoutMs}ms`);
 }
 
-function replaceJsonFile(filePath, data) {
-  fs.mkdirSync(path.dirname(filePath), { recursive: true });
-  const tmpPath = `${filePath}.tmp.${process.pid}.${Date.now()}`;
-  fs.writeFileSync(tmpPath, `${JSON.stringify(data, null, 2)}\n`, 'utf8');
-  try {
-    try {
-      fs.renameSync(tmpPath, filePath);
-    } catch (err) {
-      if (err.code === 'EXDEV' || err.code === 'EPERM' || err.code === 'EBUSY') {
-        fs.copyFileSync(tmpPath, filePath);
-      } else {
-        throw err;
-      }
-    }
-  } finally {
-    try {
-      fs.unlinkSync(tmpPath);
-    } catch {}
-  }
-}
-
 export function atomicWriteJson(filePath, data) {
   const lock = acquireLock(`${filePath}.lock`);
   try {
-    replaceJsonFile(filePath, data);
+    writeFileAtomic(filePath, `${JSON.stringify(data, null, 2)}\n`);
   } finally {
     lock.release();
   }
@@ -78,7 +58,7 @@ export function updateJsonLocked(filePath, mutator, options = {}) {
     } catch {}
     const next = mutator(data);
     const out = next === undefined ? data : next;
-    replaceJsonFile(filePath, out);
+    writeFileAtomic(filePath, `${JSON.stringify(out, null, 2)}\n`);
     return out;
   } finally {
     lock.release();
