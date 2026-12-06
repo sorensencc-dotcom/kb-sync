@@ -1,0 +1,16 @@
+_status-feed/chat_injection_audit.json
+  h_5c172e9b435f5a 2,10-14,17,25-29,32,40-44,47,55-59,62,70-74,77,85-89,92,100-104,107,115-119,122,130-134,137,145-149,152,160-164,167,175-179,182,190-192,197,205-206,212,220-222,227,235-237,242,250-252,257,265-267,272,280-282,287,295-297,302,310-312,317,325-327,329-332,340-344,347,355-359,362,370-372,377
+scripts/schedule-task-wrapper-KB-Sync-Master.ps1
+  h_5c172e9b435f5a 221-239
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d317487685c0693a716992e12cd5f4bb602fce3c",
+  "prompts": {},
+  "humans": {
+    "h_5c172e9b435f5a": {
+      "author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
