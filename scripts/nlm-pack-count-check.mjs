@@ -9,6 +9,7 @@ import { execFile } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { writeFileAtomic } from '../core/atomic-write.mjs';
 import {
   isPackFamilyTitle,
   matchesPackFamily,
@@ -501,16 +502,6 @@ function parseArgs(argv = []) {
   return out;
 }
 
-function writeJsonAtomic(targetPath, data) {
-  const resolved = path.resolve(targetPath);
-  const dir = path.dirname(resolved);
-  fs.mkdirSync(dir, { recursive: true });
-  const tmpPath = `${resolved}.tmp-${process.pid}`;
-  const content = `${JSON.stringify(data, null, 2)}\n`;
-  fs.writeFileSync(tmpPath, content, 'utf8');
-  fs.renameSync(tmpPath, resolved);
-}
-
 /**
  * CLI entrypoint.
  * @param {string[]} argv
@@ -538,7 +529,7 @@ export async function main(argv = process.argv.slice(2), env = process.env, opti
     now: options.now || (() => new Date()),
   });
 
-  writeJsonAtomic(outPath, report);
+  writeFileAtomic(path.resolve(outPath), `${JSON.stringify(report, null, 2)}\n`);
 
   const redCount = report.findings.filter((f) => f.severity === 'red').length;
   process.stdout.write(

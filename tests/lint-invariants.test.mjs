@@ -72,3 +72,30 @@ test('checkImmutableStagingChanges: blocks M/D on _kb-sync-staging/ and allows A
   assert.match(violations[0].message, /Staging is immutable/);
   assert.equal(violations[1].file, '_kb-sync-staging/trm/old/other.md');
 });
+
+test('lintSourceFile: catches the fixed-name inline atomic write in core/config.mjs that 66f96a8c worked around instead of fixing', () => {
+  const configBefore = `
+    export function saveCategoriesData(data) {
+      const tmpPath = \`\${CATEGORIES_PATH}.tmp\`;
+      try {
+        fs.writeFileSync(tmpPath, JSON.stringify(data, null, 2), 'utf8');
+        fs.renameSync(tmpPath, CATEGORIES_PATH);
+      } catch (err) {
+        throw err;
+      }
+    }
+  `;
+  const violations = lintSourceFile('core/config.mjs', configBefore);
+  assert.equal(violations.length, 1);
+  assert.equal(violations[0].rule, 'no-inline-atomic-write');
+  assert.match(violations[0].message, /writeFileAtomic from core\/atomic-write\.mjs/);
+});
+
+test('lintSourceFile: allows the atomic-write module, plain moves, and writes split across functions', () => {
+  const helper = `export function writeFileAtomic(f, c) { fs.writeFileSync(tmp, c); fs.renameSync(tmp, f); }`;
+  assert.deepEqual(lintSourceFile('core/atomic-write.mjs', helper), []);
+  const move = `function archive(src, dest) { fs.renameSync(src, dest); }`;
+  assert.deepEqual(lintSourceFile('scripts/archive.mjs', move), []);
+  const split = `function a(tmp) { fs.writeFileSync(tmp, 'x'); } function b(tmp, d) { fs.renameSync(tmp, d); }`;
+  assert.deepEqual(lintSourceFile('scripts/split.mjs', split), []);
+});

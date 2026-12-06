@@ -5,6 +5,9 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { buildDagGraph } from '../core/dag.mjs';
+import { atomicRenameSync } from '../core/atomic-write.mjs';
+
+export { atomicRenameSync };
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -126,25 +129,6 @@ export function checkHealth(rootDir = defaultRootDir) {
     return { healthy: true, activeGen };
   } catch (err) {
     return { healthy: false, reason: err.message };
-  }
-}
-
-export function atomicRenameSync(tmpPath, destPath) {
-  const maxRetries = 5;
-  const backoffMs = 100;
-  for (let i = 0; i < maxRetries; i++) {
-    try {
-      // Node fs.renameSync calls Win32 MoveFileExW(MOVEFILE_REPLACE_EXISTING) on Windows,
-      // providing 100% OS-level atomic file replacement when it succeeds.
-      fs.renameSync(tmpPath, destPath);
-      return;
-    } catch (err) {
-      if (i === maxRetries - 1) {
-        throw new Error(`Atomic rename failed from ${tmpPath} to ${destPath}: ${err.message}`);
-      }
-      const start = Date.now();
-      while (Date.now() - start < backoffMs) {} // Sync backoff sleep
-    }
   }
 }
 

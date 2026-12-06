@@ -198,12 +198,12 @@ describe('saveCategoriesData', () => {
     assert.equal(fs.renameSync.mock.calls.length, 1);
 
     const writeArgs = fs.writeFileSync.mock.calls[0].arguments;
-    assert.ok(writeArgs[0].endsWith('categories.json.tmp'));
+    assert.match(writeArgs[0], /categories\.json\.tmp-\d+-[0-9a-f-]{36}$/);
     assert.equal(writeArgs[1], JSON.stringify(validData, null, 2));
     assert.equal(writeArgs[2], 'utf8');
 
     const renameArgs = fs.renameSync.mock.calls[0].arguments;
-    assert.ok(renameArgs[0].endsWith('categories.json.tmp'));
+    assert.equal(renameArgs[0], writeArgs[0]);
     assert.ok(renameArgs[1].endsWith('categories.json'));
   });
 
@@ -225,12 +225,11 @@ describe('saveCategoriesData', () => {
 
     assert.throws(
       () => saveCategoriesData(validData),
-      /Failed to atomically save categories.json: Rename failed/
+      /Failed to atomically save categories.json: .*Rename failed/
     );
 
-    assert.equal(fs.existsSync.mock.calls.length, 1);
     assert.equal(fs.unlinkSync.mock.calls.length, 1);
-    assert.ok(fs.unlinkSync.mock.calls[0].arguments[0].endsWith('categories.json.tmp'));
+    assert.match(fs.unlinkSync.mock.calls[0].arguments[0], /categories\.json\.tmp-/);
   });
 
   test('cleans up tmp file and throws if write fails', (t) => {
@@ -243,7 +242,6 @@ describe('saveCategoriesData', () => {
       /Failed to atomically save categories.json: Write failed/
     );
 
-    assert.equal(fs.existsSync.mock.calls.length, 1);
     assert.equal(fs.unlinkSync.mock.calls.length, 1);
   });
 
@@ -255,7 +253,7 @@ describe('saveCategoriesData', () => {
 
     assert.throws(
       () => saveCategoriesData(validData),
-      /Failed to atomically save categories.json: Rename failed/
+      /Failed to atomically save categories.json: .*Rename failed/
     );
 
     assert.equal(fs.unlinkSync.mock.calls.length, 1);

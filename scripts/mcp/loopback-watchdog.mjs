@@ -6,6 +6,7 @@ import http from 'node:http';
 import net from 'node:net';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { writeFileAtomic } from '../../core/atomic-write.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -30,11 +31,7 @@ export function sanitizeError(error, token = '') {
 }
 
 export function writeHealthTelemetry(filePath, payload) {
-  const resolved = path.resolve(filePath);
-  fs.mkdirSync(path.dirname(resolved), { recursive: true });
-  const temporary = `${resolved}.${process.pid}.${Date.now()}.tmp`;
-  fs.writeFileSync(temporary, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
-  fs.renameSync(temporary, resolved);
+  writeFileAtomic(path.resolve(filePath), `${JSON.stringify(payload, null, 2)}\n`);
 }
 
 export function isPortOccupied(port, host = '127.0.0.1', timeoutMs = 250) {

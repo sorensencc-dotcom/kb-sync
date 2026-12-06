@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { writeFileAtomic } from './atomic-write.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -85,14 +86,9 @@ export function validateCategoriesData(data) {
 
 export function saveCategoriesData(data) {
   validateCategoriesData(data);
-  const tmpPath = `${CATEGORIES_PATH}.tmp`;
   try {
-    fs.writeFileSync(tmpPath, JSON.stringify(data, null, 2), 'utf8');
-    fs.renameSync(tmpPath, CATEGORIES_PATH);
+    writeFileAtomic(CATEGORIES_PATH, JSON.stringify(data, null, 2));
   } catch (err) {
-    if (fs.existsSync(tmpPath)) {
-      try { fs.unlinkSync(tmpPath); } catch (_) {}
-    }
     throw new Error(`Failed to atomically save categories.json: ${err.message}`);
   }
 }

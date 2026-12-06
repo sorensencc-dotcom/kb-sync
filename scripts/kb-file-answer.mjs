@@ -12,6 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { writeFileAtomic } from '../core/atomic-write.mjs';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const ANSWERS_SUBDIR = path.join('docs', 'kb', 'agent-answers');
@@ -51,9 +52,7 @@ export function fileAnswer({ title, body, cites, repoRoot = REPO_ROOT, now = new
   fs.mkdirSync(dir, { recursive: true });
   let file = path.join(dir, `${slugify(title)}.md`);
   for (let i = 2; fs.existsSync(file); i++) file = path.join(dir, `${slugify(title)}-${i}.md`);
-  const tmp = `${file}.tmp`;
-  fs.writeFileSync(tmp, content, 'utf8');
-  fs.renameSync(tmp, file);
+  writeFileAtomic(file, content);
   return file;
 }
 
