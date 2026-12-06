@@ -33,11 +33,6 @@ const EXEMPT_STATE_FILES = new Set([
 
 const ATOMIC_WRITE_MODULE = 'core/atomic-write.mjs';
 
-// Exceptions need a reason, an expiry, and Chris's approval on the PR that adds them.
-const INLINE_ATOMIC_WRITE_EXCEPTIONS = new Map([
-  ['modules/trm/storage/transaction-manager.mjs', 'replaceJsonFile falls back to a non-atomic copy on EPERM/EBUSY/EXDEV; migrate after deciding whether to keep that fallback (expires 2027-01-31)'],
-]);
-
 function toRepoPath(filePath) {
   return path.relative(REPO_ROOT, path.resolve(REPO_ROOT, filePath)).split(path.sep).join('/');
 }
@@ -73,7 +68,7 @@ export function lintSourceFile(filePath, content) {
 
 function checkInlineAtomicWrite(sourceFile, filePath, violations) {
   const repoPath = toRepoPath(filePath);
-  if (repoPath === ATOMIC_WRITE_MODULE || INLINE_ATOMIC_WRITE_EXCEPTIONS.has(repoPath)) return;
+  if (repoPath === ATOMIC_WRITE_MODULE) return;
 
   function visitScope(scope) {
     const written = new Set();
