@@ -1,0 +1,19 @@
+wiki/research/rfc-gap-06-cic-kb--cic-kb-dynamic-gap-f82ce1dd-1.md
+  s_f265093430ff0c::t_82fca8d064155a 1-51
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "187af9946a54d013a43c415d467c185a79d3115c",
+  "prompts": {},
+  "sessions": {
+    "s_f265093430ff0c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2347e-9104-7342-8d2b-17e634b9aaff",
+        "model": "unknown"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
