@@ -50,6 +50,19 @@ export const HISTORICAL_NOTEBOOK_IDS = new Set([
   '1b4861a3-931f-4632-8fc1-343a8dd37df8', // daily
 ]);
 
+// Notebooks that must never receive software-repository questions: historical,
+// archival media, and personal.
+export const SOFTWARE_BLOCKED_NOTEBOOK_IDS = new Set([
+  ...HISTORICAL_NOTEBOOK_IDS,
+  '48322e1d-d601-4f65-89e0-76282343680d', // research-deltas-matrix
+  'ef78168d-b7b9-4952-8e0f-fcb353a21181', // willow-run-videos
+  'b8bc161d-495f-42f9-a7d1-ed8692141f6b', // research-logs
+  'fd0e0e4e-6890-4fb9-89bf-b9e568295e7a', // photo-archive
+  '0c8dc979-319f-4e6d-8136-22275932c236', // facebook-archive
+  '039e2c13-75b3-4bf2-b58d-9bbce8f73a4d', // reddit-archive
+  '9724e682-c5ea-4693-8e21-caf8de68611e', // personal-os
+]);
+
 export const SOFTWARE_PACK_PATTERN = /^(repo[_-]?knowledge[_-]?pack|pack_agent_harness|pack_ironledger|pack_sigil|pack_rewrite_labs|pack_kb[a-z0-9._-]*|pack_toolforge[a-z0-9._-]*|agent_harness|ironledger|sigil|kb[-_]?sync[a-z0-9._-]*|toolforge[a-z0-9._-]*)|\brepo\b.*pack/i;
 
 export function isSoftwarePack(packFileOrCategory) {

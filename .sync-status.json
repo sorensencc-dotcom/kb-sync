@@ -1,6 +1,6 @@
 {
-  "target": "cluster_sync_research",
-  "timestamp": "2026-11-14T04:06:33.880Z",
+  "target": "notebooklm",
+  "timestamp": "2026-12-07T08:02:20Z",
   "mode": "research",
   "total": 15,
   "succeeded": 15,
@@ -158,9 +158,9 @@
     }
   ],
   "status": "FAILED",
-  "duration_ms": 115074,
-  "purged_sources": 14,
-  "uploaded_chunks": 15,
+  "duration_ms": 4129,
+  "purged_sources": 0,
+  "uploaded_chunks": 0,
   "last_sync_pack_sha": "73bc451d2f13c8e0a6904aeba103f877aab40df76afe98d3240639d56da8208e",
   "file_count": 16109,
   "pack_files_count": 70,
@@ -169,6 +169,7 @@
   "total_url_references": 770,
   "notebook_id": "unknown",
   "last_sync_timestamp": "2026-11-14T01:08:39.028Z",
-  "stage1_success": true,
-  "stage2_success": true
+  "stage1_success": false,
+  "stage2_success": false,
+  "last_error": "{\"error\":\"spawnSync C:/dev/.worktrees/act-kbsync-20261206-nlm-toolforge-omission-stale-registry/.mock cli bin/mock nlm ENOENT\",\"purgedSourceIds\":[]}"
 }

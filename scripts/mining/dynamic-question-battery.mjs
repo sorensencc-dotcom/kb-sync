@@ -17,7 +17,7 @@ import crypto from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
 import { fileURLToPath } from 'node:url';
 import { isSoftwareEntityReference } from '../consolidate-pack.mjs';
-import { HISTORICAL_NOTEBOOK_IDS } from '../nlm-pack-replace-gate.mjs';
+import { SOFTWARE_BLOCKED_NOTEBOOK_IDS } from '../nlm-pack-replace-gate.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -218,9 +218,9 @@ export function queryRecentlyModifiedEntities(notebookMeta, dbPath = DEFAULT_DB_
     const stmt = db.prepare(query);
     const results = stmt.all(...matchParams, limit);
     db.close();
-    const isHistorical = HISTORICAL_NOTEBOOK_IDS.has(String(notebookMeta.uuid || '').toLowerCase());
+    const blocksSoftware = SOFTWARE_BLOCKED_NOTEBOOK_IDS.has(String(notebookMeta.uuid || '').toLowerCase());
     return (results || [])
-      .filter((entity) => !isHistorical || !isSoftwareEntityReference(entity.file_path, entity.content))
+      .filter((entity) => !blocksSoftware || !isSoftwareEntityReference(entity.file_path, entity.content))
       .map(({ content, ...entity }) => entity);
   } catch (err) {
     if (db) {

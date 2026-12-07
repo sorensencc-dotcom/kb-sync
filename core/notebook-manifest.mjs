@@ -26,9 +26,10 @@ export function manifestNotebooks(manifest) {
   return notebooks;
 }
 
-export function retiredNotebookIds(manifest) {
+export function retiredNotebookIds(manifest, { includeSynthesisActive = false } = {}) {
   const ids = new Set();
   for (const entry of manifestNotebooks(manifest)) {
+    if (includeSynthesisActive && entry.synthesis_status === 'ACTIVE') continue;
     if (isRetiredNotebook(entry) && entry.uuid) {
       ids.add(String(entry.uuid).toLowerCase());
     }
