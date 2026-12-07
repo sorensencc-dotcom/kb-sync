@@ -157,6 +157,46 @@ test('lintSourceFile: does not flag synchronous sleep in test files', () => {
   assert.equal(violations.length, 0);
 });
 
+test('lintSourceFile: flags an aliased Atomics.wait call', () => {
+  const snippet = 'const a = Atomics; a.wait(buf, 0, 0, 10);';
+  const violations = lintSourceFile('scripts/alias-sleep.mjs', snippet)
+    .filter((v) => v.rule === 'no-inline-sync-sleep');
+  assert.ok(violations.length >= 1);
+});
+
+test('lintSourceFile: flags a computed Atomics wait call', () => {
+  const snippet = "Atomics['wait'](buf, 0, 0, 10);";
+  const violations = lintSourceFile('scripts/computed-sleep.mjs', snippet)
+    .filter((v) => v.rule === 'no-inline-sync-sleep');
+  assert.ok(violations.length >= 1);
+});
+
+test('lintSourceFile: flags an empty for loop conditioned on Date.now', () => {
+  const snippet = 'for (const end = Date.now() + 50; Date.now() < end;) {}';
+  const violations = lintSourceFile('scripts/for-spin.mjs', snippet)
+    .filter((v) => v.rule === 'no-inline-sync-sleep');
+  assert.ok(violations.length >= 1);
+});
+
+test('lintSourceFile: flags an empty do-while conditioned on Date.now', () => {
+  const snippet = 'do {} while (Date.now() < end);';
+  const violations = lintSourceFile('scripts/do-spin.mjs', snippet)
+    .filter((v) => v.rule === 'no-inline-sync-sleep');
+  assert.ok(violations.length >= 1);
+});
+
+test('lintSourceFile: allows a non-empty for-of and a non-empty do-while', () => {
+  const snippets = [
+    'for (const x of items) { use(x); }',
+    'do { work(); } while (Date.now() < end);',
+  ];
+  for (const snippet of snippets) {
+    const violations = lintSourceFile('scripts/poll-loop.mjs', snippet)
+      .filter((v) => v.rule === 'no-inline-sync-sleep');
+    assert.equal(violations.length, 0);
+  }
+});
+
 test('lintSourceFile: flags an inline EXCLUDED_RETIRED check', () => {
   const snippet = `for (const nb of clusterVal.notebooks) { if (!nb || nb.sweep_status === 'EXCLUDED_RETIRED') continue; }`;
   const violations = lintSourceFile('scripts/nlm-pack-count-check.mjs', snippet);
