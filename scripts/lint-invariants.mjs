@@ -6,6 +6,7 @@
  *   2. no-unlocked-state-rmw: Banning raw writes to state files without locks.
  *   3. no-inline-atomic-write: Banning hand-rolled temp-file + rename outside core/atomic-write.mjs.
  *   4. no-inline-retired-check: Banning inline retired-notebook status checks outside core/notebook-manifest.mjs.
+ *   5. no-inline-sync-sleep: Banning Atomics.wait and Date.now() busy-wait loops outside core/sleep.mjs.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -35,6 +36,7 @@ const EXEMPT_STATE_FILES = new Set([
 const ATOMIC_WRITE_MODULE = 'core/atomic-write.mjs';
 const NOTEBOOK_MANIFEST_MODULE = 'core/notebook-manifest.mjs';
 const RETIRED_SWEEP_STATUS = 'EXCLUDED_' + 'RETIRED';
+const SLEEP_MODULE = 'core/sleep.mjs';
 
 function toRepoPath(filePath) {
   return path.relative(REPO_ROOT, path.resolve(REPO_ROOT, filePath)).split(path.sep).join('/');
@@ -67,6 +69,7 @@ export function lintSourceFile(filePath, content) {
   walk(sourceFile);
   if (!isTest) checkInlineAtomicWrite(sourceFile, filePath, violations);
   if (!isTest) checkInlineRetiredCheck(sourceFile, filePath, violations);
+  if (!isTest) checkInlineSyncSleep(sourceFile, filePath, violations);
   return violations;
 }
 
@@ -124,6 +127,177 @@ function checkInlineAtomicWrite(sourceFile, filePath, violations) {
   }
 
   visitScope(sourceFile);
+}
+
+function checkInlineSyncSleep(sourceFile, filePath, violations) {
+  const repoPath = toRepoPath(filePath);
+  if (repoPath === SLEEP_MODULE) return;
+
+  function report(node) {
+    const { line, character } = sourceFile.getLineAndCharacterOfPosition(node.getStart(sourceFile));
+    violations.push({
+      rule: 'no-inline-sync-sleep',
+      file: filePath,
+      line: line + 1,
+      col: character + 1,
+      message: `[LINT_NO_INLINE_SYNC_SLEEP] ${filePath}:${line + 1}:${character + 1}: Use sleepSync from ${SLEEP_MODULE}; busy-wait loops burn CPU and copies drift.`,
+    });
+  }
+
+  function unwrap(node) {
+    let current = node;
+    while (current && ts.isParenthesizedExpression(current)) current = current.expression;
+    return current;
+  }
+
+  function propertyNameText(node) {
+    if (ts.isPropertyAccessExpression(node)) return node.name.text;
+    if (ts.isElementAccessExpression(node)) {
+      const arg = unwrap(node.argumentExpression);
+      if (arg && ts.isStringLiteral(arg)) return arg.text;
+    }
+    return undefined;
+  }
+
+  // Copies of the Atomics object are not violations; a later wait call is.
+  function isAtomicsObject(node, aliases) {
+    const value = unwrap(node);
+    if (!value) return false;
+    if (ts.isIdentifier(value)) return value.text === 'Atomics' || aliases.has(value.text);
+    if (ts.isPropertyAccessExpression(value) || ts.isElementAccessExpression(value)) {
+      const object = unwrap(value.expression);
+      if (!object || !ts.isIdentifier(object)) return false;
+      if (object.text !== 'globalThis' && object.text !== 'global') return false;
+      return propertyNameText(value) === 'Atomics';
+    }
+    return false;
+  }
+
+  function isWaitAccess(node, aliases) {
+    const value = unwrap(node);
+    if (!value || (!ts.isPropertyAccessExpression(value) && !ts.isElementAccessExpression(value))) return false;
+    return propertyNameText(value) === 'wait' && isAtomicsObject(value.expression, aliases);
+  }
+
+  function isEmptyLoopBody(statement) {
+    return ts.isEmptyStatement(statement) ||
+      (ts.isBlock(statement) && statement.statements.length === 0);
+  }
+
+  function textHasDateNow(node) {
+    return !!node && node.getText(sourceFile).includes('Date.now()');
+  }
+
+  function isSpinLoop(node) {
+    const isLoop = ts.isWhileStatement(node) || ts.isDoStatement(node) ||
+      ts.isForStatement(node) || ts.isForInStatement(node) || ts.isForOfStatement(node);
+    if (!isLoop || !isEmptyLoopBody(node.statement)) return false;
+    // for(;;); and for(;;){} are spins even without Date.now().
+    if (ts.isForStatement(node) && !node.initializer && !node.condition && !node.incrementor) return true;
+    if (ts.isWhileStatement(node) || ts.isDoStatement(node)) return textHasDateNow(node.expression);
+    if (ts.isForStatement(node)) {
+      return textHasDateNow(node.initializer) || textHasDateNow(node.condition) || textHasDateNow(node.incrementor);
+    }
+    return textHasDateNow(node.initializer) || textHasDateNow(node.expression);
+  }
+
+  function rememberBinding(name, kind, nextAliases, nextWaits) {
+    if (kind === 'alias') {
+      nextAliases.add(name);
+      nextWaits.delete(name);
+    } else if (kind === 'wait') {
+      nextWaits.add(name);
+      nextAliases.delete(name);
+    } else {
+      nextAliases.delete(name);
+      nextWaits.delete(name);
+    }
+  }
+
+  function bindingKind(initializer, aliases) {
+    if (initializer && isAtomicsObject(initializer, aliases)) return 'alias';
+    if (initializer && isWaitAccess(initializer, aliases)) return 'wait';
+    return 'other';
+  }
+
+  function isWaitBindingName(element) {
+    const prop = element.propertyName ?? element.name;
+    return (ts.isIdentifier(prop) || ts.isStringLiteral(prop)) && prop.text === 'wait';
+  }
+
+  function applyVariableDeclaration(decl, aliases, nextAliases, nextWaits) {
+    if (ts.isIdentifier(decl.name)) {
+      rememberBinding(decl.name.text, bindingKind(decl.initializer, aliases), nextAliases, nextWaits);
+      return;
+    }
+    if (!ts.isObjectBindingPattern(decl.name)) return;
+    const fromAtomics = !!(decl.initializer && isAtomicsObject(decl.initializer, aliases));
+    for (const element of decl.name.elements) {
+      if (!ts.isBindingElement(element) || !ts.isIdentifier(element.name)) continue;
+      const kind = fromAtomics && isWaitBindingName(element) ? 'wait' : 'other';
+      rememberBinding(element.name.text, kind, nextAliases, nextWaits);
+    }
+  }
+
+  function applyAssignment(expression, aliases, nextAliases, nextWaits) {
+    const value = unwrap(expression);
+    if (!ts.isBinaryExpression(value) || value.operatorToken.kind !== ts.SyntaxKind.EqualsToken) return;
+    if (!ts.isIdentifier(value.left)) return;
+    rememberBinding(value.left.text, bindingKind(value.right, aliases), nextAliases, nextWaits);
+  }
+
+  function bindingsAfterStatement(statement, aliases, waits) {
+    const nextAliases = new Set(aliases);
+    const nextWaits = new Set(waits);
+    if (ts.isVariableStatement(statement)) {
+      let lookAliases = aliases;
+      for (const decl of statement.declarationList.declarations) {
+        applyVariableDeclaration(decl, lookAliases, nextAliases, nextWaits);
+        lookAliases = nextAliases;
+      }
+    } else if (ts.isExpressionStatement(statement)) {
+      applyAssignment(statement.expression, aliases, nextAliases, nextWaits);
+    }
+    return { aliases: nextAliases, waits: nextWaits };
+  }
+
+  function walkList(statements, aliases, waits) {
+    let currentAliases = aliases;
+    let currentWaits = waits;
+    for (const statement of statements) {
+      walk(statement, currentAliases, currentWaits);
+      const next = bindingsAfterStatement(statement, currentAliases, currentWaits);
+      currentAliases = next.aliases;
+      currentWaits = next.waits;
+    }
+  }
+
+  function walk(node, aliases, waits) {
+    if (ts.isCallExpression(node)) {
+      const callee = unwrap(node.expression);
+      if (isWaitAccess(callee, aliases) || (callee && ts.isIdentifier(callee) && waits.has(callee.text))) {
+        report(node);
+      }
+    }
+    if (isSpinLoop(node)) report(node);
+
+    if (ts.isBlock(node) || ts.isSourceFile(node) || ts.isModuleBlock(node)) {
+      walkList(node.statements, aliases, waits);
+      return;
+    }
+    if (ts.isCaseClause(node)) {
+      walk(node.expression, aliases, waits);
+      walkList(node.statements, aliases, waits);
+      return;
+    }
+    if (ts.isDefaultClause(node)) {
+      walkList(node.statements, aliases, waits);
+      return;
+    }
+    ts.forEachChild(node, (child) => walk(child, aliases, waits));
+  }
+
+  walk(sourceFile, new Set(), new Set());
 }
 
 function checkChildProcessCall(node, sourceFile, filePath, violations) {

@@ -7,6 +7,7 @@ import * as dns from 'node:dns/promises';
 import { isIP } from 'node:net';
 import { updateJsonLocked } from './modules/trm/storage/transaction-manager.mjs';
 import { writeFileAtomic } from './core/atomic-write.mjs';
+import { sleepSync } from './core/sleep.mjs';
 
 // Optional SQLite driver loading
 let Database = null;
@@ -795,7 +796,7 @@ export function dispatchSigilEnvelope(db, signedEnvelope, queuePath = './sigil-q
         lockFd = fs.openSync(lockFile, 'wx');
       } catch {
         // Lock file exists; short busy wait then retry
-        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 10);
+        sleepSync(10);
       }
     }
 

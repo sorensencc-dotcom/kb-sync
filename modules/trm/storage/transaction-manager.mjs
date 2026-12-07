@@ -1,11 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeFileAtomic } from '../../../core/atomic-write.mjs';
-
-function sleepSpin(ms) {
-  const start = Date.now();
-  while (Date.now() - start < ms);
-}
+import { sleepSync } from '../../../core/sleep.mjs';
 
 export function acquireLock(lockPath, options = {}) {
   const timeoutMs = options.timeoutMs ?? 5000;
@@ -32,7 +28,7 @@ export function acquireLock(lockPath, options = {}) {
         },
       };
     } catch {
-      sleepSpin(25);
+      sleepSync(25);
     }
   }
 
