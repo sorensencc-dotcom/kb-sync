@@ -1,4 +1,5 @@
 import { createMcpHandler, localhostAllowedOrigins, McpServer, originValidationResponse } from "@modelcontextprotocol/server";
+import { loadSkills } from "@modelcontextprotocol/server/ext/skills/node";
 import { toNodeHandler } from "@modelcontextprotocol/node";
 import http from "node:http";
 import crypto from "node:crypto";
@@ -137,6 +138,12 @@ function prepareDatabaseEnv() {
   return { source: copied.source, dest: copied.dest, copied: true };
 }
 
+export async function loadOptionalSkillsCatalog(skillsDir = process.env.KB_CACHE_SKILLS_DIR) {
+  const trimmed = typeof skillsDir === "string" ? skillsDir.trim() : "";
+  if (!trimmed) return null;
+  return loadSkills(path.resolve(trimmed), { strict: true });
+}
+
 let loading;
 
 export function loadDaemon() {
@@ -153,11 +160,15 @@ async function loadDaemonOnce() {
     throw new Error(`daemon opened ${opened}, expected ${paths.dest}`);
   }
 
+  const skillsCatalog = await loadOptionalSkillsCatalog();
   const ledger = createLedger();
   const mutations = new Set(["mark_request"]);
   const executions = { mark_request: 0 };
   const handler = createMcpHandler(() => {
     const server = new McpServer({ name: "local-context-cache", version: "1.0.0" });
+    if (skillsCatalog) {
+      skillsCatalog.attach(server);
+    }
     const database = memory.daemonDatabase();
     server.registerTool(
       "mark_request",
@@ -209,7 +220,7 @@ async function loadDaemonOnce() {
     return server;
   });
 
-  return { memory, paths, handler, ledger, mutations };
+  return { memory, paths, handler, ledger, mutations, skillsEnabled: Boolean(skillsCatalog) };
 }
 
 export async function mountedFetch(request) {

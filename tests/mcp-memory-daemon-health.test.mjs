@@ -1,6 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { assertDaemonAuth, createHealthResponse } from '../scripts/mcp-memory-daemon.mjs';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { SkillCatalogError } from '@modelcontextprotocol/server/ext/skills';
+import { assertDaemonAuth, createHealthResponse, loadOptionalSkillsCatalog } from '../scripts/mcp-memory-daemon.mjs';
 
 const database = (journalMode) => ({
   prepare() {
@@ -66,5 +70,34 @@ test('health authentication rejects an invalid token', () => {
   } finally {
     if (previous === undefined) delete process.env.KB_CACHE_DAEMON_TOKEN;
     else process.env.KB_CACHE_DAEMON_TOKEN = previous;
+  }
+});
+
+test('loadOptionalSkillsCatalog returns null when disabled', async () => {
+  assert.equal(await loadOptionalSkillsCatalog(''), null);
+});
+
+test('loadOptionalSkillsCatalog loads valid skills and rejects malformed ones', async () => {
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'kb-sync-skills-'));
+  try {
+    const validDir = path.join(tmpRoot, 'valid', 'sample-skill');
+    fs.mkdirSync(validDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(validDir, 'SKILL.md'),
+      '---\nname: sample-skill\ndescription: Sample SEP-2640 skill\n---\n\n# Sample\n',
+      'utf8',
+    );
+    const catalog = await loadOptionalSkillsCatalog(path.join(tmpRoot, 'valid'));
+    assert.equal(typeof catalog?.attach, 'function');
+
+    const badDir = path.join(tmpRoot, 'invalid', 'broken-skill');
+    fs.mkdirSync(badDir, { recursive: true });
+    fs.writeFileSync(path.join(badDir, 'SKILL.md'), '# missing frontmatter\n', 'utf8');
+    await assert.rejects(
+      () => loadOptionalSkillsCatalog(path.join(tmpRoot, 'invalid')),
+      (err) => SkillCatalogError.isInstance(err),
+    );
+  } finally {
+    fs.rmSync(tmpRoot, { recursive: true, force: true });
   }
 });
