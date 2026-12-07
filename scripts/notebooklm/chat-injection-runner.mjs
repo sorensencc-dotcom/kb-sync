@@ -20,6 +20,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import yaml from 'js-yaml';
 import { KB_TESTING_SANDBOX_UUID, KB_TESTING_FIXTURE_SOURCE_ID } from './sandbox-contract.mjs';
+import { sleepSync } from '../../core/sleep.mjs';
 export { KB_TESTING_SANDBOX_UUID, KB_TESTING_FIXTURE_SOURCE_ID } from './sandbox-contract.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -64,10 +65,6 @@ function sleep(ms) {
 // 1. Load Registry from configs/notebooklm.yaml
 // -----------------------------------------------------------------------------
 const MANIFEST_RETRY_DELAY_MS = 100;
-
-function sleepSync(ms) {
-  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
-}
 
 function normalizePathForCompare(targetPath) {
   const resolved = path.resolve(targetPath);

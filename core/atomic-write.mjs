@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { sleepSync } from './sleep.mjs';
 
 export function atomicRenameSync(tmpPath, destPath) {
   const maxRetries = 5;
@@ -13,8 +14,7 @@ export function atomicRenameSync(tmpPath, destPath) {
       if (i === maxRetries - 1) {
         throw new Error(`Atomic rename failed from ${tmpPath} to ${destPath}: ${err.message}`);
       }
-      const start = Date.now();
-      while (Date.now() - start < backoffMs) {}
+      sleepSync(backoffMs);
     }
   }
 }

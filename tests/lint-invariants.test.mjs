@@ -124,3 +124,35 @@ test('lintSourceFile: no inline-atomic-write exemptions remain; the old replaceJ
   ).filter((v) => v.rule === 'no-inline-atomic-write');
   assert.equal(current.length, 0);
 });
+
+test('lintSourceFile: flags the pre-fix inline sleepSync helper from PR #192', () => {
+  const snippet = 'function sleepSync(ms) { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms); }';
+  const violations = lintSourceFile('scripts/notebooklm/chat-injection-runner.mjs', snippet);
+  assert.equal(violations.length, 1);
+  assert.equal(violations[0].rule, 'no-inline-sync-sleep');
+});
+
+test('lintSourceFile: flags a Date.now busy-wait loop', () => {
+  const snippet = 'function sleepSpin(ms) { const start = Date.now(); while (Date.now() - start < ms); }';
+  const violations = lintSourceFile('modules/trm/storage/transaction-manager.mjs', snippet);
+  assert.equal(violations.length, 1);
+  assert.equal(violations[0].rule, 'no-inline-sync-sleep');
+});
+
+test('lintSourceFile: allows a Date.now poll loop with a non-empty body', () => {
+  const snippet = 'async function pollFamilyUntilActive() { while (Date.now() - start < timeoutMs) { await poll(); } }';
+  const violations = lintSourceFile('scripts/nlm-pack-replace-gate.mjs', snippet);
+  assert.equal(violations.length, 0);
+});
+
+test('lintSourceFile: allows Atomics.wait inside core/sleep.mjs', () => {
+  const content = fs.readFileSync(new URL('../core/sleep.mjs', import.meta.url), 'utf8');
+  const violations = lintSourceFile('core/sleep.mjs', content);
+  assert.equal(violations.length, 0);
+});
+
+test('lintSourceFile: does not flag synchronous sleep in test files', () => {
+  const snippet = 'function sleepSync(ms) { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms); }';
+  const violations = lintSourceFile('tests/copied-sleep.test.mjs', snippet);
+  assert.equal(violations.length, 0);
+});

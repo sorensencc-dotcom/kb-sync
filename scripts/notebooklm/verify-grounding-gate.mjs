@@ -21,6 +21,7 @@ import { resolveBashExecutable } from '../../modules/notebooklm/lib/bash-resolve
 import { resolveCitations, hasPackGrounding } from '../../modules/notebooklm/lib/grounding-citations.mjs';
 import { synthesizeDynamicQuestions, loadClusterRegistry, selectChatTargets } from './chat-injection-runner.mjs';
 import { KB_TESTING_SANDBOX_UUID, KB_TESTING_FIXTURE_SOURCE_ID } from './sandbox-contract.mjs';
+import { sleepSync } from '../../core/sleep.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '../..');
@@ -142,7 +143,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
 
     if (attempt < maxAttempts) {
       console.warn(`[GROUNDING-GATE] Attempt ${attempt}/${maxAttempts} failed (${lastFailMessage}); retrying in ${retryDelayMs}ms...`);
-      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, retryDelayMs);
+      sleepSync(retryDelayMs);
     }
   }
 

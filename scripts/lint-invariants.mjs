@@ -5,6 +5,7 @@
  *   1. no-shell-true: Banning shell: true in child_process calls (DEP0190 & injection).
  *   2. no-unlocked-state-rmw: Banning raw writes to state files without locks.
  *   3. no-inline-atomic-write: Banning hand-rolled temp-file + rename outside core/atomic-write.mjs.
+ *   4. no-inline-sync-sleep: Banning Atomics.wait and Date.now() busy-wait loops outside core/sleep.mjs.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -32,6 +33,7 @@ const EXEMPT_STATE_FILES = new Set([
 ]);
 
 const ATOMIC_WRITE_MODULE = 'core/atomic-write.mjs';
+const SLEEP_MODULE = 'core/sleep.mjs';
 
 function toRepoPath(filePath) {
   return path.relative(REPO_ROOT, path.resolve(REPO_ROOT, filePath)).split(path.sep).join('/');
@@ -63,6 +65,7 @@ export function lintSourceFile(filePath, content) {
 
   walk(sourceFile);
   if (!isTest) checkInlineAtomicWrite(sourceFile, filePath, violations);
+  if (!isTest) checkInlineSyncSleep(sourceFile, filePath, violations);
   return violations;
 }
 
@@ -99,6 +102,38 @@ function checkInlineAtomicWrite(sourceFile, filePath, violations) {
   }
 
   visitScope(sourceFile);
+}
+
+function checkInlineSyncSleep(sourceFile, filePath, violations) {
+  const repoPath = toRepoPath(filePath);
+  if (repoPath === SLEEP_MODULE) return;
+
+  function report(node) {
+    const { line, character } = sourceFile.getLineAndCharacterOfPosition(node.getStart(sourceFile));
+    violations.push({
+      rule: 'no-inline-sync-sleep',
+      file: filePath,
+      line: line + 1,
+      col: character + 1,
+      message: `[LINT_NO_INLINE_SYNC_SLEEP] ${filePath}:${line + 1}:${character + 1}: Use sleepSync from ${SLEEP_MODULE}; busy-wait loops burn CPU and copies drift.`,
+    });
+  }
+
+  function walk(node) {
+    if (ts.isCallExpression(node) && node.expression.getText(sourceFile) === 'Atomics.wait') {
+      report(node);
+    } else if (
+      ts.isWhileStatement(node) &&
+      node.expression.getText(sourceFile).includes('Date.now()') &&
+      (ts.isEmptyStatement(node.statement) ||
+        (ts.isBlock(node.statement) && node.statement.statements.length === 0))
+    ) {
+      report(node);
+    }
+    ts.forEachChild(node, walk);
+  }
+
+  walk(sourceFile);
 }
 
 function checkChildProcessCall(node, sourceFile, filePath, violations) {

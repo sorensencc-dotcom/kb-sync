@@ -8,3 +8,4 @@ Run `npm test`, `npm run lint:invariants`, and `npm run test:formal` to verify c
 | No `shell: true` in child_process calls | `LINT_NO_SHELL_TRUE` |
 | State files change only through `updateJsonLocked` / `core/pid-lock.mjs` | `LINT_NO_UNLOCKED_STATE_RMW` |
 | Atomic file writes go through `writeFileAtomic` in `core/atomic-write.mjs` | `LINT_NO_INLINE_ATOMIC_WRITE` |
+| Synchronous sleeps use `sleepSync` from `core/sleep.mjs`, never `Atomics.wait` or a `Date.now()` busy loop | `LINT_NO_INLINE_SYNC_SLEEP` |
