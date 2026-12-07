@@ -83,6 +83,28 @@ notebook_registry:
       title: "CIC - Daily Research"
       domain: "Daily research mining buffer and raw intake triage"
 
+  # Archive notebooks with no knowledge pack. Daily synthesis covers them; they
+  # are outside the canonical registry parity counts.
+  archival_media:
+    - slug: "research-deltas-matrix"
+      uuid: "48322e1d-d601-4f65-89e0-76282343680d"
+      title: "CIC - Research Deltas & Living Matrix"
+    - slug: "willow-run-videos"
+      uuid: "ef78168d-b7b9-4952-8e0f-fcb353a21181"
+      title: "Willow Run Videos"
+    - slug: "research-logs"
+      uuid: "b8bc161d-495f-42f9-a7d1-ed8692141f6b"
+      title: "Cast Iron Charlie - Research Logs"
+    - slug: "photo-archive"
+      uuid: "fd0e0e4e-6890-4fb9-89bf-b9e568295e7a"
+      title: "The Sorensen Photographic Archive"
+    - slug: "facebook-archive"
+      uuid: "0c8dc979-319f-4e6d-8136-22275932c236"
+      title: "CastIronCharlie-Facebook"
+    - slug: "reddit-archive"
+      uuid: "039e2c13-75b3-4bf2-b58d-9bbce8f73a4d"
+      title: "CIC-Reddit"
+
   # 12 Core Software Architecture & Dev Notebooks
   software_dev:
     - slug: "ironledger"
@@ -157,7 +179,6 @@ notebook_registry:
       uuid: "39a71593-eb5b-4605-a4a4-f212ae010da2"
       title: "Toolforge Ecosystem"
       domain: "Toolforge scripts, CLI utilities, system proposals"
-      sweep_status: "EXCLUDED_RETIRED"
       aliases:
         - "ai-ideas"
 

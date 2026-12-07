@@ -2,7 +2,6 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
-import { spawn } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -26,18 +25,18 @@ const REPO_ROOT = path.resolve(__dirname, '..');
 
 describe('Chat Injection Runner & Cluster Parity Audit Suite', () => {
   describe('loadClusterRegistry()', () => {
-    it('omits retired notebooks from the active synthesis registry', () => {
+    it('keeps Toolforge Ecosystem in the active synthesis registry', () => {
       const registry = loadClusterRegistry();
-      assert.equal(registry.length, 25);
-      assert.equal(registry.some((n) => n.uuid === '39a71593-eb5b-4605-a4a4-f212ae010da2'), false);
+      assert.equal(registry.length, 26);
+      assert.equal(registry.some((n) => n.uuid === '39a71593-eb5b-4605-a4a4-f212ae010da2'), true);
     });
 
-    it('filters retired notebooks for equivalent config paths and missing manifests', () => {
+    it('resolves the same registry for equivalent config paths and missing manifests', () => {
       const equivPath = path.join(REPO_ROOT, 'configs', '..', 'configs', 'notebooklm.yaml');
       const missingManifest = path.join(os.tmpdir(), `missing-manifest-${Date.now()}.json`);
       const registry = loadClusterRegistry(equivPath, missingManifest);
-      assert.equal(registry.length, 25);
-      assert.equal(registry.some((n) => n.uuid === '39a71593-eb5b-4605-a4a4-f212ae010da2'), false);
+      assert.equal(registry.length, 26);
+      assert.equal(registry.some((n) => n.uuid === '39a71593-eb5b-4605-a4a4-f212ae010da2'), true);
     });
 
     it('does not abort when the manifest is partially written and filters EXCLUDED_RETIRED across all clusters', () => {
@@ -46,7 +45,7 @@ describe('Chat Injection Runner & Cluster Parity Audit Suite', () => {
         const partialManifest = path.join(tmpDir, 'partial.json');
         fs.writeFileSync(partialManifest, '{"clusters": {');
         const fromPartial = loadClusterRegistry(undefined, partialManifest);
-        assert.equal(fromPartial.length, 25);
+        assert.equal(fromPartial.length, 26);
 
         const clusterManifest = path.join(tmpDir, 'clusters.json');
         fs.writeFileSync(clusterManifest, JSON.stringify({
@@ -79,14 +78,16 @@ describe('Chat Injection Runner & Cluster Parity Audit Suite', () => {
             },
           },
         });
-        const writer = spawn(process.execPath, [
-          '-e',
-          `setTimeout(() => require('fs').writeFileSync(${JSON.stringify(manifest)}, ${JSON.stringify(full)}), 30)`,
-        ]);
-        // Give the writer process time to start before the first read.
-        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 10);
-        const registry = loadClusterRegistry(undefined, manifest);
-        writer.kill();
+        // The writer finishes during the loader's backoff, so the ordering is
+        // fixed by the call sequence and not by process start-up time.
+        const waits = [];
+        const registry = loadClusterRegistry(undefined, manifest, {
+          sleep: (ms) => {
+            waits.push(ms);
+            fs.writeFileSync(manifest, full);
+          },
+        });
+        assert.deepEqual(waits, [100]);
         assert.equal(registry.some((n) => n.uuid === '52332bef-552c-427a-afb5-8cc48e6f0079'), false);
       } finally {
         fs.rmSync(tmpDir, { recursive: true, force: true });
@@ -99,12 +100,12 @@ describe('Chat Injection Runner & Cluster Parity Audit Suite', () => {
       const buffers = registry.filter((n) => !n.isCanonical);
 
       assert.equal(canonical.length, 22);
-      assert.equal(buffers.length, 3);
+      assert.equal(buffers.length, 4);
 
       const bufferSlugs = buffers.map((b) => b.slug);
       assert.ok(bufferSlugs.includes('grok-bot'));
       assert.ok(bufferSlugs.includes('ai-news'));
-      assert.ok(!bufferSlugs.includes('toolforge-eco'));
+      assert.ok(bufferSlugs.includes('toolforge-eco'));
     });
 
     it('identifies large source threshold on Ford Executive Dynamics', () => {
@@ -223,8 +224,8 @@ describe('Chat Injection Runner & Cluster Parity Audit Suite', () => {
       const registry = loadClusterRegistry();
       const audit = auditClusterLatency(registry);
 
-      assert.equal(audit.length, 25);
-      assert.equal(audit.some((item) => item.uuid === '39a71593-eb5b-4605-a4a4-f212ae010da2'), false);
+      assert.equal(audit.length, 26);
+      assert.equal(audit.some((item) => item.uuid === '39a71593-eb5b-4605-a4a4-f212ae010da2'), true);
       for (const item of audit) {
         assert.ok(item.slug);
         assert.ok(item.uuid);

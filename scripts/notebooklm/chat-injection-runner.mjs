@@ -11,6 +11,8 @@
  * 4. Constrained query execution for source-heavy notebooks (>50 sources, e.g. Ford Executive Dynamics) via --source-ids.
  * 5. Minimum 3.5s execution pacing per turn to prevent status 3 / 429 rate limits.
  * 6. Deterministic fail-closed audit telemetry flagging any notebook with >24h latency.
+ * 7. Query dedup and domain routing shared with the cluster sweep.
+ * 8. `last_mined` stamping for every notebook that produced a synthesis log.
  */
 
 import fs from 'node:fs';
@@ -40,6 +42,14 @@ import {
   calculateContentEntropy,
   calculateBatteryEntropy,
 } from '../mining/dynamic-question-battery.mjs';
+import {
+  DEFAULT_MINING_QUESTION_MANIFEST_PATH,
+  filterUnminedQuestions,
+  recordMinedQuestion,
+} from '../mining/mining-question-manifest.mjs';
+import { isSoftwareEntityReference } from '../consolidate-pack.mjs';
+import { SOFTWARE_BLOCKED_NOTEBOOK_IDS } from '../nlm-pack-replace-gate.mjs';
+import { readLastMined, recordNotebooksMined } from './mining-status.mjs';
 
 export const BANNED_BOILERPLATE_PATTERNS = [
   /what open questions or unresolved contradictions exist across these sources/i,
@@ -74,7 +84,7 @@ function normalizePathForCompare(targetPath) {
   return process.platform === 'win32' ? resolved.toLowerCase() : resolved;
 }
 
-function readRetiredNotebookIds(manifestPath) {
+function readRetiredNotebookIds(manifestPath, sleepFn) {
   const retiredIds = new Set();
   if (!manifestPath || !fs.existsSync(manifestPath)) return retiredIds;
 
@@ -90,7 +100,7 @@ function readRetiredNotebookIds(manifestPath) {
       }
       // Give a concurrent writer time to finish; back-to-back reads land in the
       // same microsecond and see the same partial file.
-      sleepSync(MANIFEST_RETRY_DELAY_MS * (attempt + 1));
+      sleepFn(MANIFEST_RETRY_DELAY_MS * (attempt + 1));
     }
   }
 
@@ -101,7 +111,8 @@ function readRetiredNotebookIds(manifestPath) {
         ? cluster.notebooks
         : [];
     for (const item of entries) {
-      if (item?.sweep_status === 'EXCLUDED_RETIRED' && item?.uuid) {
+      // synthesis_status keeps a pack-sweep-retired notebook in daily synthesis.
+      if (item?.sweep_status === 'EXCLUDED_RETIRED' && item?.synthesis_status !== 'ACTIVE' && item?.uuid) {
         retiredIds.add(String(item.uuid).toLowerCase());
       }
     }
@@ -109,7 +120,7 @@ function readRetiredNotebookIds(manifestPath) {
   return retiredIds;
 }
 
-export function loadClusterRegistry(configPath = CONFIG_PATH, manifestPath = NOTEBOOK_MANIFEST_PATH) {
+export function loadClusterRegistry(configPath = CONFIG_PATH, manifestPath = NOTEBOOK_MANIFEST_PATH, { sleep: sleepFn = sleepSync } = {}) {
   if (!fs.existsSync(configPath)) {
     throw new Error(`Cluster configuration file not found at: ${configPath}`);
   }
@@ -135,8 +146,17 @@ export function loadClusterRegistry(configPath = CONFIG_PATH, manifestPath = NOT
   }
 
   if (normalizePathForCompare(configPath) !== normalizePathForCompare(CONFIG_PATH)) return notebooks;
-  const retiredIds = readRetiredNotebookIds(manifestPath);
+  const retiredIds = readRetiredNotebookIds(manifestPath, sleepFn);
   return notebooks.filter((notebook) => !retiredIds.has(String(notebook.uuid).toLowerCase()));
+}
+
+// The cluster registry plus the archive notebooks that carry no pack. Together
+// they cover every notebook the daily status feed reports on.
+export function loadSynthesisTargets(configPath = CONFIG_PATH, manifestPath = NOTEBOOK_MANIFEST_PATH) {
+  const doc = yaml.load(fs.readFileSync(configPath, 'utf8'));
+  const archive = (doc.notebook_registry.archival_media || [])
+    .map((item) => ({ ...item, section: 'historical', isCanonical: false }));
+  return [...loadClusterRegistry(configPath, manifestPath), ...archive];
 }
 
 export function selectChatTargets(registry, target) {
@@ -148,19 +168,21 @@ export function selectChatTargets(registry, target) {
 // -----------------------------------------------------------------------------
 // 2. Drive & Local Directory Provisioning
 // -----------------------------------------------------------------------------
-export function ensureSyncDirectories(slug, dateStr) {
-  const driveDir = DRIVE_ROOT ? path.join(DRIVE_ROOT, slug) : null;
+const DEFAULT_OUTPUT_ROOTS = { local: LOCAL_CONVERSATIONS_ROOT, obsidian: OBSIDIAN_CONVERSATIONS_ROOT, drive: DRIVE_ROOT };
+
+export function ensureSyncDirectories(slug, dateStr, roots = DEFAULT_OUTPUT_ROOTS) {
+  const driveDir = roots.drive ? path.join(roots.drive, slug) : null;
   if (driveDir && !fs.existsSync(driveDir)) {
     fs.mkdirSync(driveDir, { recursive: true });
     console.log(`[PROVISION] Created Google Drive sync directory: ${driveDir}`);
   }
 
-  const localDateDir = path.join(LOCAL_CONVERSATIONS_ROOT, dateStr);
+  const localDateDir = path.join(roots.local, dateStr);
   if (!fs.existsSync(localDateDir)) {
     fs.mkdirSync(localDateDir, { recursive: true });
   }
 
-  const obsidianDateDir = path.join(OBSIDIAN_CONVERSATIONS_ROOT, dateStr);
+  const obsidianDateDir = path.join(roots.obsidian, dateStr);
   if (!fs.existsSync(obsidianDateDir)) {
     fs.mkdirSync(obsidianDateDir, { recursive: true });
   }
@@ -545,6 +567,42 @@ export function getNotebookSources(notebookUuid) {
 }
 
 // -----------------------------------------------------------------------------
+// 4b. Question Selection (source anchoring, domain routing, dedup)
+// -----------------------------------------------------------------------------
+const SOURCE_LENSES = [
+  ['corroboration', (title, source) => `In ${title}, which claims in the source "${source}" are corroborated or contradicted by the other sources here? Cite each.`],
+  ['provenance', (title, source) => `For ${title}, what dates, authors, and primary records does the source "${source}" rest on, and which remain unverified?`],
+];
+const ANCHOR_SOURCE_LIMIT = 20;
+
+export function selectInjectionQuestions(notebook, sources = [], options = {}) {
+  const base = synthesizeDynamicQuestions(notebook);
+  if (notebook.uuid === KB_TESTING_SANDBOX_UUID) return base;
+  const manifestPath = options.manifestPath || DEFAULT_MINING_QUESTION_MANIFEST_PATH;
+  const dateStr = options.date || new Date().toISOString().slice(0, 10);
+
+  const stamp = (s) => Date.parse(s.updated_at || s.created_at || '') || 0;
+  const newest = filterPrimarySources(sources)
+    .filter((s) => s.title)
+    .sort((a, b) => stamp(b) - stamp(a))
+    .slice(0, ANCHOR_SOURCE_LIMIT);
+  const anchored = SOURCE_LENSES.flatMap(([lens, ask]) => newest.map((s) => ({
+    id: `source-${lens}-${s.id}`,
+    text: ask(notebook.title, s.title),
+  })));
+
+  const blocked = SOFTWARE_BLOCKED_NOTEBOOK_IDS.has(notebook.uuid);
+  const routed = [...anchored, ...base].filter((q) => !blocked || !isSoftwareEntityReference('', q.text));
+  const fresh = filterUnminedQuestions(notebook.uuid, routed, manifestPath).slice(0, base.length);
+  if (fresh.length > 0) return fresh;
+
+  return filterUnminedQuestions(notebook.uuid, [{
+    id: `delta-${dateStr}`,
+    text: `As of ${dateStr}, what in ${notebook.title} is new, changed, or newly contradicted since the previous review? Cite the sources.`,
+  }], manifestPath);
+}
+
+// -----------------------------------------------------------------------------
 // 5. Query NotebookLM Turn Execution
 // -----------------------------------------------------------------------------
 export function executeNlmQuery(notebookUuid, questionText, options = {}) {
@@ -635,13 +693,13 @@ export function formatSynthesisLog(notebook, turns, dateStr) {
 // -----------------------------------------------------------------------------
 // 7. Latency & Staleness Audit
 // -----------------------------------------------------------------------------
-export function auditClusterLatency(registry) {
+export function auditClusterLatency(registry, roots = DEFAULT_OUTPUT_ROOTS) {
   const auditResults = [];
   const now = Date.now();
   const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 
   // Build conversation index once for all notebooks
-  const conversationRoots = [LOCAL_CONVERSATIONS_ROOT, OBSIDIAN_CONVERSATIONS_ROOT];
+  const conversationRoots = [roots.local, roots.obsidian];
   const filesByUuid = new Map();
   const filesByName = new Map();
   const allIndexedFiles = [];
@@ -695,8 +753,8 @@ export function auditClusterLatency(registry) {
     let lastLogPath = null;
 
     // Check Drive mirror directory
-    if (DRIVE_ROOT) {
-      const driveDir = path.join(DRIVE_ROOT, nb.slug);
+    if (roots.drive) {
+      const driveDir = path.join(roots.drive, nb.slug);
       if (fs.existsSync(driveDir)) {
         try {
           const files = fs.readdirSync(driveDir).filter((f) => /^Daily Synthesis Log - (\d{4}-\d{2}-\d{2})\.md$/i.test(f));
@@ -815,13 +873,23 @@ export function auditClusterLatency(registry) {
 // -----------------------------------------------------------------------------
 export async function runChatInjection(options = {}) {
   const dateStr = options.date || new Date().toISOString().slice(0, 10);
-  const registry = loadClusterRegistry();
+  const registry = loadSynthesisTargets();
   console.log(`[CLUSTER-PARITY] Loaded ${registry.length} notebooks from configs/notebooklm.yaml.`);
+  const roots = options.outputRoots || DEFAULT_OUTPUT_ROOTS;
+  const queryFn = options.queryFn || executeNlmQuery;
+  const sourcesFn = options.sourcesFn || getNotebookSources;
+  const questionManifestPath = options.questionManifestPath || DEFAULT_MINING_QUESTION_MANIFEST_PATH;
+  const pacingMs = options.pacingMs ?? 3500;
+  const cooldownMs = options.cooldownMs ?? 2000;
 
   // Filter target notebooks
-  let targets = selectChatTargets(registry, options.targetSlugOrUuid);
+  // Stalest first: a usage limit mid-run must not starve the same notebooks daily.
+  const lastMined = readLastMined(options.vaultRegistryPath);
+  const minedMs = (n) => Date.parse(lastMined.get(n.uuid) || '') || 0;
+  const targets = selectChatTargets(registry, options.targetSlugOrUuid).sort((a, b) => minedMs(a) - minedMs(b));
   const auditReportPath = targets.length === 1 && targets[0].uuid === KB_TESTING_SANDBOX_UUID
-    ? path.join(path.resolve(options.evidenceDir || path.join(STATUS_FEED_DIR, 'kb-testing', dateStr)), 'chat_injection_audit.json') : AUDIT_REPORT_PATH;
+    ? path.join(path.resolve(options.evidenceDir || path.join(STATUS_FEED_DIR, 'kb-testing', dateStr)), 'chat_injection_audit.json')
+    : options.auditReportPath || AUDIT_REPORT_PATH;
   if (options.targetSlugOrUuid) {
     if (targets.length === 0) {
       throw new Error(`Target "${options.targetSlugOrUuid}" not found in cluster registry.`);
@@ -829,7 +897,7 @@ export async function runChatInjection(options = {}) {
   }
 
   // Pre-audit latency
-  const preAudit = auditClusterLatency(registry);
+  const preAudit = auditClusterLatency(registry, roots);
   const staleCanonical = preAudit.filter((a) => a.isCanonical && (a.status === 'STALE' || a.status === 'BOILERPLATE_FAIL'));
   const boilerplateFailures = preAudit.filter((a) => a.isCanonical && a.boilerplateDetected);
   console.log(`[AUDIT-PREFLIGHT] Canonical notebooks: ${preAudit.filter((a) => a.isCanonical).length} | Fresh: ${preAudit.filter((a) => a.isCanonical && a.status === 'FRESH').length} | Stale (>24h): ${staleCanonical.length} | Boilerplate violations: ${boilerplateFailures.length}`);
@@ -862,17 +930,14 @@ export async function runChatInjection(options = {}) {
     const isSandbox = notebook.uuid === KB_TESTING_SANDBOX_UUID;
     const sandboxDir = isSandbox ? path.resolve(options.evidenceDir || path.join(STATUS_FEED_DIR, 'kb-testing', dateStr)) : null;
     if (sandboxDir) fs.mkdirSync(sandboxDir, { recursive: true });
-    const syncDirs = isSandbox ? { localDir: sandboxDir, obsidianDir: sandboxDir, driveDir: null } : ensureSyncDirectories(notebook.slug, dateStr);
-
-    // Synthesize questions
-    const questions = synthesizeDynamicQuestions(notebook);
-    console.log(`[PROMPT-GEN] Generated ${questions.length} entity-anchored questions (0 boilerplate).`);
+    const syncDirs = isSandbox ? { localDir: sandboxDir, obsidianDir: sandboxDir, driveDir: null } : ensureSyncDirectories(notebook.slug, dateStr, roots);
 
     // Inspect, filter synthetic sources, and apply token/count pruning
     let sourceFilter = null;
     let queryTimeout = 120;
+    let sources = [];
     try {
-      const sources = getNotebookSources(notebook.uuid);
+      sources = sourcesFn(notebook.uuid);
       if (notebook.uuid === KB_TESTING_SANDBOX_UUID && !sources.some((s) => (s.id || s.sourceId || s.source_id) === KB_TESTING_FIXTURE_SOURCE_ID)) {
         throw new Error('SANDBOX_FIXTURE_MISSING: refusing ungrounded query');
       }
@@ -890,6 +955,14 @@ export async function runChatInjection(options = {}) {
       console.warn(`[SOURCE-FILTER-WARN] Could not retrieve sources for ${notebook.slug}: ${err.message}`);
     }
 
+    let questions = [];
+    try {
+      questions = selectInjectionQuestions(notebook, sources, { manifestPath: questionManifestPath, date: dateStr });
+      console.log(`[PROMPT-GEN] Selected ${questions.length} unasked question(s) (0 boilerplate).`);
+    } catch (err) {
+      console.error(`[PROMPT-GEN-ERR] ${notebook.slug}: ${err.message}`);
+    }
+
     const turns = [];
 
     for (let i = 0; i < questions.length; i++) {
@@ -904,7 +977,7 @@ export async function runChatInjection(options = {}) {
           answer: `[DRY-RUN SIMULATED ANSWER for ${q.id}]`,
         });
       } else {
-        const queryRes = executeNlmQuery(notebook.uuid, q.text, {
+        const queryRes = await queryFn(notebook.uuid, q.text, {
           sourceIds: sourceFilter,
           timeoutSeconds: queryTimeout,
           newConversation: true,
@@ -918,14 +991,15 @@ export async function runChatInjection(options = {}) {
             answer: typeof queryRes.data === 'string' ? queryRes.data : JSON.stringify(queryRes.data, null, 2),
             ...(isSandbox ? { response: queryRes.response } : {}),
           });
+          if (!isSandbox) recordMinedQuestion(notebook.uuid, q, questionManifestPath);
         } else {
           console.warn(`  -> Query failed: ${queryRes.error}`);
         }
 
         // Enforce 3.5s distributed execution pacing
         if (i < questions.length - 1) {
-          console.log(`  [PACING] Sleeping 3.5s to respect NotebookLM rate limits...`);
-          await sleep(3500);
+          console.log(`  [PACING] Sleeping ${pacingMs / 1000}s to respect NotebookLM rate limits...`);
+          await sleep(pacingMs);
         }
       }
     }
@@ -937,7 +1011,7 @@ export async function runChatInjection(options = {}) {
 
       // 1. Google Drive mirror
       if (syncDirs.driveDir) {
-        const driveLogPath = path.join(DRIVE_ROOT, notebook.slug, logFileName);
+        const driveLogPath = path.join(syncDirs.driveDir, logFileName);
         try {
           fs.writeFileSync(driveLogPath, logContent, 'utf8');
           console.log(`[DRIVE-MIRROR] Synced Daily Synthesis Log -> ${driveLogPath}`);
@@ -962,6 +1036,14 @@ export async function runChatInjection(options = {}) {
         console.error(`[OBSIDIAN-MIRROR-ERR] Failed writing to obsidian vault: ${err.message}`);
       }
 
+      // Stamp per notebook so an interrupted run keeps what it finished.
+      if (!options.dryRun && !isSandbox) {
+        recordNotebooksMined([notebook.uuid], {
+          registryPath: options.vaultRegistryPath,
+          statusPaths: options.statusPaths,
+        });
+      }
+
       runResults.push({
         notebook: notebook.slug,
         uuid: notebook.uuid,
@@ -980,11 +1062,11 @@ export async function runChatInjection(options = {}) {
     }
 
     // Brief cooldown between notebooks
-    await sleep(2000);
+    await sleep(cooldownMs);
   }
 
   // Post-audit latency
-  const postAudit = auditClusterLatency(registry);
+  const postAudit = auditClusterLatency(registry, roots);
   if (!fs.existsSync(STATUS_FEED_DIR)) fs.mkdirSync(STATUS_FEED_DIR, { recursive: true });
   fs.writeFileSync(auditReportPath, JSON.stringify({ auditedAt: new Date().toISOString(), postAudit, runResults }, null, 2), 'utf8');
 

@@ -17,7 +17,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import {
-  HISTORICAL_NOTEBOOK_IDS,
+  SOFTWARE_BLOCKED_NOTEBOOK_IDS,
   replacePackFamilyAtomic,
   probeExistingPackSource,
   pollFamilyUntilActive,
@@ -411,8 +411,8 @@ export async function runNotebookSweep(notebook, options = {}) {
     }
     const battery = batteryFn(notebook.key);
     const rawQuestionsList = Array.isArray(battery.questions) ? battery.questions : [];
-    const isHistorical = HISTORICAL_NOTEBOOK_IDS.has(String(notebook.uuid || '').toLowerCase());
-    const questionsList = isHistorical
+    const blocksSoftware = SOFTWARE_BLOCKED_NOTEBOOK_IDS.has(String(notebook.uuid || '').toLowerCase());
+    const questionsList = blocksSoftware
       ? rawQuestionsList.filter((question) => {
         const source = typeof question === 'string' ? question : question.sourcePath || question.entityId || '';
         const text = typeof question === 'string' ? question : question.text || '';

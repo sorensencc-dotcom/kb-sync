@@ -5738,3 +5738,69 @@ New staging includes 3 additional files compared to previous snapshot (85 files 
   - `wiki/kb-sync/wiki/BuildPacks.Mjs.md`
   - `wiki/kb-sync/wiki/KbSyncScriptsBuildPacks.Mjs3c450999.md`
   - `wiki/Index.md`
+
+## [2026-12-07 07:32] auto-synthesize
+
+- Provider: `offline-template` (`offline-scaffold-v1`)
+- Session Hash: `e89c62f4db03bd08`
+- Staging Path: `c:/dev/.worktrees/act-kbsync-20261206-nlm-toolforge-omission-stale-registry/obsidian/vault/_kb-sync-staging/act-kbsync-20261206-nlm-toolforge-omission-stale-registry/20261207-023130`
+- Proposals Accepted: 57 (0 rejected)
+- Created/Updated Files:
+  - `wiki/kb-sync/wiki/.CoverageReport.md`
+  - `wiki/kb-sync/wiki/.CrossRepoDriftReport.md`
+  - `wiki/kb-sync/wiki/.FleetWikiSyncReport.md`
+  - `wiki/kb-sync/wiki/.Gitattributes.md`
+  - `wiki/kb-sync/wiki/.Gitguardian.md`
+  - `wiki/kb-sync/wiki/.Gitignore.md`
+  - `wiki/kb-sync/wiki/.NlmQuarantine.md`
+  - `wiki/kb-sync/wiki/.PerformanceBaselines.md`
+  - `wiki/kb-sync/wiki/.RepairManifest.md`
+  - `wiki/kb-sync/wiki/.SyncStatus.md`
+  - `wiki/kb-sync/wiki/20261203BareMobileActionIdsNeedIntentChris.md`
+  - `wiki/kb-sync/wiki/PidLock.md`
+  - `wiki/kb-sync/wiki/20261114190004.md`
+  - `wiki/kb-sync/wiki/20261114230005.md`
+  - `wiki/kb-sync/wiki/AutohealEngine.md`
+  - `wiki/kb-sync/wiki/.Catalog.md`
+  - `wiki/kb-sync/wiki/.DreamState.Json.md`
+  - `wiki/kb-sync/wiki/.DreamState.md`
+  - `wiki/kb-sync/wiki/.DreamStateV2.Json.md`
+  - `wiki/kb-sync/wiki/.DreamStateV2.md`
+  - `wiki/kb-sync/wiki/.DriftReport.md`
+  - `wiki/kb-sync/wiki/.GeneratedManifest.md`
+  - `wiki/kb-sync/wiki/.Ignore.md`
+  - `wiki/kb-sync/wiki/.InjectNoticed.md`
+  - `wiki/kb-sync/wiki/.LastBuild.md`
+  - `wiki/kb-sync/wiki/.LayoutVersion.md`
+  - `wiki/kb-sync/wiki/.Mcp.md`
+  - `wiki/kb-sync/wiki/.Migrated.md`
+  - `wiki/kb-sync/wiki/.MigrationMsgs.md`
+  - `wiki/kb-sync/wiki/.NlmSyncReceipt.md`
+  - `wiki/kb-sync/wiki/.PipelineState.md`
+  - `wiki/kb-sync/wiki/.ProfileDeriveCursor.md`
+  - `wiki/kb-sync/wiki/.SessionCounter.md`
+  - `wiki/kb-sync/wiki/.SessionCounterId.md`
+  - `wiki/kb-sync/wiki/.SessionMarkerTs.md`
+  - `wiki/kb-sync/wiki/.SessionStyleAcc.md`
+  - `wiki/kb-sync/wiki/.StartupFlags.md`
+  - `wiki/kb-sync/wiki/.TranscriptCursor.Json.md`
+  - `wiki/kb-sync/wiki/.TranscriptCursor.md`
+  - `wiki/kb-sync/wiki/.WikiSyncReceipt.md`
+  - `wiki/kb-sync/wiki/LintInvariants.md`
+  - `wiki/kb-sync/wiki/MiningQuestionManifest.md`
+  - `wiki/kb-sync/wiki/SyncRollingLedgers.md`
+  - `wiki/kb-sync/wiki/RunFormalVerification.md`
+  - `wiki/kb-sync/wiki/ClusterSyncQueryRetry.Test.md`
+  - `wiki/kb-sync/wiki/ConsolidatePackPersonalOs.Test.md`
+  - `wiki/kb-sync/wiki/IngestWikiDriftGate.Test.md`
+  - `wiki/kb-sync/wiki/KbSyncNightlyCliArgs.Test.md`
+  - `wiki/kb-sync/wiki/LintInvariants.Test.md`
+  - `wiki/kb-sync/wiki/AutohealEngine.Test.md`
+  - `wiki/kb-sync/wiki/ScheduledClusterSyncStaleGuide.Test.md`
+  - `wiki/kb-sync/wiki/SyncRollingLedgers.Test.md`
+  - `wiki/kb-sync/wiki/TrmActKbsync20261206NlmToolforgeOmissionStaleRegistry.Test.md`
+  - `wiki/kb-sync/wiki/TrmActKbsyncNlmChatInjectionStalenessEntropyAudit.Test.md`
+  - `wiki/kb-sync/wiki/TrmGapsRfcLinks.Test.md`
+  - `wiki/kb-sync/wiki/ValidateStagingDiffSubdir.Test.md`
+  - `wiki/kb-sync/wiki/WikiFrontmatterSanitization.Test.md`
+  - `wiki/Index.md`
