@@ -1,0 +1,21 @@
+tests/trm-act-kbsync-20261206-nlm-toolforge-omission-stale-registry.test.mjs
+  s_57d48ed1ddeff2::t_b33d409429f537 17-20,22-204
+scripts/notebooklm/mining-status.mjs
+  s_57d48ed1ddeff2::t_890e2a1638e693 1-76
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0af86ed946183b9e03937b91439dd234c773f12c",
+  "prompts": {},
+  "sessions": {
+    "s_57d48ed1ddeff2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "45bde9ec-78ad-4eed-bbe3-db4760e155b5",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
