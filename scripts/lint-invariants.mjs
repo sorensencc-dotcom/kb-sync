@@ -5,7 +5,8 @@
  *   1. no-shell-true: Banning shell: true in child_process calls (DEP0190 & injection).
  *   2. no-unlocked-state-rmw: Banning raw writes to state files without locks.
  *   3. no-inline-atomic-write: Banning hand-rolled temp-file + rename outside core/atomic-write.mjs.
- *   4. no-inline-sync-sleep: Banning Atomics.wait and Date.now() busy-wait loops outside core/sleep.mjs.
+ *   4. no-inline-retired-check: Banning inline retired-notebook status checks outside core/notebook-manifest.mjs.
+ *   5. no-inline-sync-sleep: Banning Atomics.wait and Date.now() busy-wait loops outside core/sleep.mjs.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -33,6 +34,8 @@ const EXEMPT_STATE_FILES = new Set([
 ]);
 
 const ATOMIC_WRITE_MODULE = 'core/atomic-write.mjs';
+const NOTEBOOK_MANIFEST_MODULE = 'core/notebook-manifest.mjs';
+const RETIRED_SWEEP_STATUS = 'EXCLUDED_' + 'RETIRED';
 const SLEEP_MODULE = 'core/sleep.mjs';
 
 function toRepoPath(filePath) {
@@ -65,8 +68,30 @@ export function lintSourceFile(filePath, content) {
 
   walk(sourceFile);
   if (!isTest) checkInlineAtomicWrite(sourceFile, filePath, violations);
+  if (!isTest) checkInlineRetiredCheck(sourceFile, filePath, violations);
   if (!isTest) checkInlineSyncSleep(sourceFile, filePath, violations);
   return violations;
+}
+
+function checkInlineRetiredCheck(sourceFile, filePath, violations) {
+  const repoPath = toRepoPath(filePath);
+  if (repoPath === NOTEBOOK_MANIFEST_MODULE) return;
+
+  function visit(node) {
+    if (ts.isStringLiteral(node) && node.text === RETIRED_SWEEP_STATUS) {
+      const { line, character } = sourceFile.getLineAndCharacterOfPosition(node.getStart(sourceFile));
+      violations.push({
+        rule: 'no-inline-retired-check',
+        file: filePath,
+        line: line + 1,
+        col: character + 1,
+        message: `[LINT_NO_INLINE_RETIRED_CHECK] ${filePath}:${line + 1}:${character + 1}: Inline retired-notebook check. Use isRetiredNotebook / retiredNotebookIds from ${NOTEBOOK_MANIFEST_MODULE}.`,
+      });
+    }
+    ts.forEachChild(node, visit);
+  }
+
+  visit(sourceFile);
 }
 
 function checkInlineAtomicWrite(sourceFile, filePath, violations) {
