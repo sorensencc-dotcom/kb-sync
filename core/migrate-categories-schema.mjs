@@ -16,9 +16,9 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { validateCategoriesData } from './config.mjs';
+import { writeFileAtomic } from './atomic-write.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -186,17 +186,9 @@ function main() {
 
   validateCategoriesData(migrated);
 
-  // Use a per-run unique temp filename (not a fixed `${CATEGORIES_PATH}.tmp`) so a
-  // concurrent writer using the same fixed name -- e.g. saveCategoriesData in config.mjs --
-  // can't have its in-flight write clobbered by, or clobber, this one.
-  const tmpPath = `${CATEGORIES_PATH}.tmp-${process.pid}-${crypto.randomUUID()}`;
   try {
-    fs.writeFileSync(tmpPath, JSON.stringify(migrated, null, 2), 'utf8');
-    fs.renameSync(tmpPath, CATEGORIES_PATH);
+    writeFileAtomic(CATEGORIES_PATH, JSON.stringify(migrated, null, 2));
   } catch (err) {
-    if (fs.existsSync(tmpPath)) {
-      try { fs.unlinkSync(tmpPath); } catch (_) {}
-    }
     throw new Error(`Failed to write migrated categories.json: ${err.message}`);
   }
 

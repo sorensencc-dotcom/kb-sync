@@ -2,3 +2,11 @@
 
 Node.js / TypeScript (`tsx`), Bash, and PowerShell repository.
 Run `npm test`, `npm run lint:invariants`, and `npm run test:formal` to verify changes.
+
+| Rule | Enforced by (`npm run lint:invariants`) |
+|---|---|
+| No `shell: true` in child_process calls | `LINT_NO_SHELL_TRUE` |
+| State files change only through `updateJsonLocked` / `core/pid-lock.mjs` | `LINT_NO_UNLOCKED_STATE_RMW` |
+| Atomic file writes go through `writeFileAtomic` in `core/atomic-write.mjs` | `LINT_NO_INLINE_ATOMIC_WRITE` |
+| Retired-notebook checks go through `isRetiredNotebook` / `retiredNotebookIds` in `core/notebook-manifest.mjs` | `LINT_NO_INLINE_RETIRED_CHECK` |
+| Synchronous sleeps use `sleepSync` from `core/sleep.mjs`, never `Atomics.wait` or a `Date.now()` busy loop | `LINT_NO_INLINE_SYNC_SLEEP` |

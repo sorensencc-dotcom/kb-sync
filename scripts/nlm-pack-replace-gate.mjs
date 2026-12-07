@@ -16,6 +16,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isProtectedSandboxFixture, assertLiveSandbox, KB_TESTING_FIXTURE_SOURCE_ID } from './notebooklm/sandbox-contract.mjs';
 import { acquireLock } from '../modules/trm/storage/transaction-manager.mjs';
+import { sleepSync } from '../core/sleep.mjs';
 export { KB_TESTING_SANDBOX_UUID, KB_TESTING_FIXTURE_SOURCE_ID, KB_TESTING_FIXTURE_TITLE, isProtectedSandboxFixture } from './notebooklm/sandbox-contract.mjs';
 
 export const PACK_FAMILY_TITLE_RE = [
@@ -271,10 +272,6 @@ function summarizeCliError(err) {
     .replace(/\s+/g, ' ')
     .trim();
   return text.length > 300 ? `${text.slice(0, 300)}...` : text;
-}
-
-function sleepSync(ms) {
-  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 }
 
 // Deletes fail transiently (a 2026-11-06 failure succeeded on a manual rerun), so retry

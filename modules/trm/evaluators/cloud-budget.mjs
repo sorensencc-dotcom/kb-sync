@@ -1,6 +1,6 @@
 import fs from 'node:fs';
-import path from 'node:path';
 import { acquireLock } from '../storage/transaction-manager.mjs';
+import { writeFileAtomic } from '../../../core/atomic-write.mjs';
 
 function today() {
   return new Date().toISOString().slice(0, 10);
@@ -16,10 +16,7 @@ function readBudget(budgetFilePath) {
 }
 
 function writeBudgetLocked(budgetFilePath, data) {
-  fs.mkdirSync(path.dirname(budgetFilePath), { recursive: true });
-  const tmpPath = `${budgetFilePath}.tmp.${process.pid}.${Date.now()}`;
-  fs.writeFileSync(tmpPath, `${JSON.stringify(data, null, 2)}\n`, 'utf8');
-  fs.renameSync(tmpPath, budgetFilePath);
+  writeFileAtomic(budgetFilePath, `${JSON.stringify(data, null, 2)}\n`);
 }
 
 export function canDispatchCloudCall(budgetFilePath, options = {}) {

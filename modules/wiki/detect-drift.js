@@ -4,6 +4,7 @@ import crypto from "crypto";
 import { execSync } from "child_process";
 import { fileURLToPath } from "url";
 import yaml from "js-yaml";
+import { sleepSync } from "../../core/sleep.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -398,8 +399,7 @@ function safeRenameSync(srcDir, targetDir) {
           fs.rmSync(srcDir, { recursive: true, force: true });
           return destDir;
         }
-        const end = Date.now() + 50;
-        while (Date.now() < end) {}
+        sleepSync(50);
       } else {
         throw err;
       }

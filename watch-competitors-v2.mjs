@@ -6,6 +6,8 @@ import * as http from 'node:http';
 import * as dns from 'node:dns/promises';
 import { isIP } from 'node:net';
 import { updateJsonLocked } from './modules/trm/storage/transaction-manager.mjs';
+import { writeFileAtomic } from './core/atomic-write.mjs';
+import { sleepSync } from './core/sleep.mjs';
 
 // Optional SQLite driver loading
 let Database = null;
@@ -663,10 +665,7 @@ export function persistKeyToFileRegistry(keyEntry, queuePath) {
     expires_at: keyEntry.expiresAt || new Date(Date.now() + 30 * 24 * 3600 * 1000).toISOString()
   };
 
-  // Atomic write: write to a temp file then rename so the relay never reads a partial file
-  const tmpPath = `${registryPath}.tmp.${process.pid}`;
-  fs.writeFileSync(tmpPath, JSON.stringify(registry, null, 2), 'utf8');
-  fs.renameSync(tmpPath, registryPath);
+  writeFileAtomic(registryPath, JSON.stringify(registry, null, 2));
   return true;
 }
 
@@ -797,7 +796,7 @@ export function dispatchSigilEnvelope(db, signedEnvelope, queuePath = './sigil-q
         lockFd = fs.openSync(lockFile, 'wx');
       } catch {
         // Lock file exists; short busy wait then retry
-        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 10);
+        sleepSync(10);
       }
     }
 

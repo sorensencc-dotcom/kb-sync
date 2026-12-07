@@ -9,6 +9,8 @@ import { execFile } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { writeFileAtomic } from '../core/atomic-write.mjs';
+import { isRetiredNotebook, manifestNotebooks } from '../core/notebook-manifest.mjs';
 import {
   isPackFamilyTitle,
   matchesPackFamily,
@@ -25,7 +27,7 @@ const AUTH_ERROR_RE = /auth(entication)? (expired|failed|required)|not (logged|s
 
 /**
  * Load active swept notebooks from a manifest object or file path.
- * Skips cluster `excluded_not_swept` and any entry with sweep_status "EXCLUDED_RETIRED".
+ * Skips cluster `excluded_not_swept` and retired notebook entries.
  */
 export function loadNotebooks(manifestInput = DEFAULT_MANIFEST_PATH) {
   let manifestObj = manifestInput;
@@ -33,28 +35,23 @@ export function loadNotebooks(manifestInput = DEFAULT_MANIFEST_PATH) {
     const raw = fs.readFileSync(manifestInput, 'utf8');
     manifestObj = JSON.parse(raw);
   }
-  if (!manifestObj || typeof manifestObj !== 'object' || !manifestObj.clusters) {
+  if (!manifestObj || typeof manifestObj !== 'object') {
     return [];
   }
 
   const result = [];
-  for (const [clusterKey, clusterVal] of Object.entries(manifestObj.clusters)) {
-    if (clusterKey === 'excluded_not_swept') continue;
-    if (!clusterVal || typeof clusterVal !== 'object' || !Array.isArray(clusterVal.notebooks)) {
-      continue;
-    }
-    for (const nb of clusterVal.notebooks) {
-      if (!nb || nb.sweep_status === 'EXCLUDED_RETIRED') continue;
-      result.push({
-        id: nb.uuid,
-        alias: nb.key,
-        has_pack: Boolean(nb.has_pack),
-        pack_family: nb.pack_family || undefined,
-        multipart: Boolean(nb.multipart),
-        legacy_title_alias: nb.legacy_title_alias || undefined,
-        cluster: clusterKey,
-      });
-    }
+  for (const nb of manifestNotebooks(manifestObj)) {
+    if (nb.cluster === 'excluded_not_swept') continue;
+    if (isRetiredNotebook(nb)) continue;
+    result.push({
+      id: nb.uuid,
+      alias: nb.key,
+      has_pack: Boolean(nb.has_pack),
+      pack_family: nb.pack_family || undefined,
+      multipart: Boolean(nb.multipart),
+      legacy_title_alias: nb.legacy_title_alias || undefined,
+      cluster: nb.cluster,
+    });
   }
   return result;
 }
@@ -501,16 +498,6 @@ function parseArgs(argv = []) {
   return out;
 }
 
-function writeJsonAtomic(targetPath, data) {
-  const resolved = path.resolve(targetPath);
-  const dir = path.dirname(resolved);
-  fs.mkdirSync(dir, { recursive: true });
-  const tmpPath = `${resolved}.tmp-${process.pid}`;
-  const content = `${JSON.stringify(data, null, 2)}\n`;
-  fs.writeFileSync(tmpPath, content, 'utf8');
-  fs.renameSync(tmpPath, resolved);
-}
-
 /**
  * CLI entrypoint.
  * @param {string[]} argv
@@ -538,7 +525,7 @@ export async function main(argv = process.argv.slice(2), env = process.env, opti
     now: options.now || (() => new Date()),
   });
 
-  writeJsonAtomic(outPath, report);
+  writeFileAtomic(path.resolve(outPath), `${JSON.stringify(report, null, 2)}\n`);
 
   const redCount = report.findings.filter((f) => f.severity === 'red').length;
   process.stdout.write(
