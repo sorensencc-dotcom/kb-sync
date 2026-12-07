@@ -17,8 +17,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { validateCategoriesData } from './config.mjs';
-import { writeFileAtomic } from './atomic-write.mjs';
+import { validateCategoriesData, updateCategoriesData } from './config.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -150,44 +149,38 @@ function main() {
   const backupPath = `${CATEGORIES_PATH}.bak-${Date.now()}`;
   fs.copyFileSync(CATEGORIES_PATH, backupPath);
 
-  // core/config.mjs's resolveNotebookId can concurrently register a new placeholder via
-  // saveCategoriesData while this migration is running. Re-read immediately before the
-  // write and fold in any placeholders/categories that appeared since our initial read,
-  // so a concurrent registration isn't silently dropped by our snapshot. This narrows the
-  // race window but doesn't eliminate it -- neither writer takes a lock, and a genuine
-  // cross-process lock would need to land in config.mjs itself (the shared writer for both
-  // this script and the live NotebookLM routing path), which is out of scope here.
-  const latestRaw = fs.readFileSync(CATEGORIES_PATH, 'utf8');
-  const latest = JSON.parse(latestRaw);
-  for (const [pKey, pVal] of Object.entries(latest.placeholders || {})) {
-    if (!migrated.placeholders[pKey]) {
-      migrated.placeholders[pKey] = pVal;
-    }
-  }
-
-  // Categories that appeared concurrently must clear the same key/alias collision check
-  // the seed did -- validateCategoriesData only catches alias-vs-alias duplicates, not a
-  // new category's key colliding with another category's alias, so skipping this check
-  // here would let a late-arriving category silently steal or be shadowed by an existing
-  // route in buildNotebookTargetMap.
-  const newlyArrived = {};
-  for (const [cKey, cVal] of Object.entries(latest.categories || {})) {
-    if (!migrated.categories[cKey]) {
-      newlyArrived[cKey] = cVal;
-    }
-  }
-  const lateCollisions = checkAliasCollisions(migrated.categories, newlyArrived);
-  if (lateCollisions.length) {
-    throw new Error(
-      `Refusing to write: a category registered concurrently during this migration collides with an existing/seed category or alias -- rerun the migration once the conflict is resolved: ${lateCollisions.join('; ')}`
-    );
-  }
-  Object.assign(migrated.categories, newlyArrived);
-
-  validateCategoriesData(migrated);
-
+  // core/config.mjs's resolveNotebookId can register a new placeholder while this
+  // migration runs. Both writers go through updateCategoriesData, which holds the
+  // categories.json lock across the read and the write, so fold in whatever
+  // placeholders/categories appeared since our first read under that lock.
   try {
-    writeFileAtomic(CATEGORIES_PATH, JSON.stringify(migrated, null, 2));
+    updateCategoriesData((latest) => {
+      for (const [pKey, pVal] of Object.entries(latest.placeholders || {})) {
+        if (!migrated.placeholders[pKey]) {
+          migrated.placeholders[pKey] = pVal;
+        }
+      }
+
+      // Categories that appeared concurrently must clear the same key/alias collision check
+      // the seed did -- validateCategoriesData only catches alias-vs-alias duplicates, not a
+      // new category's key colliding with another category's alias, so skipping this check
+      // here would let a late-arriving category silently steal or be shadowed by an existing
+      // route in buildNotebookTargetMap.
+      const newlyArrived = {};
+      for (const [cKey, cVal] of Object.entries(latest.categories || {})) {
+        if (!migrated.categories[cKey]) {
+          newlyArrived[cKey] = cVal;
+        }
+      }
+      const lateCollisions = checkAliasCollisions(migrated.categories, newlyArrived);
+      if (lateCollisions.length) {
+        throw new Error(
+          `Refusing to write: a category registered concurrently during this migration collides with an existing/seed category or alias -- rerun the migration once the conflict is resolved: ${lateCollisions.join('; ')}`
+        );
+      }
+      Object.assign(migrated.categories, newlyArrived);
+      return migrated;
+    }, { categoriesPath: CATEGORIES_PATH });
   } catch (err) {
     throw new Error(`Failed to write migrated categories.json: ${err.message}`);
   }

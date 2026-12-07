@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { writeFileAtomic } from './atomic-write.mjs';
+import { acquireLock } from '../modules/trm/storage/transaction-manager.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -84,12 +85,27 @@ export function validateCategoriesData(data) {
   return true;
 }
 
-export function saveCategoriesData(data) {
+export function saveCategoriesData(data, categoriesPath = CATEGORIES_PATH) {
   validateCategoriesData(data);
   try {
-    writeFileAtomic(CATEGORIES_PATH, JSON.stringify(data, null, 2));
+    writeFileAtomic(categoriesPath, JSON.stringify(data, null, 2));
   } catch (err) {
     throw new Error(`Failed to atomically save categories.json: ${err.message}`);
+  }
+}
+
+// Read-modify-write of categories.json under its lock, so two writers (a live
+// placeholder registration, the schema migration) cannot each write back a
+// snapshot that drops the other's entries. The mutator gets the current file;
+// it returns the object to save, or undefined to leave the file untouched.
+export function updateCategoriesData(mutator, { categoriesPath = CATEGORIES_PATH, ...lockOptions } = {}) {
+  const lock = acquireLock(`${categoriesPath}.lock`, lockOptions);
+  try {
+    const next = mutator(JSON.parse(fs.readFileSync(categoriesPath, 'utf8')));
+    if (next !== undefined) saveCategoriesData(next, categoriesPath);
+    return next;
+  } finally {
+    lock.release();
   }
 }
 
@@ -150,28 +166,27 @@ export function resolveNotebookId(category, options = {}) {
   }
 
   // Deterministic Placeholder Lifecycle Management
-  const catData = loadCategoriesData();
   const placeholderKey = `placeholder::${normalized}`;
-  
-  if (!catData.placeholders) {
-    catData.placeholders = {};
-  }
+  if (!loadCategoriesData().placeholders?.[placeholderKey]) {
+    let registered = false;
+    updateCategoriesData((catData) => {
+      catData.placeholders ??= {};
+      if (catData.placeholders[placeholderKey]) return undefined;
+      catData.placeholders[placeholderKey] = {
+        category: placeholderKey,
+        slug: normalized,
+        created_at: new Date().toISOString(),
+        source: options.source || 'runtime',
+        status: 'unmapped',
+        candidate_files: options.candidateFiles || 1,
+        fallback_notebook_id: currentTargets['daily'] || '1b4861a3-931f-4632-8fc1-343a8dd37df8',
+        operator_required: true
+      };
+      registered = true;
+      return catData;
+    });
 
-  if (!catData.placeholders[placeholderKey]) {
-    const placeholderEntry = {
-      category: placeholderKey,
-      slug: normalized,
-      created_at: new Date().toISOString(),
-      source: options.source || 'runtime',
-      status: 'unmapped',
-      candidate_files: options.candidateFiles || 1,
-      fallback_notebook_id: currentTargets['daily'] || '1b4861a3-931f-4632-8fc1-343a8dd37df8',
-      operator_required: true
-    };
-    catData.placeholders[placeholderKey] = placeholderEntry;
-    saveCategoriesData(catData);
-
-    if (options.warnOnPlaceholder !== false) {
+    if (registered && options.warnOnPlaceholder !== false) {
       console.warn(`[CONFIG] [PLACEHOLDER] Unmapped topic '${normalized}' detected. Registered placeholder '${placeholderKey}'. Requires operator assignment before ingestion.`);
     }
   }
