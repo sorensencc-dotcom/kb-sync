@@ -6,7 +6,6 @@ import * as http from 'node:http';
 import * as dns from 'node:dns/promises';
 import { isIP } from 'node:net';
 import { updateJsonLocked } from './modules/trm/storage/transaction-manager.mjs';
-import { writeFileAtomic } from './core/atomic-write.mjs';
 import { sleepSync } from './core/sleep.mjs';
 
 // Optional SQLite driver loading
@@ -624,7 +623,8 @@ export function keyRegistryPath(queuePath) {
 /**
  * Persists a public signing key into the file-queue key registry sidecar.
  * Uses INSERT-OR-IGNORE semantics: an existing entry for `key_id` is never overwritten.
- * Written atomically via a tmp-file rename to prevent partial reads by a relay.
+ * Written atomically via a tmp-file rename to prevent partial reads by a relay, under
+ * the registry's lock so concurrent registrations of different keys all land.
  *
  * Key-distribution contract for file-queue deployments:
  *   A relay process reads `sigil-key-registry.json` from the same directory as
@@ -637,36 +637,35 @@ export function keyRegistryPath(queuePath) {
  * @param {string} queuePath - Path to the JSONL queue file (used to locate the registry).
  * @returns {boolean} True if a new key was registered, false if already present.
  */
+function readKeyRegistry(registryPath) {
+  try {
+    const parsed = JSON.parse(fs.readFileSync(registryPath, 'utf8'));
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
 export function persistKeyToFileRegistry(keyEntry, queuePath) {
   const registryPath = keyRegistryPath(queuePath);
-  const dir = path.dirname(registryPath);
-  if (!fs.existsSync(dir)) {
-    fs.mkdirSync(dir, { recursive: true });
-  }
+  if (readKeyRegistry(registryPath)[keyEntry.keyId]) return false; // Keys are never removed, so no lock needed to see one
 
-  let registry = {};
-  if (fs.existsSync(registryPath)) {
-    try {
-      registry = JSON.parse(fs.readFileSync(registryPath, 'utf8'));
-    } catch {
-      registry = {}; // Corrupt file; start fresh
-    }
-  }
-
-  if (registry[keyEntry.keyId]) {
-    return false; // Already registered; INSERT-OR-IGNORE
-  }
-
-  registry[keyEntry.keyId] = {
-    key_id: keyEntry.keyId,
-    algorithm: keyEntry.algorithm || 'Ed25519',
-    public_key_pem: keyEntry.publicKeyPem,
-    created_at: new Date().toISOString(),
-    expires_at: keyEntry.expiresAt || new Date(Date.now() + 30 * 24 * 3600 * 1000).toISOString()
-  };
-
-  writeFileAtomic(registryPath, JSON.stringify(registry, null, 2));
-  return true;
+  // Read, add and write under the registry's lock, so two dispatches registering
+  // different keys at once cannot each write back a copy missing the other's key.
+  let registered = false;
+  updateJsonLocked(registryPath, (registry) => {
+    if (registry[keyEntry.keyId]) return registry; // Already registered; INSERT-OR-IGNORE
+    registry[keyEntry.keyId] = {
+      key_id: keyEntry.keyId,
+      algorithm: keyEntry.algorithm || 'Ed25519',
+      public_key_pem: keyEntry.publicKeyPem,
+      created_at: new Date().toISOString(),
+      expires_at: keyEntry.expiresAt || new Date(Date.now() + 30 * 24 * 3600 * 1000).toISOString()
+    };
+    registered = true;
+    return registry;
+  });
+  return registered;
 }
 
 /**
