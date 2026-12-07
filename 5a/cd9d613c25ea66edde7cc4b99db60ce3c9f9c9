@@ -1,0 +1,70 @@
+CLAUDE.md
+  h_5c172e9b435f5a 5-12
+core/atomic-write.mjs
+  h_5c172e9b435f5a 1-32
+core/config.mjs
+  h_5c172e9b435f5a 5,90
+core/migrate-categories-schema.mjs
+  h_5c172e9b435f5a 21,190
+core/notebook-manifest.mjs
+  h_5c172e9b435f5a 1-38
+core/sleep.mjs
+  h_5c172e9b435f5a 1-4
+modules/trm/evaluators/cloud-budget.mjs
+  h_5c172e9b435f5a 3,19
+modules/trm/storage/transaction-manager.mjs
+  h_5c172e9b435f5a 3-4,31,41,57
+modules/wiki/detect-drift.js
+  h_5c172e9b435f5a 7,402
+modules/wiki/detect-drift.ts
+  h_5c172e9b435f5a 7,451
+modules/wiki/generated-ownership.mjs
+  h_5c172e9b435f5a 17,42
+modules/wiki/validate-contract.mjs
+  h_5c172e9b435f5a 25-28
+package.json
+  h_5c172e9b435f5a 171
+scripts/build-dag.mjs
+  h_5c172e9b435f5a 8-10
+scripts/kb-file-answer.mjs
+  h_5c172e9b435f5a 15,55
+scripts/lint-invariants.mjs
+  h_5c172e9b435f5a 7-9,36-44,70-72,76-302,378-380
+scripts/mcp/loopback-watchdog.mjs
+  h_5c172e9b435f5a 9,34
+scripts/nlm-pack-count-check.mjs
+  h_5c172e9b435f5a 12-13,30,38,43-54,528
+scripts/nlm-pack-replace-gate.mjs
+  h_5c172e9b435f5a 19
+scripts/notebooklm/chat-injection-runner.mjs
+  h_5c172e9b435f5a 25-26,86,96,104-105,124
+scripts/notebooklm/verify-grounding-gate.mjs
+  h_5c172e9b435f5a 24,146
+tests/core/config.test.mjs
+  h_5c172e9b435f5a 201,206,228,232,256
+tests/lint-invariants.test.mjs
+  h_5c172e9b435f5a 4,76-218
+tests/notebook-manifest.test.mjs
+  h_5c172e9b435f5a 1-75
+tests/notebooklm-multipart.test.mjs
+  h_5c172e9b435f5a 21
+tests/notebooklm-telemetry-contract.test.mjs
+  h_5c172e9b435f5a 18,22-23
+tests/sleep.test.mjs
+  h_5c172e9b435f5a 1-25
+tests/trm/transaction-manager.test.mjs
+  h_5c172e9b435f5a 32
+watch-competitors-v2.mjs
+  h_5c172e9b435f5a 9-10,668,799
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "5acd9d613c25ea66edde7cc4b99db60ce3c9f9c9",
+  "prompts": {},
+  "humans": {
+    "h_5c172e9b435f5a": {
+      "author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
