@@ -124,3 +124,23 @@ test('lintSourceFile: no inline-atomic-write exemptions remain; the old replaceJ
   ).filter((v) => v.rule === 'no-inline-atomic-write');
   assert.equal(current.length, 0);
 });
+
+test('lintSourceFile: flags an inline EXCLUDED_RETIRED check', () => {
+  const snippet = `for (const nb of clusterVal.notebooks) { if (!nb || nb.sweep_status === 'EXCLUDED_RETIRED') continue; }`;
+  const violations = lintSourceFile('scripts/nlm-pack-count-check.mjs', snippet);
+  assert.equal(violations.length, 1);
+  assert.equal(violations[0].rule, 'no-inline-retired-check');
+  assert.match(violations[0].message, /\[LINT_NO_INLINE_RETIRED_CHECK\]/);
+  assert.match(violations[0].message, /isRetiredNotebook \/ retiredNotebookIds from core\/notebook-manifest\.mjs/);
+});
+
+test('lintSourceFile: allows the retired-status literal in core/notebook-manifest.mjs', () => {
+  const source = fs.readFileSync(new URL('../core/notebook-manifest.mjs', import.meta.url), 'utf8');
+  assert.equal(source.includes('EXCLUDED_RETIRED'), true);
+  assert.deepEqual(lintSourceFile('core/notebook-manifest.mjs', source), []);
+});
+
+test('lintSourceFile: does not flag the retired-status literal in a test file', () => {
+  const violations = lintSourceFile('tests/x.test.mjs', `const status = 'EXCLUDED_RETIRED';`);
+  assert.deepEqual(violations, []);
+});
