@@ -234,6 +234,5 @@ What the staging script does **not** do:
 All synthesis is human-triggered (Claude Code session or manual edits).
 
 ## See Also
-- [kb-sync Architecture](../kb/notebooklm-sync/architecture.md)
-- [NotebookLM Target](./notebooklm.md)
+- [kb-sync Docs Overview](../README.md)
 - [Staging Script: modules/obsidian/ingest-obsidian.sh](../../modules/obsidian/)
