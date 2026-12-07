@@ -20,6 +20,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import yaml from 'js-yaml';
 import { KB_TESTING_SANDBOX_UUID, KB_TESTING_FIXTURE_SOURCE_ID } from './sandbox-contract.mjs';
+import { isRetiredNotebook, retiredNotebookIds } from '../../core/notebook-manifest.mjs';
 export { KB_TESTING_SANDBOX_UUID, KB_TESTING_FIXTURE_SOURCE_ID } from './sandbox-contract.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -75,8 +76,7 @@ function normalizePathForCompare(targetPath) {
 }
 
 function readRetiredNotebookIds(manifestPath) {
-  const retiredIds = new Set();
-  if (!manifestPath || !fs.existsSync(manifestPath)) return retiredIds;
+  if (!manifestPath || !fs.existsSync(manifestPath)) return new Set();
 
   let manifest = null;
   for (let attempt = 0; attempt < 3; attempt++) {
@@ -86,7 +86,7 @@ function readRetiredNotebookIds(manifestPath) {
     } catch (err) {
       if (attempt === 2) {
         console.warn(`[REGISTRY] Unable to parse ${manifestPath} (${err.message}); falling back to YAML retirement metadata.`);
-        return retiredIds;
+        return new Set();
       }
       // Give a concurrent writer time to finish; back-to-back reads land in the
       // same microsecond and see the same partial file.
@@ -94,19 +94,7 @@ function readRetiredNotebookIds(manifestPath) {
     }
   }
 
-  for (const cluster of Object.values(manifest?.clusters || {})) {
-    const entries = Array.isArray(cluster)
-      ? cluster
-      : Array.isArray(cluster?.notebooks)
-        ? cluster.notebooks
-        : [];
-    for (const item of entries) {
-      if (item?.sweep_status === 'EXCLUDED_RETIRED' && item?.uuid) {
-        retiredIds.add(String(item.uuid).toLowerCase());
-      }
-    }
-  }
-  return retiredIds;
+  return retiredNotebookIds(manifest);
 }
 
 export function loadClusterRegistry(configPath = CONFIG_PATH, manifestPath = NOTEBOOK_MANIFEST_PATH) {
@@ -125,7 +113,7 @@ export function loadClusterRegistry(configPath = CONFIG_PATH, manifestPath = NOT
   for (const sec of sections) {
     const list = doc.notebook_registry[sec] || [];
     for (const item of list) {
-      if (item?.retired === true || item?.sweep_status === 'EXCLUDED_RETIRED') continue;
+      if (isRetiredNotebook(item)) continue;
       notebooks.push({
         ...item,
         section: sec,
