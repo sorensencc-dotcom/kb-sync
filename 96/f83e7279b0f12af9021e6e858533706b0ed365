@@ -1,0 +1,32 @@
+configs/notebooklm.yaml
+  s_9b062db8d8b671::t_c6bbdf8f19ad3f 182
+scripts/notebooklm/mining-status.mjs
+  s_9b062db8d8b671::t_c6bbdf8f19ad3f 24,29,35-39,66-68,78-80,82-84
+state/knowledge-plane-notebooks.json
+  s_9b062db8d8b671::t_e137e7696c47ac 87
+tests/chat-injection-runner.test.mjs
+  s_9b062db8d8b671::t_c6bbdf8f19ad3f 28,30-31,38-39,48,103,108
+  s_9b062db8d8b671::t_e137e7696c47ac 227-228
+scripts/notebooklm/chat-injection-runner.mjs
+  s_9b062db8d8b671::t_c6bbdf8f19ad3f 104
+tests/trm-act-kbsync-20261206-nlm-toolforge-omission-stale-registry.test.mjs
+  s_9b062db8d8b671::t_c6bbdf8f19ad3f 28,34,41-44,56,59,80,82-87,90,93-94,96,101-104,108-109,111,114,119-120,122-123,131,137,145-146,158-159
+  s_9b062db8d8b671::t_e137e7696c47ac 110
+  s_9b062db8d8b671::t_bc174673f4d644 160-161
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "96f83e7279b0f12af9021e6e858533706b0ed365",
+  "prompts": {},
+  "sessions": {
+    "s_9b062db8d8b671": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "70e16b4b-ec24-4d99-a27b-1b27335de2b2",
+        "model": "auto"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
