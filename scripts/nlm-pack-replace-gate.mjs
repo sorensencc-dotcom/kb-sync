@@ -66,7 +66,8 @@ export const SOFTWARE_BLOCKED_NOTEBOOK_IDS = new Set([
 export const SOFTWARE_PACK_PATTERN = /^(repo[_-]?knowledge[_-]?pack|pack_agent_harness|pack_ironledger|pack_sigil|pack_rewrite_labs|pack_kb[a-z0-9._-]*|pack_toolforge[a-z0-9._-]*|agent_harness|ironledger|sigil|kb[-_]?sync[a-z0-9._-]*|toolforge[a-z0-9._-]*)|\brepo\b.*pack/i;
 
 export function isSoftwarePack(packFileOrCategory) {
-  const str = path.basename(String(packFileOrCategory || '')).toLowerCase();
+  // path.win32.basename splits on both \ and /, so a Windows path is guarded on any OS.
+  const str = path.win32.basename(String(packFileOrCategory || '')).toLowerCase();
   return SOFTWARE_PACK_PATTERN.test(str);
 }
 
