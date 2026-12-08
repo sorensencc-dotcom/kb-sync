@@ -21,17 +21,22 @@ export const DEFAULT_VAULT_REGISTRY_PATH = path.join(
 export const DEFAULT_STATUS_PATHS = [
   path.resolve(REPO_ROOT, '..', '_status-feed', 'daily_status.json'),
   path.resolve(REPO_ROOT, '..', 'icf', 'dashboard', 'daily_status.json'),
+  path.join(REPO_ROOT, 'modules', 'wiki', 'daily_status.json'),
 ];
 
 // updateJsonLocked treats an unparseable file as {}, so check first and never
 // replace a file whose notebook list cannot be read.
-function patchNotebooks(filePath, selectList, mutate) {
+function patchNotebooks(filePath, selectList, mutate, generatedAt = null) {
   try {
     if (!Array.isArray(selectList(JSON.parse(fs.readFileSync(filePath, 'utf8'))))) return null;
     return updateJsonLocked(filePath, (data) => {
       const list = selectList(data);
       if (!Array.isArray(list)) throw new Error('notebook list disappeared during update');
-      list.forEach(mutate);
+      let changed = false;
+      list.forEach((notebook) => {
+        if (mutate(notebook)) changed = true;
+      });
+      if (changed && generatedAt) data.generated_at = generatedAt;
       return data;
     });
   } catch (err) {
@@ -58,7 +63,9 @@ export function recordNotebooksMined(uuids, {
   const minedAt = now.toISOString();
 
   patchNotebooks(registryPath, (data) => data?.notebooks, (notebook) => {
-    if (mined.has(notebook.notebook_id)) notebook.last_mined_at = minedAt;
+    if (!mined.has(notebook.notebook_id) || notebook.last_mined_at === minedAt) return false;
+    notebook.last_mined_at = minedAt;
+    return true;
   });
 
   const lastMined = readLastMined(registryPath);
@@ -68,9 +75,12 @@ export function recordNotebooksMined(uuids, {
         .filter(Boolean)
         .sort((a, b) => Date.parse(a) - Date.parse(b))
         .pop();
-      if (!latest) return;
+      if (!latest) return false;
+      const age = Math.max(0, Math.round((now - Date.parse(latest)) / 360000) / 10);
+      if (notebook.last_mined === latest && notebook.last_mined_age_hours === age) return false;
       notebook.last_mined = latest;
-      notebook.last_mined_age_hours = Math.max(0, Math.round((now - Date.parse(latest)) / 360000) / 10);
-    });
+      notebook.last_mined_age_hours = age;
+      return true;
+    }, minedAt);
   }
 }

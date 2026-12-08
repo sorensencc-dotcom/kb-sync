@@ -101,8 +101,7 @@ function readRetiredNotebookIds(manifestPath, sleepFn) {
     }
   }
 
-  // synthesis_status keeps a pack-sweep-retired notebook in daily synthesis.
-  return retiredNotebookIds(manifest, { includeSynthesisActive: true });
+  return retiredNotebookIds(manifest);
 }
 
 export function loadClusterRegistry(configPath = CONFIG_PATH, manifestPath = NOTEBOOK_MANIFEST_PATH, { sleep: sleepFn = sleepSync } = {}) {

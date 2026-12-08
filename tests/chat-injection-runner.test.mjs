@@ -25,18 +25,18 @@ const REPO_ROOT = path.resolve(__dirname, '..');
 
 describe('Chat Injection Runner & Cluster Parity Audit Suite', () => {
   describe('loadClusterRegistry()', () => {
-    it('keeps Toolforge Ecosystem in the active synthesis registry', () => {
+    it('excludes the retired Toolforge Ecosystem from synthesis', () => {
       const registry = loadClusterRegistry();
-      assert.equal(registry.length, 26);
-      assert.equal(registry.some((n) => n.uuid === '39a71593-eb5b-4605-a4a4-f212ae010da2'), true);
+      assert.equal(registry.length, 25);
+      assert.equal(registry.some((n) => n.uuid === '39a71593-eb5b-4605-a4a4-f212ae010da2'), false);
     });
 
     it('resolves the same registry for equivalent config paths and missing manifests', () => {
       const equivPath = path.join(REPO_ROOT, 'configs', '..', 'configs', 'notebooklm.yaml');
       const missingManifest = path.join(os.tmpdir(), `missing-manifest-${Date.now()}.json`);
       const registry = loadClusterRegistry(equivPath, missingManifest);
-      assert.equal(registry.length, 26);
-      assert.equal(registry.some((n) => n.uuid === '39a71593-eb5b-4605-a4a4-f212ae010da2'), true);
+      assert.equal(registry.length, 25);
+      assert.equal(registry.some((n) => n.uuid === '39a71593-eb5b-4605-a4a4-f212ae010da2'), false);
     });
 
     it('does not abort when the manifest is partially written and filters EXCLUDED_RETIRED across all clusters', () => {
@@ -45,7 +45,7 @@ describe('Chat Injection Runner & Cluster Parity Audit Suite', () => {
         const partialManifest = path.join(tmpDir, 'partial.json');
         fs.writeFileSync(partialManifest, '{"clusters": {');
         const fromPartial = loadClusterRegistry(undefined, partialManifest);
-        assert.equal(fromPartial.length, 26);
+        assert.equal(fromPartial.length, 25);
 
         const clusterManifest = path.join(tmpDir, 'clusters.json');
         fs.writeFileSync(clusterManifest, JSON.stringify({
@@ -100,12 +100,12 @@ describe('Chat Injection Runner & Cluster Parity Audit Suite', () => {
       const buffers = registry.filter((n) => !n.isCanonical);
 
       assert.equal(canonical.length, 22);
-      assert.equal(buffers.length, 4);
+      assert.equal(buffers.length, 3);
 
       const bufferSlugs = buffers.map((b) => b.slug);
       assert.ok(bufferSlugs.includes('grok-bot'));
       assert.ok(bufferSlugs.includes('ai-news'));
-      assert.ok(bufferSlugs.includes('toolforge-eco'));
+      assert.ok(!bufferSlugs.includes('toolforge-eco'));
     });
 
     it('identifies large source threshold on Ford Executive Dynamics', () => {
@@ -224,8 +224,8 @@ describe('Chat Injection Runner & Cluster Parity Audit Suite', () => {
       const registry = loadClusterRegistry();
       const audit = auditClusterLatency(registry);
 
-      assert.equal(audit.length, 26);
-      assert.equal(audit.some((item) => item.uuid === '39a71593-eb5b-4605-a4a4-f212ae010da2'), true);
+      assert.equal(audit.length, 25);
+      assert.equal(audit.some((item) => item.uuid === '39a71593-eb5b-4605-a4a4-f212ae010da2'), false);
       for (const item of audit) {
         assert.ok(item.slug);
         assert.ok(item.uuid);
