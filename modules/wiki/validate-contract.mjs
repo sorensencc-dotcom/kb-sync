@@ -200,9 +200,11 @@ if (isMainScript) {
           // Namespace Collision Guard: ensure duplicate basenames don't exist.
           // Exempt 'index' and 'log' — these are intentional per-section home/log pages
           // and are folder-namespaced by convention (e.g. kb-sync/index, notebooklm/index).
-          // Files under conversations/ are date-partitioned daily synthesis logs.
-          const isDatePartitioned = relPath.replace(/\\/g, '/').startsWith('conversations/');
-          const collisionKey = isDatePartitioned ? relPath.replace(/\\/g, '/').toLowerCase() : note.basename.toLowerCase();
+          // Files under conversations/ are date-partitioned daily synthesis logs;
+          // files under CIC/ are mirrored external GitHub Wiki pages (e.g. CIC/Rewrite Labs/Home.md).
+          const normalizedRel = relPath.replace(/\\/g, '/');
+          const isNamespacedPartition = normalizedRel.startsWith('conversations/') || normalizedRel.startsWith('CIC/');
+          const collisionKey = isNamespacedPartition ? normalizedRel.toLowerCase() : note.basename.toLowerCase();
           const EXEMPT_BASENAMES = new Set(['index', 'log']);
           if (!EXEMPT_BASENAMES.has(note.basename.toLowerCase())) {
             if (basenameCollisionMap.has(collisionKey)) {
@@ -337,25 +339,28 @@ for (const note of notesRegistry) {
 
   // 2. Absolute Link format enforcement: e.g. require [[kb-sync/daemons/manifest]]
   // rather than a bare reference like [[manifest]] to prevent nested vault overlaps.
-  for (const link of note.links) {
-    const isAbsoluteToVault = link.includes('/');
-    if (!isAbsoluteToVault) {
-      validationErrors.push({
-        file: note.path,
-        rule_id: 'ABSOLUTE_LINK_INVALID',
-        rule: 'Absolute Link Enforcement',
-        message: `Non-canonical local link format: '[[${link}]]'. Link must be written as an absolute path in the vault (e.g. [[kb-sync/your/target]]) to maintain namespace integrity`
-      });
-    } else {
-      // Verify path starts with a canonical top-level repo folder
-      const rootFolder = link.split('/')[0];
-      if (rootFolder && !['kb-sync', 'toolforge', 'rewrite-docs', 'rewrite-mcp', 'cic-os', 'charlie-deep-research', 'cic-ingestion', 'sigil', 'castironforge'].includes(rootFolder)) {
+  // Skip mirrored external GitHub Wiki pages under CIC/ which use GitHub Wiki bare links.
+  if (!note.path.replace(/\\/g, '/').startsWith('CIC/')) {
+    for (const link of note.links) {
+      const isAbsoluteToVault = link.includes('/');
+      if (!isAbsoluteToVault) {
         validationErrors.push({
           file: note.path,
           rule_id: 'ABSOLUTE_LINK_INVALID',
           rule: 'Absolute Link Enforcement',
-          message: `Link '[[${link}]]' references an invalid or untracked repository boundary folder '${rootFolder}'`
+          message: `Non-canonical local link format: '[[${link}]]'. Link must be written as an absolute path in the vault (e.g. [[kb-sync/your/target]]) to maintain namespace integrity`
         });
+      } else {
+        // Verify path starts with a canonical top-level repo folder
+        const rootFolder = link.split('/')[0];
+        if (rootFolder && !['kb-sync', 'toolforge', 'rewrite-docs', 'rewrite-mcp', 'cic-os', 'charlie-deep-research', 'cic-ingestion', 'sigil', 'castironforge'].includes(rootFolder)) {
+          validationErrors.push({
+            file: note.path,
+            rule_id: 'ABSOLUTE_LINK_INVALID',
+            rule: 'Absolute Link Enforcement',
+            message: `Link '[[${link}]]' references an invalid or untracked repository boundary folder '${rootFolder}'`
+          });
+        }
       }
     }
   }
