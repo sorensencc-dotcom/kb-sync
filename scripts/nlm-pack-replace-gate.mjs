@@ -375,6 +375,7 @@ export async function uploadAndReplacePack({
   cli,
   notebookId,
   packFile,
+  quarantineHandler = null,
   logInfo = console.log,
   logWarn = console.warn,
   runUpload = null,
@@ -403,6 +404,7 @@ export async function uploadAndReplacePack({
     runUpload: () => invoke(),
     runList,
     waitMs,
+    quarantineHandler,
     logInfo,
     logWarn,
   });
@@ -744,31 +746,44 @@ async function replacePackFamilyAtomicLocked({
       ? createSourceDeletionLease({ notebookId, sourceIds: toDelete, reason: 'replacement' })
       : null;
     const purgedIds = [];
+    const failedOrphanIds = [];
     for (const id of toDelete) {
       try {
         await deleteFn(notebookId, id, lease);
         purgedIds.push(id);
       } catch (delErr) {
+        failedOrphanIds.push(id);
         logWarn(`[WARN] Failed to delete orphan pack source ${id}: ${delErr.message}`);
       }
     }
+    if (failedOrphanIds.length > 0) {
+      await notifyQuarantine(
+        quarantineHandler,
+        notebookId,
+        `HAS_PACK_FALSE_ORPHAN_PURGE_FAILED: ${failedOrphanIds.length} orphan(s) remain`,
+        { code: 'HAS_PACK_FALSE_ORPHAN_PURGE_FAILED', notebookId, failedOrphanIds },
+        logWarn,
+      );
+    }
     logInfo(`[REPLACE-GATE] Notebook ${notebookId}: purged ${purgedIds.length} orphan pack source(s).`);
-    return { bypassed: true, reason: 'HAS_PACK_FALSE_PURGED', notebookId, purgedOldSourceIds: purgedIds };
+    return {
+      bypassed: true,
+      reason: 'HAS_PACK_FALSE_PURGED',
+      notebookId,
+      purgedOldSourceIds: purgedIds,
+      failedOrphanIds,
+    };
   }
 
   if (typeof expectedPartCount === 'number' && packFiles.length !== expectedPartCount) {
     const msg = `MULTIPART_COUNT_MISMATCH: Expected ${expectedPartCount} parts, got ${packFiles.length}`;
-    if (quarantineHandler) {
-      quarantineHandler(notebookId, msg);
-    }
+    await notifyQuarantine(quarantineHandler, notebookId, msg, { code: 'MULTIPART_COUNT_MISMATCH', notebookId }, logWarn);
     throw new Error(msg);
   }
 
   if (!Array.isArray(packFiles) || packFiles.length === 0) {
     const msg = `EMPTY_PACK_FILES: Refusing atomic replace for ${notebookId} with 0 pack files`;
-    if (quarantineHandler) {
-      quarantineHandler(notebookId, msg);
-    }
+    await notifyQuarantine(quarantineHandler, notebookId, msg, { code: 'EMPTY_PACK_FILES', notebookId }, logWarn);
     throw new Error(msg);
   }
 
@@ -901,24 +916,25 @@ async function replacePackFamilyAtomicLocked({
     const toDelete = oldSourceIds.filter(id => !newGenSet.has(id));
     const purgedIds = [];
     const oldLease = oldSourceIds.length ? createSourceDeletionLease({ notebookId, sourceIds: oldSourceIds, reason: 'replacement' }) : null;
-    let cutoverError = null;
+    const cutoverErrors = [];
     for (const id of toDelete) {
       try {
         await deleteFn(notebookId, id, oldLease);
         purgedIds.push(id);
       } catch (delErr) {
         logWarn(`[WARN] Failed to delete old source ${id}: ${delErr.message}`);
-        cutoverError = delErr;
+        cutoverErrors.push({ id, message: delErr.message });
       }
     }
 
-    if (cutoverError) {
+    if (cutoverErrors.length > 0) {
       const remainingIds = toDelete.filter(id => !purgedIds.includes(id));
       const partialError = new Error(
-        `PARTIAL_CUTOVER: deleted ${purgedIds.length}/${toDelete.length} old source(s); ${cutoverError.message}`,
+        `PARTIAL_CUTOVER: deleted ${purgedIds.length}/${toDelete.length} old source(s); ${cutoverErrors.map(e => e.message).join('; ')}`,
       );
       partialError.deletedSourceIds = purgedIds;
       partialError.remainingSourceIds = remainingIds;
+      partialError.cutoverErrors = cutoverErrors;
       throw partialError;
     }
 
@@ -935,6 +951,7 @@ async function replacePackFamilyAtomicLocked({
     logWarn(`[QUARANTINE] Notebook ${notebookId} failed replace-gate: ${err.message}. Active replacement retained for reconciliation.`);
     const shouldCleanUpOrphans = !err.message.startsWith('PARTIAL_CUTOVER:');
     const purgedOrphanIds = [];
+    const failedRollbackSourceIds = [];
     for (const orphanId of shouldCleanUpOrphans ? newlyUploadedSourceIds : []) {
       try {
         const orphanLease = createSourceDeletionLease({ notebookId, sourceIds: [orphanId], reason: 'rollback' });
@@ -942,6 +959,7 @@ async function replacePackFamilyAtomicLocked({
         purgedOrphanIds.push(orphanId);
         logInfo(`[CLEANUP] Purged orphaned partial upload ${orphanId}`);
       } catch (cleanErr) {
+        failedRollbackSourceIds.push(orphanId);
         logWarn(`[WARN] Failed to purge orphaned upload ${orphanId}: ${cleanErr.message}`);
       }
     }
@@ -949,10 +967,30 @@ async function replacePackFamilyAtomicLocked({
       ...(Array.isArray(err.deletedSourceIds) ? err.deletedSourceIds : []),
       ...(!/^Source .* entered invalid\/error status:/.test(err.message) ? purgedOrphanIds : []),
     ];
-    if (quarantineHandler) {
-      quarantineHandler(notebookId, err.message);
-    }
+    err.failedRollbackSourceIds = failedRollbackSourceIds;
+    const code = err.message.startsWith('PARTIAL_CUTOVER:')
+      ? 'PARTIAL_CUTOVER'
+      : failedRollbackSourceIds.length > 0
+        ? 'ORPHAN_ROLLBACK_FAILED'
+        : 'REPLACE_FAILED';
+    err.quarantine = {
+      code,
+      notebookId,
+      message: err.message,
+      failedRollbackSourceIds,
+      remainingSourceIds: Array.isArray(err.remainingSourceIds) ? err.remainingSourceIds : [],
+    };
+    await notifyQuarantine(quarantineHandler, notebookId, err.message, err.quarantine, logWarn);
     throw err;
+  }
+}
+
+async function notifyQuarantine(quarantineHandler, notebookId, message, details, logWarn = console.warn) {
+  if (typeof quarantineHandler !== 'function') return;
+  try {
+    await quarantineHandler(notebookId, message, details);
+  } catch (qErr) {
+    logWarn(`[WARN] quarantineHandler failed for ${notebookId}: ${qErr?.message || qErr}`);
   }
 }
 
@@ -976,7 +1014,7 @@ export function findRegistryNotebook(notebookId, registry = JSON.parse(fs.readFi
  * replacePackFamilyAtomic, which deletes old sources only after the new one is ACTIVE and removes
  * its own upload on failure, so callers must not retry.
  */
-export async function replaceSinglePack({ notebookId, packFile, registry, cli = 'nlm', runList = null, ...rest }) {
+export async function replaceSinglePack({ notebookId, packFile, registry, cli = 'nlm', runList = null, quarantineHandler = null, ...rest }) {
   const nb = findRegistryNotebook(notebookId, registry);
   if (nb?.multipart === true || Number(nb?.expected_parts) > 1) {
     return { skipped: true, reason: 'MULTIPART_REGISTRY', notebookId };
@@ -993,6 +1031,6 @@ export async function replaceSinglePack({ notebookId, packFile, registry, cli = 
   if (hasLiveParts) {
     return { skipped: true, reason: 'MULTIPART_LIVE', notebookId };
   }
-  return replacePackFamilyAtomic({ ...rest, cli, notebookId, packFiles: [packFile], expectedPartCount: 1, runList: listFn });
+  return replacePackFamilyAtomic({ ...rest, cli, notebookId, packFiles: [packFile], expectedPartCount: 1, runList: listFn, quarantineHandler });
 }
 

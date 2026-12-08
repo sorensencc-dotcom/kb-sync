@@ -319,15 +319,27 @@ export function defaultQueryNotebook(notebookId, questionText, timeoutMs = 15000
       stdio: ['ignore', 'pipe', 'pipe'],
       windowsHide: true,
     });
-    const stderr = res.stderr || (res.error ? res.error.message : '');
+    const stdout = res.stdout || '';
+    let stderr = res.stderr || (res.error ? res.error.message : '');
+    if (!stderr && stdout && (res.status !== 0 || res.error)) {
+      try {
+        const parsed = JSON.parse(stdout);
+        if (parsed && parsed.error) stderr = String(parsed.error);
+      } catch {
+        stderr = stdout.trim().slice(0, 300);
+      }
+    }
     lastResult = {
       ok: res.status === 0 && !res.error,
       status: res.status,
-      stdout: res.stdout || '',
+      stdout,
       stderr,
     };
-    const isTimeout = res.error?.code === 'ETIMEDOUT' || /\bETIMEDOUT\b/i.test(stderr);
-    if (lastResult.ok || !isTimeout) {
+    const isAuthErr = /auth(entication)? (expired|failed|required)|not (logged|signed) in|run 'nlm login'/i.test(stderr);
+    const isRetryable =
+      res.error?.code === 'ETIMEDOUT' ||
+      /\b(ETIMEDOUT|ECONNRESET|EAI_AGAIN|429|502|503|504|rate limit|timeout)\b/i.test(stderr);
+    if (lastResult.ok || isAuthErr || !isRetryable) {
       return lastResult;
     }
   }
@@ -358,25 +370,36 @@ export async function runNotebookSweep(notebook, options = {}) {
     error: null,
   };
 
+  let quarantineRecorded = false;
+  let packCutoverCompleted = false;
+  const recordOnce = (id, err) => {
+    quarantineRecorded = true;
+    return recordQuarantine(id, notebook.key, err);
+  };
+
   try {
     // 1. Pack Dispatcher (with has_pack: false or pack_writer: "master" bypass)
     const isMasterWriter = notebook.pack_writer === 'master' || notebook.skip_ops_pack_sync === true;
     if (isMasterWriter) {
+      packCutoverCompleted = true;
       logInfo(`[BYPASS] Notebook ${notebook.key} pack managed by Master pipeline; bypassing pack upload gate.`);
     } else if (notebook.has_pack === false) {
       const isMockQueryTest = typeof queryNotebookFn === 'function' && replacePackFn === replacePackFamilyAtomic;
       if (!isDryRun && !isMockQueryTest) {
-        await replacePackFn({
+        const res = await replacePackFn({
           cli: 'nlm',
           notebookId: notebook.uuid,
           packFiles: [],
           hasPack: false,
           timeoutMs,
-          quarantineHandler: (id, err) => recordQuarantine(id, notebook.key, err),
+          lockTimeoutMs: Math.min(timeoutMs, 180000),
+          quarantineHandler: recordOnce,
           logInfo,
           logWarn,
         });
+        packCutoverCompleted = !(res?.failedOrphanIds?.length > 0);
       } else {
+        packCutoverCompleted = true;
         logInfo(`[BYPASS] Notebook ${notebook.key} pack has_pack: false; bypassing pack upload gate.`);
       }
     } else {
@@ -385,17 +408,19 @@ export async function runNotebookSweep(notebook, options = {}) {
       if (packFiles.length === 0) {
         logWarn(`WARN: No staged pack files found for pack family "${notebook.pack_family}" in directories searched: ${candidateDirs.join(', ')}; skipping upload.`);
       } else if (!isDryRun) {
-        await replacePackFn({
+        const res = await replacePackFn({
           cli: 'nlm',
           notebookId: notebook.uuid,
           packFiles,
           expectedPartCount: resolveExpectedPartCount(notebook, packFiles),
           hasPack: true,
           timeoutMs,
-          quarantineHandler: (id, err) => recordQuarantine(id, notebook.key, err),
+          lockTimeoutMs: Math.min(timeoutMs, 180000),
+          quarantineHandler: recordOnce,
           logInfo,
           logWarn,
         });
+        packCutoverCompleted = !res?.skipped;
       }
     }
 
@@ -456,17 +481,16 @@ export async function runNotebookSweep(notebook, options = {}) {
 
     // Clear quarantine if previous run had quarantined this notebook,
     // but only on live runs where the sweep succeeded and pack replacement completed or was intentionally bypassed.
-    if (!isDryRun) {
-      const packSkipped = (notebook.has_pack !== false && !isMasterWriter) && findStagedPackFiles(notebook, candidateDirs).length === 0;
-      if (!packSkipped && summary.status === 'SUCCESS') {
-        clearQuarantine(notebook.uuid);
-      }
+    if (!isDryRun && packCutoverCompleted && summary.status === 'SUCCESS') {
+      clearQuarantine(notebook.uuid);
     }
     return summary;
   } catch (err) {
     summary.status = 'FAILED';
     summary.error = err.message;
-    recordQuarantine(notebook.uuid, notebook.key, err.message);
+    if (!quarantineRecorded) {
+      recordQuarantine(notebook.uuid, notebook.key, err.message);
+    }
     logError(`Sync failed for ${notebook.key}: ${err.message}`);
     return summary;
   }
@@ -536,7 +560,7 @@ export async function executeClusterSync(options = {}) {
         cli: options.cli || 'nlm',
         force: Boolean(options.forceRollingLedgerSync),
       });
-      logInfo(`[ROLLING-LEDGER-SYNC] Processed ${rollingRes.total} ledgers: ${rollingRes.synced} synced, ${rollingRes.skipped} skipped, ${rollingRes.failed} failed.`);
+      logInfo(`[ROLLING-LEDGER-SYNC] Processed ${rollingRes.total} ledgers: ${rollingRes.synced} synced, ${rollingRes.skipped} skipped, ${rollingRes.failed === 0 ? '0 failures' : `${rollingRes.failed} failed`}.`);
     } catch (rollingErr) {
       if (options.failOnRollingLedgerSync) {
         throw new Error(`ROLLING_LEDGER_SYNC_FAILED: ${rollingErr.message}`);
@@ -562,7 +586,7 @@ export async function executeClusterSync(options = {}) {
   }
 
   logInfo(`================================================================================`);
-  logInfo(`Cluster Sync Complete: ${succeeded}/${notebooks.length} succeeded, ${failed} failed.`);
+  logInfo(`Cluster Sync Complete: ${succeeded}/${notebooks.length} succeeded, ${failed === 0 ? '0 failures' : `${failed} failed`}.`);
   logInfo(`================================================================================`);
 
   // Persist telemetry to .sync-status.json

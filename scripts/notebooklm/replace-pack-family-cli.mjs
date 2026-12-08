@@ -86,6 +86,10 @@ try {
   console.log(JSON.stringify({
     error: error?.message || String(error),
     purgedSourceIds: Array.isArray(error?.purgedSourceIds) ? error.purgedSourceIds : [],
+    deletedSourceIds: Array.isArray(error?.deletedSourceIds) ? error.deletedSourceIds : [],
+    remainingSourceIds: Array.isArray(error?.remainingSourceIds) ? error.remainingSourceIds : [],
+    failedRollbackSourceIds: Array.isArray(error?.failedRollbackSourceIds) ? error.failedRollbackSourceIds : [],
+    quarantine: error?.quarantine || null,
   }));
   console.error(error?.stack || error);
   process.exitCode = 1;
