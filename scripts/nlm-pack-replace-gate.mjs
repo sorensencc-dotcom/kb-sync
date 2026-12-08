@@ -66,8 +66,12 @@ export const SOFTWARE_BLOCKED_NOTEBOOK_IDS = new Set([
 export const SOFTWARE_PACK_PATTERN = /^(repo[_-]?knowledge[_-]?pack|pack_agent_harness|pack_ironledger|pack_sigil|pack_rewrite_labs|pack_kb[a-z0-9._-]*|pack_toolforge[a-z0-9._-]*|agent_harness|ironledger|sigil|kb[-_]?sync[a-z0-9._-]*|toolforge[a-z0-9._-]*)|\brepo\b.*pack/i;
 
 export function isSoftwarePack(packFileOrCategory) {
-  const str = path.basename(String(packFileOrCategory || '')).toLowerCase();
-  return SOFTWARE_PACK_PATTERN.test(str);
+  // Check both readings of the name: path.win32.basename splits on \ and / so a
+  // Windows path is guarded on any OS, and path.posix.basename keeps a POSIX
+  // filename that contains a literal backslash whole. Either match is enough.
+  const raw = String(packFileOrCategory || '');
+  return [path.posix.basename(raw), path.win32.basename(raw)]
+    .some((name) => SOFTWARE_PACK_PATTERN.test(name.toLowerCase()));
 }
 
 export function assertAllowedPackNotebook(notebookId, packFile, category) {

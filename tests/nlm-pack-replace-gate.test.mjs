@@ -1264,3 +1264,18 @@ test('shared source status predicates classify active, inflight, and error statu
   }
   assert.equal(isActiveSourceStatus('READY'), false);
 });
+
+test('isSoftwarePack guards Windows paths and POSIX names with a literal backslash', () => {
+  // Windows path, any OS
+  assert.equal(isSoftwarePack('C:\\dev\\kb-sync\\.nlm_pack\\pack_sigil_part_1.txt'), true);
+  assert.equal(isSoftwarePack('/tmp/packs/pack_sigil_part_1.txt'), true);
+  // POSIX filename whose own name holds a backslash: still a software pack
+  assert.equal(isSoftwarePack('/tmp/packs/pack_sigil\\x.txt'), true);
+  assert.throws(
+    () => assertAllowedPackNotebook('6fd7c40b-df90-444b-9c7a-a64682925856', '/tmp/packs/pack_sigil\\x.txt', ''),
+    /ROUTING_GUARD_VIOLATION/,
+  );
+  // Non-software names stay allowed
+  assert.equal(isSoftwarePack('/tmp/packs/Interview transcript - Willow Run.md'), false);
+  assert.equal(isSoftwarePack('C:\\research\\Ford Politics Memo.txt'), false);
+});
