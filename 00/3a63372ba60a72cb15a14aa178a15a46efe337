@@ -1,0 +1,22 @@
+package.json
+  h_5c172e9b435f5a 43
+scripts/nlm-pack-replace-gate.mjs
+  h_5c172e9b435f5a 378,407,749,755,759-767,769-775,780,786,919,926,930,933,937,954,962,970-983,988-996,1017,1034
+scripts/notebooklm/replace-pack-family-cli.mjs
+  h_5c172e9b435f5a 89-92
+scripts/pipeline/cluster-sync-runner.mjs
+  h_5c172e9b435f5a 322-331,335,338-342,373-379,384,389,395-396,400,402,411,418-419,423,484-485,491-493,563,589
+tests/nlm-pack-replace-gate-fuzz.test.mjs
+  h_5c172e9b435f5a 1-310
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "003a63372ba60a72cb15a14aa178a15a46efe337",
+  "prompts": {},
+  "humans": {
+    "h_5c172e9b435f5a": {
+      "author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
