@@ -1,0 +1,27 @@
+scripts/nlm-pack-count-check.mjs
+  s_6094bb4b76dcc4::t_46f7629be553df 67
+scripts/nlm-pack-replace-gate.mjs
+  s_6094bb4b76dcc4::t_57f8262382e74e 173-174,429-434
+scripts/notebooklm/chat-injection-runner.mjs
+  s_6094bb4b76dcc4::t_a0d7ab81368f3d 544-545,616-617
+scripts/notebooklm/ingest-nlm-runner.mjs
+  s_6094bb4b76dcc4::t_a2880c5639a814 221
+scripts/prune-studio-notes.mjs
+  s_6094bb4b76dcc4::t_5b51f4f034ac0f 25,61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "29ca13bba910761824186f7b57ebeae633279fa3",
+  "prompts": {},
+  "sessions": {
+    "s_6094bb4b76dcc4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "122c9d53-d713-48a2-ad66-9764737c0171",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
