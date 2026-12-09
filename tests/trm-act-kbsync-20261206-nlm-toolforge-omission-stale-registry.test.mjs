@@ -25,7 +25,7 @@ import {
   selectChatTargets,
   selectInjectionQuestions,
 } from '../scripts/notebooklm/chat-injection-runner.mjs';
-import { recordNotebooksMined } from '../scripts/notebooklm/mining-status.mjs';
+import { DEFAULT_STATUS_PATHS, recordNotebooksMined } from '../scripts/notebooklm/mining-status.mjs';
 import { runNotebookSweep } from '../scripts/pipeline/cluster-sync-runner.mjs';
 import { recordMinedQuestion } from '../scripts/mining/mining-question-manifest.mjs';
 
@@ -48,6 +48,7 @@ function sandbox(t) {
   }));
   const statusPath = path.join(dir, 'daily_status.json');
   fs.writeFileSync(statusPath, JSON.stringify({
+    generated_at: STALE,
     other: 'kept',
     trm_intelligence: {
       notebooks: PLANE_IDS.map((id) => ({ id, title: id, last_mined: null, last_mined_age_hours: null })),
@@ -142,6 +143,16 @@ test('status writer refreshes ages for unmined entries and never overwrites an u
   recordNotebooksMined([TOOLFORGE_UUID], { now, registryPath: box.options.vaultRegistryPath, statusPaths: [statusPath] });
   assert.equal(fs.readFileSync(box.options.vaultRegistryPath, 'utf8'), '{"notebooks": [');
   assert.equal(fs.readFileSync(statusPath, 'utf8'), '{"trm_intelligence": ');
+});
+
+test('mining stamps leave generated_at to the aggregator', (t) => {
+  const box = sandbox(t);
+  recordNotebooksMined([TOOLFORGE_UUID], { registryPath: box.options.vaultRegistryPath, statusPaths: box.options.statusPaths });
+  assert.equal(box.readStatus().generated_at, STALE);
+});
+
+test('the wiki daily status snapshot is a default status target', () => {
+  assert.ok(DEFAULT_STATUS_PATHS.includes(path.join(REPO_ROOT, 'modules', 'wiki', 'daily_status.json')));
 });
 
 test('consecutive chat-injection runs never repeat a query', async (t) => {

@@ -21,6 +21,7 @@ export const DEFAULT_VAULT_REGISTRY_PATH = path.join(
 export const DEFAULT_STATUS_PATHS = [
   path.resolve(REPO_ROOT, '..', '_status-feed', 'daily_status.json'),
   path.resolve(REPO_ROOT, '..', 'icf', 'dashboard', 'daily_status.json'),
+  path.join(REPO_ROOT, 'modules', 'wiki', 'daily_status.json'),
 ];
 
 // updateJsonLocked treats an unparseable file as {}, so check first and never
