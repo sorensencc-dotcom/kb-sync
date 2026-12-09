@@ -162,8 +162,11 @@ export function updateJsonLocked(filePath, mutator, options = {}) {
     try {
       const parsed = JSON.parse(fs.readFileSync(filePath, 'utf8'));
       if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) data = parsed;
-    } catch {}
+    } catch (err) {
+      if (options.throwOnReadError) throw err;
+    }
     const next = mutator(data);
+    if (next === undefined && options.skipWriteOnUndefined) return undefined;
     const out = next === undefined ? data : next;
     writeFileAtomic(filePath, `${JSON.stringify(out, null, 2)}\n`);
     return out;
