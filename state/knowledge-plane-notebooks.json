@@ -82,10 +82,8 @@
       { 
         "key": "toolforge-ecosystem", 
         "uuid": "39a71593-eb5b-4605-a4a4-f212ae010da2", 
-        "display_name": "AI-Ideas", 
-        "sweep_status": "EXCLUDED_RETIRED", 
-        "synthesis_status": "EXCLUDED_RETIRED",
-        "reason": "Architecture Guide §5 Operational Pruning Rule (unvetted prototypes only)" 
+        "display_name": "Toolforge Ecosystem",
+        "reason": "Skills library. Not pack swept; stays in daily synthesis. Do not retire."
       }
     ]
   }

@@ -26,17 +26,13 @@ export const DEFAULT_STATUS_PATHS = [
 
 // updateJsonLocked treats an unparseable file as {}, so check first and never
 // replace a file whose notebook list cannot be read.
-function patchNotebooks(filePath, selectList, mutate, generatedAt = null) {
+function patchNotebooks(filePath, selectList, mutate) {
   try {
     if (!Array.isArray(selectList(JSON.parse(fs.readFileSync(filePath, 'utf8'))))) return null;
     return updateJsonLocked(filePath, (data) => {
       const list = selectList(data);
       if (!Array.isArray(list)) throw new Error('notebook list disappeared during update');
-      let changed = false;
-      list.forEach((notebook) => {
-        if (mutate(notebook)) changed = true;
-      });
-      if (changed && generatedAt) data.generated_at = generatedAt;
+      list.forEach(mutate);
       return data;
     });
   } catch (err) {
@@ -63,9 +59,7 @@ export function recordNotebooksMined(uuids, {
   const minedAt = now.toISOString();
 
   patchNotebooks(registryPath, (data) => data?.notebooks, (notebook) => {
-    if (!mined.has(notebook.notebook_id) || notebook.last_mined_at === minedAt) return false;
-    notebook.last_mined_at = minedAt;
-    return true;
+    if (mined.has(notebook.notebook_id)) notebook.last_mined_at = minedAt;
   });
 
   const lastMined = readLastMined(registryPath);
@@ -75,12 +69,9 @@ export function recordNotebooksMined(uuids, {
         .filter(Boolean)
         .sort((a, b) => Date.parse(a) - Date.parse(b))
         .pop();
-      if (!latest) return false;
-      const age = Math.max(0, Math.round((now - Date.parse(latest)) / 360000) / 10);
-      if (notebook.last_mined === latest && notebook.last_mined_age_hours === age) return false;
+      if (!latest) return;
       notebook.last_mined = latest;
-      notebook.last_mined_age_hours = age;
-      return true;
-    }, minedAt);
+      notebook.last_mined_age_hours = Math.max(0, Math.round((now - Date.parse(latest)) / 360000) / 10);
+    });
   }
 }

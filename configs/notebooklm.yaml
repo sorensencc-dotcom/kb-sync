@@ -179,7 +179,6 @@ notebook_registry:
       uuid: "39a71593-eb5b-4605-a4a4-f212ae010da2"
       title: "Toolforge Ecosystem"
       domain: "Toolforge scripts, CLI utilities, system proposals"
-      sweep_status: "EXCLUDED_RETIRED"
       aliases:
         - "ai-ideas"
 

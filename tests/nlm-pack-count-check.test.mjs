@@ -57,7 +57,7 @@ const INLINE_MANIFEST = {
   },
 };
 
-test('real repo manifest loads 30 active swept notebooks and skips EXCLUDED_RETIRED', () => {
+test('real repo manifest loads 30 active swept notebooks and skips excluded_not_swept', () => {
   const manifestPath = path.join(REPO_ROOT, 'state', 'knowledge-plane-notebooks.json');
   const notebooks = loadNotebooks(manifestPath);
   assert.equal(notebooks.length, 30);
