@@ -1,0 +1,22 @@
+core/config.mjs
+  h_5c172e9b435f5a 6,102-111,172,176-180,190,202
+core/migrate-categories-schema.mjs
+  h_5c172e9b435f5a 100,111,114,119,126-141,144-145,147,154-155,157
+modules/trm/storage/transaction-manager.mjs
+  h_5c172e9b435f5a 6-15,25-40,78-80,82
+tests/categories-concurrency.test.mjs
+  h_5c172e9b435f5a 8,82-102
+watch-competitors-v2.mjs
+  h_5c172e9b435f5a 623-631
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8fe6a81e03a3b7faa6c6fd258133f0e431dcf4ee",
+  "prompts": {},
+  "humans": {
+    "h_5c172e9b435f5a": {
+      "author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
