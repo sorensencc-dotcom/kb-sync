@@ -137,6 +137,10 @@ test('reapStaleLock handles corrupted or non-JSON lockfiles by treating PID as i
   // Corrupted non-JSON string
   const corruptFile = path.join(tmpDir, 'corrupt.lock');
   fs.writeFileSync(corruptFile, 'not-valid-json-content', 'utf8');
+  // A fresh unreadable body may be one being written now, so it is kept a few seconds.
+  assert.equal(reapStaleLock(corruptFile, 60000).reason, 'ACTIVE_LOCK');
+  const past = new Date(Date.now() - 10_000);
+  fs.utimesSync(corruptFile, past, past);
 
   const res1 = reapStaleLock(corruptFile, 60000);
   assert.equal(res1.reaped, true);

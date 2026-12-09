@@ -4,6 +4,7 @@ import path from 'node:path';
 import { writeFileAtomic } from '../../../core/atomic-write.mjs';
 import { sleepSync } from '../../../core/sleep.mjs';
 import {
+  createLockFile,
   isPidAlive,
   isSameOwner,
   ownProcessStartToken,
@@ -40,10 +41,12 @@ function parseLockBody(raw) {
   return null;
 }
 
-// The PowerShell lookup is capped by the caller's remaining wait.
+// The PowerShell lookup is capped by the caller's remaining wait. With no time
+// left it is skipped, which counts as a live owner, so the waiter times out.
 function processStartMs(pid, timeoutMs) {
   if (process.platform !== 'win32') return null;
-  const token = processStartToken(pid, { timeoutMs: Math.min(15000, Math.max(250, timeoutMs)) });
+  if (!(timeoutMs > 0)) return null;
+  const token = processStartToken(pid, { timeoutMs: Math.min(15000, timeoutMs) });
   if (!token) return null;
   // FILETIME: 100ns ticks since 1601-01-01.
   return Number(BigInt(token) / 10000n) - 11644473600000;
@@ -76,30 +79,6 @@ function judgeLock(raw, ageMs, staleTtlMs, confirmedLive, remainingMs) {
   return 'reap';
 }
 
-// Create the lock with its body already in it, so no run ever reads it empty.
-function tryCreateLock(lockPath, body) {
-  const temp = `${lockPath}.${process.pid}.${crypto.randomBytes(6).toString('hex')}.tmp`;
-  fs.writeFileSync(temp, body, { flag: 'wx' });
-  try {
-    fs.linkSync(temp, lockPath);
-    return true;
-  } catch (error) {
-    if (error.code === 'EEXIST') return false;
-    // No hard links on this file system: fall back to a plain exclusive create.
-    try {
-      fs.writeFileSync(lockPath, body, { flag: 'wx' });
-      return true;
-    } catch (fallbackError) {
-      if (fallbackError.code === 'EEXIST') return false;
-      throw fallbackError;
-    }
-  } finally {
-    try {
-      fs.unlinkSync(temp);
-    } catch {}
-  }
-}
-
 export function acquireLock(lockPath, options = {}) {
   const timeoutMs = options.timeoutMs ?? 5000;
   // Age after which a lock whose pid is still running has its owner checked
@@ -112,7 +91,7 @@ export function acquireLock(lockPath, options = {}) {
 
   while (Date.now() - start < timeoutMs) {
     try {
-      if (tryCreateLock(lockPath, body)) {
+      if (createLockFile(lockPath, body)) {
         let released = false;
         return {
           release() {

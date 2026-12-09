@@ -34,7 +34,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { ownProcessStartToken, removeDeadLockFile } from '../../core/pid-lock.mjs';
+import { createLockFile, ownProcessStartToken, removeDeadLockFile } from '../../core/pid-lock.mjs';
 import { sleepSync } from '../../core/sleep.mjs';
 import { assertLiveSandbox, findActiveUploadedSource } from './sandbox-contract.mjs';
 
@@ -52,34 +52,29 @@ export function acquireIngestLock(lockPath, { now = Date.now, staleMs = 30 * 60 
     createdAt: new Date(now()).toISOString(),
     ownerStartedAt: ownProcessStartToken(),
   });
-  const tryWx = () => {
-    fs.writeFileSync(lockPath, payload, { flag: 'wx' });
-    return { ok: true, lockPath };
-  };
+  // Written whole before it appears, so no run ever reads it half-written.
+  const tryCreate = () => (createLockFile(lockPath, payload) ? { ok: true, lockPath } : null);
+  // Another run checking the same lock holds it only briefly; wait for it up to
+  // this long rather than counting those waits against the race attempts.
+  const busyDeadline = Date.now() + 5000;
   for (let attempt = 0; attempt < 8; attempt++) {
-    try {
-      return tryWx();
-    } catch (err) {
-      if (err.code !== 'EEXIST') throw err;
-      const claim = removeDeadLockFile(lockPath);
-      if (claim.state === 'busy') {
-        // Another run is checking the same lock; look again shortly.
-        sleepSync(25);
-        continue;
-      }
-      if (claim.state === 'missing' || claim.state === 'removed') {
-        try {
-          return tryWx();
-        } catch (err2) {
-          if (err2.code === 'EEXIST') continue;
-          throw err2;
-        }
-      }
-      const createdAt = new Date(claim.createdAt).getTime();
-      const ageMs = Number.isFinite(createdAt) ? now() - createdAt : staleMs + 1;
-      const staleNote = ageMs > staleMs ? ` (age ${ageMs}ms exceeds stale threshold, but PID is alive)` : '';
-      return { ok: false, error: `CONCURRENT_RUN_IN_PROGRESS: Lock held by live PID ${claim.pid}${staleNote}` };
+    const created = tryCreate();
+    if (created) return created;
+    const claim = removeDeadLockFile(lockPath);
+    if (claim.state === 'busy') {
+      sleepSync(25);
+      if (Date.now() < busyDeadline) attempt--;
+      continue;
     }
+    if (claim.state === 'missing' || claim.state === 'removed') {
+      const retried = tryCreate();
+      if (retried) return retried;
+      continue;
+    }
+    const createdAt = new Date(claim.createdAt).getTime();
+    const ageMs = Number.isFinite(createdAt) ? now() - createdAt : staleMs + 1;
+    const staleNote = ageMs > staleMs ? ` (age ${ageMs}ms exceeds stale threshold, but PID is alive)` : '';
+    return { ok: false, error: `CONCURRENT_RUN_IN_PROGRESS: Lock held by live PID ${claim.pid}${staleNote}` };
   }
   return { ok: false, error: 'CONCURRENT_RUN_IN_PROGRESS: Lock held by live PID unknown' };
 }

@@ -7,6 +7,7 @@ import { spawn } from 'node:child_process';
 import { acquireLock, updateJsonLocked } from '../modules/trm/storage/transaction-manager.mjs';
 import { removeLockIfUnchanged } from '../core/pid-lock.mjs';
 import { reapStaleLock } from '../scripts/reconciler/stale-lock-sweeper.mjs';
+import { acquireIngestLock } from '../scripts/notebooklm/ingest-nlm-runner.mjs';
 
 const TX_URL = new URL('../modules/trm/storage/transaction-manager.mjs', import.meta.url).href;
 
@@ -162,6 +163,12 @@ test('the sweeper leaves a lock being written and a live older-format lock alone
   age(lockPath, 10_000);
   assert.equal(reapStaleLock(lockPath).reaped, true);
 
+  // A half-written body gets the same few seconds.
+  fs.writeFileSync(lockPath, '{"pid": 12');
+  assert.equal(reapStaleLock(lockPath).reason, 'ACTIVE_LOCK');
+  age(lockPath, 10_000);
+  assert.equal(reapStaleLock(lockPath).reaped, true);
+
   fs.writeFileSync(lockPath, String(process.pid));
   age(lockPath, 3_600_000);
   assert.equal(reapStaleLock(lockPath).reason, 'ACTIVE_LOCK');
@@ -189,11 +196,34 @@ test('one reaper at a time: a live reap guard makes others wait, a dead one is c
   assert.throws(() => acquireLock(lockPath, { timeoutMs: 150 }), /Failed to acquire lock/);
   assert.equal(fs.readFileSync(lockPath, 'utf8'), dead);
 
+  // A reaper that pauses mid-check keeps its guard however old it gets.
+  age(`${lockPath}.reap`, 3_600_000);
+  assert.equal(removeLockIfUnchanged(lockPath, dead), 'busy');
+
   fs.writeFileSync(`${lockPath}.reap`, JSON.stringify({ pid: await deadPid(), createdAt: Date.now(), nonce: 'g' }));
   const lock = acquireLock(lockPath, { timeoutMs: 500 });
   assert.equal(JSON.parse(fs.readFileSync(lockPath, 'utf8')).pid, process.pid);
   lock.release();
   assert.deepEqual(fs.readdirSync(path.dirname(lockPath)), []);
+});
+
+test('the ingest lock waits out another reaper instead of giving up after a few tries', async (t) => {
+  const lockPath = path.join(tempDir(t), '.nlm-sync.lock');
+  fs.writeFileSync(lockPath, JSON.stringify({ pid: await deadPid(), createdAt: new Date().toISOString() }));
+  // Another process holds the reap guard for 400ms, far longer than 8 quick retries.
+  const guardPath = `${lockPath}.reap`;
+  const script = `
+    const fs = await import('node:fs');
+    fs.writeFileSync(${JSON.stringify(guardPath)}, JSON.stringify({ pid: process.pid, createdAt: Date.now(), nonce: 'g' }));
+    process.stdout.write('held\\n');
+    setTimeout(() => { fs.unlinkSync(${JSON.stringify(guardPath)}); process.exit(0); }, 400);
+  `;
+  const child = spawn(process.execPath, ['--input-type=module', '-e', script], { stdio: ['ignore', 'pipe', 'inherit'] });
+  await new Promise((resolve) => child.stdout.once('data', resolve));
+  const result = acquireIngestLock(lockPath);
+  await new Promise((resolve) => child.once('exit', resolve));
+  assert.equal(result.ok, true, result.error);
+  assert.equal(JSON.parse(fs.readFileSync(lockPath, 'utf8')).pid, process.pid);
 });
 
 test('writers holding the lock past a tiny stale TTL never lose an update', async (t) => {

@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 
 let selfStartToken;
@@ -73,18 +74,59 @@ function darwinStartToken(pid) {
   return out || null;
 }
 
+// Create a lock (or reap guard) with its body already in it, so no run ever
+// reads it empty or half-written: write a temp file, then hard-link it into
+// place, which fails if the path exists. Returns false when the path is taken.
+export function createLockFile(lockPath, body) {
+  const temp = `${lockPath}.${process.pid}.${crypto.randomBytes(6).toString('hex')}.tmp`;
+  fs.writeFileSync(temp, body, { flag: 'wx' });
+  try {
+    fs.linkSync(temp, lockPath);
+    return true;
+  } catch (error) {
+    if (error.code === 'EEXIST') return false;
+    // No hard links on this file system: fall back to a plain exclusive create.
+    try {
+      fs.writeFileSync(lockPath, body, { flag: 'wx' });
+      return true;
+    } catch (fallbackError) {
+      if (fallbackError.code === 'EEXIST') return false;
+      throw fallbackError;
+    }
+  } finally {
+    try {
+      fs.unlinkSync(temp);
+    } catch {}
+  }
+}
+
+// A body that is empty or not yet parseable and younger than this is one being
+// written now (only the no-hard-link fallback or an older version writes in two
+// steps), so it is kept.
+const WRITE_GRACE_MS = 5_000;
+
 // Only one reaper at a time may check a lock and delete it. Runs only create a
 // lock when its path is empty, so while a reaper holds this guard nothing can
 // swap the lock between the reaper's check and its delete. Without the guard,
 // two reapers of the same dead lock could delete a new owner's lock.
-const REAP_GUARD_STALE_MS = 10_000;
+// A guard is only cleared once its owner is gone, never because it is old, so
+// a reaper that pauses mid-check keeps it.
+function guardBody() {
+  const body = { pid: process.pid, createdAt: Date.now(), nonce: crypto.randomBytes(6).toString('hex') };
+  // Windows needs a PowerShell call for its start token, so a Windows guard
+  // names only its pid.
+  if (process.platform !== 'win32') {
+    const token = ownProcessStartToken();
+    if (token) body.ownerStartedAt = token;
+  }
+  return JSON.stringify(body);
+}
 
 function takeReapGuard(lockPath) {
   const guardPath = `${lockPath}.reap`;
-  const body = JSON.stringify({ pid: process.pid, createdAt: Date.now(), nonce: Math.random().toString(36).slice(2) });
+  const body = guardBody();
   for (let attempt = 0; attempt < 2; attempt++) {
-    try {
-      fs.writeFileSync(guardPath, body, { flag: 'wx' });
+    if (createLockFile(guardPath, body)) {
       return {
         release() {
           try {
@@ -92,11 +134,7 @@ function takeReapGuard(lockPath) {
           } catch {}
         },
       };
-    } catch (error) {
-      if (error.code !== 'EEXIST') throw error;
     }
-    // A guard is held for microseconds, so one whose owner is gone, or that is
-    // older than REAP_GUARD_STALE_MS, was left by a reaper that died mid-check.
     let raw;
     let ageMs;
     try {
@@ -110,8 +148,11 @@ function takeReapGuard(lockPath) {
     try {
       owner = JSON.parse(raw);
     } catch {}
-    const ownerGone = owner && typeof owner === 'object' ? !isPidAlive(owner.pid) : ageMs > 1000;
-    if (!ownerGone && ageMs <= REAP_GUARD_STALE_MS) return null;
+    const ownerGone = owner && typeof owner === 'object'
+      ? !isSameOwner(owner.pid, owner.ownerStartedAt)
+      : ageMs > WRITE_GRACE_MS;
+    if (!ownerGone) return null;
+    // Left by a reaper that died mid-check.
     try {
       if (fs.readFileSync(guardPath, 'utf8') === raw) fs.unlinkSync(guardPath);
     } catch {}
@@ -140,9 +181,6 @@ export function removeLockIfUnchanged(lockPath, judgedRaw) {
     guard.release();
   }
 }
-
-// A lock is created in one write, so an empty body is one being written now.
-const EMPTY_LOCK_GRACE_MS = 5_000;
 
 function parseLockOwner(raw) {
   const text = raw.trim();
@@ -173,7 +211,7 @@ export function removeDeadLockFile(lockPath) {
     if (owner && isSameOwner(owner.pid, owner.ownerStartedAt)) {
       return { state: 'live', pid: owner.pid, createdAt: owner.createdAt ?? null };
     }
-    if (raw === '' && ageMs < EMPTY_LOCK_GRACE_MS) {
+    if (!owner && ageMs < WRITE_GRACE_MS) {
       return { state: 'live', pid: null, createdAt: null };
     }
     const result = removeLockIfUnchanged(lockPath, raw);
