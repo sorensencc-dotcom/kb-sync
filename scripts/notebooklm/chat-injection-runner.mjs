@@ -541,6 +541,8 @@ export function getNotebookSources(notebookUuid) {
     const res = spawnSync('nlm', ['source', 'list', notebookUuid, '--json'], {
       encoding: 'utf8',
       timeout: 30000,
+      maxBuffer: 64 * 1024 * 1024,
+      windowsHide: true,
     });
     if (res.status === 0 && res.stdout) {
       const parsed = JSON.parse(res.stdout);
@@ -611,6 +613,8 @@ export function executeNlmQuery(notebookUuid, questionText, options = {}) {
   const result = spawnSync('nlm', args, {
     encoding: 'utf8',
     timeout: (timeoutSec + 30) * 1000,
+    maxBuffer: 64 * 1024 * 1024,
+    windowsHide: true,
   });
 
   if (result.error) {

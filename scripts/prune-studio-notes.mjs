@@ -22,7 +22,7 @@ function extractDateFromContent(content) {
 }
 
 try {
-  const rawOutput = execSync(`nlm note list "${notebookId}" --json`, { encoding: 'utf8', maxBuffer: 10 * 1024 * 1024 });
+  const rawOutput = execSync(`nlm note list "${notebookId}" --json`, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, windowsHide: true });
   const data = JSON.parse(rawOutput);
   const notes = Array.isArray(data) ? data : (data.notes || []);
 
@@ -58,7 +58,7 @@ try {
     process.stdout.write(`- [${item.id}] ${item.title} (${item.date})`);
     if (isApply) {
       try {
-        execSync(`nlm note delete "${notebookId}" "${item.id}" -y`, { stdio: 'pipe' });
+        execSync(`nlm note delete "${notebookId}" "${item.id}" -y`, { stdio: 'pipe', maxBuffer: 64 * 1024 * 1024, windowsHide: true });
         console.log(` -> DELETED`);
       } catch (delErr) {
         console.log(` -> ❌ DELETE FAILED: ${delErr.message}`);

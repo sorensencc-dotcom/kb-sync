@@ -64,7 +64,7 @@ export function defaultRunner(notebookId) {
     execFile(
       'nlm',
       ['source', 'list', String(notebookId), '--json'],
-      { timeout: 60000, maxBuffer: 10 * 1024 * 1024, windowsHide: true },
+      { timeout: 60000, maxBuffer: 64 * 1024 * 1024, windowsHide: true },
       (err, stdout, stderr) => {
         const combinedText = `${stderr || ''}\n${stdout || ''}\n${err?.message || ''}`.trim();
         if (err) {

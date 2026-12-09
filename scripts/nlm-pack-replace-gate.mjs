@@ -170,6 +170,8 @@ function runCliCapture(cli, args) {
     encoding: 'utf8',
     stdio: ['ignore', 'pipe', 'pipe'],
     timeout: 120000,
+    maxBuffer: 64 * 1024 * 1024,
+    windowsHide: true,
   });
   if (result.status !== 0) {
     throw new Error(result.stderr || result.stdout || result.error?.message || 'NotebookLM CLI failed');
@@ -424,7 +426,12 @@ export async function replaceSandboxPack({ notebookId, file, runId, oldSourceIds
   if (!/^[0-9a-f-]{36}$/.test(runId || '') || !path.basename(file).startsWith(`pack_sandbox_${runId}.txt`)) throw new Error('SANDBOX_RUN_OWNERSHIP_REQUIRED');
   if (oldSourceIds.some(id => isProtectedSandboxFixture({ id }))) throw new Error('PROTECTED_SANDBOX_FIXTURE');
   const invoke = runNlm || ((args) => {
-    const res = spawnSync('nlm', args, { encoding: 'utf8', timeout: 120000 });
+    const res = spawnSync('nlm', args, {
+      encoding: 'utf8',
+      timeout: 120000,
+      maxBuffer: 64 * 1024 * 1024,
+      windowsHide: true,
+    });
     if (res.status !== 0) throw new Error(`NLM_COMMAND_FAILED: ${res.stderr || res.error?.message}`);
     return args[1] === 'delete' ? res.stdout : JSON.parse(res.stdout);
   });

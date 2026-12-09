@@ -218,6 +218,7 @@ function runNlm(runner, nlmArgs, timeoutMs = 120000) {
   const res = spawnSync(cmd, args, {
     encoding: 'utf8',
     timeout: timeoutMs,
+    maxBuffer: 64 * 1024 * 1024,
     windowsHide: true,
     stdio: ['ignore', 'pipe', 'pipe']
   });
