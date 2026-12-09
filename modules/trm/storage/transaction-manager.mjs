@@ -3,7 +3,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { writeFileAtomic } from '../../../core/atomic-write.mjs';
 import { sleepSync } from '../../../core/sleep.mjs';
-import { isPidAlive, isSameOwner, ownProcessStartToken, processStartToken } from '../../../core/pid-lock.mjs';
+import {
+  createLockFile,
+  isPidAlive,
+  isSameOwner,
+  ownProcessStartToken,
+  processStartToken,
+  removeLockIfUnchanged,
+} from '../../../core/pid-lock.mjs';
 
 // The lock body names its owner, in the format core/pid-lock.mjs reads, so the
 // stale-lock sweeper and other runs can tell a live holder from a dead one.
@@ -34,9 +41,12 @@ function parseLockBody(raw) {
   return null;
 }
 
-function processStartMs(pid) {
+// The PowerShell lookup is capped by the caller's remaining wait. With no time
+// left it is skipped, which counts as a live owner, so the waiter times out.
+function processStartMs(pid, timeoutMs) {
   if (process.platform !== 'win32') return null;
-  const token = processStartToken(pid);
+  if (!(timeoutMs > 0)) return null;
+  const token = processStartToken(pid, { timeoutMs: Math.min(15000, timeoutMs) });
   if (!token) return null;
   // FILETIME: 100ns ticks since 1601-01-01.
   return Number(BigInt(token) / 10000n) - 11644473600000;
@@ -44,76 +54,29 @@ function processStartMs(pid) {
 
 // Same owner still running? A failed lookup counts as running, so a live
 // owner is never robbed; at worst a waiter times out.
-function ownerStillRunning(info) {
+function ownerStillRunning(info, remainingMs) {
   if (info.ownerStartedAt != null && info.ownerStartedAt !== '') {
     return isSameOwner(info.pid, info.ownerStartedAt);
   }
   if (!isPidAlive(info.pid)) return false;
-  const startMs = processStartMs(info.pid);
+  const startMs = processStartMs(info.pid, remainingMs);
   if (startMs != null && Number.isFinite(info.createdAt) && startMs > info.createdAt) return false;
   return true;
 }
 
-// 'wait' or 'reap' for the lock body we just read.
-function judgeLock(raw, ageMs, staleTtlMs, confirmedLive) {
+// 'wait' or 'reap' for the lock body we just read. The dead-pid check runs on
+// every poll; the slower owner-identity check runs once per lock body.
+function judgeLock(raw, ageMs, staleTtlMs, confirmedLive, remainingMs) {
   const info = parseLockBody(raw);
   if (!info) return ageMs > staleTtlMs ? 'reap' : 'wait'; // unreadable, or mid-write by an older version
   if (!isPidAlive(info.pid)) return 'reap';
   if (ageMs <= staleTtlMs || confirmedLive.has(raw)) return 'wait';
   if (info.legacy) return 'reap'; // older version's lock: keep its old age rule
-  if (ownerStillRunning(info)) {
+  if (ownerStillRunning(info, remainingMs)) {
     confirmedLive.add(raw);
     return 'wait';
   }
   return 'reap';
-}
-
-// Move the lock aside, and delete it only if it is still the body we judged.
-function reapLock(lockPath, judgedRaw) {
-  const aside = `${lockPath}.${process.pid}.${crypto.randomBytes(6).toString('hex')}.aside`;
-  try {
-    fs.renameSync(lockPath, aside);
-  } catch (error) {
-    if (error.code === 'ENOENT') return;
-    throw error;
-  }
-  let movedRaw = null;
-  try {
-    movedRaw = fs.readFileSync(aside, 'utf8');
-  } catch {}
-  if (movedRaw !== judgedRaw) {
-    // A new owner took the lock between our read and our move: put it back.
-    try {
-      fs.linkSync(aside, lockPath);
-    } catch {}
-  }
-  try {
-    fs.unlinkSync(aside);
-  } catch {}
-}
-
-// Create the lock with its body already in it, so no run ever reads it empty.
-function tryCreateLock(lockPath, body) {
-  const temp = `${lockPath}.${process.pid}.${crypto.randomBytes(6).toString('hex')}.tmp`;
-  fs.writeFileSync(temp, body, { flag: 'wx' });
-  try {
-    fs.linkSync(temp, lockPath);
-    return true;
-  } catch (error) {
-    if (error.code === 'EEXIST') return false;
-    // No hard links on this file system: fall back to a plain exclusive create.
-    try {
-      fs.writeFileSync(lockPath, body, { flag: 'wx' });
-      return true;
-    } catch (fallbackError) {
-      if (fallbackError.code === 'EEXIST') return false;
-      throw fallbackError;
-    }
-  } finally {
-    try {
-      fs.unlinkSync(temp);
-    } catch {}
-  }
 }
 
 export function acquireLock(lockPath, options = {}) {
@@ -128,7 +91,7 @@ export function acquireLock(lockPath, options = {}) {
 
   while (Date.now() - start < timeoutMs) {
     try {
-      if (tryCreateLock(lockPath, body)) {
+      if (createLockFile(lockPath, body)) {
         let released = false;
         return {
           release() {
@@ -150,9 +113,10 @@ export function acquireLock(lockPath, options = {}) {
         if (error.code === 'ENOENT') continue;
         throw error;
       }
-      if (judgeLock(raw, ageMs, staleTtlMs, confirmedLive) === 'reap') {
-        reapLock(lockPath, raw);
-        continue;
+      const remainingMs = timeoutMs - (Date.now() - start);
+      if (judgeLock(raw, ageMs, staleTtlMs, confirmedLive, remainingMs) === 'reap') {
+        // Deletes it only if it still holds the body judged above, one reaper at a time.
+        if (removeLockIfUnchanged(lockPath, raw) !== 'busy') continue;
       }
     } catch {}
     sleepSync(25);

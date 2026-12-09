@@ -36,6 +36,7 @@ export function reapStaleLock(lockPath, maxAgeMs = DEFAULT_LOCK_MAX_AGE_MS) {
     const ageMs = Date.now() - fs.statSync(lockPath).mtimeMs;
     const claim = removeDeadLockFile(lockPath);
     if (claim.state === 'missing') return { reaped: false, reason: 'NOT_FOUND' };
+    if (claim.state === 'busy') return { reaped: false, reason: 'REAP_IN_PROGRESS', ageMs };
     if (claim.state === 'live') {
       return { reaped: false, reason: 'ACTIVE_LOCK', pid: claim.pid, ageMs, pidAlive: true, stale: ageMs > maxAgeMs };
     }
