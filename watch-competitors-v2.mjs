@@ -620,6 +620,15 @@ export function keyRegistryPath(queuePath) {
   return path.join(path.dirname(path.resolve(queuePath)), 'sigil-key-registry.json');
 }
 
+function readKeyRegistry(registryPath) {
+  try {
+    const parsed = JSON.parse(fs.readFileSync(registryPath, 'utf8'));
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
 /**
  * Persists a public signing key into the file-queue key registry sidecar.
  * Uses INSERT-OR-IGNORE semantics: an existing entry for `key_id` is never overwritten.
@@ -637,15 +646,6 @@ export function keyRegistryPath(queuePath) {
  * @param {string} queuePath - Path to the JSONL queue file (used to locate the registry).
  * @returns {boolean} True if a new key was registered, false if already present.
  */
-function readKeyRegistry(registryPath) {
-  try {
-    const parsed = JSON.parse(fs.readFileSync(registryPath, 'utf8'));
-    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
-  } catch {
-    return {};
-  }
-}
-
 export function persistKeyToFileRegistry(keyEntry, queuePath) {
   const registryPath = keyRegistryPath(queuePath);
   if (readKeyRegistry(registryPath)[keyEntry.keyId]) return false; // Keys are never removed, so no lock needed to see one
