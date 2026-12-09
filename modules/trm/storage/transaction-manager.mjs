@@ -3,6 +3,16 @@ import path from 'node:path';
 import { writeFileAtomic } from '../../../core/atomic-write.mjs';
 import { sleepSync } from '../../../core/sleep.mjs';
 
+function isPidAlive(pid) {
+  if (!Number.isInteger(pid) || pid <= 0) return false;
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (err) {
+    return err?.code === 'EPERM';
+  }
+}
+
 export function acquireLock(lockPath, options = {}) {
   const timeoutMs = options.timeoutMs ?? 5000;
   const staleTtlMs = options.staleTtlMs ?? 30000;
@@ -12,8 +22,22 @@ export function acquireLock(lockPath, options = {}) {
   while (Date.now() - start < timeoutMs) {
     try {
       if (fs.existsSync(lockPath)) {
-        const stat = fs.statSync(lockPath);
-        if (Date.now() - stat.mtimeMs > staleTtlMs) {
+        let shouldReclaim = false;
+        try {
+          const ownerPid = Number.parseInt(fs.readFileSync(lockPath, 'utf8').trim(), 10);
+          if (Number.isInteger(ownerPid) && ownerPid > 0) {
+            shouldReclaim = !isPidAlive(ownerPid);
+          } else {
+            const stat = fs.statSync(lockPath);
+            shouldReclaim = Date.now() - stat.mtimeMs > staleTtlMs;
+          }
+        } catch {
+          try {
+            const stat = fs.statSync(lockPath);
+            shouldReclaim = Date.now() - stat.mtimeMs > staleTtlMs;
+          } catch {}
+        }
+        if (shouldReclaim) {
           try {
             fs.unlinkSync(lockPath);
           } catch {}
@@ -51,8 +75,11 @@ export function updateJsonLocked(filePath, mutator, options = {}) {
     try {
       const parsed = JSON.parse(fs.readFileSync(filePath, 'utf8'));
       if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) data = parsed;
-    } catch {}
+    } catch (err) {
+      if (options.throwOnReadError) throw err;
+    }
     const next = mutator(data);
+    if (next === undefined && options.skipWriteOnUndefined) return undefined;
     const out = next === undefined ? data : next;
     writeFileAtomic(filePath, `${JSON.stringify(out, null, 2)}\n`);
     return out;

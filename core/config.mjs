@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { writeFileAtomic } from './atomic-write.mjs';
-import { acquireLock } from '../modules/trm/storage/transaction-manager.mjs';
+import { updateJsonLocked } from '../modules/trm/storage/transaction-manager.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -99,14 +99,16 @@ export function saveCategoriesData(data, categoriesPath = CATEGORIES_PATH) {
 // snapshot that drops the other's entries. The mutator gets the current file;
 // it returns the object to save, or undefined to leave the file untouched.
 export function updateCategoriesData(mutator, { categoriesPath = CATEGORIES_PATH, ...lockOptions } = {}) {
-  const lock = acquireLock(`${categoriesPath}.lock`, lockOptions);
-  try {
-    const next = mutator(JSON.parse(fs.readFileSync(categoriesPath, 'utf8')));
-    if (next !== undefined) saveCategoriesData(next, categoriesPath);
-    return next;
-  } finally {
-    lock.release();
-  }
+  return updateJsonLocked(
+    categoriesPath,
+    (current) => {
+      const next = mutator(current);
+      if (next === undefined) return undefined;
+      validateCategoriesData(next);
+      return next;
+    },
+    { ...lockOptions, skipWriteOnUndefined: true, throwOnReadError: true }
+  );
 }
 
 export function buildNotebookTargetMap(categoriesData = loadCategoriesData()) {
@@ -167,9 +169,15 @@ export function resolveNotebookId(category, options = {}) {
 
   // Deterministic Placeholder Lifecycle Management
   const placeholderKey = `placeholder::${normalized}`;
+  let resolvedTarget = null;
   if (!loadCategoriesData().placeholders?.[placeholderKey]) {
     let registered = false;
     updateCategoriesData((catData) => {
+      const lockedTargets = buildNotebookTargetMap(catData);
+      if (lockedTargets[normalized]) {
+        resolvedTarget = lockedTargets[normalized];
+        return undefined;
+      }
       catData.placeholders ??= {};
       if (catData.placeholders[placeholderKey]) return undefined;
       catData.placeholders[placeholderKey] = {
@@ -179,7 +187,7 @@ export function resolveNotebookId(category, options = {}) {
         source: options.source || 'runtime',
         status: 'unmapped',
         candidate_files: options.candidateFiles || 1,
-        fallback_notebook_id: currentTargets['daily'] || '1b4861a3-931f-4632-8fc1-343a8dd37df8',
+        fallback_notebook_id: lockedTargets['daily'] || currentTargets['daily'] || '1b4861a3-931f-4632-8fc1-343a8dd37df8',
         operator_required: true
       };
       registered = true;
@@ -191,5 +199,5 @@ export function resolveNotebookId(category, options = {}) {
     }
   }
 
-  return currentTargets['daily'] || '1b4861a3-931f-4632-8fc1-343a8dd37df8';
+  return resolvedTarget || currentTargets['daily'] || '1b4861a3-931f-4632-8fc1-343a8dd37df8';
 }

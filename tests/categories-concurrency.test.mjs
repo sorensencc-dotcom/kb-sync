@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { updateCategoriesData } from '../core/config.mjs';
+import { acquireLock } from '../modules/trm/storage/transaction-manager.mjs';
 
 const MODULE_URL = new URL('../core/config.mjs', import.meta.url).href;
 const WRITERS = 8;
@@ -77,4 +78,25 @@ test('updateCategoriesData: undefined from the mutator leaves the file untouched
   );
   assert.equal(fs.readFileSync(categoriesPath, 'utf8'), before);
   assert.equal(fs.existsSync(`${categoriesPath}.lock`), false);
+});
+
+test('acquireLock: reclaims dead PID immediately and refuses to reclaim live PID past staleTtlMs', (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lock-pid-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const lockPath = path.join(dir, 'test.lock');
+
+  // Dead PID (999999) is reclaimed immediately even with a long staleTtlMs.
+  fs.writeFileSync(lockPath, '999999');
+  const lock = acquireLock(lockPath, { timeoutMs: 250, staleTtlMs: 60000 });
+  lock.release();
+
+  // Live PID (current process) is NOT reclaimed even when mtime exceeds staleTtlMs.
+  fs.writeFileSync(lockPath, String(process.pid));
+  const past = new Date(Date.now() - 10000);
+  fs.utimesSync(lockPath, past, past);
+  assert.throws(
+    () => acquireLock(lockPath, { timeoutMs: 100, staleTtlMs: 1 }),
+    /Failed to acquire lock/,
+  );
+  fs.unlinkSync(lockPath);
 });

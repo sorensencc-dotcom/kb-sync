@@ -97,11 +97,7 @@ function validateSeedEntry(key, def) {
   return errors;
 }
 
-function main() {
-  const { dryRun, seedPath } = parseArgs(process.argv.slice(2));
-
-  const raw = fs.readFileSync(CATEGORIES_PATH, 'utf8');
-  const current = JSON.parse(raw);
+function applyMigration(current, seed) {
   validateCategoriesData(current); // fail loudly if the file is already inconsistent
 
   const migrated = {
@@ -112,75 +108,53 @@ function main() {
     placeholders: { ...(current.placeholders || {}) }
   };
 
-  if (seedPath) {
-    const seed = loadSeedCategories(seedPath);
-
-    const entryErrors = Object.entries(seed).flatMap(([key, def]) => validateSeedEntry(key, def));
-    if (entryErrors.length) {
-      console.error('[MIGRATE-CATEGORIES] Seed validation failed:');
-      for (const err of entryErrors) console.error(`  - ${err}`);
-      process.exit(1);
-    }
-
+  if (seed) {
     const collisions = checkAliasCollisions(migrated.categories, seed);
     if (collisions.length) {
-      console.error('[MIGRATE-CATEGORIES] Alias collisions between seed and existing categories:');
-      for (const c of collisions) console.error(`  - ${c}`);
-      process.exit(1);
+      throw new Error(`Alias collisions between seed and existing categories: ${collisions.join('; ')}`);
     }
 
     for (const [key, def] of Object.entries(seed)) {
       if (migrated.categories[key]) {
-        console.error(`[MIGRATE-CATEGORIES] Seed category '${key}' already exists in categories.json -- refusing to overwrite`);
-        process.exit(1);
+        throw new Error(`Seed category '${key}' already exists in categories.json -- refusing to overwrite`);
       }
       migrated.categories[key] = def;
     }
   }
 
   validateCategoriesData(migrated); // re-validate the merged result against the live invariants
+  return migrated;
+}
+
+function main() {
+  const { dryRun, seedPath } = parseArgs(process.argv.slice(2));
+
+  let seed = null;
+  if (seedPath) {
+    seed = loadSeedCategories(seedPath);
+    const entryErrors = Object.entries(seed).flatMap(([key, def]) => validateSeedEntry(key, def));
+    if (entryErrors.length) {
+      console.error('[MIGRATE-CATEGORIES] Seed validation failed:');
+      for (const err of entryErrors) console.error(`  - ${err}`);
+      process.exit(1);
+    }
+  }
 
   if (dryRun) {
+    const current = JSON.parse(fs.readFileSync(CATEGORIES_PATH, 'utf8'));
+    const migrated = applyMigration(current, seed);
     console.log(JSON.stringify(migrated, null, 2));
-    console.log(`\n[MIGRATE-CATEGORIES] Dry run OK. ${Object.keys(migrated.categories).length} categories, ${seedPath ? Object.keys(loadSeedCategories(seedPath)).length : 0} added from seed.`);
+    console.log(`\n[MIGRATE-CATEGORIES] Dry run OK. ${Object.keys(migrated.categories).length} categories, ${seed ? Object.keys(seed).length : 0} added from seed.`);
     return;
   }
 
   const backupPath = `${CATEGORIES_PATH}.bak-${Date.now()}`;
   fs.copyFileSync(CATEGORIES_PATH, backupPath);
 
-  // core/config.mjs's resolveNotebookId can register a new placeholder while this
-  // migration runs. Both writers go through updateCategoriesData, which holds the
-  // categories.json lock across the read and the write, so fold in whatever
-  // placeholders/categories appeared since our first read under that lock.
+  // Run the migration directly against the locked latest snapshot so concurrent
+  // placeholder registrations or earlier migrations are never overwritten.
   try {
-    updateCategoriesData((latest) => {
-      for (const [pKey, pVal] of Object.entries(latest.placeholders || {})) {
-        if (!migrated.placeholders[pKey]) {
-          migrated.placeholders[pKey] = pVal;
-        }
-      }
-
-      // Categories that appeared concurrently must clear the same key/alias collision check
-      // the seed did -- validateCategoriesData only catches alias-vs-alias duplicates, not a
-      // new category's key colliding with another category's alias, so skipping this check
-      // here would let a late-arriving category silently steal or be shadowed by an existing
-      // route in buildNotebookTargetMap.
-      const newlyArrived = {};
-      for (const [cKey, cVal] of Object.entries(latest.categories || {})) {
-        if (!migrated.categories[cKey]) {
-          newlyArrived[cKey] = cVal;
-        }
-      }
-      const lateCollisions = checkAliasCollisions(migrated.categories, newlyArrived);
-      if (lateCollisions.length) {
-        throw new Error(
-          `Refusing to write: a category registered concurrently during this migration collides with an existing/seed category or alias -- rerun the migration once the conflict is resolved: ${lateCollisions.join('; ')}`
-        );
-      }
-      Object.assign(migrated.categories, newlyArrived);
-      return migrated;
-    }, { categoriesPath: CATEGORIES_PATH });
+    updateCategoriesData((latest) => applyMigration(latest, seed), { categoriesPath: CATEGORIES_PATH });
   } catch (err) {
     throw new Error(`Failed to write migrated categories.json: ${err.message}`);
   }
