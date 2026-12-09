@@ -1,0 +1,29 @@
+core/notebook-manifest.mjs
+  s_6094bb4b76dcc4::t_d0a10416f5fa67 29
+scripts/notebooklm/mining-status.mjs
+  s_6094bb4b76dcc4::t_5a3f19826dad29 29,35,62,72,74-75
+state/knowledge-plane-notebooks.json
+  s_6094bb4b76dcc4::t_150c4160c211bf 85-86
+tests/chat-injection-runner.test.mjs
+  s_6094bb4b76dcc4::t_0efd02d5888505 28,30-31,38-39,48,103,108,227-228
+tests/nlm-pack-count-check.test.mjs
+  s_6094bb4b76dcc4::t_918a1c0b9223af 60
+tests/trm-act-kbsync-20261206-nlm-toolforge-omission-stale-registry.test.mjs
+  s_6094bb4b76dcc4::t_c5e902a8fc01c7 54,75,77-87,90,94,99,103,110-111,113-114,122,128,136,148-154
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f1ae6aeb051c01e1c42daaaa7461048914529fe0",
+  "prompts": {},
+  "sessions": {
+    "s_6094bb4b76dcc4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "122c9d53-d713-48a2-ad66-9764737c0171",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
