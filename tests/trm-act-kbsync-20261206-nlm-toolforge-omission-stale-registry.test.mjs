@@ -145,6 +145,22 @@ test('status writer refreshes ages for unmined entries and never overwrites an u
   assert.equal(fs.readFileSync(statusPath, 'utf8'), '{"trm_intelligence": ');
 });
 
+test('an older mining stamp never replaces a newer one in the registry', (t) => {
+  const box = sandbox(t);
+  const opts = { registryPath: box.options.vaultRegistryPath, statusPaths: [] };
+  const later = new Date('2026-12-08T12:00:05.000Z');
+  const earlier = new Date('2026-12-08T12:00:00.000Z');
+  const stamp = () => box.readRegistry().notebooks.find((n) => n.notebook_id === TOOLFORGE_UUID).last_mined_at;
+
+  recordNotebooksMined([TOOLFORGE_UUID], { ...opts, now: later });
+  recordNotebooksMined([TOOLFORGE_UUID], { ...opts, now: earlier });
+  assert.equal(stamp(), later.toISOString());
+
+  const newer = new Date('2026-12-08T13:00:00.000Z');
+  recordNotebooksMined([TOOLFORGE_UUID], { ...opts, now: newer });
+  assert.equal(stamp(), newer.toISOString());
+});
+
 test('mining stamps leave generated_at to the aggregator', (t) => {
   const box = sandbox(t);
   recordNotebooksMined([TOOLFORGE_UUID], { registryPath: box.options.vaultRegistryPath, statusPaths: box.options.statusPaths });

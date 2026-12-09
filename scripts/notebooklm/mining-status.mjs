@@ -58,8 +58,13 @@ export function recordNotebooksMined(uuids, {
   const mined = new Set(uuids);
   const minedAt = now.toISOString();
 
+  // Never move last_mined_at backwards: a run that waited on the lock may
+  // carry an older timestamp than one that wrote first.
   patchNotebooks(registryPath, (data) => data?.notebooks, (notebook) => {
-    if (mined.has(notebook.notebook_id)) notebook.last_mined_at = minedAt;
+    if (!mined.has(notebook.notebook_id)) return;
+    const stored = Date.parse(notebook.last_mined_at);
+    if (Number.isFinite(stored) && stored >= now.getTime()) return;
+    notebook.last_mined_at = minedAt;
   });
 
   const lastMined = readLastMined(registryPath);
