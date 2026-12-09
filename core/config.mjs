@@ -162,7 +162,10 @@ export function resolveNotebookId(category, options = {}) {
   if (!category) return NOTEBOOK_TARGETS['daily'] || '1b4861a3-931f-4632-8fc1-343a8dd37df8';
   const normalized = String(category).toLowerCase().trim();
   
-  const currentTargets = buildNotebookTargetMap();
+  // One read for both checks: reading the targets and the placeholders from two
+  // different reads let a category added in between route to the daily notebook.
+  const snapshot = loadCategoriesData();
+  const currentTargets = buildNotebookTargetMap(snapshot);
   if (currentTargets[normalized]) {
     return currentTargets[normalized];
   }
@@ -170,7 +173,7 @@ export function resolveNotebookId(category, options = {}) {
   // Deterministic Placeholder Lifecycle Management
   const placeholderKey = `placeholder::${normalized}`;
   let resolvedTarget = null;
-  if (!loadCategoriesData().placeholders?.[placeholderKey]) {
+  if (!snapshot.placeholders?.[placeholderKey]) {
     let registered = false;
     updateCategoriesData((catData) => {
       const lockedTargets = buildNotebookTargetMap(catData);

@@ -149,12 +149,16 @@ function main() {
   }
 
   const backupPath = `${CATEGORIES_PATH}.bak-${Date.now()}`;
-  fs.copyFileSync(CATEGORIES_PATH, backupPath);
 
   // Run the migration directly against the locked latest snapshot so concurrent
-  // placeholder registrations or earlier migrations are never overwritten.
+  // placeholder registrations or earlier migrations are never overwritten. The
+  // backup is copied under the same lock, so it holds exactly the file the
+  // migration read: nothing written between the two can go missing from it.
   try {
-    updateCategoriesData((latest) => applyMigration(latest, seed), { categoriesPath: CATEGORIES_PATH });
+    updateCategoriesData((latest) => {
+      fs.copyFileSync(CATEGORIES_PATH, backupPath);
+      return applyMigration(latest, seed);
+    }, { categoriesPath: CATEGORIES_PATH });
   } catch (err) {
     throw new Error(`Failed to write migrated categories.json: ${err.message}`);
   }
