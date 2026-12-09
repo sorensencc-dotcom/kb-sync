@@ -15,11 +15,12 @@ export function isPidAlive(pid) {
 }
 
 // FILETIME and /proc start ticks do not fit the comparison as JSON numbers.
-export function processStartToken(pid) {
+// options.timeoutMs caps the Windows PowerShell lookup (default 15s).
+export function processStartToken(pid, options = {}) {
   const numericPid = Number(pid);
   if (!Number.isInteger(numericPid) || numericPid <= 0) return null;
   if (numericPid === process.pid && selfStartToken !== undefined) return selfStartToken;
-  const token = readProcessStartToken(numericPid);
+  const token = readProcessStartToken(numericPid, options.timeoutMs);
   if (numericPid === process.pid) selfStartToken = token;
   return token;
 }
@@ -37,9 +38,9 @@ export function isSameOwner(pid, startToken) {
   return observed === String(startToken);
 }
 
-function readProcessStartToken(pid) {
+function readProcessStartToken(pid, timeoutMs) {
   try {
-    if (process.platform === 'win32') return windowsStartToken(pid);
+    if (process.platform === 'win32') return windowsStartToken(pid, timeoutMs);
     if (process.platform === 'linux') return linuxStartToken(pid);
     if (process.platform === 'darwin') return darwinStartToken(pid);
   } catch {
@@ -48,11 +49,11 @@ function readProcessStartToken(pid) {
   return null;
 }
 
-function windowsStartToken(pid) {
+function windowsStartToken(pid, timeoutMs = 15000) {
   const out = execFileSync(
     'powershell.exe',
     ['-NoProfile', '-NonInteractive', '-Command', `(Get-Process -Id ${pid} -ErrorAction Stop).StartTime.ToFileTimeUtc()`],
-    { encoding: 'utf8', windowsHide: true, timeout: 15000 },
+    { encoding: 'utf8', windowsHide: true, timeout: timeoutMs },
   ).trim();
   return /^\d+$/.test(out) ? out : null;
 }
@@ -72,46 +73,116 @@ function darwinStartToken(pid) {
   return out || null;
 }
 
-// Rename before delete so a lock created after the liveness read is a different file.
-export function removeDeadLockFile(lockPath) {
-  let raw;
-  try {
-    raw = fs.readFileSync(lockPath, 'utf8');
-  } catch (error) {
-    if (error.code === 'ENOENT') return { state: 'missing' };
-    throw error;
-  }
-  let parsed = null;
-  try {
-    parsed = JSON.parse(raw);
-  } catch {
-    parsed = null;
-  }
-  if (parsed && isSameOwner(parsed.pid, parsed.ownerStartedAt)) {
-    return { state: 'live', pid: parsed.pid, createdAt: parsed.createdAt ?? null };
-  }
-  const tomb = `${lockPath}.${process.pid}.${Date.now()}.${Math.random().toString(36).slice(2)}.aside`;
-  try {
-    fs.renameSync(lockPath, tomb);
-  } catch (error) {
-    if (error.code === 'ENOENT') return { state: 'missing' };
-    throw error;
-  }
-  let moved = null;
-  try {
-    moved = JSON.parse(fs.readFileSync(tomb, 'utf8'));
-  } catch {
-    moved = null;
-  }
-  if (moved && isSameOwner(moved.pid, moved.ownerStartedAt)) {
+// Only one reaper at a time may check a lock and delete it. Runs only create a
+// lock when its path is empty, so while a reaper holds this guard nothing can
+// swap the lock between the reaper's check and its delete. Without the guard,
+// two reapers of the same dead lock could delete a new owner's lock.
+const REAP_GUARD_STALE_MS = 10_000;
+
+function takeReapGuard(lockPath) {
+  const guardPath = `${lockPath}.reap`;
+  const body = JSON.stringify({ pid: process.pid, createdAt: Date.now(), nonce: Math.random().toString(36).slice(2) });
+  for (let attempt = 0; attempt < 2; attempt++) {
     try {
-      fs.renameSync(tomb, lockPath);
+      fs.writeFileSync(guardPath, body, { flag: 'wx' });
+      return {
+        release() {
+          try {
+            if (fs.readFileSync(guardPath, 'utf8') === body) fs.unlinkSync(guardPath);
+          } catch {}
+        },
+      };
     } catch (error) {
-      if (!fs.existsSync(lockPath)) throw error;
-      return { state: 'live', pid: moved.pid, createdAt: moved.createdAt ?? null };
+      if (error.code !== 'EEXIST') throw error;
     }
-    return { state: 'live', pid: moved.pid, createdAt: moved.createdAt ?? null };
+    // A guard is held for microseconds, so one whose owner is gone, or that is
+    // older than REAP_GUARD_STALE_MS, was left by a reaper that died mid-check.
+    let raw;
+    let ageMs;
+    try {
+      raw = fs.readFileSync(guardPath, 'utf8');
+      ageMs = Date.now() - fs.statSync(guardPath).mtimeMs;
+    } catch (error) {
+      if (error.code === 'ENOENT') continue;
+      throw error;
+    }
+    let owner = null;
+    try {
+      owner = JSON.parse(raw);
+    } catch {}
+    const ownerGone = owner && typeof owner === 'object' ? !isPidAlive(owner.pid) : ageMs > 1000;
+    if (!ownerGone && ageMs <= REAP_GUARD_STALE_MS) return null;
+    try {
+      if (fs.readFileSync(guardPath, 'utf8') === raw) fs.unlinkSync(guardPath);
+    } catch {}
   }
-  fs.unlinkSync(tomb);
-  return { state: 'removed', pid: moved?.pid ?? null, pidAlive: isPidAlive(moved?.pid) };
+  return null;
+}
+
+// Delete the lock only if it still holds the body the caller judged dead.
+// Returns 'removed', 'changed' (a new owner holds it), 'missing', or 'busy'
+// (another reaper is checking it; try again shortly).
+export function removeLockIfUnchanged(lockPath, judgedRaw) {
+  const guard = takeReapGuard(lockPath);
+  if (!guard) return 'busy';
+  try {
+    let current;
+    try {
+      current = fs.readFileSync(lockPath, 'utf8');
+    } catch (error) {
+      if (error.code === 'ENOENT') return 'missing';
+      throw error;
+    }
+    if (current !== judgedRaw) return 'changed';
+    fs.unlinkSync(lockPath);
+    return 'removed';
+  } finally {
+    guard.release();
+  }
+}
+
+// A lock is created in one write, so an empty body is one being written now.
+const EMPTY_LOCK_GRACE_MS = 5_000;
+
+function parseLockOwner(raw) {
+  const text = raw.trim();
+  // Older shared locks hold a bare pid with no start token.
+  if (/^\d+$/.test(text)) return { pid: Number(text) };
+  try {
+    const parsed = JSON.parse(text);
+    return parsed && typeof parsed === 'object' ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+// Remove the lock if its recorded owner is gone. A live owner's lock is kept.
+// Returns { state: 'live' | 'removed' | 'missing' | 'busy', ... }.
+export function removeDeadLockFile(lockPath) {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    let raw;
+    let ageMs;
+    try {
+      raw = fs.readFileSync(lockPath, 'utf8');
+      ageMs = Date.now() - fs.statSync(lockPath).mtimeMs;
+    } catch (error) {
+      if (error.code === 'ENOENT') return { state: 'missing' };
+      throw error;
+    }
+    const owner = parseLockOwner(raw);
+    if (owner && isSameOwner(owner.pid, owner.ownerStartedAt)) {
+      return { state: 'live', pid: owner.pid, createdAt: owner.createdAt ?? null };
+    }
+    if (raw === '' && ageMs < EMPTY_LOCK_GRACE_MS) {
+      return { state: 'live', pid: null, createdAt: null };
+    }
+    const result = removeLockIfUnchanged(lockPath, raw);
+    if (result === 'missing') return { state: 'missing' };
+    if (result === 'busy') return { state: 'busy' };
+    if (result === 'removed') {
+      return { state: 'removed', pid: owner?.pid ?? null, pidAlive: isPidAlive(owner?.pid) };
+    }
+    // 'changed': a new owner took the lock after our read; judge it again.
+  }
+  return { state: 'busy' };
 }

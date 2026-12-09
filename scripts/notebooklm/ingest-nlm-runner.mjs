@@ -35,6 +35,7 @@ import crypto from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { ownProcessStartToken, removeDeadLockFile } from '../../core/pid-lock.mjs';
+import { sleepSync } from '../../core/sleep.mjs';
 import { assertLiveSandbox, findActiveUploadedSource } from './sandbox-contract.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -61,6 +62,11 @@ export function acquireIngestLock(lockPath, { now = Date.now, staleMs = 30 * 60 
     } catch (err) {
       if (err.code !== 'EEXIST') throw err;
       const claim = removeDeadLockFile(lockPath);
+      if (claim.state === 'busy') {
+        // Another run is checking the same lock; look again shortly.
+        sleepSync(25);
+        continue;
+      }
       if (claim.state === 'missing' || claim.state === 'removed') {
         try {
           return tryWx();
