@@ -30,11 +30,14 @@ export const ALLOWED_STATUSES = new Set([
 // GitHub Wiki navigation partials. GitHub renders these around every wiki page and
 // shows any YAML header literally, so they carry no frontmatter by design
 // (scripts/sync-github-wiki.mjs writes them bare). validate-staging-docs.mjs
-// exempts the same two files from its frontmatter check.
-export const WIKI_NAV_PARTIALS = new Set(["_sidebar.md", "_footer.md"]);
+// exempts the same two files from its frontmatter check. Here the exemption is
+// limited to the exact names inside the mirrored GitHub Wiki tree under CIC/,
+// the same scope this validator already exempts from collision and link checks.
+export const WIKI_NAV_PARTIALS = new Set(["_Sidebar.md", "_Footer.md"]);
 
-export function isWikiNavPartial(filePath) {
-  return WIKI_NAV_PARTIALS.has(path.basename(String(filePath).replace(/\\/g, '/')).toLowerCase());
+export function isWikiNavPartial(relativeVaultPath) {
+  const normalized = String(relativeVaultPath).replace(/\\/g, '/');
+  return normalized.startsWith('CIC/') && WIKI_NAV_PARTIALS.has(path.posix.basename(normalized));
 }
 
 export function resolveCanonicalVaultPath(inputPath, config = { vault_root: process.cwd(), wiki_dir: "wiki", lessons_dir: "lessons" }) {
@@ -180,6 +183,7 @@ if (isMainScript) {
       basename,
       frontmatter,
       hasFrontmatter,
+      hasBody: content.trim().length > 0,
       links
     };
   }
@@ -295,8 +299,8 @@ log(`${GREEN}✓ Scanned ${scannedCount} documentation nodes successfully.${RESE
 // ----------------------------------------------------
 for (const note of notesRegistry) {
   // 1. Validate Frontmatter Schema (Core Fields)
-  // GitHub Wiki nav partials (_Sidebar.md, _Footer.md) are exempt when they have no
-  // frontmatter; a partial that does declare frontmatter is still checked.
+  // GitHub Wiki nav partials (_Sidebar.md, _Footer.md under CIC/) are exempt when they
+  // have no frontmatter, but must not be empty; one that declares frontmatter is still checked.
   if (!note.hasFrontmatter) {
     if (!isWikiNavPartial(note.path)) {
       validationErrors.push({
@@ -304,6 +308,13 @@ for (const note of notesRegistry) {
         rule_id: 'FRONTMATTER_SCHEMA_MISSING',
         rule: 'Frontmatter Schema',
         message: "Missing frontmatter block (YAML header between --- markers)"
+      });
+    } else if (!note.hasBody) {
+      validationErrors.push({
+        file: note.path,
+        rule_id: 'NAV_PARTIAL_EMPTY',
+        rule: 'Wiki Nav Partial',
+        message: "GitHub Wiki nav partial is empty; refusing to promote blank navigation"
       });
     }
   } else {

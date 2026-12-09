@@ -151,12 +151,34 @@ test('validate-contract still requires frontmatter on ordinary pages next to nav
   t.after(() => removeTempDir(tmpDir));
 
   const mirrored = path.join(tmpDir, 'CIC', 'Rewrite Labs');
+  const other = path.join(tmpDir, 'kb-sync', 'wiki');
   fs.mkdirSync(mirrored, { recursive: true });
+  fs.mkdirSync(other, { recursive: true });
   fs.writeFileSync(path.join(mirrored, '_Footer.md'), '***\n*Footer*\n', 'utf8');
   fs.writeFileSync(path.join(mirrored, 'Footer-notes.md'), '# No frontmatter\n', 'utf8');
+  // Only the exact names count, and only inside the mirrored GitHub Wiki tree under CIC/.
+  fs.writeFileSync(path.join(mirrored, '_footer-draft.md'), '# Not a partial\n', 'utf8');
+  fs.writeFileSync(path.join(other, '_Footer.md'), '# Outside CIC\n', 'utf8');
 
   const res = runValidatorJson(tmpDir);
   assert.equal(res.status, 1);
-  const missing = res.json.errors.filter(e => e.rule_id === 'FRONTMATTER_SCHEMA_MISSING').map(e => e.file.replace(/\\/g, '/'));
-  assert.deepEqual(missing, ['CIC/Rewrite Labs/Footer-notes.md']);
+  const missing = res.json.errors
+    .filter(e => e.rule_id === 'FRONTMATTER_SCHEMA_MISSING')
+    .map(e => e.file.replace(/\\/g, '/'))
+    .sort();
+  assert.deepEqual(missing, ['CIC/Rewrite Labs/Footer-notes.md', 'CIC/Rewrite Labs/_footer-draft.md', 'kb-sync/wiki/_Footer.md']);
+});
+
+test('validate-contract rejects an empty GitHub Wiki nav partial', (t) => {
+  const tmpDir = createTempDir();
+  t.after(() => removeTempDir(tmpDir));
+
+  const mirrored = path.join(tmpDir, 'CIC', 'Rewrite Labs');
+  fs.mkdirSync(mirrored, { recursive: true });
+  fs.writeFileSync(path.join(mirrored, '_Sidebar.md'), '  \n', 'utf8');
+
+  const res = runValidatorJson(tmpDir);
+  assert.equal(res.status, 1);
+  const empty = res.json.errors.filter(e => e.rule_id === 'NAV_PARTIAL_EMPTY').map(e => e.file.replace(/\\/g, '/'));
+  assert.deepEqual(empty, ['CIC/Rewrite Labs/_Sidebar.md']);
 });
