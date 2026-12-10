@@ -196,3 +196,33 @@ test('buildPacks routes governance and rolling-ledger entity inventories to thei
     fs.rmSync(rootDir, { recursive: true, force: true });
   }
 });
+
+test('buildPacks routes modules/trm and scripts entity inventories to pack_modules.txt', () => {
+  const rootDir = fs.mkdtempSync(path.join(os.tmpdir(), 'kb-modules-pack-routing-'));
+  const entitiesDir = path.join(rootDir, 'wiki', 'entities');
+  fs.mkdirSync(entitiesDir, { recursive: true });
+  const entities = [
+    ['kb-sync--modules-trm-ast-grounding.mjs--f23d898e.md', 'sync-tools', 'modules/trm/ast-grounding.mjs'],
+    ['kb-sync--scripts-consolidate-pack.mjs--2d0ade00.md', 'modules', 'scripts/consolidate-pack.mjs'],
+  ];
+  try {
+    for (const [filename, category, sourceFile] of entities) {
+      fs.writeFileSync(
+        path.join(entitiesDir, filename),
+        `---\ntitle: ${path.basename(sourceFile)}\ncategory: ${category}\nstatus: active\nsourceFile: ${sourceFile}\n---\nMetadata inventory for \`${sourceFile}\`.\n`,
+        'utf8'
+      );
+    }
+
+    const outDir = path.join(rootDir, '.nlm_pack');
+    buildPacks({ rootDir, outDir });
+
+    const modulesPack = fs.readFileSync(path.join(outDir, 'pack_modules.txt'), 'utf8');
+    assert.match(modulesPack, /modules\/trm\/ast-grounding\.mjs/);
+    assert.match(modulesPack, /scripts\/consolidate-pack\.mjs/);
+    assert.doesNotMatch(fs.readFileSync(path.join(outDir, 'pack_daily.txt'), 'utf8'), /kb-sync--/);
+    assert.doesNotMatch(fs.readFileSync(path.join(outDir, 'pack_master_kb.txt'), 'utf8'), /kb-sync--/);
+  } finally {
+    fs.rmSync(rootDir, { recursive: true, force: true });
+  }
+});

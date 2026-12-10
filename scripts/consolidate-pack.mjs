@@ -101,8 +101,21 @@ export const THEMATIC_PACK_MAP = [
     filename: 'pack_operations.txt',
     notebookId: NOTEBOOK_TARGETS.operations,
     title: 'KB - Operations'
+  },
+  {
+    category: 'modules',
+    filename: 'pack_modules.txt',
+    notebookId: NOTEBOOK_TARGETS.modules,
+    title: 'KB - Modules'
+  },
+  {
+    category: 'meta',
+    filename: 'pack_meta.txt',
+    notebookId: NOTEBOOK_TARGETS.meta,
+    title: 'KB - Meta'
   }
 ];
+
 
 const SOURCE_FILE_PACK_CATEGORIES = new Map([
   ['scripts/notebooklm/scan-nlm-deletion-policy.mjs', 'governance'],
@@ -426,20 +439,7 @@ export function consolidatePacks(options = {}) {
   const NON_HISTORICAL_CATEGORIES = getMasterKbExclusions();
 
   // Parse and organize files by category
-  const categorized = {
-    'willow-run': [],
-    'ford-politics': [],
-    'post-war': [],
-    'willys-overland': [],
-    'cuba-claims': [],
-    'miami-estate': [],
-    'assembly-line': [],
-    'daily': [],
-    'master-kb': [],
-    'personal-os': [],
-    governance: [],
-    operations: []
-  };
+  const categorized = Object.fromEntries(THEMATIC_PACK_MAP.map((packDef) => [packDef.category, []]));
 
   let partitionBlocks = 0;
 

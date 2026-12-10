@@ -205,8 +205,6 @@
       "description": "Functional pipeline modules, ingestion scripts, and wiki tooling",
       "aliases": [
         "module",
-        "tools",
-        "scripts",
         "sync-tools",
         "sync_tools"
       ],
