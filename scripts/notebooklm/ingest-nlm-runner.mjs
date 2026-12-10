@@ -35,13 +35,14 @@ import crypto from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { createLockFile, ownProcessStartToken, removeDeadLockFile } from '../../core/pid-lock.mjs';
+import { MAX_PACK_BYTES, segmentOversizedItem } from '../../core/nlm-chunker.mjs';
 import { sleepSync } from '../../core/sleep.mjs';
 import { assertLiveSandbox, findActiveUploadedSource } from './sandbox-contract.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const MAX_PAYLOAD_BYTES = 380 * 1024; // 380 KiB KIS-P limit
+const MAX_PAYLOAD_BYTES = MAX_PACK_BYTES; // 380 KiB KIS-P limit
 const RECEIPT_FILE_NAME = '.nlm-sync-receipt.json';
 const DEAD_LETTER_DIR_NAME = '.dead-letter';
 const LOCK_FILE_NAME = '.nlm-sync.lock';
@@ -114,6 +115,7 @@ if (invokedDirectly && !notebookUuid) {
 
 const isDryRun = Boolean(flags['dry-run']);
 const isForce = Boolean(flags['force']);
+const autoChunk = !Boolean(flags['no-auto-chunk']);
 const batchSize = Math.min(Math.max(parseInt(flags['batch-size'] || '2', 10), 1), 3);
 
 const stagingDir = flags['staging-dir']
@@ -282,6 +284,39 @@ function quarantineFile(filePath, reason) {
   }
 }
 
+function autoChunkOversizedStagedFiles(dir, files, maxBytes = MAX_PAYLOAD_BYTES) {
+  const result = [];
+  const archiveDir = path.join(dir, '.chunked-originals');
+
+  for (const filePath of files) {
+    const stats = fs.statSync(filePath);
+    if (stats.size <= maxBytes) {
+      result.push(filePath);
+      continue;
+    }
+
+    const fileName = path.basename(filePath);
+    const ext = path.extname(fileName);
+    const base = ext ? fileName.slice(0, -ext.length) : fileName;
+    const content = fs.readFileSync(filePath, 'utf8');
+    const segments = segmentOversizedItem({ relPath: fileName, content }, maxBytes);
+
+    if (!fs.existsSync(archiveDir)) {
+      fs.mkdirSync(archiveDir, { recursive: true });
+    }
+    fs.renameSync(filePath, path.join(archiveDir, fileName));
+
+    for (let idx = 0; idx < segments.length; idx++) {
+      const partPath = path.join(dir, `${base}_part${idx + 1}${ext}`);
+      fs.writeFileSync(partPath, segments[idx].formatted, 'utf8');
+      result.push(partPath);
+    }
+    console.error(`[*] Auto-chunked ${fileName} (${(stats.size / 1024).toFixed(1)} KiB) into ${segments.length} part(s) <= ${maxBytes / 1024} KiB.`);
+  }
+
+  return result;
+}
+
 // --- Main Flow ---
 function main() {
   // 1. Ensure Staging Directory Exists
@@ -319,10 +354,14 @@ function main() {
     }
     console.error(`[✓] NotebookLM authentication valid.`);
 
-    // 5. Discover Staged Files
-    const stagedFiles = fs.readdirSync(stagingDir)
+    // 5. Discover Staged Files (auto-chunking oversized files unless --no-auto-chunk)
+    const discoveredFiles = fs.readdirSync(stagingDir)
       .filter(f => !f.startsWith('.') && fs.statSync(path.join(stagingDir, f)).isFile())
       .map(f => path.join(stagingDir, f));
+
+    const stagedFiles = !isDryRun && autoChunk
+      ? autoChunkOversizedStagedFiles(stagingDir, discoveredFiles, MAX_PAYLOAD_BYTES)
+      : discoveredFiles;
 
     report.staged = stagedFiles.length;
 

@@ -51,8 +51,13 @@ if (args[0] === 'source' && args[1] === 'add') {
     console.error('500 Internal Server Error: Upload rejected by backend');
     process.exit(1);
   }
-  fs.writeFileSync(process.env.TEST_MOCK_STATE, JSON.stringify([{ id: 'mock-src-123', title: path.basename(filePath), status: 'ACTIVE' }]));
-  console.log(JSON.stringify({ ok: true, source_id: 'mock-src-123' }));
+  const existing = fs.existsSync(process.env.TEST_MOCK_STATE)
+    ? JSON.parse(fs.readFileSync(process.env.TEST_MOCK_STATE, 'utf8'))
+    : [];
+  const sourceId = 'mock-src-' + (existing.length + 1);
+  existing.push({ id: sourceId, title: path.basename(filePath), status: 'ACTIVE' });
+  fs.writeFileSync(process.env.TEST_MOCK_STATE, JSON.stringify(existing));
+  console.log(JSON.stringify({ ok: true, source_id: sourceId }));
   process.exit(0);
 }
 
@@ -101,14 +106,49 @@ test('ingest-nlm-runner: exits code 2 on auth check failure', (t) => {
   }
 });
 
-test('ingest-nlm-runner: payload budget rejects oversized file (> 380 KiB) to dead-letter', (t) => {
+test('ingest-nlm-runner: auto-chunks oversized file (> 380 KiB) into <= 380 KiB parts and ingests all parts', (t) => {
+  const testDir = setupTestDir('autochunk');
+  try {
+    const oversizedFile = path.join(testDir, 'oversized.txt');
+    const line = 'A'.repeat(1024) + '\n';
+    fs.writeFileSync(oversizedFile, line.repeat(400), 'utf8');
+
+    const res = spawnSync('node', [RUNNER_SCRIPT, 'test-uuid-autochunk', '--staging-dir', testDir], {
+      encoding: 'utf8',
+      timeout: 10000,
+      env: {
+        ...process.env,
+        NLM_LIVE_SANDBOX: '0',
+        TEST_MOCK_STATE: path.join(testDir, '.mock-sources.json'),
+        PATH: `${path.dirname(process.execPath)};${process.env.PATH}`,
+        NLM_CLI: `node "${MOCK_CLI}"`,
+        TEST_MOCK_MODE: 'success'
+      }
+    });
+
+    assert.equal(res.status, 0, `Expected exit code 0 after auto-chunking, got ${res.status}: ${res.stderr}`);
+    const report = JSON.parse(res.stdout);
+    assert.equal(report.ok, true);
+    assert.ok(report.ingested >= 2, `Expected >= 2 chunked parts ingested, got ${report.ingested}`);
+    assert.ok(fs.existsSync(path.join(testDir, '.chunked-originals', 'oversized.txt')), 'Original oversized file should be archived');
+    const partFiles = fs.readdirSync(testDir).filter(f => /^oversized_part\d+\.txt$/.test(f));
+    assert.equal(partFiles.length, report.ingested);
+    for (const part of partFiles) {
+      assert.ok(fs.statSync(path.join(testDir, part)).size <= 380 * 1024, `${part} must be <= 380 KiB`);
+    }
+  } finally {
+    cleanupTestDir(testDir);
+  }
+});
+
+test('ingest-nlm-runner: payload budget rejects oversized file (> 380 KiB) to dead-letter when --no-auto-chunk is set', (t) => {
   const testDir = setupTestDir('oversized');
   try {
     // Write 400 KiB file
     const oversizedFile = path.join(testDir, 'oversized.txt');
     fs.writeFileSync(oversizedFile, 'X'.repeat(400 * 1024), 'utf8');
 
-    const res = spawnSync('node', [RUNNER_SCRIPT, 'test-uuid-budget', '--staging-dir', testDir], {
+    const res = spawnSync('node', [RUNNER_SCRIPT, 'test-uuid-budget', '--staging-dir', testDir, '--no-auto-chunk'], {
       encoding: 'utf8',
       timeout: 10000,
       env: {
