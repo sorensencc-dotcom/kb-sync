@@ -1,0 +1,19 @@
+trm-research-gaps.md
+  s_28baed5f263ce1::t_18ab2222de27f3 572
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "15e3d95e9f40796ce0907a228dc9a9ef6effaafc",
+  "prompts": {},
+  "sessions": {
+    "s_28baed5f263ce1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a229de-e1c5-7e30-937c-30260501f242",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
