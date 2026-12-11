@@ -1,0 +1,19 @@
+modules/wiki/pipeline-runner.ts
+  s_d72c35bddd733d::t_4e59f4cbb4b813 38,98-99,190-232,234-236,238-246,272,468
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "5151a584927ca079d46a09e1771f1f260b8b8044",
+  "prompts": {},
+  "sessions": {
+    "s_d72c35bddd733d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2060f-78be-77f0-88fd-7fd63b7fea29",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
