@@ -35,6 +35,7 @@ import { syncKnowledgeCache } from '../cache/sync-cache.mjs';
 import { getDatabase } from '../cache/db-schema.mjs';
 import { generateWikiIndex } from '../../scripts/generate-wiki-index.mjs';
 import { runContentLint } from '../../scripts/kb-content-lint.mjs';
+import { sleepSync } from '../../core/sleep.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const KB_SYNC_ROOT = path.resolve(path.dirname(__filename), '../..');
@@ -94,6 +95,8 @@ export interface PipelineOptions {
   semanticProvider?: string | null;
   receiptMaxAgeMs?: number;
   now?: () => number;
+  /** Skip acquiring .pipeline.lock when an outer DAG runner already holds it. */
+  skipLock?: boolean;
   /** Seams (defaults run the repo's real scripts). */
   detectDrift?: (repoRoot: string) => { status: string; stale_pages_count: number } | null;
   validateContract?: (repoRoot: string) => { ok: boolean; detail: string };
@@ -184,29 +187,63 @@ function defaultRunSemantic(repoRoot: string, provider: string) {
   return { ok: r.status === 0, detail: `bash modules/obsidian/ingest-wiki.sh --provider ${provider} exited ${r.status}` };
 }
 
-function acquireLock(lockPath: string, now: number) {
-  const tryOnce = () => {
-    const fd = fs.openSync(lockPath, 'wx');
-    fs.writeSync(fd, JSON.stringify({ pid: process.pid, at: now }));
-    fs.closeSync(fd);
-  };
-  try {
-    tryOnce();
-  } catch (err: any) {
-    if (err?.code !== 'EEXIST') throw err;
-    const held = readJson<{ pid: number; at: number }>(lockPath);
-    let alive = false;
-    if (held?.pid) {
-      try {
-        process.kill(held.pid, 0);
-        alive = true;
-      } catch {
-        alive = false;
+export interface FileLockOptions {
+  now?: () => number;
+  maxAgeMs?: number;
+  label?: string;
+  waitTimeoutMs?: number;
+  pollIntervalMs?: number;
+}
+
+export function acquireFileLock(lockPath: string, opts: FileLockOptions = {}): void {
+  const nowFn = opts.now ?? Date.now;
+  const maxAgeMs = opts.maxAgeMs ?? 6 * 3600 * 1000;
+  const label = opts.label ?? 'PIPELINE_LOCKED';
+  const deadline = nowFn() + (opts.waitTimeoutMs ?? 0);
+  const pollMs = opts.pollIntervalMs ?? 500;
+
+  while (true) {
+    const now = nowFn();
+    const tryOnce = () => {
+      const fd = fs.openSync(lockPath, 'wx');
+      fs.writeSync(fd, JSON.stringify({ pid: process.pid, at: now }));
+      fs.closeSync(fd);
+    };
+    try {
+      tryOnce();
+      return;
+    } catch (err: any) {
+      if (err?.code !== 'EEXIST') throw err;
+      const held = readJson<{ pid: number; at: number }>(lockPath);
+      let alive = false;
+      if (held?.pid) {
+        try {
+          process.kill(held.pid, 0);
+          alive = true;
+        } catch {
+          alive = false;
+        }
       }
+      if (alive && held && now - held.at < maxAgeMs) {
+        if (now < deadline) {
+          sleepSync(pollMs);
+          continue;
+        }
+        throw new Error(`${label}: another run (pid ${held.pid}) is in progress`);
+      }
+      fs.rmSync(lockPath, { force: true }); // stale lock from a crashed run: safe to take over
+      tryOnce();
+      return;
     }
-    if (alive && held && now - held.at < 6 * 3600 * 1000) throw new Error(`PIPELINE_LOCKED: another run (pid ${held.pid}) is in progress`);
-    fs.rmSync(lockPath, { force: true }); // stale lock from a crashed run: safe to take over
-    tryOnce();
+  }
+}
+
+export async function withFileLock<T>(lockPath: string, fn: () => Promise<T> | T, opts: FileLockOptions = {}): Promise<T> {
+  acquireFileLock(lockPath, opts);
+  try {
+    return await fn();
+  } finally {
+    fs.rmSync(lockPath, { force: true });
   }
 }
 
@@ -232,7 +269,7 @@ export async function runPipeline(options: PipelineOptions = {}): Promise<Pipeli
   const runSemantic = options.runSemantic || defaultRunSemantic;
   const semantic = options.semanticProvider || null;
 
-  acquireLock(o.lockPath, o.now());
+  if (!options.skipLock) acquireFileLock(o.lockPath, { now: o.now, label: 'PIPELINE_LOCKED' });
   try {
     const prev = readJson<PipelineState>(o.statePath);
     const state: PipelineState = {
@@ -428,7 +465,7 @@ export async function runPipeline(options: PipelineOptions = {}): Promise<Pipeli
     save();
     return state;
   } finally {
-    fs.rmSync(o.lockPath, { force: true });
+    if (!options.skipLock) fs.rmSync(o.lockPath, { force: true });
   }
 }
 

@@ -717,18 +717,18 @@ test('10. the CI workflow runs the one pipeline command and never publishes from
   }
 });
 
-test('11. the KB-Sync-Master wrapper calls the one pipeline command, fails the run on a bad result, and publishes only when opted in', () => {
+test('11. the KB-Sync-Master wrapper calls the unified DAG/pipeline, fails the run on a bad result, and publishes only when opted in', () => {
   const src = fs.readFileSync(path.join(REPO_ROOT, 'scripts/schedule-task-wrapper-KB-Sync-Master.ps1'), 'latin1');
-  assert.match(src, /npm run kb:pipeline:e2e/);
-  const stage = src.slice(src.indexOf('STAGE 2B'), src.indexOf('# --- STAGE 3'));
-  assert.ok(stage.length > 0, 'stage 2B sits before the NotebookLM stage');
-  assert.match(stage, /KB_PIPELINE_PUBLISH/);
-  assert.match(stage, /\$LASTEXITCODE -ne 0[\s\S]*\$OverallStatus = 1/);
+  assert.match(src, /npm run kb:dag:nightly/);
+  assert.match(src, /KB_PIPELINE_PUBLISH/);
+  assert.match(src, /\$LASTEXITCODE -ne 0[\s\S]*\$OverallStatus = 1/);
   // The publish flag is only appended inside the opt-in branch.
-  assert.equal((stage.match(/--publish/g) ?? []).length, 2, 'one in the opt-in command and one in a comment');
-  assert.match(stage, /if \(\$env:KB_PIPELINE_PUBLISH[^\n]*\{\s*\n\s*\$PipelineCmd \+= " -- --publish"/);
+  assert.equal((src.match(/--publish/g) ?? []).length, 1);
+  assert.match(src, /if \(\$env:KB_PIPELINE_PUBLISH[^\n]*\{\s*\n\s*\$PipelineCmd \+= " -- --publish"/);
   // No competing scheduler is introduced by the wrapper.
   assert.doesNotMatch(src, /Register-ScheduledTask|schtasks|New-ScheduledTask/i);
+  const dagSrc = fs.readFileSync(path.join(REPO_ROOT, 'modules/wiki/nightly-dag.ts'), 'latin1');
+  assert.match(dagSrc, /\brunPipeline\b/);
 });
 
 
