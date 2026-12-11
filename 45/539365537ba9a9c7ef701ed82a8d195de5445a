@@ -1,0 +1,14 @@
+scripts/notebooklm/ingest-nlm-runner.mjs
+  h_5c172e9b435f5a 41,322,411-424,426-431,482
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "45539365537ba9a9c7ef701ed82a8d195de5445a",
+  "prompts": {},
+  "humans": {
+    "h_5c172e9b435f5a": {
+      "author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
