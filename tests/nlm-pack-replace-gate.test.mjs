@@ -18,6 +18,7 @@ import {
   probeExistingPackSource,
   replacePackFamilyAtomic,
   resolveCliInvocation,
+  spawnResolvedCli,
   readPackFileCount,
   isPackEmpty,
   isErrorSourceStatus,
@@ -1278,4 +1279,29 @@ test('isSoftwarePack guards Windows paths and POSIX names with a literal backsla
   // Non-software names stay allowed
   assert.equal(isSoftwarePack('/tmp/packs/Interview transcript - Willow Run.md'), false);
   assert.equal(isSoftwarePack('C:\\research\\Ford Politics Memo.txt'), false);
+});
+
+test('spawnResolvedCli wraps Windows extensionless bash shebang scripts with bash', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kb-sync-spawn-cli- '));
+  const scriptPath = path.join(dir, 'mock nlm');
+  fs.writeFileSync(scriptPath, '#!/usr/bin/env bash\necho ok\n', 'utf8');
+  try {
+    let captured = null;
+    const fakeSpawn = (cmd, args, opts) => {
+      captured = { cmd, args, opts };
+      return { status: 0, stdout: '', stderr: '' };
+    };
+    spawnResolvedCli(fakeSpawn, { cmd: scriptPath, args: ['source', 'list'] }, { encoding: 'utf8' });
+    assert.ok(captured);
+    if (process.platform === 'win32') {
+      assert.match(path.basename(captured.cmd), /^bash(\.exe)?$/i);
+      assert.deepEqual(captured.args, [scriptPath, 'source', 'list']);
+    } else {
+      assert.equal(captured.cmd, scriptPath);
+      assert.deepEqual(captured.args, ['source', 'list']);
+    }
+    assert.equal(captured.opts.windowsHide, true);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });

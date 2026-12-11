@@ -4,6 +4,7 @@ import {
   deleteSourceWithRetry,
   replacePackFamilyAtomic,
   resolveCliInvocation,
+  spawnResolvedCli,
   sourceDeleteCommands,
 } from '../nlm-pack-replace-gate.mjs';
 
@@ -31,10 +32,7 @@ if (!notebookId || files.some(file => typeof file !== 'string' || !file)) {
 
 const runCli = commandArgs => {
   const invocation = resolveCliInvocation(cli, commandArgs);
-  const isWinBatch = process.platform === 'win32' && /\.(cmd|bat)$/i.test(invocation.cmd);
-  const cmd = isWinBatch ? (process.env.ComSpec || 'cmd.exe') : invocation.cmd;
-  const args = isWinBatch ? ['/d', '/c', invocation.cmd, ...invocation.args] : invocation.args;
-  const result = spawnSync(cmd, args, {
+  const result = spawnResolvedCli(spawnSync, invocation, {
     encoding: 'utf8',
     windowsHide: true,
     timeout: 120000,
