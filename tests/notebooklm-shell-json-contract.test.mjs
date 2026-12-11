@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { test } from 'node:test';
+import { resolveBashExecutable } from '../modules/notebooklm/lib/bash-resolver.mjs';
 
 const repoRoot = path.resolve(import.meta.dirname, '..');
 const syncScript = path.join(repoRoot, 'modules', 'notebooklm', 'ingest-notebooklm.sh');
@@ -40,7 +41,7 @@ esac
 `, { mode: 0o755 });
   writeFileSync(backupPath, 'shell contract fixture');
 
-  const result = spawnSync('bash', [syncScriptRelative, '--rollback'], {
+  const result = spawnSync(resolveBashExecutable(), [syncScriptRelative, '--rollback'], {
     cwd: repoRoot,
     encoding: 'utf8',
     env: {

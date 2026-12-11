@@ -24,16 +24,12 @@ import {
   createSourceDeletionLease,
   pollFamilyUntilActive,
   resolveCliInvocation,
+  spawnResolvedCli,
   isProtectedSandboxFixture,
 } from '../nlm-pack-replace-gate.mjs';
 import { updateJsonLocked } from '../../modules/trm/storage/transaction-manager.mjs';
 
-export function spawnResolvedCli(spawnFn, invocation, options = {}) {
-  const isWinBatch = process.platform === 'win32' && /\.(cmd|bat)$/i.test(invocation.cmd);
-  const cmd = isWinBatch ? (process.env.ComSpec || 'cmd.exe') : invocation.cmd;
-  const args = isWinBatch ? ['/d', '/c', invocation.cmd, ...invocation.args] : invocation.args;
-  return spawnFn(cmd, args, { windowsHide: true, ...options });
-}
+export { spawnResolvedCli };
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
