@@ -38,6 +38,7 @@ import { createLockFile, ownProcessStartToken, removeDeadLockFile } from '../../
 import { MAX_PACK_BYTES, segmentOversizedItem } from '../../core/nlm-chunker.mjs';
 import { sleepSync } from '../../core/sleep.mjs';
 import { assertLiveSandbox, findActiveUploadedSource } from './sandbox-contract.mjs';
+import { uploadSource } from '../../../scripts/lib/google-notebook-client.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -318,7 +319,7 @@ function autoChunkOversizedStagedFiles(dir, files, maxBytes = MAX_PAYLOAD_BYTES)
 }
 
 // --- Main Flow ---
-function main() {
+async function main() {
   // 1. Ensure Staging Directory Exists
   if (!fs.existsSync(stagingDir)) {
     fs.mkdirSync(stagingDir, { recursive: true });
@@ -407,13 +408,27 @@ function main() {
           }
 
           console.error(`    --> Uploading: ${fileName}`);
-          const addArgs = buildSourceAddArgs(runner, notebookUuid, filePath);
-          const addRes = runNlm(runner, addArgs, 90000);
-          if (addRes.status !== 0) {
-            throw new Error(`CLI_SOURCE_ADD_FAILED (${addRes.status}): ${addRes.stderr || addRes.stdout}`);
+          let added;
+          if (process.env.NLM_CLI) {
+            const addArgs = buildSourceAddArgs(runner, notebookUuid, filePath);
+            const addRes = runNlm(runner, addArgs, 90000);
+            if (addRes.status !== 0) {
+              throw new Error(`CLI_SOURCE_ADD_FAILED (${addRes.status}): ${addRes.stderr || addRes.stdout}`);
+            }
+            added = JSON.parse(addRes.stdout);
+          } else {
+            added = await uploadSource(notebookUuid, {
+              filePath,
+              displayName: fileName,
+              mimeType: 'text/plain',
+            });
           }
-          const added = JSON.parse(addRes.stdout);
-          const uploadedSourceId = added.source_id || added.id || added.source?.id;
+          const uploadedSourceId =
+            added?.source_id ||
+            added?.id ||
+            added?.source?.id ||
+            added?.sourceId?.id ||
+            (typeof added?.sourceId === 'string' ? added.sourceId : null);
           if (typeof uploadedSourceId !== 'string' || !uploadedSourceId) throw new Error('UPLOAD_SOURCE_ID_MISSING');
           if (existingSourceIds.has(uploadedSourceId)) throw new Error('UPLOAD_SOURCE_ID_REUSED: receipt withheld');
           existingSourceIds.add(uploadedSourceId);
@@ -464,7 +479,7 @@ function main() {
 
 if (invokedDirectly) {
   try {
-    process.exitCode = main();
+    process.exitCode = await main();
   } catch (fatalErr) {
     console.error(JSON.stringify({
       ok: false,
