@@ -38,10 +38,25 @@ import { createLockFile, ownProcessStartToken, removeDeadLockFile } from '../../
 import { MAX_PACK_BYTES, segmentOversizedItem } from '../../core/nlm-chunker.mjs';
 import { sleepSync } from '../../core/sleep.mjs';
 import { assertLiveSandbox, findActiveUploadedSource } from './sandbox-contract.mjs';
-import { uploadSource } from '../../../scripts/lib/google-notebook-client.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
+// The REST upload client lives outside this repo (scripts/lib two levels above kb-sync).
+// Load it only when an upload needs it, so importing this module (tests, CI) never
+// depends on a file that exists only on the operator's machine.
+const GOOGLE_NOTEBOOK_CLIENT_URL = new URL('../../../scripts/lib/google-notebook-client.mjs', import.meta.url);
+let googleNotebookClient = null;
+async function loadUploadSource() {
+  if (!googleNotebookClient) {
+    try {
+      googleNotebookClient = await import(GOOGLE_NOTEBOOK_CLIENT_URL.href);
+    } catch (err) {
+      throw new Error(`NOTEBOOK_CLIENT_UNAVAILABLE (${fileURLToPath(GOOGLE_NOTEBOOK_CLIENT_URL)}): ${err.message}. Set NLM_CLI to upload with the CLI instead.`);
+    }
+  }
+  return googleNotebookClient.uploadSource;
+}
 
 const MAX_PAYLOAD_BYTES = MAX_PACK_BYTES; // 380 KiB KIS-P limit
 const RECEIPT_FILE_NAME = '.nlm-sync-receipt.json';
@@ -417,6 +432,7 @@ async function main() {
             }
             added = JSON.parse(addRes.stdout);
           } else {
+            const uploadSource = await loadUploadSource();
             added = await uploadSource(notebookUuid, {
               filePath,
               displayName: fileName,
