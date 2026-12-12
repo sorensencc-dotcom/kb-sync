@@ -57,8 +57,13 @@ $report = @{
 $report | ConvertTo-Json -Depth 5 | Out-File "$AuditDir\$ts.json" -Encoding utf8
 Write-IronLog "Audit written: $AuditDir\$ts.json"
 
+if ($Findings.Count -gt 0 -and $HealedCount -eq 0) {
+    Write-IronLog "CRITICAL: $($Findings.Count) unhealed task failure(s) detected (no playbook healed them)."
+}
+
 $WebhookUrl = $env:WEBHOOK_URL
-if ($WebhookUrl -and $HealedCount -gt 0) {
-    $body = @{ text = "[IronBot] Healed $HealedCount task(s), replayed $ReplayedCount downstream. Findings: $($Findings.Count)" } | ConvertTo-Json
+if ($WebhookUrl -and ($HealedCount -gt 0 -or $Findings.Count -gt 0)) {
+    $statusLabel = if ($HealedCount -gt 0) { "Healed $HealedCount task(s), replayed $ReplayedCount downstream." } else { "CRITICAL: $($Findings.Count) unhealed failure(s)." }
+    $body = @{ text = "[IronBot] $statusLabel Findings: $($Findings.Count)" } | ConvertTo-Json
     Invoke-RestMethod -Uri $WebhookUrl -Method Post -Body $body -ContentType 'application/json' -ErrorAction SilentlyContinue
 }
