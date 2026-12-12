@@ -129,7 +129,7 @@ test('historical batteries filter the exact kb-sync script entities and fall bac
   });
   db.close();
 
-  for (const notebook of ['daily', 'willow-run']) {
+  for (const notebook of ['daily', 'willow-run', 'personal-os']) {
     const metadata = resolveNotebookMetadata(notebook);
     assert.deepEqual(queryRecentlyModifiedEntities(metadata, dbPath, 3), []);
     const battery = generateDynamicQuestionBattery(notebook, {

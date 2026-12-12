@@ -5,6 +5,7 @@ import crypto from 'node:crypto';
 import { execSync } from 'node:child_process';
 import { resolveVaultPaths } from './config-loader.mjs';
 import { parseWikiFrontmatter, formatWikiFrontmatter } from './frontmatter.mjs';
+import { isWikiNavPartial } from './validate-contract.mjs';
 import { VikingVFSMount } from './viking-vfs-mount-v4.mjs';
 import { replaceFileAtomically } from '../compactor/atomic-file.mjs';
 
@@ -97,6 +98,7 @@ function normalizeStatus(status) {
   if (s === 'wip') return 'draft';
   if (s === 'review') return 'proposed';
   if (s === 'drop' || s === 'redirect') return 'archived';
+  if (s === 'closed') return 'resolved';
   return s;
 }
 
@@ -389,6 +391,10 @@ export async function sweepStagingVault(options = {}) {
           dirsWithMarkdown.add(dir);
           report.filesScanned++;
           const relPath = (path.relative(scanRoot, fullPath) || fullPath).replace(/\\/g, '/');
+          const navPartialRel = relPath.replace(/^(?:obsidian\/vault\/)?wiki\//i, '');
+          if (isWikiNavPartial(relPath) || isWikiNavPartial(navPartialRel)) {
+            continue;
+          }
 
           if (incremental && !customIndex && priorClean[relPath]) {
             const st = await fs.stat(fullPath);

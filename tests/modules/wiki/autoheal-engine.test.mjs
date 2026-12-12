@@ -28,6 +28,14 @@ test('autoheal-engine sanitizes unquoted colons in YAML title and normalizes dro
     { repoName: 'kb-sync' }
   );
   assert.equal(dropHealed.frontmatter.status, 'archived');
+
+  const closedHealed = await autohealMetadata(
+    'wiki/research/rfc-closed.md',
+    '---\ntitle: Closed RFC\ncategory: research\nstatus: closed\n---\n# Closed RFC\nBody.',
+    { repoName: 'kb-sync' }
+  );
+  assert.ok(closedHealed.repairs.includes('normalized_status'));
+  assert.equal(closedHealed.frontmatter.status, 'resolved');
 });
 
 test('autoheal-engine is idempotent, skips unchanged files incrementally, and rolls back bit-for-bit', async () => {
@@ -69,6 +77,32 @@ test('autoheal-engine is idempotent, skips unchanged files incrementally, and ro
     const rolledBack = await rollbackAutohealRun(first.runId, tmpRoot);
     assert.equal(rolledBack.restoredCount, 1);
     assert.equal(fs.readFileSync(notePath, 'utf8'), original);
+  } finally {
+    fs.rmSync(tmpRoot, { recursive: true, force: true });
+  }
+});
+
+test('autoheal-engine skips bare CIC GitHub Wiki nav partials even with leading horizontal rule', async () => {
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'autoheal-nav-partial-'));
+  const stagingDir = path.join(tmpRoot, '_kb-sync-staging', 'kb-sync', '20261212-000000');
+  const footerDir = path.join(stagingDir, 'obsidian', 'vault', 'wiki', 'CIC', 'Rewrite Labs');
+  fs.mkdirSync(footerDir, { recursive: true });
+
+  const footerPath = path.join(footerDir, '_Footer.md');
+  const footerContent = '---\n*Rewrite Labs Documentation Wiki*\n';
+  fs.writeFileSync(footerPath, footerContent, 'utf8');
+
+  try {
+    const report = await sweepStagingVault({
+      vaultRoot: tmpRoot,
+      targetDir: stagingDir,
+      fix: true,
+      allowDirty: true,
+      compileVFS: false
+    });
+    assert.equal(report.status, 'NO_DRIFT');
+    assert.equal(report.invalidFiles.length, 0);
+    assert.equal(fs.readFileSync(footerPath, 'utf8'), footerContent);
   } finally {
     fs.rmSync(tmpRoot, { recursive: true, force: true });
   }
