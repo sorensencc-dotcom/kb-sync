@@ -1,0 +1,22 @@
+tests/trm-act-kbsync-main-ci-failures-and-9page-wiki-drift.test.mjs
+  s_3174c85ff11892::t_9e5c874ebacc0c 8-10,12-26,28-32
+  s_3174c85ff11892::t_c7edf681879a56 27
+scripts/notebooklm/ingest-nlm-runner.mjs
+  s_3174c85ff11892::t_234d9a01b4d38e 418-419
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a4e92649be096be703d01ab996bbd739e47b1e82",
+  "prompts": {},
+  "sessions": {
+    "s_3174c85ff11892": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "91103d73-0954-425b-9a27-798077131944",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
