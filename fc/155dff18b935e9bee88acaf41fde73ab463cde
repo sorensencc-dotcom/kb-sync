@@ -1,0 +1,24 @@
+scripts/mining/mining-question-manifest.mjs
+  h_5c172e9b435f5a 10-11,20-33,35,40-42,45-46,48-49,53-56,58,63,66-67,80-85
+scripts/notebooklm/verify-grounding-gate.mjs
+  h_5c172e9b435f5a 181-186
+scripts/trm-drive-common.mjs
+  h_5c172e9b435f5a 46-95
+scripts/trm-ingest-drive.mjs
+  h_5c172e9b435f5a 5,127-141,143-159,170-176,179,181,183,187-191,288-293,434-439
+tests/trm-drive-gdoc-export.test.mjs
+  h_5c172e9b435f5a 7,64-206
+tests/verify-grounding-gate.test.mjs
+  h_5c172e9b435f5a 7,87-121
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "fc155dff18b935e9bee88acaf41fde73ab463cde",
+  "prompts": {},
+  "humans": {
+    "h_5c172e9b435f5a": {
+      "author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
