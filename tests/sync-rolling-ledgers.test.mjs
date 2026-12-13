@@ -374,3 +374,241 @@ test('cluster-sync-runner wire-in executes without error on dryRun and supports 
   assert.equal(typeof res.targetCount, 'number');
 });
 
+function tempLedgerPath(sourceTitle) {
+  const safeTitle = sourceTitle.replace(/[^a-zA-Z0-9_\-\u2014\s]/g, '').trim();
+  return path.join(os.tmpdir(), `${safeTitle}.txt`);
+}
+
+test('replaceRollingLedgerSource stages a small ledger through the official client and drops the old source after ACTIVE', async () => {
+  const notebookId = '1b4861a3-931f-4632-8fc1-343a8dd37df8';
+  const sourceTitle = 'Adapter Ledger Official';
+  const content = '# Updated Rolling Log\nItem 1\nItem 2';
+  const events = [];
+  const tmpFile = tempLedgerPath(sourceTitle);
+  fs.writeFileSync(tmpFile, 'sentinel');
+
+  const client = {
+    async listSources(nbId) {
+      events.push('list');
+      assert.equal(nbId, notebookId);
+      return {
+        sources: [
+          { name: `notebooks/${nbId}/sources/OLD`, displayName: sourceTitle, state: 'ACTIVE' },
+          { name: `notebooks/${nbId}/sources/OTHER`, displayName: 'pack_daily.txt', state: 'ACTIVE' },
+        ],
+      };
+    },
+    async addTextSource(nbId, body) {
+      events.push('addText');
+      assert.equal(nbId, notebookId);
+      assert.equal(body.displayName, sourceTitle);
+      assert.equal(body.content, content);
+      assert.equal(body.mimeType, 'text/markdown');
+      return { id: 'NEW' };
+    },
+    async uploadSource() {
+      events.push('uploadSource');
+    },
+    async getSource(nbId, id) {
+      assert.equal(nbId, notebookId);
+      assert.equal(id, 'NEW');
+      const state = events.filter((e) => e.startsWith('get:')).length === 0 ? 'PROCESSING' : 'ACTIVE';
+      events.push(`get:${state}`);
+      return { name: `notebooks/${nbId}/sources/${id}`, state };
+    },
+  };
+
+  const deleteFn = async (nbId, srcId, lease) => {
+    events.push(`delete:${srcId}`);
+    assert.equal(nbId, notebookId);
+    assert.equal(lease.reason, 'replacement');
+    assert.ok(lease.sourceIds.includes(srcId));
+  };
+
+  try {
+    const res = await replaceRollingLedgerSource({
+      notebookId,
+      sourceTitle,
+      content,
+      options: {
+        env: {},
+        client,
+        waitMs: 0,
+        intervalMs: 0,
+        timeoutMs: 5000,
+        sleep: async () => {
+          events.push('sleep');
+        },
+        deleteFn,
+      },
+    });
+
+    assert.equal(res.status, 'SUCCESS');
+    assert.equal(res.sourceId, 'NEW');
+    assert.deepEqual(res.purgedSourceIds, ['OLD']);
+    assert.deepEqual(events, ['list', 'addText', 'get:PROCESSING', 'sleep', 'get:ACTIVE', 'delete:OLD']);
+    assert.equal(fs.readFileSync(tmpFile, 'utf8'), 'sentinel');
+  } finally {
+    fs.rmSync(tmpFile, { force: true });
+  }
+});
+
+test('replaceRollingLedgerSource uploads content over 1000000 bytes with uploadSource', async () => {
+  const notebookId = 'nb-big';
+  const sourceTitle = 'Adapter Ledger Big';
+  const content = 'x'.repeat(1_000_001);
+  const calls = [];
+
+  const client = {
+    async listSources() {
+      return { sources: [] };
+    },
+    async addTextSource() {
+      calls.push('addText');
+    },
+    async uploadSource(nbId, file) {
+      calls.push('uploadSource');
+      assert.equal(nbId, notebookId);
+      assert.equal(file.displayName, sourceTitle);
+      assert.equal(file.mimeType, 'text/markdown');
+      assert.equal(fs.readFileSync(file.filePath, 'utf8'), content);
+      return { id: 'BIG' };
+    },
+    async getSource(_nbId, id) {
+      assert.equal(id, 'BIG');
+      return { state: 'ACTIVE' };
+    },
+  };
+
+  const res = await replaceRollingLedgerSource({
+    notebookId,
+    sourceTitle,
+    content,
+    options: {
+      env: {},
+      client,
+      waitMs: 0,
+      intervalMs: 0,
+      timeoutMs: 5000,
+      sleep: async () => {},
+      deleteFn: async () => {
+        calls.push('delete');
+      },
+    },
+  });
+
+  assert.equal(res.status, 'SUCCESS');
+  assert.equal(res.sourceId, 'BIG');
+  assert.deepEqual(calls, ['uploadSource']);
+  assert.equal(fs.existsSync(tempLedgerPath(sourceTitle)), false);
+});
+
+for (const [label, env] of [
+  ['NLM_CLI', { NLM_CLI: 'x' }],
+  ['NLM_READ_BACKEND', { NLM_READ_BACKEND: 'cli' }],
+]) {
+  test(`replaceRollingLedgerSource uses the CLI path when ${label} is set`, async () => {
+    const notebookId = '9724e682-c5ea-4693-8e21-caf8de68611e';
+    const sourceTitle = `Adapter Ledger ${label}`;
+    const clientCalls = [];
+    const events = [];
+    const client = {
+      async listSources() {
+        clientCalls.push('listSources');
+        return { sources: [] };
+      },
+      async addTextSource() {
+        clientCalls.push('addTextSource');
+      },
+      async uploadSource() {
+        clientCalls.push('uploadSource');
+      },
+    };
+
+    const res = await replaceRollingLedgerSource({
+      notebookId,
+      sourceTitle,
+      content: 'cli body',
+      options: {
+        env,
+        client,
+        waitMs: 0,
+        listFn: async (nbId) => {
+          events.push('list');
+          assert.equal(nbId, notebookId);
+          return [{ id: 'OLD', title: sourceTitle, status: 2 }];
+        },
+        uploadFn: async (nbId, file) => {
+          events.push('upload');
+          assert.equal(nbId, notebookId);
+          assert.equal(path.basename(file), `${sourceTitle}.txt`);
+          return { source_id: 'NEW' };
+        },
+        pollFn: async (nbId, ids) => {
+          events.push('poll');
+          assert.equal(nbId, notebookId);
+          assert.deepEqual(ids, ['NEW']);
+        },
+        deleteFn: async (nbId, srcId, lease) => {
+          events.push('delete');
+          assert.equal(nbId, notebookId);
+          assert.equal(srcId, 'OLD');
+          assert.equal(lease.reason, 'replacement');
+          assert.ok(lease.sourceIds.includes(srcId));
+        },
+      },
+    });
+
+    assert.equal(res.status, 'SUCCESS');
+    assert.equal(res.sourceId, 'NEW');
+    assert.deepEqual(res.purgedSourceIds, ['OLD']);
+    assert.deepEqual(clientCalls, []);
+    assert.deepEqual(events, ['list', 'upload', 'poll', 'delete']);
+  });
+}
+
+test('replaceRollingLedgerSource does not delete the old ledger when the new copy fails', async () => {
+  const notebookId = 'nb-fail';
+  const sourceTitle = 'Adapter Ledger Failed';
+  const deleted = [];
+  const client = {
+    async listSources(nbId) {
+      return {
+        sources: [
+          { name: `notebooks/${nbId}/sources/OLD`, displayName: sourceTitle, state: 'ACTIVE' },
+        ],
+      };
+    },
+    async addTextSource() {
+      return { id: 'NEW' };
+    },
+    async getSource(_nbId, id) {
+      assert.equal(id, 'NEW');
+      return { state: 'FAILED' };
+    },
+  };
+
+  await assert.rejects(
+    () => replaceRollingLedgerSource({
+      notebookId,
+      sourceTitle,
+      content: 'failed copy',
+      options: {
+        env: {},
+        client,
+        waitMs: 0,
+        intervalMs: 0,
+        timeoutMs: 1000,
+        sleep: async () => {},
+        deleteFn: async (nbId, srcId, lease) => {
+          deleted.push({ nbId, srcId, reason: lease.reason });
+          assert.ok(lease.sourceIds.includes(srcId));
+        },
+      },
+    }),
+    /SOURCE_FAILED: NEW FAILED/,
+  );
+
+  assert.deepEqual(deleted, [{ nbId: notebookId, srcId: 'NEW', reason: 'rollback' }]);
+});
+
