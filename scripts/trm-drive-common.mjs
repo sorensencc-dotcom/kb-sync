@@ -43,3 +43,53 @@ export function loadDriveConfig(customPath = null) {
   } catch {}
   return DEFAULT_CONFIG;
 }
+
+const DRIVE_RATE_LIMIT_RE = /rate_limit_exceeded|ratelimitexceeded|userratelimitexceeded|rate limit exceeded|quotaexceeded/i;
+const TRANSIENT_DRIVE_STATUSES = new Set([429, 500, 502, 503, 504]);
+
+export function isDriveRateLimitResponse(status, bodyText = '') {
+  if (status === 429) return true;
+  if (status !== 403) return false;
+  return DRIVE_RATE_LIMIT_RE.test(String(bodyText || ''));
+}
+
+export function isTransientDriveResponse(status, bodyText = '') {
+  if (TRANSIENT_DRIVE_STATUSES.has(status)) return true;
+  return isDriveRateLimitResponse(status, bodyText);
+}
+
+export async function fetchWithDriveRateLimitBackoff(url, init = {}, options = {}) {
+  const fetchFn = options.fetchFn || fetch;
+  const maxAttempts = options.maxAttempts || 4;
+  const baseMs = options.rateLimitBackoffBaseMs ?? 1000;
+  let lastResp = null;
+
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
+    try {
+      lastResp = await fetchFn(url, init);
+    } catch (err) {
+      if (attempt === maxAttempts - 1) throw err;
+      await new Promise((r) => setTimeout(r, baseMs * Math.pow(2, attempt)));
+      continue;
+    }
+
+    if (lastResp.ok) {
+      return lastResp;
+    }
+
+    const bodyText = lastResp.status === 403 && typeof lastResp.clone === 'function'
+      ? await lastResp.clone().text().catch(() => '')
+      : '';
+    if (!isTransientDriveResponse(lastResp.status, bodyText) || attempt === maxAttempts - 1) {
+      return lastResp;
+    }
+
+    const retrySec = Number(lastResp.headers?.get?.('retry-after'));
+    const delayMs = Number.isFinite(retrySec) && retrySec > 0
+      ? Math.max(retrySec * 1000, baseMs)
+      : baseMs * Math.pow(2, attempt);
+    await new Promise((r) => setTimeout(r, delayMs));
+  }
+
+  return lastResp;
+}

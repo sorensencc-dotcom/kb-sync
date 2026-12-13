@@ -178,6 +178,12 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
       lastFailMessage = `NotebookLM query error: ${data.query.error || 'unknown error'}`;
       lastFailCode = 1;
     } else {
+      // Once NotebookLM has accepted and answered the query, record it in the
+      // manifest even if attribution fails so retries and subsequent runs do not
+      // re-inject the identical prompt into the notebook's chat history.
+      if (!isSandbox && resolved.question) {
+        recordMinedQuestion(notebookId, resolved.question, manifestPath);
+      }
       const citations = resolveCitations(data.query, data.sources);
       if (citations.length === 0) {
         lastFailMessage = 'Zero structured citations returned.';
@@ -188,9 +194,6 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
           : hasPackGrounding(data.query, data.sources, VALID_ATTRIBUTION_PREFIXES);
 
         if (hasValidAttribution) {
-          if (!isSandbox && resolved.question) {
-            recordMinedQuestion(notebookId, resolved.question, manifestPath);
-          }
           console.log(`[GROUNDING-GATE] PASSED: Grounding validated against ${isSandbox ? 'pinned sandbox fixture' : 'active pack'} (attempt ${attempt}/${maxAttempts}).`);
           process.exit(0);
         }

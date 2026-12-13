@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { execSync } from 'node:child_process';
-import { loadDriveConfig, KB_SYNC_ROOT } from './trm-drive-common.mjs';
+import { loadDriveConfig, KB_SYNC_ROOT, fetchWithDriveRateLimitBackoff, isTransientDriveResponse } from './trm-drive-common.mjs';
 import { validateFinding, validateMobileInboxDrop } from './validate-drive-findings.mjs';
 import { sweepStaleLocks } from './reconciler/stale-lock-sweeper.mjs';
 import { isAudioFile, ingestAudioDrop } from './trm-audio-drop.mjs';
@@ -124,11 +124,39 @@ export async function resolveGoogleDocId(filePath) {
   return null;
 }
 
-export async function fetchGoogleDocContent(docId, options = {}) {
+const RETRYABLE_DOC_ERROR_RE = /\b(429|500|502|503|504)\b|rate[_ ]?limit|quota[_ ]?exceeded|timeout|timed out|econnreset|etimedout|enotfound|eai_again|fetch failed|network/i;
+
+function isRetryableDocFetcherFailure(resOrErr) {
+  if (!resOrErr) return false;
+  if (resOrErr.retryable === true) return true;
+  const msg = typeof resOrErr === 'string'
+    ? resOrErr
+    : (resOrErr.error || resOrErr.message || '');
+  return RETRYABLE_DOC_ERROR_RE.test(String(msg));
+}
+
+export async function fetchGoogleDocResult(docId, options = {}) {
+  const maxAttempts = options.maxAttempts || 3;
+  const baseMs = options.rateLimitBackoffBaseMs ?? 500;
+
   if (options.docFetcher) {
-    const res = await options.docFetcher(docId);
-    if (res && res.ok) return res.content;
-    return null;
+    for (let attempt = 0; attempt < maxAttempts; attempt++) {
+      try {
+        const res = await options.docFetcher(docId);
+        if (res && res.ok) return { content: res.content, retryableFailure: false };
+        const retryable = isRetryableDocFetcherFailure(res);
+        if (!retryable || attempt === maxAttempts - 1) {
+          return { content: null, retryableFailure: retryable };
+        }
+      } catch (err) {
+        const retryable = isRetryableDocFetcherFailure(err);
+        if (!retryable || attempt === maxAttempts - 1) {
+          return { content: null, retryableFailure: retryable };
+        }
+      }
+      await new Promise((r) => setTimeout(r, baseMs * Math.pow(2, attempt)));
+    }
+    return { content: null, retryableFailure: true };
   }
 
   const exportUrl = `https://docs.google.com/document/d/${docId}/export?format=txt`;
@@ -139,16 +167,26 @@ export async function fetchGoogleDocContent(docId, options = {}) {
     } else if (process.env.GOOGLE_OAUTH_TOKEN) {
       headers['Authorization'] = `Bearer ${process.env.GOOGLE_OAUTH_TOKEN}`;
     }
-    const resp = await fetch(exportUrl, { headers });
-    if (!resp.ok) return null;
+    const resp = await fetchWithDriveRateLimitBackoff(exportUrl, { headers }, options);
+    if (!resp.ok) {
+      const bodyText = resp.status === 403 && typeof resp.clone === 'function'
+        ? await resp.clone().text().catch(() => '')
+        : '';
+      return { content: null, retryableFailure: isTransientDriveResponse(resp.status, bodyText) };
+    }
     const text = await resp.text();
     if (text.trim().startsWith('<!DOCTYPE html>') || text.includes('<html')) {
-      return null;
+      return { content: null, retryableFailure: false };
     }
-    return text;
+    return { content: text, retryableFailure: false };
   } catch {
-    return null;
+    return { content: null, retryableFailure: true };
   }
+}
+
+export async function fetchGoogleDocContent(docId, options = {}) {
+  const res = await fetchGoogleDocResult(docId, options);
+  return res.content;
 }
 
 export function updateRegistryRow(registryPath, gapId) {
@@ -247,9 +285,12 @@ export async function ingestDriveFindings(options = {}) {
       if (isGDoc) {
         const docId = await resolveGoogleDocId(filePath);
         if (docId) {
-          const docContent = await fetchGoogleDocContent(docId, options);
-          if (docContent) {
-            rawContent = docContent;
+          const docRes = await fetchGoogleDocResult(docId, options);
+          if (docRes.content) {
+            rawContent = docRes.content;
+          } else if (docRes.retryableFailure) {
+            console.warn(`[WARN] Transient GDoc fetch failure for ${filename} (${docId}); leaving in inbox for retry.`);
+            continue;
           }
         }
         if (!rawContent) {
@@ -390,9 +431,12 @@ export async function ingestDriveFindings(options = {}) {
       if (isGDoc) {
         const docId = await resolveGoogleDocId(filePath);
         if (docId) {
-          const docContent = await fetchGoogleDocContent(docId, options);
-          if (docContent) {
-            rawContent = docContent;
+          const docRes = await fetchGoogleDocResult(docId, options);
+          if (docRes.content) {
+            rawContent = docRes.content;
+          } else if (docRes.retryableFailure) {
+            console.warn(`[WARN] Transient GDoc fetch failure for ${filename} (${docId}); leaving in inbox for retry.`);
+            continue;
           }
         }
         if (!rawContent) {
