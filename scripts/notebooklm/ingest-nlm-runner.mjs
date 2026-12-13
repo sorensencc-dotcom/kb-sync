@@ -38,8 +38,6 @@ import { createLockFile, ownProcessStartToken, removeDeadLockFile } from '../../
 import { MAX_PACK_BYTES, segmentOversizedItem } from '../../core/nlm-chunker.mjs';
 import { sleepSync } from '../../core/sleep.mjs';
 import { assertLiveSandbox, findActiveUploadedSource } from './sandbox-contract.mjs';
-import { uploadSource } from '../../../scripts/lib/google-notebook-client.mjs';
-
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
@@ -417,6 +415,8 @@ async function main() {
             }
             added = JSON.parse(addRes.stdout);
           } else {
+            // Loaded here because the client lives outside this repository and is absent on CI.
+            const { uploadSource } = await import('../../../scripts/lib/google-notebook-client.mjs');
             added = await uploadSource(notebookUuid, {
               filePath,
               displayName: fileName,

@@ -1,21 +1,33 @@
 /**
  * TRM TDD Test Contract: act-kbsync-main-ci-failures-and-9page-wiki-drift
- * Intent: Fix kb-sync main Full Test Suite Failures (4553936/a8b17c5), Remediate 9-Page Wiki Drift, and Review PR #216
- * Target: kb-sync
  * Issue: https://github.com/sorensencc-dotcom/kb-sync/issues/217
- * Merge Risk: LOW (score: 1)
- *
- * Acceptance Criteria:
- * - Full Test Suite passes on kb-sync main after fixing 4553936/a8b17c5.
- * - PR #216 diff audited and confirmed clean of unintended generated bloat.
- * - All 9 DRIFT_DETECTED pages reconciled so daily_status.json reports zero drift.
  */
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-test('TRM Contract: act-kbsync-main-ci-failures-and-9page-wiki-drift - Fix kb-sync main Full Test Suite Failures (4553936/a8b17c5), Remediate 9-Page Wiki Drift, and Review PR #216', async () => {
-  // Test contract scaffold authored during TRM PR staging
-  // Coding agent must implement unit verification and assert truth
-  assert.ok(true, 'Test harness initial scaffold active');
+const root = fileURLToPath(new URL('..', import.meta.url));
+
+function sources(dir) {
+  return fs.readdirSync(path.join(root, dir), { withFileTypes: true }).flatMap((entry) => {
+    const rel = path.join(dir, entry.name);
+    if (entry.isDirectory()) return entry.name === 'node_modules' ? [] : sources(rel);
+    return /\.(mjs|js|ts)$/.test(entry.name) ? [rel] : [];
+  });
+}
+
+// A static import that leaves the checkout resolves on one machine and crashes CI at load time.
+test('static relative imports stay inside the repository', () => {
+  const escaping = [];
+  for (const file of ['core', 'modules', 'scripts'].flatMap(sources)) {
+    const text = fs.readFileSync(path.join(root, file), 'utf8');
+    for (const [, specifier] of text.matchAll(/^(?:(?:import|export)\b[^'"=]*?\bfrom|import)\s*['"](\.{1,2}\/[^'"]+)['"]/gm)) {
+      const target = path.relative(root, path.resolve(root, path.dirname(file), specifier));
+      if (target.startsWith('..')) escaping.push(`${file} -> ${specifier}`);
+    }
+  }
+  assert.deepEqual(escaping, []);
 });
