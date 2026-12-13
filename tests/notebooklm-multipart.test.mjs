@@ -24,7 +24,7 @@ function run(t, options = {}) {
   }
   fs.cpSync(path.join(repo, 'modules', 'notebooklm'), path.join(dir, 'modules', 'notebooklm'), { recursive: true });
   fs.mkdirSync(path.join(dir, 'scripts', 'notebooklm'), { recursive: true });
-  for (const file of ['replace-pack-family-cli.mjs']) {
+  for (const file of ['replace-pack-family-cli.mjs', 'nlm-source-backend.mjs']) {
     fs.copyFileSync(path.join(repo, 'scripts', 'notebooklm', file), path.join(dir, 'scripts', 'notebooklm', file));
   }
   fs.copyFileSync(path.join(repo, 'scripts', 'notebooklm', 'sandbox-contract.mjs'), path.join(dir, 'scripts', 'notebooklm', 'sandbox-contract.mjs'));
@@ -64,7 +64,7 @@ process.exit(96);
 `);
   const env = { ...process.env, NOTEBOOK_ID: 'fixture-only', NOTEBOOKLM_COOKIE: 'fake', NLM_CLI: posix(path.join(dir, 'mock-cli')), FIXTURE_STATE: statePath, COMPACTION_ENABLED: 'false', ENABLE_PYRAGIFY: 'false', ...options.env };
   if (options.defaultNotebook) delete env.NOTEBOOK_ID;
-  for (const key of Object.keys(env)) if (key.toUpperCase().startsWith('GIT_')) delete env[key];
+  for (const key of Object.keys(env)) if (key.toUpperCase().startsWith('GIT_') || key === 'FORCE_COLOR') delete env[key];
   if (process.platform === 'win32') {
     const pathValue = env.PATH || env.Path || '';
     for (const key of Object.keys(env)) if (key.toLowerCase() === 'path') delete env[key];

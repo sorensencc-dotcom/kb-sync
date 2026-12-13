@@ -18,6 +18,7 @@ import { isProtectedSandboxFixture, assertLiveSandbox, KB_TESTING_FIXTURE_SOURCE
 import { acquireLock } from '../modules/trm/storage/transaction-manager.mjs';
 import { sleepSync } from '../core/sleep.mjs';
 import { resolveBashExecutable } from '../modules/notebooklm/lib/bash-resolver.mjs';
+import { listSourcesBackend } from './notebooklm/nlm-source-backend.mjs';
 export { KB_TESTING_SANDBOX_UUID, KB_TESTING_FIXTURE_SOURCE_ID, KB_TESTING_FIXTURE_TITLE, isProtectedSandboxFixture } from './notebooklm/sandbox-contract.mjs';
 
 export const PACK_FAMILY_TITLE_RE = [
@@ -501,7 +502,7 @@ export async function replaceSandboxPack({ notebookId, file, runId, oldSourceIds
  * and missing status probe fallback. Status 3 (and ERROR/FAILED) fails closed immediately.
  */
 export async function pollFamilyUntilActive(notebookId, expectedSourceIds, timeoutMs = 300000, nlmSourceList = null) {
-  const listFn = nlmSourceList || ((nbId) => listNotebookSources('nlm', nbId));
+  const listFn = nlmSourceList || ((nbId) => listSourcesBackend(nbId, { cli: 'nlm' }));
   const start = Date.now();
   const pollInterval = 4000;
 
@@ -767,7 +768,7 @@ async function replacePackFamilyAtomicLocked({
   waitMs,
 }) {
   if (!hasPack) {
-    const listFn = runList || ((nbId) => listNotebookSources(cli, nbId));
+    const listFn = runList || ((nbId) => listSourcesBackend(nbId, { cli }));
     let liveSources = [];
     try {
       liveSources = await listFn(notebookId);
@@ -839,7 +840,7 @@ async function replacePackFamilyAtomicLocked({
     return { skipped: true, reason: 'EMPTY_PACK_CONTENT', notebookId };
   }
 
-  const listFn = runList || ((nbId) => listNotebookSources(cli, nbId));
+  const listFn = runList || ((nbId) => listSourcesBackend(nbId, { cli }));
   const deleteFn = (nbId, srcId, lease) => runDelete
     ? runDelete(srcId, lease, nbId)
     : deleteNotebookSource(cli, nbId, srcId, lease);
@@ -1065,7 +1066,7 @@ export async function replaceSinglePack({ notebookId, packFile, registry, cli = 
   if (nb && nb.has_pack === false) {
     return { skipped: true, reason: 'HAS_PACK_FALSE', notebookId };
   }
-  const listFn = runList || ((nbId) => listNotebookSources(cli, nbId));
+  const listFn = runList || ((nbId) => listSourcesBackend(nbId, { cli }));
   const live = await listFn(notebookId);
   const hasLiveParts = (live || []).some(s => {
     const t = s?.title || s?.name || s?.displayName || '';

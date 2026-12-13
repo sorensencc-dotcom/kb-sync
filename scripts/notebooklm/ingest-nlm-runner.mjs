@@ -38,25 +38,10 @@ import { createLockFile, ownProcessStartToken, removeDeadLockFile } from '../../
 import { MAX_PACK_BYTES, segmentOversizedItem } from '../../core/nlm-chunker.mjs';
 import { sleepSync } from '../../core/sleep.mjs';
 import { assertLiveSandbox, findActiveUploadedSource } from './sandbox-contract.mjs';
+import { listSourcesBackend, uploadSourceBackend, useCliBackend } from './nlm-source-backend.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-
-// The REST upload client lives outside this repo (scripts/lib two levels above kb-sync).
-// Load it only when an upload needs it, so importing this module (tests, CI) never
-// depends on a file that exists only on the operator's machine.
-const GOOGLE_NOTEBOOK_CLIENT_URL = new URL('../../../scripts/lib/google-notebook-client.mjs', import.meta.url);
-let googleNotebookClient = null;
-async function loadUploadSource() {
-  if (!googleNotebookClient) {
-    try {
-      googleNotebookClient = await import(GOOGLE_NOTEBOOK_CLIENT_URL.href);
-    } catch (err) {
-      throw new Error(`NOTEBOOK_CLIENT_UNAVAILABLE (${fileURLToPath(GOOGLE_NOTEBOOK_CLIENT_URL)}): ${err.message}. Set NLM_CLI to upload with the CLI instead.`);
-    }
-  }
-  return googleNotebookClient.uploadSource;
-}
 
 const MAX_PAYLOAD_BYTES = MAX_PACK_BYTES; // 380 KiB KIS-P limit
 const RECEIPT_FILE_NAME = '.nlm-sync-receipt.json';
@@ -257,7 +242,10 @@ function loadReceipts() {
   return { receipts: {} };
 }
 
-function listSources(runner) {
+async function listSources(runner) {
+  if (!(await useCliBackend())) {
+    return listSourcesBackend(notebookUuid);
+  }
   const result = runNlm(runner, buildSourceListArgs(runner, notebookUuid), 30000);
   if (result.status !== 0) throw new Error(`SOURCE_LIST_FAILED: ${result.stderr || result.stdout}`);
   const parsed = JSON.parse(result.stdout);
@@ -389,7 +377,7 @@ async function main() {
 
     // 6. Check Receipts
     const receiptsData = loadReceipts();
-    const currentSources = listSources(runner);
+    const currentSources = await listSources(runner);
     const existingSourceIds = new Set(currentSources.map(source => source.id || source.sourceId || source.source_id));
     const pendingFiles = [];
 
@@ -432,8 +420,7 @@ async function main() {
             }
             added = JSON.parse(addRes.stdout);
           } else {
-            const uploadSource = await loadUploadSource();
-            added = await uploadSource(notebookUuid, {
+            added = await uploadSourceBackend(notebookUuid, {
               filePath,
               displayName: fileName,
               mimeType: 'text/plain',
@@ -449,7 +436,7 @@ async function main() {
           if (existingSourceIds.has(uploadedSourceId)) throw new Error('UPLOAD_SOURCE_ID_REUSED: receipt withheld');
           existingSourceIds.add(uploadedSourceId);
           report.uploadedSourceIds.push(uploadedSourceId);
-          if (!findActiveUploadedSource(listSources(runner), uploadedSourceId)) {
+          if (!findActiveUploadedSource(await listSources(runner), uploadedSourceId)) {
             throw new Error('SOURCE_VERIFICATION_FAILED: uploaded source is not ACTIVE; receipt withheld');
           }
 

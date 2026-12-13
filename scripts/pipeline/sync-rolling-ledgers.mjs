@@ -19,14 +19,21 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 import {
-  listNotebookSources,
   deleteNotebookSource,
   createSourceDeletionLease,
-  pollFamilyUntilActive,
   resolveCliInvocation,
   spawnResolvedCli,
   isProtectedSandboxFixture,
 } from '../nlm-pack-replace-gate.mjs';
+import {
+  addTextSourceBackend,
+  listSourcesBackend,
+  sourceIdOf,
+  sourceTitleOf,
+  uploadSourceBackend,
+  useCliBackend,
+  waitSourceActive,
+} from '../notebooklm/nlm-source-backend.mjs';
 import { updateJsonLocked } from '../../modules/trm/storage/transaction-manager.mjs';
 
 export { spawnResolvedCli };
@@ -350,28 +357,33 @@ export async function replaceRollingLedgerSource({
 }) {
   const timeoutMs = options.timeoutMs ?? 300000;
   const waitMs = options.waitMs ?? 3500;
-  const activeListFn = options.listFn || ((nbId) => listNotebookSources(cli, nbId));
+  const env = options.env || process.env;
+  const client = options.client;
+  const cliMode = await useCliBackend(env, client);
+  const activeListFn = options.listFn || ((nbId) => listSourcesBackend(nbId, { cli, env, client }));
   const activeDeleteFn = options.deleteFn || ((nbId, srcId, lease) => deleteNotebookSource(cli, nbId, srcId, lease));
 
   const safeTitle = sourceTitle.replace(/[^a-zA-Z0-9_\-\u2014\s]/g, '').trim();
-  const tmpFile = path.join(os.tmpdir(), `${safeTitle}.txt`);
-  fs.writeFileSync(tmpFile, content, 'utf8');
+  let tmpFile = null;
+  const writeTemp = () => {
+    tmpFile = path.join(os.tmpdir(), `${safeTitle}.txt`);
+    fs.writeFileSync(tmpFile, content, 'utf8');
+    return tmpFile;
+  };
 
   let uploadedSourceId = null;
   try {
     // 1. Inspect live sources for prior matches
     const liveSources = await activeListFn(notebookId);
     const oldMatchingSources = (liveSources || []).filter(
-      (s) => !isProtectedSandboxFixture(s) && matchesSourceTitle(s.title || s.name, sourceTitle)
+      (s) => !isProtectedSandboxFixture(s) && matchesSourceTitle(sourceTitleOf(s), sourceTitle)
     );
-    const oldSourceIds = oldMatchingSources
-      .map((s) => s.id || s.sourceId || s.source_id)
-      .filter(Boolean);
+    const oldSourceIds = oldMatchingSources.map(sourceIdOf).filter(Boolean);
 
     logInfo(`[STAGE] Notebook ${notebookId}: found ${oldSourceIds.length} prior source(s) matching "${sourceTitle}".`);
 
     // 2. Upload fresh copy (STAGE)
-    const activeUploadFn = options.uploadFn || (async (nbId, file) => {
+    const cliUpload = async (nbId, file) => {
       const invocation = resolveCliInvocation(cli, ['source', 'add', nbId, '--file', file, '--json']);
       const res = spawnResolvedCli(options.spawnFn || spawnSync, invocation, {
         encoding: 'utf8',
@@ -388,10 +400,28 @@ export async function replaceRollingLedgerSource({
         if (match) return { source_id: match[1] };
       }
       return out;
-    });
+    };
 
     logInfo(`[STAGE] Uploading "${sourceTitle}" to ${notebookId}...`);
-    const uploadRes = await activeUploadFn(notebookId, tmpFile);
+    const textBytes = Buffer.byteLength(content);
+    let uploadRes;
+    if (options.uploadFn) {
+      uploadRes = await options.uploadFn(notebookId, writeTemp());
+    } else if (!cliMode && textBytes <= 1_000_000) {
+      uploadRes = await addTextSourceBackend(notebookId, {
+        displayName: sourceTitle,
+        content,
+        mimeType: 'text/markdown',
+      }, { env, client });
+    } else if (!cliMode) {
+      uploadRes = await uploadSourceBackend(notebookId, {
+        filePath: writeTemp(),
+        displayName: sourceTitle,
+        mimeType: 'text/markdown',
+      }, { env, client });
+    } else {
+      uploadRes = await cliUpload(notebookId, writeTemp());
+    }
     uploadedSourceId = uploadRes?.source_id || uploadRes?.id || (typeof uploadRes === 'string' ? uploadRes : null);
     if (!uploadedSourceId) {
       throw new Error(`UPLOAD_SOURCE_ID_UNVERIFIABLE for ${sourceTitle}`);
@@ -400,7 +430,14 @@ export async function replaceRollingLedgerSource({
 
     // 3. Poll until ACTIVE (status 2)
     logInfo(`[POLL] Verifying source ${uploadedSourceId} reaches ACTIVE status...`);
-    const activePollFn = options.pollFn || ((nbId, ids) => pollFamilyUntilActive(nbId, ids, timeoutMs, activeListFn));
+    const activePollFn = options.pollFn || ((nbId, ids) => waitSourceActive(nbId, ids, {
+      timeoutMs,
+      intervalMs: options.intervalMs,
+      sleep: options.sleep,
+      cli,
+      env,
+      client,
+    }));
     await activePollFn(notebookId, [uploadedSourceId]);
     logInfo(`[ACTIVE] Source ${uploadedSourceId} verified ACTIVE.`);
 
@@ -454,7 +491,7 @@ export async function replaceRollingLedgerSource({
     throw err;
   } finally {
     try {
-      if (fs.existsSync(tmpFile)) fs.unlinkSync(tmpFile);
+      if (tmpFile && fs.existsSync(tmpFile)) fs.unlinkSync(tmpFile);
     } catch {}
   }
 }
@@ -653,17 +690,25 @@ if (mainFile === thisFile) {
   let force = false;
   let targetLedger = null;
   let cli = 'nlm';
+  let cliExplicit = false;
   let waitMs = 3500;
 
   for (const a of args) {
     if (a === '--dry-run') dryRun = true;
     else if (a === '--force') force = true;
     else if (a.startsWith('--ledger=')) targetLedger = a.split('=')[1];
-    else if (a.startsWith('--cli=')) cli = a.split('=')[1];
+    else if (a.startsWith('--cli=')) {
+      cli = a.split('=')[1];
+      cliExplicit = true;
+    }
     else if (a.startsWith('--wait-ms=')) waitMs = parseInt(a.split('=')[1], 10);
   }
 
-  syncRollingLedgers({ dryRun, force, targetLedger, cli, waitMs })
+  const env = cliExplicit
+    ? { ...process.env, NLM_CLI: process.env.NLM_CLI || cli || '1' }
+    : process.env;
+
+  syncRollingLedgers({ dryRun, force, targetLedger, cli, waitMs, env })
     .then((out) => {
       process.exit(out.failed > 0 ? 1 : 0);
     })
