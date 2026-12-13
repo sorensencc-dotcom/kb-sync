@@ -20,15 +20,11 @@
     "last_sync_age_hours": null,
     "sync_status": null,
     "file_count": null,
-    "drift_status": "DRIFT_DETECTED",
-    "drift_stale_pages": 3,
-    "drift_checked_at": "2026-10-20T02:55:47.460Z",
-    "drift_age_hours": 8.1,
-    "drifted_files": [
-      "modules/wiki/daily_status.json",
-      "scripts/nlm-pack-replace-gate.mjs",
-      "tests/nlm-pack-replace-gate.test.mjs"
-    ],
+    "drift_status": "CLEAN",
+    "drift_stale_pages": 0,
+    "drift_checked_at": "2026-12-13T00:00:00.000Z",
+    "drift_age_hours": 0,
+    "drifted_files": [],
     "coverage_pct": 100,
     "coverage_checked_at": "2026-08-18T17:57:29.787Z",
     "link_health_pct": 100
