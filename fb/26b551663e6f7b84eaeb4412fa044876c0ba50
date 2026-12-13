@@ -1,0 +1,90 @@
+modules/wiki/daily_status.json
+  h_5c172e9b435f5a 23-27
+obsidian/vault/wiki/Index.md
+  h_5c172e9b435f5a 20-24,50-66
+obsidian/vault/wiki/kb-sync/wiki/.Catalog.md
+  h_5c172e9b435f5a 6,19
+obsidian/vault/wiki/kb-sync/wiki/.CoverageReport.md
+  h_5c172e9b435f5a 6,19
+obsidian/vault/wiki/kb-sync/wiki/.CrossRepoDriftReport.md
+  h_5c172e9b435f5a 6,19
+obsidian/vault/wiki/kb-sync/wiki/.DreamState.Json.md
+  h_5c172e9b435f5a 6,19
+obsidian/vault/wiki/kb-sync/wiki/.DreamState.md
+  h_5c172e9b435f5a 6,19
+obsidian/vault/wiki/kb-sync/wiki/.DreamStateV2.Json.md
+  h_5c172e9b435f5a 6,19
+obsidian/vault/wiki/kb-sync/wiki/.DreamStateV2.md
+  h_5c172e9b435f5a 6,19
+obsidian/vault/wiki/kb-sync/wiki/.DriftReport.md
+  h_5c172e9b435f5a 6,19
+obsidian/vault/wiki/kb-sync/wiki/.FleetWikiSyncReport.md
+  h_5c172e9b435f5a 6,19
+obsidian/vault/wiki/kb-sync/wiki/.GeneratedManifest.md
+  h_5c172e9b435f5a 6,19
+obsidian/vault/wiki/kb-sync/wiki/.Gitattributes.md
+  h_5c172e9b435f5a 6,19
+obsidian/vault/wiki/kb-sync/wiki/.Gitguardian.md
+  h_5c172e9b435f5a 6,19
+obsidian/vault/wiki/kb-sync/wiki/.Gitignore.md
+  h_5c172e9b435f5a 6,19
+obsidian/vault/wiki/kb-sync/wiki/.Ignore.md
+  h_5c172e9b435f5a 6,19
+obsidian/vault/wiki/kb-sync/wiki/.InjectNoticed.md
+  h_5c172e9b435f5a 6,19
+obsidian/vault/wiki/kb-sync/wiki/.LastBuild.md
+  h_5c172e9b435f5a 6,19
+obsidian/vault/wiki/kb-sync/wiki/.LayoutVersion.md
+  h_5c172e9b435f5a 6,19
+obsidian/vault/wiki/kb-sync/wiki/.Mcp.md
+  h_5c172e9b435f5a 6,19
+obsidian/vault/wiki/kb-sync/wiki/.Migrated.md
+  h_5c172e9b435f5a 6,19
+obsidian/vault/wiki/kb-sync/wiki/.MigrationMsgs.md
+  h_5c172e9b435f5a 6,19
+obsidian/vault/wiki/kb-sync/wiki/.NlmQuarantine.md
+  h_5c172e9b435f5a 6,19
+obsidian/vault/wiki/kb-sync/wiki/.NlmSyncReceipt.md
+  h_5c172e9b435f5a 6,19
+obsidian/vault/wiki/kb-sync/wiki/.PerformanceBaselines.md
+  h_5c172e9b435f5a 6,19
+obsidian/vault/wiki/kb-sync/wiki/.PipelineState.md
+  h_5c172e9b435f5a 6,19
+obsidian/vault/wiki/kb-sync/wiki/.ProfileDeriveCursor.md
+  h_5c172e9b435f5a 6,19
+obsidian/vault/wiki/kb-sync/wiki/.RepairManifest.md
+  h_5c172e9b435f5a 6,19
+obsidian/vault/wiki/kb-sync/wiki/.SessionCounter.md
+  h_5c172e9b435f5a 6,19
+obsidian/vault/wiki/kb-sync/wiki/.SessionCounterId.md
+  h_5c172e9b435f5a 6,19
+obsidian/vault/wiki/kb-sync/wiki/.SessionMarkerTs.md
+  h_5c172e9b435f5a 6,19
+obsidian/vault/wiki/kb-sync/wiki/.SessionStyleAcc.md
+  h_5c172e9b435f5a 6,19
+obsidian/vault/wiki/kb-sync/wiki/.StartupFlags.md
+  h_5c172e9b435f5a 6,19
+obsidian/vault/wiki/kb-sync/wiki/.SyncStatus.md
+  h_5c172e9b435f5a 6,19
+obsidian/vault/wiki/kb-sync/wiki/.TranscriptCursor.Json.md
+  h_5c172e9b435f5a 6,19
+obsidian/vault/wiki/kb-sync/wiki/.TranscriptCursor.md
+  h_5c172e9b435f5a 6,19
+obsidian/vault/wiki/kb-sync/wiki/.WikiSyncReceipt.md
+  h_5c172e9b435f5a 6,19
+obsidian/vault/wiki/kb-sync/wiki/Index.md
+  h_5c172e9b435f5a 20-24,50-66
+tests/trm-act-kbsync-main-ci-failures-and-9page-wiki-drift.test.mjs
+  h_5c172e9b435f5a 10,13-16,26-34,47-73
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "fb26b551663e6f7b84eaeb4412fa044876c0ba50",
+  "prompts": {},
+  "humans": {
+    "h_5c172e9b435f5a": {
+      "author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
