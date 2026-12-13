@@ -20,6 +20,11 @@ import { fileURLToPath } from 'node:url';
 import { resolveBashExecutable } from '../../modules/notebooklm/lib/bash-resolver.mjs';
 import { resolveCitations, hasPackGrounding } from '../../modules/notebooklm/lib/grounding-citations.mjs';
 import { synthesizeDynamicQuestions, loadClusterRegistry, selectChatTargets } from './chat-injection-runner.mjs';
+import {
+  DEFAULT_MINING_QUESTION_MANIFEST_PATH,
+  filterUnminedQuestions,
+  recordMinedQuestion,
+} from '../mining/mining-question-manifest.mjs';
 import { KB_TESTING_SANDBOX_UUID, KB_TESTING_FIXTURE_SOURCE_ID } from './sandbox-contract.mjs';
 import { sleepSync } from '../../core/sleep.mjs';
 
@@ -29,24 +34,68 @@ const BRIDGE_SCRIPT = path.resolve(__dirname, 'run-nlm-chat.sh');
 const timestamp = new Date().toISOString();
 export const GROUNDING_PROMPT = `[${timestamp}] [KB-Sync Grounding Verification] What is the repo_root configuration in configs/notebooklm.yaml?`;
 
-export function resolveGroundingPrompt(targetNotebookId, timestampStr = timestamp) {
+export function resolveGroundingQuestion(targetNotebookId, timestampStr = timestamp, options = {}) {
+  const manifestPath = options.manifestPath || DEFAULT_MINING_QUESTION_MANIFEST_PATH;
+  const excludeIds = options.excludeIds instanceof Set ? options.excludeIds : new Set();
+
   if (targetNotebookId === KB_TESTING_SANDBOX_UUID) {
     const sandboxQuestions = synthesizeDynamicQuestions({ uuid: targetNotebookId });
-    return sandboxQuestions[0]?.text || GROUNDING_PROMPT;
+    const q = sandboxQuestions[0];
+    return {
+      prompt: q?.text || GROUNDING_PROMPT,
+      question: q || null,
+    };
   }
 
   try {
     const registry = loadClusterRegistry();
     const targets = selectChatTargets(registry, targetNotebookId);
     if (targets.length > 0) {
-      const questions = synthesizeDynamicQuestions(targets[0]);
-      if (questions.length > 0 && questions[0]?.text) {
-        return `[${timestampStr}] [KB-Sync Grounding Verification] ${questions[0].text}`;
+      const target = targets[0];
+      const dateStr = String(timestampStr).slice(0, 10) || new Date().toISOString().slice(0, 10);
+      const candidates = synthesizeDynamicQuestions(target).filter((q) => q?.text && !excludeIds.has(q.id));
+      const fresh = filterUnminedQuestions(targetNotebookId, candidates, manifestPath);
+      if (fresh.length > 0) {
+        return {
+          prompt: `[${timestampStr}] [KB-Sync Grounding Verification] ${fresh[0].text}`,
+          question: fresh[0],
+        };
       }
+
+      const domainSuffix = target.domain ? ` (${target.domain})` : '';
+      const deltaCandidate = {
+        id: `grounding-delta-${dateStr}`,
+        text: `As of ${dateStr}, what in ${target.title}${domainSuffix} is new, changed, or newly contradicted since the previous review? Cite the sources.`,
+      };
+      if (!excludeIds.has(deltaCandidate.id)) {
+        const freshDelta = filterUnminedQuestions(targetNotebookId, [deltaCandidate], manifestPath);
+        if (freshDelta.length > 0) {
+          return {
+            prompt: `[${timestampStr}] [KB-Sync Grounding Verification] ${freshDelta[0].text}`,
+            question: freshDelta[0],
+          };
+        }
+      }
+
+      const uniqueCandidate = {
+        id: `grounding-verify-${timestampStr}`,
+        text: `As of ${timestampStr}, verify which sources in ${target.title}${domainSuffix} corroborate the latest repository changes and pack contents. Cite each.`,
+      };
+      return {
+        prompt: `[${timestampStr}] [KB-Sync Grounding Verification] ${uniqueCandidate.text}`,
+        question: uniqueCandidate,
+      };
     }
   } catch {}
 
-  return `[${timestampStr}] [KB-Sync Grounding Verification] What is the repo_root configuration in configs/notebooklm.yaml?`;
+  return {
+    prompt: `[${timestampStr}] [KB-Sync Grounding Verification] What is the repo_root configuration in configs/notebooklm.yaml?`,
+    question: null,
+  };
+}
+
+export function resolveGroundingPrompt(targetNotebookId, timestampStr = timestamp, options = {}) {
+  return resolveGroundingQuestion(targetNotebookId, timestampStr, options).prompt;
 }
 
 // Read pack_filename the same way ingest-notebooklm.sh does (configs/
@@ -85,7 +134,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   }
 
   const isSandbox = notebookId === KB_TESTING_SANDBOX_UUID;
-  const prompt = resolveGroundingPrompt(notebookId, timestamp);
+  const manifestPath = process.env.MINING_QUESTION_MANIFEST_PATH || DEFAULT_MINING_QUESTION_MANIFEST_PATH;
+  const attemptedIds = new Set();
 
   const bashExe = resolveBashExecutable();
   const maxAttempts = Number(process.env.GROUNDING_MAX_ATTEMPTS) || 3;
@@ -95,9 +145,15 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   let lastFailCode = 2;
 
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-    const attemptPrompt = attempt === 1
-      ? prompt
-      : resolveGroundingPrompt(notebookId, new Date().toISOString());
+    const attemptTs = attempt === 1 ? timestamp : new Date().toISOString();
+    const resolved = resolveGroundingQuestion(notebookId, attemptTs, {
+      manifestPath,
+      excludeIds: attemptedIds,
+    });
+    if (resolved.question?.id) {
+      attemptedIds.add(resolved.question.id);
+    }
+    const attemptPrompt = resolved.prompt;
 
     const result = spawnSync(bashExe, [BRIDGE_SCRIPT, notebookId, attemptPrompt], {
       encoding: 'utf8',
@@ -132,6 +188,9 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
           : hasPackGrounding(data.query, data.sources, VALID_ATTRIBUTION_PREFIXES);
 
         if (hasValidAttribution) {
+          if (!isSandbox && resolved.question) {
+            recordMinedQuestion(notebookId, resolved.question, manifestPath);
+          }
           console.log(`[GROUNDING-GATE] PASSED: Grounding validated against ${isSandbox ? 'pinned sandbox fixture' : 'active pack'} (attempt ${attempt}/${maxAttempts}).`);
           process.exit(0);
         }

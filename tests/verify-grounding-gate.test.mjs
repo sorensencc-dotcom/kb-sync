@@ -1,6 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { resolveGroundingPrompt } from '../scripts/notebooklm/verify-grounding-gate.mjs';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { resolveGroundingPrompt, resolveGroundingQuestion } from '../scripts/notebooklm/verify-grounding-gate.mjs';
+import { recordMinedQuestion } from '../scripts/mining/mining-question-manifest.mjs';
 import { KB_TESTING_SANDBOX_UUID } from '../scripts/notebooklm/sandbox-contract.mjs';
 
 test('verify-grounding-gate resolves dynamic domain questions for registered cluster notebooks', () => {
@@ -39,4 +43,44 @@ test('verify-grounding-gate falls back to timestamped grounding prompt for unkno
     prompt,
     `[${timestamp}] [KB-Sync Grounding Verification] What is the repo_root configuration in configs/notebooklm.yaml?`
   );
+});
+
+test('verify-grounding-gate deduplicates repeated prompts via mining-question-manifest', () => {
+  const agentHarnessUuid = '359b346c-6af7-4ba3-baef-b985c9e6e1af';
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'grounding-gate-dedup-'));
+  const manifestPath = path.join(tmpDir, 'manifest.json');
+
+  try {
+    const seenTexts = new Set();
+
+    // Call 1: first domain question
+    const r1 = resolveGroundingQuestion(agentHarnessUuid, '2026-12-12T01:09:24.525Z', { manifestPath });
+    assert.ok(r1.question?.text);
+    assert.ok(!seenTexts.has(r1.question.text));
+    seenTexts.add(r1.question.text);
+    recordMinedQuestion(agentHarnessUuid, r1.question, manifestPath);
+
+    // Call 2: second domain question (different from Call 1)
+    const r2 = resolveGroundingQuestion(agentHarnessUuid, '2026-12-12T03:49:16.090Z', { manifestPath });
+    assert.ok(r2.question?.text);
+    assert.ok(!seenTexts.has(r2.question.text), 'Second run must not repeat first question');
+    seenTexts.add(r2.question.text);
+    recordMinedQuestion(agentHarnessUuid, r2.question, manifestPath);
+
+    // Call 3: daily delta question (different from Call 1 & 2, still domain-anchored)
+    const r3 = resolveGroundingQuestion(agentHarnessUuid, '2026-12-12T16:21:00.458Z', { manifestPath });
+    assert.ok(r3.question?.text);
+    assert.ok(!seenTexts.has(r3.question.text), 'Third run must not repeat earlier questions');
+    assert.match(r3.prompt, /(Graft|SAM|Herdr)/i);
+    seenTexts.add(r3.question.text);
+    recordMinedQuestion(agentHarnessUuid, r3.question, manifestPath);
+
+    // Call 4 (same day): unique timestamped verification question
+    const r4 = resolveGroundingQuestion(agentHarnessUuid, '2026-12-12T20:00:00.000Z', { manifestPath });
+    assert.ok(r4.question?.text);
+    assert.ok(!seenTexts.has(r4.question.text), 'Fourth run on same day must remain unique');
+    assert.match(r4.prompt, /(Graft|SAM|Herdr)/i);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
 });
