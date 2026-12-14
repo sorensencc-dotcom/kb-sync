@@ -13,7 +13,6 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const runnerRel = path.join('scripts', 'notebooklm', 'ingest-nlm-runner.mjs');
 const statusPath = path.join(root, 'modules', 'wiki', 'daily_status.json');
 const vaultWiki = path.join(root, 'obsidian', 'vault', 'wiki');
-const pr216Worktree = 'act-kbsync-20261210-nlm-staleness-audit-fail';
 
 function sources(dir) {
   return fs.readdirSync(path.join(root, dir), { withFileTypes: true }).flatMap((entry) => {
@@ -56,11 +55,18 @@ test('ingest-nlm-runner loads on CI without the sibling google-notebook-client',
   assert.equal(typeof loaded.acquireIngestLock, 'function');
 });
 
-test('PR 216 generated OfflineTemplate wiki stubs are not committed', () => {
-  const bloated = walkMarkdown(vaultWiki)
-    .filter((file) => fs.readFileSync(file, 'utf8').includes(pr216Worktree))
-    .map((file) => path.relative(root, file).replaceAll('\\', '/'));
-  assert.deepEqual(bloated, []);
+test('committed wiki pages only reference the canonical kb-sync staging pack', () => {
+  const invalid = [];
+  for (const file of walkMarkdown(vaultWiki)) {
+    const relativePath = path.relative(root, file).replaceAll('\\', '/');
+    const text = fs.readFileSync(file, 'utf8');
+    for (const [, stagedPath] of text.matchAll(/^- (?:Staged Pack|Staging Path): `([^`]*)`/gm)) {
+      if (!stagedPath.includes('/_kb-sync-staging/kb-sync/') || stagedPath.includes('/.worktrees/')) {
+        invalid.push(`${relativePath}: ${stagedPath}`);
+      }
+    }
+  }
+  assert.deepEqual(invalid, []);
 });
 
 test('daily_status.json reports zero wiki drift', () => {
