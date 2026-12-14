@@ -37,6 +37,7 @@ import { fileURLToPath } from 'node:url';
 import { createLockFile, ownProcessStartToken, removeDeadLockFile } from '../../core/pid-lock.mjs';
 import { MAX_PACK_BYTES, segmentOversizedItem } from '../../core/nlm-chunker.mjs';
 import { sleepSync } from '../../core/sleep.mjs';
+import { spawnResolvedCli } from '../../core/spawn-cli.mjs';
 import { assertLiveSandbox, findActiveUploadedSource } from './sandbox-contract.mjs';
 import { listSourcesBackend, uploadSourceBackend, useCliBackend } from './nlm-source-backend.mjs';
 
@@ -216,14 +217,10 @@ function buildSourceListArgs(runner, notebookUuid) {
 
 function runNlm(runner, nlmArgs, timeoutMs = 120000) {
   const fullArgs = [...runner.prefix, ...nlmArgs];
-  const isBatch = process.platform === 'win32' && /\.(cmd|bat)$/i.test(runner.cmd);
-  const cmd = isBatch ? (process.env.ComSpec || 'cmd.exe') : runner.cmd;
-  const args = isBatch ? ['/d', '/c', runner.cmd, ...fullArgs] : fullArgs;
-  const res = spawnSync(cmd, args, {
+  const res = spawnResolvedCli(spawnSync, { cmd: runner.cmd, args: fullArgs }, {
     encoding: 'utf8',
     timeout: timeoutMs,
     maxBuffer: 64 * 1024 * 1024,
-    windowsHide: true,
     stdio: ['ignore', 'pipe', 'pipe']
   });
   return res;

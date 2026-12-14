@@ -17,8 +17,9 @@ import { fileURLToPath } from 'node:url';
 import { isProtectedSandboxFixture, assertLiveSandbox, KB_TESTING_FIXTURE_SOURCE_ID } from './notebooklm/sandbox-contract.mjs';
 import { acquireLock } from '../modules/trm/storage/transaction-manager.mjs';
 import { sleepSync } from '../core/sleep.mjs';
-import { resolveBashExecutable } from '../modules/notebooklm/lib/bash-resolver.mjs';
+import { spawnResolvedCli } from '../core/spawn-cli.mjs';
 import { listSourcesBackend } from './notebooklm/nlm-source-backend.mjs';
+export { spawnResolvedCli };
 export { KB_TESTING_SANDBOX_UUID, KB_TESTING_FIXTURE_SOURCE_ID, KB_TESTING_FIXTURE_TITLE, isProtectedSandboxFixture } from './notebooklm/sandbox-contract.mjs';
 
 export const PACK_FAMILY_TITLE_RE = [
@@ -185,44 +186,6 @@ export function resolveCliInvocation(cli, args = []) {
   const nodeMatch = String(cli).trim().match(/^(?:node|nodejs)\s+(["']?)(.+)\1$/i);
   if (nodeMatch) return { cmd: process.execPath, args: [nodeMatch[2], ...args] };
   return { cmd: cli, args };
-}
-
-function isWindowsBashScript(cmd) {
-  if (process.platform !== 'win32' || !cmd) return false;
-  if (/\.(exe|com|cmd|bat)$/i.test(cmd)) return false;
-  if (/\.sh$/i.test(cmd)) return true;
-  try {
-    const stat = fs.statSync(cmd);
-    if (!stat.isFile()) return false;
-    const fd = fs.openSync(cmd, 'r');
-    try {
-      const buf = Buffer.alloc(64);
-      const bytesRead = fs.readSync(fd, buf, 0, 64, 0);
-      const firstLine = buf.toString('utf8', 0, bytesRead).split(/\r?\n/, 1)[0];
-      return /^#!.*\b(?:ba)?sh\b/i.test(firstLine);
-    } finally {
-      fs.closeSync(fd);
-    }
-  } catch {
-    return false;
-  }
-}
-
-export function spawnResolvedCli(spawnFn, invocation, options = {}) {
-  const isWinBatch = process.platform === 'win32' && /\.(cmd|bat)$/i.test(invocation.cmd);
-  if (isWinBatch) {
-    return spawnFn(process.env.ComSpec || 'cmd.exe', ['/d', '/c', invocation.cmd, ...invocation.args], {
-      windowsHide: true,
-      ...options,
-    });
-  }
-  if (isWindowsBashScript(invocation.cmd)) {
-    return spawnFn(resolveBashExecutable(), [invocation.cmd, ...invocation.args], {
-      windowsHide: true,
-      ...options,
-    });
-  }
-  return spawnFn(invocation.cmd, invocation.args, { windowsHide: true, ...options });
 }
 
 function assertSafeCliValue(value, label) {

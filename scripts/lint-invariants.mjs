@@ -8,6 +8,7 @@
  *   4. no-inline-retired-check: Banning inline retired-notebook status checks outside core/notebook-manifest.mjs.
  *   5. no-inline-sync-sleep: Banning Atomics.wait and Date.now() busy-wait loops outside core/sleep.mjs.
  *   6. no-inline-pid-probe: Banning inline process.kill(pid, 0) liveness probes outside core/pid-lock.mjs.
+ *   7. no-inline-win-spawn: Banning inline ComSpec wrappers and bare 'bash' spawns outside core/spawn-cli.mjs.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -39,6 +40,7 @@ const NOTEBOOK_MANIFEST_MODULE = 'core/notebook-manifest.mjs';
 const RETIRED_SWEEP_STATUS = 'EXCLUDED_' + 'RETIRED';
 const SLEEP_MODULE = 'core/sleep.mjs';
 const PID_LOCK_MODULE = 'core/pid-lock.mjs';
+const SPAWN_CLI_MODULE = 'core/spawn-cli.mjs';
 
 function toRepoPath(filePath) {
   return path.relative(REPO_ROOT, path.resolve(REPO_ROOT, filePath)).split(path.sep).join('/');
@@ -73,6 +75,7 @@ export function lintSourceFile(filePath, content) {
   if (!isTest) checkInlineRetiredCheck(sourceFile, filePath, violations);
   if (!isTest) checkInlineSyncSleep(sourceFile, filePath, violations);
   if (!isTest) checkInlinePidProbe(sourceFile, filePath, violations);
+  if (!isTest) checkInlineWinSpawn(sourceFile, filePath, violations);
   return violations;
 }
 
@@ -342,6 +345,62 @@ function checkInlinePidProbe(sourceFile, filePath, violations) {
           col: character + 1,
           message: `[LINT_NO_INLINE_PID_PROBE] ${filePath}:${line + 1}:${character + 1}: Use isPidAlive from ${PID_LOCK_MODULE}; inline process.kill(pid, 0) probes drift (a bare catch reads EPERM, a live process, as dead — fixed in #167).`,
         });
+      }
+    }
+    ts.forEachChild(node, visit);
+  }
+
+  visit(sourceFile);
+}
+
+function checkInlineWinSpawn(sourceFile, filePath, violations) {
+  const repoPath = toRepoPath(filePath);
+  if (repoPath === SPAWN_CLI_MODULE) return;
+
+  const COMSPEC_NAMES = new Set(['ComSpec', 'COMSPEC']);
+  const SPAWN_NAME = /(?:spawnSync|execFileSync|execFile|spawn)(?:Async)?$/;
+
+  function unwrap(node) {
+    let current = node;
+    while (current && ts.isParenthesizedExpression(current)) current = current.expression;
+    return current;
+  }
+
+  function report(node) {
+    const { line, character } = sourceFile.getLineAndCharacterOfPosition(node.getStart(sourceFile));
+    violations.push({
+      rule: 'no-inline-win-spawn',
+      file: filePath,
+      line: line + 1,
+      col: character + 1,
+      message: `[LINT_NO_INLINE_WIN_SPAWN] ${filePath}:${line + 1}:${character + 1}: Use spawnResolvedCli from ${SPAWN_CLI_MODULE} (and resolveBashExecutable for bash); inline Windows spawn wrappers missed the #214 shebang fix.`,
+    });
+  }
+
+  function calleeName(node) {
+    const callee = unwrap(node);
+    if (!callee) return undefined;
+    if (ts.isIdentifier(callee)) return callee.text;
+    if (ts.isPropertyAccessExpression(callee)) return callee.name.text;
+    if (ts.isElementAccessExpression(callee)) {
+      const arg = unwrap(callee.argumentExpression);
+      if (arg && ts.isStringLiteral(arg)) return arg.text;
+    }
+    return undefined;
+  }
+
+  function visit(node) {
+    if (ts.isPropertyAccessExpression(node) && COMSPEC_NAMES.has(node.name.text)) {
+      report(node);
+    } else if (ts.isElementAccessExpression(node)) {
+      const arg = unwrap(node.argumentExpression);
+      if (arg && ts.isStringLiteral(arg) && COMSPEC_NAMES.has(arg.text)) report(node);
+    }
+    if (ts.isCallExpression(node)) {
+      const name = calleeName(node.expression);
+      const first = node.arguments.length > 0 ? unwrap(node.arguments[0]) : undefined;
+      if (name && SPAWN_NAME.test(name) && first && ts.isStringLiteral(first) && (first.text === 'bash' || first.text === 'bash.exe')) {
+        report(node);
       }
     }
     ts.forEachChild(node, visit);
