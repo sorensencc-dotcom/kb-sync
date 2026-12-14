@@ -1,9 +1,7 @@
 #!/usr/bin/env node
 
-import fs from 'node:fs';
-import path from 'node:path';
 import { execSync } from 'node:child_process';
-import { checkSiblingPatterns, appendDriftTodo, getTodosPath } from './sibling-checker.mjs';
+import { checkSiblingPatterns } from './sibling-checker.mjs';
 
 const COLOR = {
   red: '\x1b[31m',
@@ -65,62 +63,7 @@ async function main() {
           console.log(`  - Missing wiki sibling update: ${COLOR.yellow}${warn.wikiSibling}${COLOR.reset}\n`);
         }
 
-        const signatureKey = '**[P2] kb-sync documentation drift remediation (batch)**';
-        const driftedFiles = new Set(warnings.map(w => w.file));
-        const allWikiSiblings = new Set(warnings.map(w => w.wikiSibling));
-
-        // Deduplication: compare the currently drifted file set against what is already open in TODOS.md.
-        // If the open item already covers these exact files (or a superset), skip writing — it's the same
-        // recurring drift, not a new event.
-        const isRecurringDrift = (() => {
-          const p = getTodosPath(repoRoot);
-          if (!p) return false;
-          const content = fs.readFileSync(p, 'utf8');
-          if (!content.includes(signatureKey)) return false; // No open item yet; not recurring
-
-          // Extract the files mentioned in the existing open TODO item by matching
-          // the wiki sibling names (e.g. `watch-competitors-v2.mjs.md`)
-          const taskLineMatch = content.match(/- \[ \] \*\*\[P2\] kb-sync documentation drift remediation \(batch\)\*\*.*?(?:\r?\n|$)/);
-
-          const existingFiles = new Set();
-          if (taskLineMatch) {
-            const matches = [...taskLineMatch[0].matchAll(/(?:wiki\/[^\s,]+?\/)?([\w.\-]+\.md)/g)];
-            for (const m of matches) {
-              existingFiles.add(m[1].replace(/\.md$/, ''));
-            }
-
-            const affectedMatch = taskLineMatch[0].match(/Affected:\s+(.+)$/);
-            if (affectedMatch) {
-              const oldFiles = affectedMatch[1].split(',').map(s => s.trim());
-              for (const f of oldFiles) {
-                if (f) allWikiSiblings.add(f);
-              }
-            } else {
-              for (const match of taskLineMatch[0].matchAll(/(wiki\/[^\s,]+?\.md)/g)) {
-                allWikiSiblings.add(match[1]);
-              }
-            }
-          }
-
-          // Check if every currently-drifted file is already captured in the open item
-          const allCovered = [...driftedFiles].every(f => {
-            const base = path.basename(f);
-            return existingFiles.has(base) || content.includes(base);
-          });
-          return allCovered;
-        })();
-
-        // Generate consolidated TODO item rather than flooding TODOS.md with per-file items
-        const today = new Date().toISOString().slice(0, 10);
-        const affectedFiles = Array.from(allWikiSiblings).join(', ');
-        const taskLine = `- [ ] ${signatureKey} (created ${today}) — ${allWikiSiblings.size} sibling wiki file(s) out of sync with code changes across workspace. Run wiki synthesis to regenerate. Affected: ${affectedFiles}`;
-
-        if (isRecurringDrift) {
-          logInfo(`Recurring drift — open P2 item already covers these ${warnings.length} file(s). Skipping duplicate TODOS.md entry.`);
-        } else {
-          appendDriftTodo(repoRoot, taskLine, signatureKey);
-          console.log(`${COLOR.green}[✓] Staged consolidated drift remediation task in TODOS.md (${warnings.length} file(s)).${COLOR.reset}`);
-        }
+        logWarn(`${warnings.length} code file(s) changed without their wiki sibling. Hooks do not write TODOS.md; run npm run wiki:autoheal to regenerate.`);
         console.log(`${COLOR.green}[✓] Hook completed in fail-soft mode. Commit succeeded.${COLOR.reset}\n`);
       } else {
         logInfo('No documentation drift detected. Pre-commit check completed successfully.');

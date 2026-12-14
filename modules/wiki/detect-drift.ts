@@ -880,7 +880,9 @@ export function runDriftDetection(): DriftReport {
 
   if (report.summary.stale_pages_count > 5) {
     const taskLine = `- [ ] **kb-sync drift remediation** — Knowledge base drift detected (${report.summary.stale_pages_count} stale pages > threshold 5). Run kb-sync ingest.`;
-    appendToTodos(taskLine, "kb-sync drift remediation");
+    if (process.env.KB_SYNC_DRIFT_REPORT_ONLY !== "1") {
+      appendToTodos(taskLine, "kb-sync drift remediation");
+    }
   }
 
   const reportPath = path.join(REPO_ROOT, ".drift-report.json");

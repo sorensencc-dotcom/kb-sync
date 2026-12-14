@@ -72,7 +72,7 @@ fi
 [ -f "$DRIFT_SCRIPT" ] || exit 0
 
 log_info "Analyzing knowledge base for local documentation drift..."
-if ! npx tsx "$DRIFT_SCRIPT" >/dev/null 2>&1; then
+if ! KB_SYNC_DRIFT_REPORT_ONLY=1 npx tsx "$DRIFT_SCRIPT" >/dev/null 2>&1; then
   log_warn "Drift detection analyzer exited with an error. Skipping check."
   exit 0
 fi
@@ -89,40 +89,16 @@ if [ "$STATUS" = "DRIFT_DETECTED" ]; then
   echo "========================================================================"
   echo "⚠️  [KB-SYNC] WARNING: LOCAL DOCUMENTATION DRIFT DETECTED!"
   echo "========================================================================"
-  echo "Found \${STALE_COUNT} stale wiki page(s). Running harmless offline autoheal:"
-  echo "  bash modules/obsidian/ingest-obsidian.sh --incremental"
-  echo "  bash modules/obsidian/ingest-wiki.sh --provider offline-template"
+  echo "Found \${STALE_COUNT} stale wiki page(s). Hooks do not write tracked files; to heal, run:"
+  echo "  npm run wiki:autoheal"
   echo "========================================================================"
   echo ""
-
-  LOG_DIR="$(git rev-parse --git-path kb-sync-hook-logs)"
-  mkdir -p "$LOG_DIR" || exit 0
-  INGEST_LOG="$LOG_DIR/$(date -u +%Y%m%dT%H%M%SZ)-$$.log"
-  if ! bash modules/obsidian/ingest-obsidian.sh --incremental >"$INGEST_LOG" 2>&1; then
-    log_warn "Incremental staging refresh failed. Skipping offline wiki autoheal."
-    tail -n 20 "$INGEST_LOG" >&2 || true
-    log_warn "Full failure log retained: $INGEST_LOG"
-    exit 0
-  fi
-
-  if bash modules/obsidian/ingest-wiki.sh --provider offline-template >"$INGEST_LOG" 2>&1; then
-    log_info "✓ Offline wiki autoheal completed."
-    rm -f "$INGEST_LOG"
-  else
-    log_warn "Offline wiki autoheal failed. Manual fallback:"
-    log_warn "  bash modules/obsidian/ingest-wiki.sh --provider offline-template"
-    tail -n 20 "$INGEST_LOG" >&2 || true
-    log_warn "Full failure log retained: $INGEST_LOG"
-  fi
 fi
 `;
 
-// post-commit closes the coverage gap: ordinary local commits that edit
-// core/*.json between scheduled pipeline runs would otherwise drift the wiki
-// with nothing to heal it until the next merge/checkout. The drift script
-// never commits, so this cannot re-trigger itself.
+// Hooks report drift only and never write tracked files.
 for (const name of ['post-commit', 'post-merge', 'post-checkout']) {
   fs.writeFileSync(path.join(hooksDir, name), driftHookBody, { mode: 0o755 });
 }
 
-console.log('Installed pre-commit secret-scan hook and post-commit/post-merge/post-checkout wiki drift autoheal hooks.');
+console.log('Installed pre-commit secret-scan hook and post-commit/post-merge/post-checkout wiki drift report hooks.');
