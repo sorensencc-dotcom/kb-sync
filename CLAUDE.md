@@ -11,3 +11,4 @@ Run `npm test`, `npm run lint:invariants`, and `npm run test:formal` to verify c
 | Retired-notebook checks go through `isRetiredNotebook` / `retiredNotebookIds` in `core/notebook-manifest.mjs` | `LINT_NO_INLINE_RETIRED_CHECK` |
 | Synchronous sleeps use `sleepSync` from `core/sleep.mjs`, never `Atomics.wait` or a `Date.now()` busy loop | `LINT_NO_INLINE_SYNC_SLEEP` |
 | Pid liveness checks use `isPidAlive` from `core/pid-lock.mjs`, never an inline `process.kill(pid, 0)` | `LINT_NO_INLINE_PID_PROBE` |
+| Windows CLI spawns go through `spawnResolvedCli` in `core/spawn-cli.mjs` (bash via `resolveBashExecutable`), never an inline `ComSpec` wrapper or bare `'bash'` | `LINT_NO_INLINE_WIN_SPAWN` |

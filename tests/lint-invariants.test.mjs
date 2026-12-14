@@ -269,3 +269,66 @@ test('lintSourceFile: no inline pid probes remain under scripts, modules, and co
   const violations = lintFiles(files).filter((v) => v.rule === 'no-inline-pid-probe');
   assert.deepEqual(violations, []);
 });
+
+test('lintSourceFile: flags the pre-#214 inline Windows batch wrapper', () => {
+  const snippet = "const isWinBatch = process.platform === 'win32' && /\\.(cmd|bat)$/i.test(invocation.cmd);\nconst cmd = isWinBatch ? (process.env.ComSpec || 'cmd.exe') : invocation.cmd;";
+  const violations = lintSourceFile('scripts/notebooklm/replace-pack-family-cli.mjs', snippet)
+    .filter((v) => v.rule === 'no-inline-win-spawn');
+  assert.equal(violations.length, 1);
+  assert.equal(violations[0].rule, 'no-inline-win-spawn');
+  assert.equal(typeof violations[0].line, 'number');
+  assert.equal(typeof violations[0].col, 'number');
+  assert.match(violations[0].message, /\[LINT_NO_INLINE_WIN_SPAWN\] scripts\/notebooklm\/replace-pack-family-cli\.mjs:\d+:\d+: Use spawnResolvedCli from core\/spawn-cli\.mjs \(and resolveBashExecutable for bash\); inline Windows spawn wrappers missed the #214 shebang fix\./);
+});
+
+test('lintSourceFile: flags the bare bash spawn from modules/wiki/pipeline-runner.ts', () => {
+  const snippet = "const r = spawnSync('bash', ['modules/obsidian/ingest-wiki.sh', '--provider', provider], { cwd: repoRoot });";
+  const violations = lintSourceFile('modules/wiki/pipeline-runner.ts', snippet)
+    .filter((v) => v.rule === 'no-inline-win-spawn');
+  assert.equal(violations.length, 1);
+  assert.equal(violations[0].file, 'modules/wiki/pipeline-runner.ts');
+  assert.equal(violations[0].rule, 'no-inline-win-spawn');
+});
+
+test('lintSourceFile: flags ComSpec element access and execFileAsync bash', () => {
+  const element = lintSourceFile('scripts/comspec-element.mjs', "const cmd = process.env['ComSpec'] || 'cmd.exe';")
+    .filter((v) => v.rule === 'no-inline-win-spawn');
+  assert.equal(element.length, 1);
+  const upper = lintSourceFile('scripts/comspec-upper.mjs', "const cmd = process.env['COMSPEC'] || 'cmd.exe';")
+    .filter((v) => v.rule === 'no-inline-win-spawn');
+  assert.equal(upper.length, 1);
+  const bash = lintSourceFile('scripts/exec-bash.mjs', "await execFileAsync('bash', ['script.sh']);")
+    .filter((v) => v.rule === 'no-inline-win-spawn');
+  assert.equal(bash.length, 1);
+  assert.equal(bash[0].rule, 'no-inline-win-spawn');
+});
+
+test('lintSourceFile: allows core/spawn-cli.mjs, bash-resolver, and resolveBashExecutable()', () => {
+  const spawnCli = fs.readFileSync(new URL('../core/spawn-cli.mjs', import.meta.url), 'utf8');
+  assert.equal(lintSourceFile('core/spawn-cli.mjs', spawnCli).filter((v) => v.rule === 'no-inline-win-spawn').length, 0);
+  const resolver = fs.readFileSync(new URL('../modules/notebooklm/lib/bash-resolver.mjs', import.meta.url), 'utf8');
+  assert.equal(lintSourceFile('modules/notebooklm/lib/bash-resolver.mjs', resolver).filter((v) => v.rule === 'no-inline-win-spawn').length, 0);
+  const ok = "const r = spawnSync(resolveBashExecutable(), ['modules/obsidian/ingest-wiki.sh', '--provider', provider], { cwd: repoRoot });";
+  const violations = lintSourceFile('modules/wiki/pipeline-runner.ts', ok)
+    .filter((v) => v.rule === 'no-inline-win-spawn');
+  assert.equal(violations.length, 0);
+});
+
+test('lintSourceFile: does not flag inline Windows spawn wrappers in test files', () => {
+  const snippet = "const cmd = process.env.ComSpec || 'cmd.exe';\nconst r = spawnSync('bash', ['x.sh']);";
+  const violations = lintSourceFile('tests/copied-spawn.test.mjs', snippet)
+    .filter((v) => v.rule === 'no-inline-win-spawn');
+  assert.equal(violations.length, 0);
+});
+
+test('lintFiles: no no-inline-win-spawn violations remain under scripts, modules, and core', () => {
+  const files = collectDefaultFiles().filter((file) => {
+    const rel = file.replaceAll('\\', '/');
+    if (!/\/(?:scripts|modules|core)\//.test(rel)) return false;
+    if (!/\.(?:mjs|ts|js)$/.test(rel)) return false;
+    if (/(?:^|\/)tests\/|\.test\.[a-z]+$/i.test(rel)) return false;
+    return true;
+  });
+  const violations = lintFiles(files).filter((v) => v.rule === 'no-inline-win-spawn');
+  assert.deepEqual(violations, []);
+});

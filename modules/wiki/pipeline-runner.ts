@@ -37,6 +37,8 @@ import { generateWikiIndex } from '../../scripts/generate-wiki-index.mjs';
 import { runContentLint } from '../../scripts/kb-content-lint.mjs';
 import { sleepSync } from '../../core/sleep.mjs';
 import { isPidAlive } from '../../core/pid-lock.mjs';
+import { spawnResolvedCli } from '../../core/spawn-cli.mjs';
+import { resolveBashExecutable } from '../notebooklm/lib/bash-resolver.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const KB_SYNC_ROOT = path.resolve(path.dirname(__filename), '../..');
@@ -140,9 +142,7 @@ function defaultDetectDrift(repoRoot: string) {
   const script = path.join(repoRoot, 'modules', 'wiki', 'detect-drift.ts');
   if (!fs.existsSync(script)) return null;
   const startedAt = Date.now();
-  const cmd = IS_WIN ? (process.env.ComSpec || 'cmd.exe') : 'npx';
-  const args = IS_WIN ? ['/d', '/c', 'npx.cmd', 'tsx', 'modules/wiki/detect-drift.ts'] : ['tsx', 'modules/wiki/detect-drift.ts'];
-  const r = spawnSync(cmd, args, { cwd: repoRoot, encoding: 'utf8', windowsHide: true });
+  const r = spawnResolvedCli(spawnSync, { cmd: IS_WIN ? 'npx.cmd' : 'npx', args: ['tsx', 'modules/wiki/detect-drift.ts'] }, { cwd: repoRoot, encoding: 'utf8', windowsHide: true });
   if (r.status !== 0) throw new Error(`drift detection exited ${r.status}`);
   const report = readJson<any>(path.join(repoRoot, '.drift-report.json'));
   const ts = Date.parse(report?.timestamp);
@@ -168,9 +168,7 @@ function sanitizeValidatorOutput(raw: unknown): string {
 function defaultValidateContract(repoRoot: string) {
   const pkg = readJson<any>(path.join(repoRoot, 'package.json'));
   if (!pkg?.scripts?.['wiki:validate-contract']) return { ok: true, detail: 'no wiki:validate-contract script in repo (external contract validation skipped)' };
-  const cmd = IS_WIN ? (process.env.ComSpec || 'cmd.exe') : 'npm';
-  const args = IS_WIN ? ['/d', '/c', 'npm.cmd', 'run', 'wiki:validate-contract'] : ['run', 'wiki:validate-contract'];
-  const r = spawnSync(cmd, args, { cwd: repoRoot, encoding: 'utf8', windowsHide: true });
+  const r = spawnResolvedCli(spawnSync, { cmd: IS_WIN ? 'npm.cmd' : 'npm', args: ['run', 'wiki:validate-contract'] }, { cwd: repoRoot, encoding: 'utf8', windowsHide: true });
   const statusDesc = r.signal ? `signal ${r.signal}` : `exited ${r.status}`;
   const detail = `npm run wiki:validate-contract ${statusDesc}`;
   if (r.status === 0) return { ok: true, detail };
@@ -184,7 +182,7 @@ function defaultValidateContract(repoRoot: string) {
 }
 
 function defaultRunSemantic(repoRoot: string, provider: string) {
-  const r = spawnSync('bash', ['modules/obsidian/ingest-wiki.sh', '--provider', provider], { cwd: repoRoot, encoding: 'utf8' });
+  const r = spawnSync(resolveBashExecutable(), ['modules/obsidian/ingest-wiki.sh', '--provider', provider], { cwd: repoRoot, encoding: 'utf8' });
   return { ok: r.status === 0, detail: `bash modules/obsidian/ingest-wiki.sh --provider ${provider} exited ${r.status}` };
 }
 

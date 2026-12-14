@@ -14,6 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { spawnResolvedCli } from '../../core/spawn-cli.mjs';
 import { writeJsonAtomic } from './generated-ownership.mjs';
 import { redactCredentialsInText } from './credential-redaction.mjs';
 import {
@@ -87,7 +88,7 @@ export interface NightlyDagOptions {
 
 function defaultExecCmd(command: string, args: string[], cwd: string): CommandResult {
   if (IS_WIN && (command === 'npm' || command === 'npx')) {
-    const r = spawnSync(process.env.ComSpec || 'cmd.exe', ['/d', '/c', `${command}.cmd`, ...args], {
+    const r = spawnResolvedCli(spawnSync, { cmd: `${command}.cmd`, args }, {
       cwd,
       encoding: 'utf8',
       stdio: 'inherit',
