@@ -5,6 +5,7 @@ import { execSync } from "child_process";
 import { fileURLToPath } from "url";
 import yaml from "js-yaml";
 import { sleepSync } from "../../core/sleep.mjs";
+import { isPidAlive } from "../../core/pid-lock.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -253,13 +254,7 @@ export function acquireLock(stagingRoot) {
           let isProcessDead = false;
           const currentHost = process.env.COMPUTERNAME || process.env.HOSTNAME || "unknown";
           if (lockData.pid && (!lockData.hostname || lockData.hostname === currentHost)) {
-            try {
-              process.kill(lockData.pid, 0);
-            } catch (e) {
-              if (e.code === "ESRCH") {
-                isProcessDead = true;
-              }
-            }
+            isProcessDead = !isPidAlive(lockData.pid);
           }
 
           if (isStale || isProcessDead) {
