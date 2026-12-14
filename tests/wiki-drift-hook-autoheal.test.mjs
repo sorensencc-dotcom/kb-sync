@@ -115,3 +115,12 @@ test("installer updates effective shared hooks when invoked from linked worktree
   assert.match(fs.readFileSync(path.join(main, ".git/hooks/post-commit"), "utf8"), /npm run wiki:autoheal/);
   assert.equal(fs.existsSync(path.join(main, ".git/worktrees/linked/hooks")), false);
 });
+
+test("pre-commit sibling check does not write TODOS.md", () => {
+  const source = fs.readFileSync(
+    path.join(repoRoot, "modules/wiki/run-sibling-check.mjs"),
+    "utf8"
+  );
+  assert.doesNotMatch(source, /appendDriftTodo/);
+  assert.doesNotMatch(source, /writeFileSync/);
+});
