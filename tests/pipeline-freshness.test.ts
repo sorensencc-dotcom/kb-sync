@@ -27,7 +27,7 @@ import {
 } from '../modules/wiki/generated-ownership.mjs';
 import { evaluateReceiptFreshness, scanRepository, scanCrossRepoDrift } from '../modules/wiki/cross-repo-drift-scanner.ts';
 import { syncRepositoryWiki } from '../modules/wiki/fleet-wiki-reconciler.ts';
-import { runPipeline, evaluatePipelineStatus, type PipelineOptions } from '../modules/wiki/pipeline-runner.ts';
+import { runPipeline, evaluatePipelineStatus, acquireFileLock, type PipelineOptions } from '../modules/wiki/pipeline-runner.ts';
 import { publishWiki, removeDirRobust } from '../scripts/sync-github-wiki.mjs';
 import { getDatabase } from '../modules/cache/db-schema.mjs';
 import { redactCredentialsInText, redactRemoteUrl } from '../modules/wiki/credential-redaction.mjs';
@@ -678,6 +678,24 @@ test('6c. a second run cannot start while another holds the lock', async () => {
   const s = await runPipeline({ repoRoot: repo, repoName: 'demo', dbPath: path.join(tmp('db'), 'k.db'), ...stubs });
   assert.equal(s.overall, 'LOCAL_ONLY');
   assert.equal(fs.existsSync(path.join(repo, '.pipeline.lock')), false);
+});
+
+test('6d. EPERM on a foreign pid is a live owner, so acquireFileLock keeps the lock', () => {
+  const dir = tmp('lock');
+  const lockPath = path.join(dir, '.pipeline.lock');
+  fs.writeFileSync(lockPath, JSON.stringify({ pid: 424242, at: Date.now() }));
+  const originalKill = process.kill;
+  process.kill = () => {
+    const error = new Error('EPERM') as NodeJS.ErrnoException;
+    error.code = 'EPERM';
+    throw error;
+  };
+  try {
+    assert.throws(() => acquireFileLock(lockPath, { label: 'PIPELINE_LOCKED' }), /PIPELINE_LOCKED/);
+    assert.equal(JSON.parse(fs.readFileSync(lockPath, 'utf8')).pid, 424242);
+  } finally {
+    process.kill = originalKill;
+  }
 });
 
 test('9. publishWiki derives every default from the supplied repoRoot (never kb-sync\'s own wiki/.wiki-publish-temp)', async () => {

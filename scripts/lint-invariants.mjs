@@ -7,6 +7,7 @@
  *   3. no-inline-atomic-write: Banning hand-rolled temp-file + rename outside core/atomic-write.mjs.
  *   4. no-inline-retired-check: Banning inline retired-notebook status checks outside core/notebook-manifest.mjs.
  *   5. no-inline-sync-sleep: Banning Atomics.wait and Date.now() busy-wait loops outside core/sleep.mjs.
+ *   6. no-inline-pid-probe: Banning inline process.kill(pid, 0) liveness probes outside core/pid-lock.mjs.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -37,6 +38,7 @@ const ATOMIC_WRITE_MODULE = 'core/atomic-write.mjs';
 const NOTEBOOK_MANIFEST_MODULE = 'core/notebook-manifest.mjs';
 const RETIRED_SWEEP_STATUS = 'EXCLUDED_' + 'RETIRED';
 const SLEEP_MODULE = 'core/sleep.mjs';
+const PID_LOCK_MODULE = 'core/pid-lock.mjs';
 
 function toRepoPath(filePath) {
   return path.relative(REPO_ROOT, path.resolve(REPO_ROOT, filePath)).split(path.sep).join('/');
@@ -70,6 +72,7 @@ export function lintSourceFile(filePath, content) {
   if (!isTest) checkInlineAtomicWrite(sourceFile, filePath, violations);
   if (!isTest) checkInlineRetiredCheck(sourceFile, filePath, violations);
   if (!isTest) checkInlineSyncSleep(sourceFile, filePath, violations);
+  if (!isTest) checkInlinePidProbe(sourceFile, filePath, violations);
   return violations;
 }
 
@@ -298,6 +301,53 @@ function checkInlineSyncSleep(sourceFile, filePath, violations) {
   }
 
   walk(sourceFile, new Set(), new Set());
+}
+
+function checkInlinePidProbe(sourceFile, filePath, violations) {
+  const repoPath = toRepoPath(filePath);
+  if (repoPath === PID_LOCK_MODULE) return;
+
+  function unwrap(node) {
+    let current = node;
+    while (current && ts.isParenthesizedExpression(current)) current = current.expression;
+    return current;
+  }
+
+  function propertyNameText(node) {
+    if (ts.isPropertyAccessExpression(node)) return node.name.text;
+    if (ts.isElementAccessExpression(node)) {
+      const arg = unwrap(node.argumentExpression);
+      if (arg && ts.isStringLiteral(arg)) return arg.text;
+    }
+    return undefined;
+  }
+
+  function isNumericZero(node) {
+    const value = unwrap(node);
+    return !!value && ts.isNumericLiteral(value) && Number(value.text) === 0;
+  }
+
+  function visit(node) {
+    if (ts.isCallExpression(node) && node.arguments.length >= 2) {
+      const callee = unwrap(node.expression);
+      const isKillAccess = callee &&
+        (ts.isPropertyAccessExpression(callee) || ts.isElementAccessExpression(callee)) &&
+        propertyNameText(callee) === 'kill';
+      if (isKillAccess && isNumericZero(node.arguments[1])) {
+        const { line, character } = sourceFile.getLineAndCharacterOfPosition(node.getStart(sourceFile));
+        violations.push({
+          rule: 'no-inline-pid-probe',
+          file: filePath,
+          line: line + 1,
+          col: character + 1,
+          message: `[LINT_NO_INLINE_PID_PROBE] ${filePath}:${line + 1}:${character + 1}: Use isPidAlive from ${PID_LOCK_MODULE}; inline process.kill(pid, 0) probes drift (a bare catch reads EPERM, a live process, as dead — fixed in #167).`,
+        });
+      }
+    }
+    ts.forEachChild(node, visit);
+  }
+
+  visit(sourceFile);
 }
 
 function checkChildProcessCall(node, sourceFile, filePath, violations) {

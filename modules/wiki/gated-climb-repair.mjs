@@ -9,6 +9,7 @@ import jsYaml from 'js-yaml';
 import { resolveVaultPaths } from './config-loader.mjs';
 import { sweepStagingVault } from './autoheal-engine.mjs';
 import { resolveBashExecutable } from '../notebooklm/lib/bash-resolver.mjs';
+import { isPidAlive } from '../../core/pid-lock.mjs';
 
 /**
  * Normalizes Windows drive letter and path separators.
@@ -82,15 +83,8 @@ export function acquireLock(targetDir, options = {}) {
       const age = Date.now() - (data.createdAt || 0);
       if (age > staleMs) {
         isStale = true;
-      } else if (data.pid) {
-        try {
-          // process.kill(pid, 0) tests if process exists
-          process.kill(data.pid, 0);
-        } catch (e) {
-          if (e.code === 'ESRCH') {
-            isStale = true;
-          }
-        }
+      } else if (data.pid && !isPidAlive(data.pid)) {
+        isStale = true;
       }
     } catch {
       // Corrupt or unparseable lock file is treated as stale

@@ -36,6 +36,7 @@ import { getDatabase } from '../cache/db-schema.mjs';
 import { generateWikiIndex } from '../../scripts/generate-wiki-index.mjs';
 import { runContentLint } from '../../scripts/kb-content-lint.mjs';
 import { sleepSync } from '../../core/sleep.mjs';
+import { isPidAlive } from '../../core/pid-lock.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const KB_SYNC_ROOT = path.resolve(path.dirname(__filename), '../..');
@@ -215,15 +216,7 @@ export function acquireFileLock(lockPath: string, opts: FileLockOptions = {}): v
     } catch (err: any) {
       if (err?.code !== 'EEXIST') throw err;
       const held = readJson<{ pid: number; at: number }>(lockPath);
-      let alive = false;
-      if (held?.pid) {
-        try {
-          process.kill(held.pid, 0);
-          alive = true;
-        } catch {
-          alive = false;
-        }
-      }
+      const alive = Boolean(held?.pid) && isPidAlive(held.pid);
       if (alive && held && now - held.at < maxAgeMs) {
         if (now < deadline) {
           sleepSync(pollMs);

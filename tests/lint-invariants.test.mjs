@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { lintSourceFile, checkImmutableStagingChanges } from '../scripts/lint-invariants.mjs';
+import { lintSourceFile, lintFiles, collectDefaultFiles, checkImmutableStagingChanges } from '../scripts/lint-invariants.mjs';
 import fs from 'node:fs';
 
 test('lintSourceFile: catches shell: true in execFile and spawn calls', () => {
@@ -214,5 +214,58 @@ test('lintSourceFile: allows the retired-status literal in core/notebook-manifes
 
 test('lintSourceFile: does not flag the retired-status literal in a test file', () => {
   const violations = lintSourceFile('tests/x.test.mjs', `const status = 'EXCLUDED_RETIRED';`);
+  assert.deepEqual(violations, []);
+});
+
+test('lintSourceFile: flags the pre-#167 inline isPidAlive helper from stale-lock-sweeper', () => {
+  const snippet = 'export function isPidAlive(pid) {\n  if (!pid) return false;\n  const numPid = Number(pid);\n  try {\n    process.kill(numPid, 0);\n    return true;\n  } catch {\n    return false;\n  }\n}';
+  const violations = lintSourceFile('scripts/reconciler/stale-lock-sweeper.mjs', snippet)
+    .filter((v) => v.rule === 'no-inline-pid-probe');
+  assert.equal(violations.length, 1);
+  assert.equal(violations[0].file, 'scripts/reconciler/stale-lock-sweeper.mjs');
+  assert.match(violations[0].message, /\[LINT_NO_INLINE_PID_PROBE\]/);
+  assert.match(violations[0].message, /Use isPidAlive from core\/pid-lock\.mjs/);
+});
+
+test('lintSourceFile: flags the pipeline-runner inline pid probe', () => {
+  const snippet = 'try { process.kill(held.pid, 0); alive = true; } catch { alive = false; }';
+  const violations = lintSourceFile('modules/wiki/pipeline-runner.ts', snippet)
+    .filter((v) => v.rule === 'no-inline-pid-probe');
+  assert.equal(violations.length, 1);
+});
+
+test('lintSourceFile: flags a computed process kill probe', () => {
+  const snippet = "process['kill'](pid, 0);";
+  const violations = lintSourceFile('scripts/computed-kill.mjs', snippet)
+    .filter((v) => v.rule === 'no-inline-pid-probe');
+  assert.equal(violations.length, 1);
+});
+
+test('lintSourceFile: allows real signals, child.kill, the pid-lock module, and test files', () => {
+  const signals = "process.kill(pid, 'SIGTERM'); child.kill();";
+  assert.deepEqual(
+    lintSourceFile('scripts/signal.mjs', signals).filter((v) => v.rule === 'no-inline-pid-probe'),
+    [],
+  );
+  const pidLock = fs.readFileSync(new URL('../core/pid-lock.mjs', import.meta.url), 'utf8');
+  assert.deepEqual(
+    lintSourceFile('core/pid-lock.mjs', pidLock).filter((v) => v.rule === 'no-inline-pid-probe'),
+    [],
+  );
+  const copied = 'try { process.kill(pid, 0); } catch { return false; }';
+  assert.deepEqual(
+    lintSourceFile('tests/copied-pid.test.mjs', copied).filter((v) => v.rule === 'no-inline-pid-probe'),
+    [],
+  );
+});
+
+test('lintSourceFile: no inline pid probes remain under scripts, modules, and core', () => {
+  const files = collectDefaultFiles().filter((file) => {
+    return /(?:^|[\\/])(?:scripts|modules|core)[\\/]/.test(file) &&
+      /\.(?:mjs|ts|js)$/.test(file) &&
+      !/(?:^|[\\/])tests[\\/]/.test(file) &&
+      !/\.test\.[a-z]+$/i.test(file);
+  });
+  const violations = lintFiles(files).filter((v) => v.rule === 'no-inline-pid-probe');
   assert.deepEqual(violations, []);
 });
