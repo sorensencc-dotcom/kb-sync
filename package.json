@@ -179,6 +179,7 @@
     "kb:lint": "node scripts/kb-content-lint.mjs"
   },
   "dependencies": {
+    "@google/genai": "^3.10.0",
     "@modelcontextprotocol/node": "2.1.2",
     "@modelcontextprotocol/server": "2.4.0"
   },
