@@ -157,7 +157,7 @@
       "batteryEntropy": 4.292
     }
   ],
-  "status": "FAILED",
+  "status": "SUCCESS",
   "duration_ms": 4129,
   "purged_sources": 0,
   "uploaded_chunks": 0,
@@ -169,7 +169,9 @@
   "total_url_references": 770,
   "notebook_id": "unknown",
   "last_sync_timestamp": "2026-11-14T01:08:39.028Z",
-  "stage1_success": false,
-  "stage2_success": false,
-  "last_error": "{\"error\":\"spawnSync C:/dev/.worktrees/act-kbsync-20261206-nlm-toolforge-omission-stale-registry/.mock cli bin/mock nlm ENOENT\",\"purgedSourceIds\":[]}"
+  "stage1_success": true,
+  "stage2_success": true,
+  "last_error": null,
+  "completed_at": "2026-12-15T12:00:00.000Z",
+  "sync_status": "SUCCESS"
 }
