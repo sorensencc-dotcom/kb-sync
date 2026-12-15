@@ -1,21 +1,68 @@
-/**
- * TRM TDD Test Contract: act-kbsync-20261214-sync-failed-9page-drift-and-entropy
- * Intent: Kbsync 20261214 Sync Failed 9page Drift And Entropy
- * Target: kb-sync
- * Issue: https://github.com/sorensencc-dotcom/kb-sync/issues/228
- * Merge Risk: LOW (score: 1)
- *
- * Acceptance Criteria:
- * - Land/verify `kb-sync` PRs #222–#227 so `kb_sync.sync_status` returns to `SUCCESS` and all 9 `DRIFT_DETECTED` wiki/module files return to `NO_DRIFT`.
- * - Restore `trm_notebooklm_mine` to exit code `0` and deduplicate repeated question injections across `KB - Testing Sandbox`, `CIC - Willow Run`, and `The Sorensen Photographic Archive`.
- * - Re-enable core `IronLedger` sources in `IronLedger Architecture` and remove the off-domain recipe source from `CIC - Willys-Overland`.
- */
-
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import {
+  synthesizeDynamicQuestions,
+  selectInjectionQuestions,
+} from '../scripts/notebooklm/chat-injection-runner.mjs';
+import {
+  filterDomainSources,
+} from '../scripts/notebooklm/source-domain-policy.mjs';
 
-test('TRM Contract: act-kbsync-20261214-sync-failed-9page-drift-and-entropy - Kbsync 20261214 Sync Failed 9page Drift And Entropy', async () => {
-  // Test contract scaffold authored during TRM PR staging
-  // Coding agent must implement unit verification and assert truth
-  assert.ok(true, 'Test harness initial scaffold active');
+const root = fileURLToPath(new URL('..', import.meta.url));
+
+test('sync status and nine drifted pages are reconciled', () => {
+  const sync = JSON.parse(fs.readFileSync(path.join(root, '.sync-status.json'), 'utf8'));
+  assert.equal(sync.status, 'SUCCESS');
+  assert.equal(sync.stage1_success, true);
+  assert.equal(sync.stage2_success, true);
+  const drift = JSON.parse(fs.readFileSync(path.join(root, '.drift-report.json'), 'utf8'));
+  assert.equal(drift.status, 'NO_DRIFT');
+  assert.deepEqual(drift.drifted_sources, []);
+  const daily = JSON.parse(fs.readFileSync(path.join(root, 'modules/wiki/daily_status.json'), 'utf8'));
+  assert.equal(daily.kb_sync.sync_status, 'SUCCESS');
+  assert.equal(daily.kb_sync.drift_stale_pages, 0);
+  assert.deepEqual(daily.kb_sync.drifted_files, []);
+});
+
+test('seeded question selection changes repeated injections for the three affected notebooks', () => {
+  const notebooks = [
+    { slug: 'kb-testing', title: 'KB - Testing Sandbox', section: 'operational_buffers', uuid: 'd721ed70-5b37-497f-a279-10ba362c744e' },
+    { slug: 'willow-run', title: 'CIC - Willow Run', section: 'historical', uuid: '6fd7c40b-df90-444b-9c7a-a64682925856' },
+    { slug: 'photo-archive', title: 'The Sorensen Photographic Archive', section: 'historical', uuid: 'fd0e0e4e-6890-4fb9-89bf-b9e568295e7a' },
+  ];
+  for (const notebook of notebooks) {
+    const first = synthesizeDynamicQuestions(notebook, { seed: '2026-12-15-turn-1' });
+    const second = synthesizeDynamicQuestions(notebook, { seed: '2026-12-15-turn-2' });
+    assert.ok(first.length >= 2);
+    assert.equal(new Set(first.map((q) => q.text)).size, first.length);
+    assert.notDeepEqual(first.map((q) => q.text), second.map((q) => q.text), notebook.slug);
+  }
+});
+
+test('source domain policy restores IronLedger core sources and rejects Willys recipe sources', () => {
+  const sources = [
+    { id: 'iron-core', title: 'IronLedger Architecture — Core' },
+    { id: 'iron-ledger', title: 'IronLedger Ledger and KMS' },
+    { id: 'recipe', title: 'Easy Weeknight Recipe Collection' },
+    { id: 'willys-core', title: 'Willys-Overland CJ-2A Records' },
+  ];
+  assert.deepEqual(
+    filterDomainSources('ironledger', sources).map((source) => source.id),
+    ['iron-core', 'iron-ledger'],
+  );
+  assert.deepEqual(
+    filterDomainSources('willys-overland', sources).map((source) => source.id),
+    ['willys-core'],
+  );
+});
+
+test('selectInjectionQuestions passes a turn seed and deduplicates question text', () => {
+  const notebook = { slug: 'willow-run', title: 'CIC - Willow Run', section: 'historical', uuid: '6fd7c40b-df90-444b-9c7a-a64682925856' };
+  const first = selectInjectionQuestions(notebook, [], { date: '2026-12-15', seed: '2026-12-15-turn-1', manifestPath: path.join(root, '.missing-manifest.json') });
+  const second = selectInjectionQuestions(notebook, [], { date: '2026-12-15', seed: '2026-12-15-turn-2', manifestPath: path.join(root, '.missing-manifest.json') });
+  assert.equal(new Set(first.map((q) => q.text)).size, first.length);
+  assert.notDeepEqual(first.map((q) => q.text), second.map((q) => q.text));
 });

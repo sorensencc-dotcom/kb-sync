@@ -50,6 +50,7 @@ import {
   recordMinedQuestion,
 } from '../mining/mining-question-manifest.mjs';
 import { isSoftwareEntityReference } from '../consolidate-pack.mjs';
+import { filterDomainSources } from './source-domain-policy.mjs';
 import { SOFTWARE_BLOCKED_NOTEBOOK_IDS } from '../nlm-pack-replace-gate.mjs';
 import { readLastMined, recordNotebooksMined } from './mining-status.mjs';
 
@@ -198,13 +199,12 @@ export function synthesizeDynamicQuestions(notebook, options = {}) {
 
   // Historical Domain Questions
   if (notebook.uuid === KB_TESTING_SANDBOX_UUID) {
-    return [
+    questions.push(
       { id: 'sandbox-alpha-101', text: 'For Entity ALPHA-101, what gateway port, transport, persistence mode, and TRM authority guardrail does the fixture specify? Cite the pinned fixture source for every fact using source references.' },
       { id: 'sandbox-bravo-202', text: 'For Entity BRAVO-202, what exact Ordenskapitlet dates apply to Knight and Commander of Dannebrog, and which GAP IDs do they close? Cite the pinned fixture source for every fact using source references.' },
       { id: 'sandbox-charlie-303', text: 'For Entity CHARLIE-303, what hard byte budget in KiB and bytes applies to each serialized knowledge pack chunk, and what API pacing delay is mandatory? Cite the pinned fixture source for every fact using source references.' },
-    ];
-  }
-  if (notebook.section === 'historical' || title.includes('cic')) {
+    );
+  } else if (notebook.section === 'historical' || title.includes('cic')) {
     if (slug.includes('ford-politics') || title.includes('executive') || title.includes('politics')) {
       questions.push({
         id: 'gap-25-capizzi-severance',
@@ -439,7 +439,7 @@ export function synthesizeDynamicQuestions(notebook, options = {}) {
   // Dynamic seed-based rotation for conversational entropy
   const seedStr = String(options.seed || options.date || '');
   let result = questions;
-  if (seedStr && questions.length > 2) {
+  if (seedStr && questions.length > 1) {
     const seedVal = Array.from(seedStr).reduce((acc, c) => acc + c.charCodeAt(0), 0);
     const shift = seedVal % questions.length;
     if (shift > 0) {
@@ -562,13 +562,14 @@ const SOURCE_LENSES = [
 const ANCHOR_SOURCE_LIMIT = 20;
 
 export function selectInjectionQuestions(notebook, sources = [], options = {}) {
-  const base = synthesizeDynamicQuestions(notebook);
+  const base = synthesizeDynamicQuestions(notebook, { seed: options.seed || options.date });
   if (notebook.uuid === KB_TESTING_SANDBOX_UUID) return base;
   const manifestPath = options.manifestPath || DEFAULT_MINING_QUESTION_MANIFEST_PATH;
   const dateStr = options.date || new Date().toISOString().slice(0, 10);
 
   const stamp = (s) => Date.parse(s.updated_at || s.created_at || '') || 0;
-  const newest = filterPrimarySources(sources)
+  const domainSources = filterDomainSources(notebook.slug, sources);
+  const newest = filterPrimarySources(domainSources)
     .filter((s) => s.title)
     .sort((a, b) => stamp(b) - stamp(a))
     .slice(0, ANCHOR_SOURCE_LIMIT);
@@ -945,7 +946,7 @@ export async function runChatInjection(options = {}) {
 
     let questions = [];
     try {
-      questions = selectInjectionQuestions(notebook, sources, { manifestPath: questionManifestPath, date: dateStr });
+      questions = selectInjectionQuestions(notebook, sources, { manifestPath: questionManifestPath, date: dateStr, seed: dateStr + '-turn-1' });
       console.log(`[PROMPT-GEN] Selected ${questions.length} unasked question(s) (0 boilerplate).`);
     } catch (err) {
       console.error(`[PROMPT-GEN-ERR] ${notebook.slug}: ${err.message}`);
