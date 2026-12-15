@@ -1,0 +1,29 @@
+tests/trm-act-kbsync-20261214-sync-failed-9page-drift-and-entropy.test.mjs
+  s_be84d7f98b94b5::t_be9d6a670f6f24 3-60,62-67
+scripts/notebooklm/chat-injection-runner.mjs
+  s_be84d7f98b94b5::t_b34936c45dbb57 202,206-207
+  s_be84d7f98b94b5::t_54b252610576cd 1-201,203-205,208-1094
+modules/wiki/daily_status.json
+  s_be84d7f98b94b5::t_a79528f3164e32 1-9419
+scripts/notebooklm/source-domain-policy.mjs
+  s_be84d7f98b94b5::t_d318e6e60e8048 14-17
+  s_be84d7f98b94b5::t_42825e39be412e 1-13,18-20
+.sync-status.json
+  s_be84d7f98b94b5::t_aa6fe39bcde9ec 1-177
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "3f6fa2798114539072dd26deb3fd4be6644045bc",
+  "prompts": {},
+  "sessions": {
+    "s_be84d7f98b94b5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2789e-9624-7271-9225-904babfd5191",
+        "model": "gpt-5.6-luna"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
