@@ -16,7 +16,7 @@ Draft specification for RfcGap02CicRedditCicRedditDynSrc30c1804eA. Synthesized v
 
 ## Operations & Details
 - Source: `wiki/research/rfc-gap-02-cic-reddit--cic-reddit-dyn-src-30c1804e-a.md`
-- Staged Pack: `c:/dev/.worktrees/act-kbsync-20261214-sync-failed-9page-drift-and-entropy/obsidian/vault/_kb-sync-staging/act-kbsync-20261214-sync-failed-9page-drift-and-entropy/20261215-023202`
+- Staged Pack: `c:/dev/kb-sync/obsidian/vault/_kb-sync-staging/kb-sync/20261215-023202`
 
 ## Related Pages
 - [[kb-sync/wiki/Index]]

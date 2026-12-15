@@ -16,7 +16,7 @@ Draft specification for KbSyncNightlyCliArgs.Test. Synthesized via OfflineTempla
 
 ## Operations & Details
 - Source: `tests/kb-sync-nightly-cli-args.test.mjs`
-- Staged Pack: `c:/dev/.worktrees/act-kbsync-20261214-sync-failed-9page-drift-and-entropy/obsidian/vault/_kb-sync-staging/act-kbsync-20261214-sync-failed-9page-drift-and-entropy/20261215-023202`
+- Staged Pack: `c:/dev/kb-sync/obsidian/vault/_kb-sync-staging/kb-sync/20261215-023202`
 
 ## Related Pages
 - [[kb-sync/wiki/Index]]
