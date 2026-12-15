@@ -5743,7 +5743,7 @@ New staging includes 3 additional files compared to previous snapshot (85 files 
 
 - Provider: `offline-template` (`offline-scaffold-v1`)
 - Session Hash: `ea27d1bf55d90ff7`
-- Staging Path: `c:/dev/.worktrees/act-kbsync-20261214-sync-failed-9page-drift-and-entropy/obsidian/vault/_kb-sync-staging/act-kbsync-20261214-sync-failed-9page-drift-and-entropy/20261215-023202`
+- Staging Path: `c:/dev/kb-sync/obsidian/vault/_kb-sync-staging/kb-sync/20261215-023202`
 - Proposals Accepted: 186 (0 rejected)
 - Created/Updated Files:
   - `wiki/kb-sync/wiki/KbSyncTesting.md`
@@ -5932,4 +5932,49 @@ New staging includes 3 additional files compared to previous snapshot (85 files 
   - `wiki/kb-sync/wiki/RfcGap141.md`
   - `wiki/kb-sync/wiki/RfcTrmIngestActionTypeFallback.md`
   - `wiki/kb-sync/wiki/TrmGapBriefUnresolvedContradictionsCesorCic.md`
+  - `wiki/Index.md`
+
+## [2026-12-15 13:20] auto-synthesize
+
+- Provider: `offline-template` (`offline-scaffold-v1`)
+- Session Hash: `6eba69ba71d8d4b9`
+- Staging Path: `c:/dev/kb-sync/obsidian/vault/_kb-sync-staging/kb-sync/20261215-081913`
+- Proposals Accepted: 36 (0 rejected)
+- Created/Updated Files:
+  - `wiki/kb-sync/wiki/.CoverageReport.md`
+  - `wiki/kb-sync/wiki/.CrossRepoDriftReport.md`
+  - `wiki/kb-sync/wiki/.FleetWikiSyncReport.md`
+  - `wiki/kb-sync/wiki/.Gitattributes.md`
+  - `wiki/kb-sync/wiki/.Gitguardian.md`
+  - `wiki/kb-sync/wiki/.Gitignore.md`
+  - `wiki/kb-sync/wiki/.NlmQuarantine.md`
+  - `wiki/kb-sync/wiki/.PerformanceBaselines.md`
+  - `wiki/kb-sync/wiki/.RepairManifest.md`
+  - `wiki/kb-sync/wiki/.SyncStatus.md`
+  - `wiki/kb-sync/wiki/.Catalog.md`
+  - `wiki/kb-sync/wiki/.DreamState.Json.md`
+  - `wiki/kb-sync/wiki/.DreamState.md`
+  - `wiki/kb-sync/wiki/.DreamStateV2.Json.md`
+  - `wiki/kb-sync/wiki/.DreamStateV2.md`
+  - `wiki/kb-sync/wiki/.DriftReport.md`
+  - `wiki/kb-sync/wiki/.GeneratedManifest.md`
+  - `wiki/kb-sync/wiki/.Ignore.md`
+  - `wiki/kb-sync/wiki/.InjectNoticed.md`
+  - `wiki/kb-sync/wiki/.LastBuild.md`
+  - `wiki/kb-sync/wiki/.LayoutVersion.md`
+  - `wiki/kb-sync/wiki/.Mcp.md`
+  - `wiki/kb-sync/wiki/.Migrated.md`
+  - `wiki/kb-sync/wiki/.MigrationMsgs.md`
+  - `wiki/kb-sync/wiki/.NlmSyncReceipt.md`
+  - `wiki/kb-sync/wiki/.PipelineState.md`
+  - `wiki/kb-sync/wiki/.ProfileDeriveCursor.md`
+  - `wiki/kb-sync/wiki/.SessionCounter.md`
+  - `wiki/kb-sync/wiki/.SessionCounterId.md`
+  - `wiki/kb-sync/wiki/.SessionMarkerTs.md`
+  - `wiki/kb-sync/wiki/.SessionStyleAcc.md`
+  - `wiki/kb-sync/wiki/.StartupFlags.md`
+  - `wiki/kb-sync/wiki/.TranscriptCursor.Json.md`
+  - `wiki/kb-sync/wiki/.TranscriptCursor.md`
+  - `wiki/kb-sync/wiki/.WikiSyncReceipt.md`
+  - `wiki/kb-sync/wiki/SourceDomainPolicy.md`
   - `wiki/Index.md`

@@ -16,7 +16,7 @@ Draft specification for HeleneRenoCrewFollowUp20261028. Synthesized via OfflineT
 
 ## Operations & Details
 - Source: `wiki/research/helene-reno-crew-follow-up-2026-10-28.md`
-- Staged Pack: `c:/dev/.worktrees/act-kbsync-20261214-sync-failed-9page-drift-and-entropy/obsidian/vault/_kb-sync-staging/act-kbsync-20261214-sync-failed-9page-drift-and-entropy/20261215-023202`
+- Staged Pack: `c:/dev/kb-sync/obsidian/vault/_kb-sync-staging/kb-sync/20261215-023202`
 
 ## Related Pages
 - [[kb-sync/wiki/Index]]
