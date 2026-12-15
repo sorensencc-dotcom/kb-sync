@@ -17,6 +17,7 @@ import crypto from 'node:crypto';
 import os from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { fetchWithDriveRateLimitBackoff } from '../trm-drive-common.mjs';
 
 import {
   deleteNotebookSource,
@@ -258,10 +259,10 @@ export async function resolveDriveFileContent(mapping, options = {}) {
           if (token) {
             const exportUrl = `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(docId)}/export?mimeType=text%2Fplain`;
             const fetchFn = options.fetchFn || fetch;
-            const resp = await fetchFn(exportUrl, {
+            const resp = await fetchWithDriveRateLimitBackoff(exportUrl, {
               headers: { Authorization: `Bearer ${token}` },
               signal: AbortSignal.timeout(options.timeoutMs || 30000),
-            });
+            }, { ...options, fetchFn });
             if (resp.ok) {
               const text = await resp.text();
               return {
@@ -304,10 +305,10 @@ export async function resolveDriveFileContent(mapping, options = {}) {
       }
 
       const listUrl = `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(q)}&fields=files(id,name,mimeType,modifiedTime)`;
-      const listResp = await fetchFn(listUrl, {
+      const listResp = await fetchWithDriveRateLimitBackoff(listUrl, {
         headers: { Authorization: `Bearer ${token}` },
         signal: AbortSignal.timeout(options.timeoutMs || 30000),
-      });
+      }, { ...options, fetchFn });
 
       if (listResp.ok) {
         const listData = await listResp.json();
@@ -319,10 +320,10 @@ export async function resolveDriveFileContent(mapping, options = {}) {
             ? `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(file.id)}/export?mimeType=text%2Fplain`
             : `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(file.id)}?alt=media`;
 
-          const dlResp = await fetchFn(dlUrl, {
+          const dlResp = await fetchWithDriveRateLimitBackoff(dlUrl, {
             headers: { Authorization: `Bearer ${token}` },
             signal: AbortSignal.timeout(options.timeoutMs || 30000),
-          });
+          }, { ...options, fetchFn });
 
           if (dlResp.ok) {
             const text = await dlResp.text();
@@ -669,7 +670,7 @@ export async function syncRollingLedgers(options = {}) {
   }
 
   logInfo(`================================================================================`);
-  logInfo(`Rolling Ledger Sync Complete: ${synced} synced, ${skipped} skipped, ${failed} failed.`);
+  logInfo(`Rolling Ledger Sync Complete: ${synced} synced, ${skipped} skipped, ${failed === 0 ? '0 failures' : `${failed} failed`}.`);
   logInfo(`================================================================================`);
 
   return {

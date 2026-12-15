@@ -161,11 +161,14 @@ if (isMainScript) {
       }
     }
 
-    // 3. Link Extraction: Match [[wiki-links]]
+    // 3. Link Extraction: Match [[wiki-links]] outside inline code spans
+    const linkSource = strippedContent.includes('`')
+      ? strippedContent.replace(/`[^`\r\n]+`/g, '')
+      : strippedContent;
     const links = [];
     const linkRegex = /\[\[(.*?)\]\]/g;
     let match;
-    while ((match = linkRegex.exec(strippedContent)) !== null) {
+    while ((match = linkRegex.exec(linkSource)) !== null) {
       let linkTarget = match[1].trim();
       // Strip display label if link uses [[Target|Display Label]] format
       if (linkTarget.includes('|')) {

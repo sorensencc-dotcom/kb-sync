@@ -53,10 +53,14 @@ try {
 
 try {
     Write-LogInfo "Running replace gate test audit..."
-    & npm run test:replace-gate 2>&1 | Tee-Object -FilePath $LogFile -Append
+    $testOut = & npm run test:replace-gate 2>&1
     if ($LASTEXITCODE -ne 0) {
+        $testOut | Tee-Object -FilePath $LogFile -Append
         Write-LogError "Replace gate test audit reported exit code $LASTEXITCODE"
         $OverallStatus = 1
+    } else {
+        $passLine = ($testOut | Select-String -Pattern "pass\s+\d+" | Select-Object -Last 1)
+        Write-LogInfo ("Replace gate test audit passed (exit 0" + ($(if ($passLine) { ", $($passLine.Line.Trim())" } else { "" })) + ").")
     }
 } catch {
     Write-LogError "Replace gate test audit failed: $_"

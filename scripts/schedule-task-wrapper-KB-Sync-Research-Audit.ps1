@@ -41,10 +41,14 @@ $OverallStatus = 0
 # Check dynamic question battery verification
 try {
     Write-LogInfo "Running dynamic question battery entropy checks..."
-    & node --test tests/dynamic-question-battery.test.mjs 2>&1 | Tee-Object -FilePath $LogFile -Append
+    $batteryOut = & node --test tests/dynamic-question-battery.test.mjs 2>&1
     if ($LASTEXITCODE -ne 0) {
+        $batteryOut | Tee-Object -FilePath $LogFile -Append
         Write-LogError "Dynamic question battery audit failed with exit code $LASTEXITCODE"
         $OverallStatus = 1
+    } else {
+        $passLine = ($batteryOut | Select-String -Pattern "pass\s+\d+" | Select-Object -Last 1)
+        Write-LogInfo ("Dynamic question battery audit passed (exit 0" + ($(if ($passLine) { ", $($passLine.Line.Trim())" } else { "" })) + ").")
     }
 } catch {
     Write-LogError "Battery audit failed: $_"

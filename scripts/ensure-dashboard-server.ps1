@@ -31,12 +31,28 @@ function Test-Dashboard {
     }
 }
 
+$LogDir = 'C:\dev\logs'
+if (-not (Test-Path -LiteralPath $LogDir)) {
+    New-Item -ItemType Directory -Path $LogDir -Force | Out-Null
+}
+$LifecycleLog = Join-Path $LogDir 'icf-dashboard-server.log'
+$StdOutLog = Join-Path $LogDir 'icf-dashboard-server-stdout.log'
+$StdErrLog = Join-Path $LogDir 'icf-dashboard-server-stderr.log'
+
+function Write-ServerLog {
+    param([string]$Level = 'INFO', [string]$Message)
+    $ts = (Get-Date).ToString('yyyy-MM-dd HH:mm:ss')
+    $line = "[$ts] [KB-SYNC-DASHBOARD] [$Level] $Message"
+    Write-Output $line
+    Add-Content -LiteralPath $LifecycleLog -Value $line -Encoding UTF8
+}
+
 $RestartFlag = 'C:\dev\.restart-dashboard'
 if (Test-Path $RestartFlag) {
     Remove-Item -Path $RestartFlag -Force -ErrorAction SilentlyContinue
-    Write-Output "Forcing restart due to $RestartFlag"
+    Write-ServerLog -Level 'INFO' -Message "Forcing restart due to $RestartFlag"
 } elseif (Test-Dashboard) {
-    Write-Output "Dashboard already healthy: $DashboardUrl"
+    Write-ServerLog -Level 'INFO' -Message "Dashboard already healthy: $DashboardUrl"
     exit 0
 }
 
@@ -64,12 +80,11 @@ Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinu
     }
 
 if (-not (Test-Path -LiteralPath $ServerScript -PathType Leaf)) {
+    Write-ServerLog -Level 'ERROR' -Message "Dashboard server script not found: $ServerScript"
     throw "Dashboard server script not found: $ServerScript"
 }
 
-$StdOutLog = 'C:\dev\.dashboard-server.log'
-$StdErrLog = 'C:\dev\.dashboard-server-err.log'
-
+Write-ServerLog -Level 'INFO' -Message "Starting dashboard server: $ServerScript"
 Start-Process -FilePath $Node `
     -ArgumentList @($ServerScript) `
     -WorkingDirectory $RepoRoot `
@@ -81,9 +96,10 @@ $deadline = (Get-Date).AddSeconds($WaitSeconds)
 do {
     Start-Sleep -Milliseconds 500
     if (Test-Dashboard) {
-        Write-Output "Dashboard started and healthy: $DashboardUrl"
+        Write-ServerLog -Level 'INFO' -Message "Dashboard started and healthy: $DashboardUrl"
         exit 0
     }
 } while ((Get-Date) -lt $deadline)
 
+Write-ServerLog -Level 'ERROR' -Message "Dashboard did not become healthy within $WaitSeconds seconds: $DashboardUrl"
 throw "Dashboard did not become healthy within $WaitSeconds seconds: $DashboardUrl"

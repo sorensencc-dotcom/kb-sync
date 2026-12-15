@@ -146,7 +146,15 @@ export async function exportGapsToDrive(options = {}) {
 
   for (const dir of [gapsDir, contextDir, completedDir, locksDir]) {
     if (!fs.existsSync(dir)) {
-      fs.mkdirSync(dir, { recursive: true });
+      try {
+        fs.mkdirSync(dir, { recursive: true });
+      } catch (err) {
+        if (err && (err.code === 'EPERM' || err.code === 'EACCES' || err.code === 'ENOENT')) {
+          console.warn(`[trm-export-gaps] [WARN] Drive path unavailable (${err.code}) for ${dir}; skipping Drive gap export.`);
+          return [];
+        }
+        throw err;
+      }
     }
   }
 
