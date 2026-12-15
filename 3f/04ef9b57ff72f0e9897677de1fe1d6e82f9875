@@ -1,0 +1,24 @@
+modules/wiki/validate-contract.mjs
+  h_5c172e9b435f5a 164-167,171
+scripts/ensure-dashboard-server.ps1
+  h_5c172e9b435f5a 34-49,53,55,83,87,99,104
+scripts/pipeline/sync-rolling-ledgers.mjs
+  h_5c172e9b435f5a 20,262,265,308,311,323,326,673
+scripts/schedule-task-wrapper-KB-Sync-Ops-Audit.ps1
+  h_5c172e9b435f5a 56,58,61-63
+scripts/schedule-task-wrapper-KB-Sync-Research-Audit.ps1
+  h_5c172e9b435f5a 44,46,49-51
+scripts/trm-export-gaps.mjs
+  h_5c172e9b435f5a 149-157
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3f04ef9b57ff72f0e9897677de1fe1d6e82f9875",
+  "prompts": {},
+  "humans": {
+    "h_5c172e9b435f5a": {
+      "author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
