@@ -1,0 +1,16 @@
+scripts/mining/dynamic-question-battery.mjs
+  h_5c172e9b435f5a 20,131-231,234,236,239,243,245-256,260-268,270-276,389,391-392
+tests/dynamic-question-battery.test.mjs
+  h_5c172e9b435f5a 15,173-211
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9ac97d4b8530b236213cb7e846d4781b24808603",
+  "prompts": {},
+  "humans": {
+    "h_5c172e9b435f5a": {
+      "author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
