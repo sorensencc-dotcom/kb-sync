@@ -34,6 +34,9 @@ jobs:
           fi
           echo "Bash: $(bash --version | head -1)"
 
+      - name: Run pre-sync CI gate
+        run: npm run test:pre-sync-gate
+
       - name: Run full test suite (Bash coverage required)
         env:
           REQUIRE_BASH_COVERAGE: "true"
