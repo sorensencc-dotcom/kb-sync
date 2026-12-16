@@ -1,4 +1,6 @@
 ---
+resolution_check: "needs_external_source"
+checked_at: "2026-12-16T12:42:17.116Z"
 title: "RFC: GAP-09--willow-run-videos - **Willow Run Videos (dynamic-gap-b789c1ba - Investigation & Resolution"
 category: "research"
 topic: "rfc-gap-09-willow-run-videos--willow-run-videos-dynamic-gap"
@@ -36,3 +38,11 @@ The following related context nodes were retrieved from the local knowledge base
 ## 5. Open Questions & Residual Risk
 - [ ] Are additional integration tests required to verify protocol compliance?
 - [ ] Does this resolution introduce cross-platform drift across runtime targets?
+
+## Local Verification Check (2026-12-16)
+
+VERDICT: NEEDS_EXTERNAL_SOURCE
+
+- `obsidian/vault/wiki/conversations/2026-12-16/kb-operations.md:386-389` explicitly records the verification gate as **FAILED (Unsatisfied)**.
+- `wiki/conversations/2026-12-16/willow-run-videos.md:29` corroborates approximately 42,000 workers, but does not substantiate hot bedding, tar-paper shacks, chicken coops, or roughed-in housing.
+- Targeted local searches found no archival citation or text for **The Washtenaw Voice** or those specific housing claims.
