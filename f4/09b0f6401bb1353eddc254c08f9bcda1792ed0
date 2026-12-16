@@ -1,0 +1,16 @@
+core/categories.json
+  h_5c172e9b435f5a 295-296
+tests/pre-sync-ci-gate.test.mjs
+  h_5c172e9b435f5a 138
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f409b0f6401bb1353eddc254c08f9bcda1792ed0",
+  "prompts": {},
+  "humans": {
+    "h_5c172e9b435f5a": {
+      "author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
