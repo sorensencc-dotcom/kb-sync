@@ -292,7 +292,8 @@
       "aliases": [
         "toolforge-ecosystem",
         "ecosystem",
-        "plugins"
+        "plugins",
+        "ai-ideas"
       ],
       "status": "canonical",
       "exclude_from_master_kb": true

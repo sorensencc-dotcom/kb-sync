@@ -135,6 +135,7 @@ describe('Pre-sync CI gate', () => {
     it('verifies PR #9 alias routing never falls back cross-domain into kb-skills', () => {
       expect(resolveCategoryKey('unknown-alias-xyz')).not.toBe('skills');
       expect(resolveNotebookId('unknown-alias-xyz')).toBe(NOTEBOOK_TARGETS.daily);
+      expect(resolveNotebookId('ai-ideas')).toBe(AI_IDEAS_ID);
       expect(resolveFilenameBuckets('software', 'wiki/willow-run.md', new Set(['software']))).toEqual([]);
     });
 
