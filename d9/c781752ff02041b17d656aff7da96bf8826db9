@@ -1,0 +1,49 @@
+wiki/research/rfc-gap-02-willow-run-videos--willow-run-videos-under-sourc.md
+  s_efb30d04177952::t_d1c3895ae4a9c1 1-21
+wiki/research/rfc-gap-07-willow-run-videos--willow-run-videos-dyn-src-39f.md
+  s_20f2f96f2b775c::t_a2f7468d60fbd8 1-23
+wiki/research/rfc-gap-08-willow-run-videos--willow-run-videos-dyn-src-39f.md
+  s_a410f89fab15b1::t_78eaaa537362fe 1-23
+wiki/research/rfc-gap-09-willow-run-videos--willow-run-videos-dynamic-gap.md
+  s_b5a9cb92534f62::t_a581d4786927ab 2-3,41-48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d9c781752ff02041b17d656aff7da96bf8826db9",
+  "prompts": {},
+  "sessions": {
+    "s_20f2f96f2b775c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27dc9-d3ce-7371-8f14-bc407f167fb5",
+        "model": "unknown"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    },
+    "s_a410f89fab15b1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27dca-f4a3-7801-badd-87b4ed2cb92b",
+        "model": "unknown"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    },
+    "s_b5a9cb92534f62": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27edf-3ec3-7ac1-903b-430a390c4407",
+        "model": "unknown"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    },
+    "s_efb30d04177952": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27ede-b0b7-7f53-b119-0079aa470d79",
+        "model": "unknown"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
