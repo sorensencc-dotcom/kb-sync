@@ -12,6 +12,7 @@ import {
   generateDynamicQuestionBattery,
   queryRecentlyModifiedEntities,
   loadOpenGapsForNotebook,
+  getNotebookPartition,
 } from '../scripts/mining/dynamic-question-battery.mjs';
 
 test('calculateContentEntropy computes non-zero entropy for rich text', () => {
@@ -167,5 +168,44 @@ test('generateDynamicQuestionBattery gracefully handles completely missing categ
   assert.equal(result.gapCount, 0);
   assert.ok(result.entropy >= 3.0);
   assert.ok(result.questions.length >= 4);
+});
+
+test('loadOpenGapsForNotebook scopes matching to gap header owner and prevents cross-domain alias collisions', () => {
+  const gapsPath = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'dynamic-gaps-isolation-')), 'gaps.md');
+  fs.writeFileSync(gapsPath, [
+    '- [/] [GAP-01] **CIC - Willow Run & Aviation Engineering (dynamic-gap-20c6db03 - The San Diego Blueprint Deficit)**: Ford completely redesigned the tricycle landing gear and governance policy.',
+    '- [/] [GAP-02] **Willow Run Videos (dynamic-gap-6316a9fe - Labor)**: Skilled carpenter labor shortages delayed tooling.',
+    '- [/] [GAP-03] **CIC - Ford Executive Dynamics & Politics (dynamic-gap-a047b113 - Biography)**: Known as a skillful amateur pugilist.',
+    '- [/] [GAP-04] **Imperial War Museum Exhibits (dynamic-gap-11111111 - Charter)**: Gov policy and charter display.',
+    '- [/] [GAP-05] **Rewrite Labs SSG/Redesign Platform (dynamic-gap-22222222 - Prompting)**: Static site prompts and redesign pipeline.',
+  ].join('\n'));
+
+  const rewriteGaps = loadOpenGapsForNotebook(resolveNotebookMetadata('rewrite-labs'), gapsPath, 5);
+  assert.deepEqual(rewriteGaps.map((g) => g.owner), ['Rewrite Labs SSG/Redesign Platform']);
+
+  const skillsGaps = loadOpenGapsForNotebook(resolveNotebookMetadata('skills'), gapsPath, 5);
+  assert.deepEqual(skillsGaps, []);
+
+  const superpowersGaps = loadOpenGapsForNotebook(resolveNotebookMetadata('superpowers'), gapsPath, 5);
+  assert.deepEqual(superpowersGaps, []);
+
+  const governanceGaps = loadOpenGapsForNotebook(resolveNotebookMetadata('governance'), gapsPath, 5);
+  assert.deepEqual(governanceGaps, []);
+
+  const battery = generateDynamicQuestionBattery('rewrite-labs', {
+    dbPath: 'non-existent-db.db',
+    gapsPath,
+  });
+  assert.equal(battery.gapCount, 1);
+  assert.doesNotMatch(JSON.stringify(battery.questions), /Willow Run|tricycle landing gear/i);
+});
+
+test('getNotebookPartition separates historical, personal_os, and software_dev notebooks', () => {
+  assert.equal(getNotebookPartition(resolveNotebookMetadata('willow-run')), 'historical');
+  assert.equal(getNotebookPartition('Willow Run Videos'), 'historical');
+  assert.equal(getNotebookPartition('Imperial War Museum Exhibits'), 'historical');
+  assert.equal(getNotebookPartition(resolveNotebookMetadata('personal-os')), 'personal_os');
+  assert.equal(getNotebookPartition(resolveNotebookMetadata('rewrite-labs')), 'software_dev');
+  assert.equal(getNotebookPartition(resolveNotebookMetadata('skills')), 'software_dev');
 });
 

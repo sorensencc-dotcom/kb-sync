@@ -17,7 +17,7 @@ import crypto from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
 import { fileURLToPath } from 'node:url';
 import { isSoftwareEntityReference } from '../consolidate-pack.mjs';
-import { SOFTWARE_BLOCKED_NOTEBOOK_IDS } from '../nlm-pack-replace-gate.mjs';
+import { HISTORICAL_NOTEBOOK_IDS, SOFTWARE_BLOCKED_NOTEBOOK_IDS } from '../nlm-pack-replace-gate.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -128,35 +128,152 @@ export function resolveNotebookMetadata(target, categoriesPath = DEFAULT_CATEGOR
   };
 }
 
+const PERSONAL_OS_NOTEBOOK_IDS = new Set([
+  '9724e682-c5ea-4693-8e21-caf8de68611e', // personal-os
+  'a641e129-9eaf-4960-b7df-5a2b81420e51', // morning-briefings
+]);
+
+const HISTORICAL_OWNER_PREFIXES = [
+  'cic ',
+  'cic-',
+  'willow run',
+  'imperial war museum',
+  'royal air force museum',
+  'cast iron charlie',
+  'castironcharlie',
+  'the sorensen photographic archive',
+];
+
+function normalizeNotebookLabel(value) {
+  return String(value || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+
+/**
+ * Classifies a notebook or gap owner label into a domain partition
+ * ('historical', 'personal_os', 'software_dev', or null when unknown).
+ */
+export function getNotebookPartition(notebookOrLabel, categoriesPath = DEFAULT_CATEGORIES_PATH) {
+  if (!notebookOrLabel) return null;
+
+  let meta = typeof notebookOrLabel === 'object' ? notebookOrLabel : null;
+  const rawLabel = typeof notebookOrLabel === 'string'
+    ? notebookOrLabel
+    : (meta.title || meta.key || '');
+  const normLabel = normalizeNotebookLabel(rawLabel);
+
+  if (!meta) {
+    const catData = loadCategories(categoriesPath);
+    const categories = catData.categories || {};
+    for (const [key, catDef] of Object.entries(categories)) {
+      const candidates = [
+        key,
+        catDef.title,
+        catDef.title ? catDef.title.split('(')[0] : '',
+        ...(catDef.aliases || []),
+      ].map(normalizeNotebookLabel).filter(Boolean);
+      if (candidates.includes(normLabel)) {
+        meta = {
+          key,
+          uuid: catDef.target,
+          title: catDef.title,
+          exclude_from_master_kb: Boolean(catDef.exclude_from_master_kb),
+        };
+        break;
+      }
+    }
+  } else if (meta.exclude_from_master_kb === undefined && meta.key) {
+    const catData = loadCategories(categoriesPath);
+    const catDef = (catData.categories || {})[meta.key];
+    if (catDef) {
+      meta = {
+        ...meta,
+        uuid: meta.uuid || catDef.target,
+        exclude_from_master_kb: Boolean(catDef.exclude_from_master_kb),
+      };
+    }
+  }
+
+  const uuid = String(meta?.uuid || '').toLowerCase().trim();
+  const key = String(meta?.key || '').toLowerCase().trim();
+
+  if (PERSONAL_OS_NOTEBOOK_IDS.has(uuid) || key === 'personal-os' || key === 'morning-briefings' || normLabel === 'personal os') {
+    return 'personal_os';
+  }
+  if (HISTORICAL_NOTEBOOK_IDS.has(uuid) || SOFTWARE_BLOCKED_NOTEBOOK_IDS.has(uuid)) {
+    return 'historical';
+  }
+  if (HISTORICAL_OWNER_PREFIXES.some((prefix) => normLabel.startsWith(normalizeNotebookLabel(prefix)))) {
+    return 'historical';
+  }
+  if (meta?.exclude_from_master_kb) {
+    return 'software_dev';
+  }
+  return null;
+}
+
+/**
+ * Parses an open/in-progress gap line, anchoring to the leading bolded header.
+ */
+function parseGapLine(line) {
+  const match = line.match(/^- \[( |\/)\]\s*(?:\[[^\]]+\]\s*)?\*\*(.+?)\*\*:\s*(.*)$/);
+  if (!match) return null;
+  const fullHeader = match[2].trim();
+  const ownerLabel = fullHeader.split('(')[0].trim();
+  return {
+    title: fullHeader,
+    ownerLabel,
+    context: match[3].trim(),
+  };
+}
+
 /**
  * Loads open research gaps for a target notebook from trm-research-gaps.md.
+ * Matches only the owning notebook prefix in the gap header and enforces partition isolation.
  */
-export function loadOpenGapsForNotebook(notebook, gapsPath = DEFAULT_GAPS_PATH, limit = 3) {
+export function loadOpenGapsForNotebook(notebook, gapsPath = DEFAULT_GAPS_PATH, limit = 3, options = {}) {
   if (!fs.existsSync(gapsPath)) return [];
   try {
+    const categoriesPath = options.categoriesPath || DEFAULT_CATEGORIES_PATH;
     const content = fs.readFileSync(gapsPath, 'utf8');
     const lines = content.split(/\r?\n/);
     const notebookMeta = typeof notebook === 'string'
-      ? { title: notebook, key: notebook, aliases: [] }
+      ? resolveNotebookMetadata(notebook, categoriesPath)
       : notebook;
-    const terms = [notebookMeta.key, notebookMeta.title, ...(notebookMeta.aliases || [])]
-      .filter(Boolean)
-      .map((term) => term.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim())
-      .filter(Boolean);
+
+    const ownerTerms = new Set(
+      [
+        notebookMeta.key,
+        notebookMeta.title,
+        notebookMeta.title ? notebookMeta.title.split('(')[0] : '',
+        ...(notebookMeta.aliases || []),
+      ]
+        .map(normalizeNotebookLabel)
+        .filter(Boolean)
+    );
+    const targetPartition = getNotebookPartition(notebookMeta, categoriesPath);
     const matched = [];
 
     for (const line of lines) {
-      if (!/^- \[( |\/)\]/.test(line)) continue;
-      const lower = line.toLowerCase();
-      if (terms.some((term) => lower.replace(/[^a-z0-9]+/g, ' ').includes(term))) {
-        const match = line.match(/\*\*([^*]+)\*\*:\s*(.*)$/);
-        if (match) {
-          matched.push({
-            title: match[1].trim(),
-            context: match[2].trim(),
-          });
-        }
+      const parsed = parseGapLine(line);
+      if (!parsed) continue;
+
+      const ownerNorm = normalizeNotebookLabel(parsed.ownerLabel);
+      if (!ownerNorm || !ownerTerms.has(ownerNorm)) continue;
+
+      const gapPartition = getNotebookPartition(parsed.ownerLabel, categoriesPath);
+      if (targetPartition && gapPartition && targetPartition !== gapPartition) {
+        continue;
       }
+
+      matched.push({
+        title: parsed.title,
+        owner: parsed.ownerLabel,
+        partition: gapPartition,
+        context: parsed.context,
+      });
       if (matched.length >= limit) break;
     }
     return matched;
@@ -269,8 +386,10 @@ export function generateDynamicQuestionBattery(target, options = {}) {
   const gapsPath = options.gapsPath || DEFAULT_GAPS_PATH;
 
   const notebookMeta = resolveNotebookMetadata(target, categoriesPath);
+  const targetPartition = getNotebookPartition(notebookMeta, categoriesPath);
   const entities = queryRecentlyModifiedEntities(notebookMeta, dbPath, 3);
-  const openGaps = loadOpenGapsForNotebook(notebookMeta, gapsPath, 3);
+  const openGaps = loadOpenGapsForNotebook(notebookMeta, gapsPath, 3, { categoriesPath })
+    .filter((gap) => !targetPartition || !gap.partition || gap.partition === targetPartition);
 
   let questions = [];
   let source = 'ast_entities';
