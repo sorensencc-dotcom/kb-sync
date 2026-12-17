@@ -28,6 +28,7 @@ import {
 } from '../nlm-pack-replace-gate.mjs';
 import {
   addTextSourceBackend,
+  isAuthScopeError,
   listSourcesBackend,
   sourceIdOf,
   sourceTitleOf,
@@ -408,18 +409,29 @@ export async function replaceRollingLedgerSource({
     let uploadRes;
     if (options.uploadFn) {
       uploadRes = await options.uploadFn(notebookId, writeTemp());
-    } else if (!cliMode && textBytes <= 1_000_000) {
-      uploadRes = await addTextSourceBackend(notebookId, {
-        displayName: sourceTitle,
-        content,
-        mimeType: 'text/markdown',
-      }, { env, client });
     } else if (!cliMode) {
-      uploadRes = await uploadSourceBackend(notebookId, {
-        filePath: writeTemp(),
-        displayName: sourceTitle,
-        mimeType: 'text/markdown',
-      }, { env, client });
+      try {
+        if (textBytes <= 1_000_000) {
+          uploadRes = await addTextSourceBackend(notebookId, {
+            displayName: sourceTitle,
+            content,
+            mimeType: 'text/markdown',
+          }, { env, client });
+        } else {
+          uploadRes = await uploadSourceBackend(notebookId, {
+            filePath: writeTemp(),
+            displayName: sourceTitle,
+            mimeType: 'text/markdown',
+          }, { env, client });
+        }
+      } catch (err) {
+        if (isAuthScopeError(err) && env?.NLM_READ_BACKEND !== 'official') {
+          logWarn(`[STAGE] Official Notebook API ADC lacks notebook scope; falling back to nlm CLI upload.`);
+          uploadRes = await cliUpload(notebookId, writeTemp());
+        } else {
+          throw err;
+        }
+      }
     } else {
       uploadRes = await cliUpload(notebookId, writeTemp());
     }

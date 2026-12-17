@@ -12,6 +12,41 @@ const CHAT_BRIDGE = fileURLToPath(new URL('./run-nlm-chat.sh', import.meta.url))
 
 const clientCache = new Map();
 const loadErrors = new Map();
+const officialScopeFailedKeys = new Set();
+const warnedScopeFallbackKeys = new Set();
+
+export function isAuthScopeError(err) {
+  if (!err) return false;
+  const code = String(err.code || '').toUpperCase();
+  if (code === 'AUTH_SCOPE_MISSING' || code === 'ACCESS_TOKEN_SCOPE_INSUFFICIENT') {
+    return true;
+  }
+  const msg = String(err.message || err || '');
+  return /AUTH_SCOPE_MISSING|ACCESS_TOKEN_SCOPE_INSUFFICIENT|insufficient authentication scopes/i.test(msg);
+}
+
+export function resetBackendStateForTests() {
+  clientCache.clear();
+  loadErrors.clear();
+  officialScopeFailedKeys.clear();
+  warnedScopeFallbackKeys.clear();
+}
+
+function shouldFallbackToCli(err, env, client) {
+  if (!isAuthScopeError(err)) return false;
+  if (env?.NLM_READ_BACKEND === 'official') return false;
+  const key = cacheKey(env);
+  if (!client) {
+    officialScopeFailedKeys.add(key);
+  }
+  if (!warnedScopeFallbackKeys.has(key)) {
+    warnedScopeFallbackKeys.add(key);
+    console.warn(
+      `[NLM-BACKEND] [WARN] Official Notebook API ADC lacks notebook scope (${err.code || 'HTTP 403'}); falling back to nlm CLI.`,
+    );
+  }
+  return true;
+}
 
 const ACTIVE = new Set(['2', 'ACTIVE', 'STATUS_ACTIVE']);
 const FAILED = new Set(['3', 'FAILED', 'ERROR', 'STATUS_ERROR', 'STATUS_FAILED']);
@@ -70,6 +105,9 @@ export async function useCliBackend(env = process.env, client = null) {
   if (env?.NLM_CLI) return true;
   if (env?.NLM_READ_BACKEND === 'cli') return true;
   if (client) return false;
+  if (env?.NLM_READ_BACKEND !== 'official' && officialScopeFailedKeys.has(cacheKey(env))) {
+    return true;
+  }
   return (await loadOfficialClient(env)) == null;
 }
 
@@ -93,8 +131,16 @@ export async function listSourcesBackend(notebookId, { cli = 'nlm', env = proces
     const { listNotebookSources } = await import('../nlm-pack-replace-gate.mjs');
     return listNotebookSources(cli, notebookId);
   }
-  const listed = await mod.listSources(notebookId);
-  return Array.isArray(listed?.sources) ? listed.sources : [];
+  try {
+    const listed = await mod.listSources(notebookId);
+    return Array.isArray(listed?.sources) ? listed.sources : [];
+  } catch (err) {
+    if (shouldFallbackToCli(err, env, client)) {
+      const { listNotebookSources } = await import('../nlm-pack-replace-gate.mjs');
+      return listNotebookSources(cli, notebookId);
+    }
+    throw err;
+  }
 }
 
 export async function getSourceBackend(notebookId, sourceId, opts = {}) {
@@ -104,7 +150,15 @@ export async function getSourceBackend(notebookId, sourceId, opts = {}) {
     const sources = await listSourcesBackend(notebookId, { cli, env });
     return sources.find((source) => sourceIdOf(source) === sourceId) ?? null;
   }
-  return mod.getSource(notebookId, sourceId);
+  try {
+    return await mod.getSource(notebookId, sourceId);
+  } catch (err) {
+    if (shouldFallbackToCli(err, env, client)) {
+      const sources = await listSourcesBackend(notebookId, { cli, env });
+      return sources.find((source) => sourceIdOf(source) === sourceId) ?? null;
+    }
+    throw err;
+  }
 }
 
 function isFailed(source) {

@@ -8,6 +8,7 @@ import {
   resolveExpectedPartCount,
   findStagedPackFiles,
   checkQuarantineState,
+  checkNlmCliAuth,
   runQuarantineCheck,
   loadQuarantine,
   runNotebookSweep,
@@ -216,4 +217,36 @@ test('Research-Audit wrapper checks quarantine via --check-quarantine under Veri
   assert.match(content, /Verifying zero remaining quarantined notebooks\.\.\./);
   assert.match(content, /cluster-sync-runner\.mjs\s+--check-quarantine/);
   assert.match(content, /\$OverallStatus\s*=\s*1/);
+});
+
+test('checkNlmCliAuth verifies nlm login --check exit status', () => {
+  const okRes = checkNlmCliAuth({
+    cli: 'nlm',
+    spawnFn: (cmd, args) => {
+      assert.equal(cmd, 'nlm');
+      assert.deepEqual(args, ['login', '--check']);
+      return { status: 0, stdout: 'Authentication valid!', stderr: '' };
+    },
+  });
+  assert.equal(okRes.ok, true);
+
+  const failRes = checkNlmCliAuth({
+    cli: 'nlm',
+    spawnFn: () => ({ status: 1, stdout: '', stderr: 'Not logged in' }),
+  });
+  assert.equal(failRes.ok, false);
+  assert.match(failRes.detail, /Not logged in/);
+});
+
+test('KB-SYNC scheduled task wrappers include .local\\bin in PATH for nlm.exe', () => {
+  const wrappers = [
+    'schedule-task-wrapper-KB-Sync-Catchup.ps1',
+    'schedule-task-wrapper-KB-Sync-Ops.ps1',
+    'schedule-task-wrapper-KB-Sync-Research.ps1',
+    'schedule-task-wrapper-KB-Sync-Research-Audit.ps1',
+  ];
+  for (const name of wrappers) {
+    const content = fs.readFileSync(path.join(REPO_ROOT, 'scripts', name), 'utf8');
+    assert.match(content, /\.local\\bin/, `${name} should include .local\\bin in PATH`);
+  }
 });

@@ -39,7 +39,7 @@ import { MAX_PACK_BYTES, segmentOversizedItem } from '../../core/nlm-chunker.mjs
 import { sleepSync } from '../../core/sleep.mjs';
 import { spawnResolvedCli } from '../../core/spawn-cli.mjs';
 import { assertLiveSandbox, findActiveUploadedSource } from './sandbox-contract.mjs';
-import { listSourcesBackend, uploadSourceBackend, useCliBackend } from './nlm-source-backend.mjs';
+import { isAuthScopeError, listSourcesBackend, uploadSourceBackend, useCliBackend } from './nlm-source-backend.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -409,7 +409,7 @@ async function main() {
 
           console.error(`    --> Uploading: ${fileName}`);
           let added;
-          if (process.env.NLM_CLI) {
+          if (await useCliBackend()) {
             const addArgs = buildSourceAddArgs(runner, notebookUuid, filePath);
             const addRes = runNlm(runner, addArgs, 90000);
             if (addRes.status !== 0) {
@@ -417,11 +417,24 @@ async function main() {
             }
             added = JSON.parse(addRes.stdout);
           } else {
-            added = await uploadSourceBackend(notebookUuid, {
-              filePath,
-              displayName: fileName,
-              mimeType: 'text/plain',
-            });
+            try {
+              added = await uploadSourceBackend(notebookUuid, {
+                filePath,
+                displayName: fileName,
+                mimeType: 'text/plain',
+              });
+            } catch (err) {
+              if (isAuthScopeError(err) && process.env.NLM_READ_BACKEND !== 'official') {
+                const addArgs = buildSourceAddArgs(runner, notebookUuid, filePath);
+                const addRes = runNlm(runner, addArgs, 90000);
+                if (addRes.status !== 0) {
+                  throw new Error(`CLI_SOURCE_ADD_FAILED (${addRes.status}): ${addRes.stderr || addRes.stdout}`);
+                }
+                added = JSON.parse(addRes.stdout);
+              } else {
+                throw err;
+              }
+            }
           }
           const uploadedSourceId =
             added?.source_id ||

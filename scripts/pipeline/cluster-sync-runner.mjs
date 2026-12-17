@@ -509,6 +509,18 @@ export function prepareStagedPacks({ isDryRun = false, skipConsolidate = false, 
   }
 }
 
+export function checkNlmCliAuth({ cli = 'nlm', spawnFn = spawnSync } = {}) {
+  const res = spawnFn(cli, ['login', '--check'], {
+    encoding: 'utf8',
+    timeout: 15000,
+    stdio: ['ignore', 'pipe', 'pipe'],
+    windowsHide: true,
+  });
+  const ok = res.status === 0 && !res.error;
+  const detail = (res.stderr || res.stdout || res.error?.message || '').trim();
+  return { ok, status: res.status, detail };
+}
+
 export async function executeClusterSync(options = {}) {
   const mode = options.mode || 'ops';
   const isDryRun = Boolean(options.dryRun);
@@ -533,6 +545,14 @@ export async function executeClusterSync(options = {}) {
   if (mode === 'catchup' && notebooks.length === 0) {
     logInfo(`[CATCHUP-NOMINAL] 0 quarantined or dropped notebooks found. Clean state verified.`);
     return { mode, targetCount: 0, succeeded: 0, failed: 0, results: [] };
+  }
+
+  if (!isDryRun && options.checkAuth) {
+    const auth = checkNlmCliAuth({ cli: options.cli || 'nlm' });
+    if (!auth.ok) {
+      throw new Error(`NLM_CLI_AUTH_INVALID: ${auth.detail || 'nlm login --check failed'}`);
+    }
+    logInfo('[AUTH-PREFLIGHT] nlm CLI authentication verified.');
   }
 
   if (!isDryRun && !options.skipDriveSync) {
@@ -651,6 +671,7 @@ if (mainFile === thisFile) {
     allowStaleDriveGuide,
     skipRollingLedgerSync,
     forceRollingLedgerSync,
+    checkAuth: true,
   })
     .then((out) => {
       process.exit(clusterSyncExitCode(out));

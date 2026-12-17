@@ -5,9 +5,11 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import {
   getSourceBackend,
+  isAuthScopeError,
   listSourcesBackend,
   loadOfficialClient,
   queryNotebookBackend,
+  resetBackendStateForTests,
   useCliBackend,
   waitSourceActive,
 } from '../scripts/notebooklm/nlm-source-backend.mjs';
@@ -160,4 +162,72 @@ test('queryNotebookBackend parses JSON stdout from the injected spawn', () => {
   assert.equal(captured.args[2], 'what is up');
   assert.equal(captured.opts.encoding, 'utf8');
   assert.equal(captured.opts.timeout, 90000);
+});
+
+test('listSourcesBackend and getSourceBackend fall back to CLI on AUTH_SCOPE_MISSING and ACCESS_TOKEN_SCOPE_INSUFFICIENT', async () => {
+  const tmp = tempDir();
+  try {
+    resetBackendStateForTests();
+    const cli = tmp.file(
+      'nlm-stub',
+      '#!/bin/sh\nprintf \'%s\\n\' \'{"sources":[{"id":"cli-src-1","title":"CLI Source","status":2}]}\'\n',
+      0o755,
+    );
+
+    const scopeErr = Object.assign(new Error('AUTH_SCOPE_MISSING: no token with notebook scope'), {
+      code: 'AUTH_SCOPE_MISSING',
+    });
+    const client = {
+      async listSources() { throw scopeErr; },
+      async getSource() { throw new Error('API_ERROR: HTTP 403 ACCESS_TOKEN_SCOPE_INSUFFICIENT'); },
+    };
+
+    const listed = await listSourcesBackend(NB, { cli, env: {}, client });
+    assert.equal(listed.length, 1);
+    assert.equal(listed[0].id, 'cli-src-1');
+
+    const src = await getSourceBackend(NB, 'cli-src-1', { cli, env: {}, client });
+    assert.equal(src?.id, 'cli-src-1');
+
+    // Explicit NLM_READ_BACKEND=official must fail closed instead of falling back
+    await assert.rejects(
+      () => listSourcesBackend(NB, { cli, env: { NLM_READ_BACKEND: 'official' }, client }),
+      /AUTH_SCOPE_MISSING/,
+    );
+  } finally {
+    resetBackendStateForTests();
+    tmp.remove();
+  }
+});
+
+test('env-loaded official client scope failure caches CLI fallback for useCliBackend', async () => {
+  const tmp = tempDir();
+  try {
+    resetBackendStateForTests();
+    const cli = tmp.file(
+      'nlm-stub',
+      '#!/bin/sh\nprintf \'%s\\n\' \'{"sources":[{"id":"cli-src-2","title":"CLI Fallback","status":2}]}\'\n',
+      0o755,
+    );
+    const clientPath = tmp.file(
+      'failing-client.mjs',
+      `export async function listSources() {
+        const err = new Error('AUTH_SCOPE_MISSING: missing notebook scope');
+        err.code = 'AUTH_SCOPE_MISSING';
+        throw err;
+      }\n`,
+    );
+    const env = { NLM_NOTEBOOK_CLIENT_PATH: clientPath };
+    assert.equal(await useCliBackend(env), false);
+
+    const listed = await listSourcesBackend(NB, { cli, env });
+    assert.equal(listed[0].id, 'cli-src-2');
+    assert.equal(await useCliBackend(env), true);
+    assert.equal(isAuthScopeError({ code: 'AUTH_SCOPE_MISSING' }), true);
+    assert.equal(isAuthScopeError({ message: 'HTTP 403 ACCESS_TOKEN_SCOPE_INSUFFICIENT' }), true);
+    assert.equal(isAuthScopeError({ message: 'some other error' }), false);
+  } finally {
+    resetBackendStateForTests();
+    tmp.remove();
+  }
 });

@@ -13,9 +13,14 @@ $ErrorActionPreference = "Continue"
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Definition
 $RepoRoot = (Resolve-Path "$ScriptDir\..").Path
 
-$GeminiBinDir = Join-Path $env:USERPROFILE ".gemini\antigravity\bin"
-if ((Test-Path $GeminiBinDir) -and ($env:PATH -notlike "*$GeminiBinDir*")) {
-    $env:PATH = "$GeminiBinDir;$env:PATH"
+$ExtraBinDirs = @(
+    (Join-Path $env:USERPROFILE ".local\bin"),
+    (Join-Path $env:USERPROFILE ".gemini\antigravity\bin")
+)
+foreach ($BinDir in $ExtraBinDirs) {
+    if ((Test-Path $BinDir) -and ($env:PATH -notlike "*$BinDir*")) {
+        $env:PATH = "$BinDir;$env:PATH"
+    }
 }
 Set-Location $RepoRoot
 $LogDir = Join-Path $RepoRoot "logs"
