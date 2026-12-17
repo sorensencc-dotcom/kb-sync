@@ -527,6 +527,52 @@ export function checkImmutableStagingChanges(diffNameStatusOutput) {
   return violations;
 }
 
+export function checkDuplicateNotebookTargets(categoriesData, manifestData = null) {
+  const violations = [];
+
+  if (categoriesData && categoriesData.categories && typeof categoriesData.categories === 'object') {
+    const byTarget = new Map();
+    for (const [key, entry] of Object.entries(categoriesData.categories)) {
+      const target = entry && typeof entry.target === 'string' ? entry.target.trim() : '';
+      if (!target) continue;
+      if (!byTarget.has(target)) byTarget.set(target, []);
+      byTarget.get(target).push(key);
+    }
+    for (const [target, keys] of byTarget.entries()) {
+      if (keys.length > 1) {
+        violations.push({
+          rule: 'no-duplicate-notebook-targets',
+          file: 'core/categories.json',
+          message: `[LINT_DUPLICATE_NOTEBOOK_TARGET] core/categories.json: Target UUID '${target}' is mapped to multiple categories (${keys.join(', ')}).`,
+        });
+      }
+    }
+  }
+
+  if (manifestData && manifestData.clusters && typeof manifestData.clusters === 'object') {
+    const byUuid = new Map();
+    for (const [clusterKey, cluster] of Object.entries(manifestData.clusters)) {
+      for (const nb of (cluster && Array.isArray(cluster.notebooks) ? cluster.notebooks : [])) {
+        const uuid = nb && typeof nb.uuid === 'string' ? nb.uuid.trim() : '';
+        if (!uuid) continue;
+        if (!byUuid.has(uuid)) byUuid.set(uuid, []);
+        byUuid.get(uuid).push(`${clusterKey}:${nb.key || 'unknown'}`);
+      }
+    }
+    for (const [uuid, owners] of byUuid.entries()) {
+      if (owners.length > 1) {
+        violations.push({
+          rule: 'no-duplicate-notebook-targets',
+          file: 'state/knowledge-plane-notebooks.json',
+          message: `[LINT_DUPLICATE_NOTEBOOK_TARGET] state/knowledge-plane-notebooks.json: Notebook UUID '${uuid}' is duplicated across (${owners.join(', ')}).`,
+        });
+      }
+    }
+  }
+
+  return violations;
+}
+
 if (process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(__filename)) {
   const args = process.argv.slice(2);
   if (args.includes('--check-staging')) {
@@ -549,6 +595,13 @@ if (process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(__fi
     : collectDefaultFiles();
 
   const violations = lintFiles(targetFiles);
+  if (args.length === 0) {
+    const categoriesPath = path.join(REPO_ROOT, 'core', 'categories.json');
+    const manifestPath = path.join(REPO_ROOT, 'state', 'knowledge-plane-notebooks.json');
+    const categoriesData = fs.existsSync(categoriesPath) ? JSON.parse(fs.readFileSync(categoriesPath, 'utf8')) : null;
+    const manifestData = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, 'utf8')) : null;
+    violations.push(...checkDuplicateNotebookTargets(categoriesData, manifestData));
+  }
   if (violations.length > 0) {
     console.error(`\n=== INVARIANT LINT FAILURES (${violations.length}) ===`);
     for (const v of violations) {

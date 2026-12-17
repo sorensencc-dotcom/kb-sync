@@ -1,7 +1,9 @@
 import fs from 'fs';
 import path from 'path';
+import crypto from 'crypto';
 import { fileURLToPath } from 'url';
 import jsYaml from 'js-yaml';
+import { writeFileAtomic } from '../../core/atomic-write.mjs';
 
 // Define directories and ESM paths
 const __filename = fileURLToPath(import.meta.url);
@@ -38,6 +40,72 @@ export const WIKI_NAV_PARTIALS = new Set(["_Sidebar.md", "_Footer.md"]);
 export function isWikiNavPartial(relativeVaultPath) {
   const normalized = String(relativeVaultPath).replace(/\\/g, '/');
   return normalized.startsWith('CIC/') && WIKI_NAV_PARTIALS.has(path.posix.basename(normalized));
+}
+
+export const VAULT_DASHBOARD_SCHEMA_PATH = path.resolve(__dirname, '../../schemas/vault-and-dashboard.schema.v1.json');
+export const DEFAULT_QUARANTINE_DIR = path.resolve(__dirname, '../../.cache/quarantine');
+
+export function loadVaultDashboardSchema(schemaPath = VAULT_DASHBOARD_SCHEMA_PATH) {
+  return JSON.parse(fs.readFileSync(schemaPath, 'utf8'));
+}
+
+export function quarantineMalformedPayload(rawPayload, quarantineDir = DEFAULT_QUARANTINE_DIR, label = 'payload') {
+  if (!fs.existsSync(quarantineDir)) {
+    fs.mkdirSync(quarantineDir, { recursive: true });
+  }
+  const safeLabel = String(label || 'payload').replace(/[^a-z0-9._-]+/gi, '-');
+  const filename = `${safeLabel}-${Date.now()}-${crypto.randomBytes(4).toString('hex')}.json`;
+  const filePath = path.join(quarantineDir, filename);
+  writeFileAtomic(filePath, typeof rawPayload === 'string' ? rawPayload : JSON.stringify(rawPayload, null, 2));
+  return filePath;
+}
+
+export function validateVaultConfig(config, options = {}) {
+  const schema = options.schema || loadVaultDashboardSchema();
+  const errors = [];
+  if (!config || typeof config !== 'object' || Array.isArray(config)) {
+    errors.push('Vault config must be a YAML/JSON object');
+  } else {
+    for (const key of schema.vaultConfig.required) {
+      if (typeof config[key] !== 'string' || !config[key].trim()) {
+        errors.push(`Missing or empty required vault config field '${key}'`);
+      }
+    }
+    if (config.autoheal_mode !== undefined && !schema.vaultConfig.allowedAutohealModes.includes(config.autoheal_mode)) {
+      errors.push(`Invalid autoheal_mode '${config.autoheal_mode}' (allowed: ${schema.vaultConfig.allowedAutohealModes.join(', ')})`);
+    }
+  }
+  if (errors.length > 0 && options.quarantineDir) {
+    quarantineMalformedPayload(config, options.quarantineDir, 'vault-config');
+  }
+  return { valid: errors.length === 0, errors };
+}
+
+export function validateDashboardTelemetry(payload, options = {}) {
+  const schema = options.schema || loadVaultDashboardSchema();
+  const errors = [];
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
+    errors.push('Dashboard telemetry payload must be a JSON object');
+  } else {
+    for (const key of schema.dashboardTelemetry.required) {
+      if (!(key in payload)) {
+        errors.push(`Missing required dashboard telemetry field '${key}'`);
+      }
+    }
+    if (typeof payload.generated_at !== 'string' || Number.isNaN(Date.parse(payload.generated_at))) {
+      errors.push('Dashboard telemetry generated_at must be a valid ISO timestamp');
+    }
+    if (!Array.isArray(payload.sources_checked)) errors.push('sources_checked must be an array');
+    if (!Array.isArray(payload.sources_missing)) errors.push('sources_missing must be an array');
+    if (!payload.kb_sync || typeof payload.kb_sync !== 'object' || Array.isArray(payload.kb_sync)) {
+      errors.push('kb_sync must be an object');
+    }
+    if (!Array.isArray(payload.pipeline_alerts)) errors.push('pipeline_alerts must be an array');
+  }
+  if (errors.length > 0 && options.quarantineDir) {
+    quarantineMalformedPayload(payload, options.quarantineDir, 'daily-status');
+  }
+  return { valid: errors.length === 0, errors };
 }
 
 export function resolveCanonicalVaultPath(inputPath, config = { vault_root: process.cwd(), wiki_dir: "wiki", lessons_dir: "lessons" }) {

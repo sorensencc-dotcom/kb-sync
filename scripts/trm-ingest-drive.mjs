@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { execSync } from 'node:child_process';
@@ -6,6 +7,66 @@ import { loadDriveConfig, KB_SYNC_ROOT, fetchWithDriveRateLimitBackoff, isTransi
 import { validateFinding, validateMobileInboxDrop } from './validate-drive-findings.mjs';
 import { sweepStaleLocks } from './reconciler/stale-lock-sweeper.mjs';
 import { isAudioFile, ingestAudioDrop } from './trm-audio-drop.mjs';
+import { createLockFile, removeDeadLockFile, ownProcessStartToken } from '../core/pid-lock.mjs';
+import { writeFileAtomic } from '../core/atomic-write.mjs';
+
+export async function withInboxLock(lockPath, fn, options = {}) {
+  const timeoutMs = options.timeoutMs ?? 5000;
+  const staleAgeMs = options.staleAgeMs ?? 30000;
+  const startTime = Date.now();
+  let delayMs = 50;
+  const nonce = crypto.randomBytes(6).toString('hex');
+  const payload = {
+    pid: process.pid,
+    hostname: os.hostname(),
+    createdAt: Date.now(),
+    nonce,
+    ...(process.platform !== 'win32' ? { ownerStartedAt: ownProcessStartToken() } : {}),
+  };
+  const body = JSON.stringify(payload);
+
+  const lockDir = path.dirname(lockPath);
+  if (!fs.existsSync(lockDir)) {
+    fs.mkdirSync(lockDir, { recursive: true });
+  }
+
+  let acquired = false;
+  while (!acquired) {
+    if (createLockFile(lockPath, body)) {
+      acquired = true;
+      break;
+    }
+
+    try {
+      const stats = fs.statSync(lockPath);
+      if (Date.now() - stats.mtimeMs > staleAgeMs) {
+        try { fs.unlinkSync(lockPath); } catch {}
+      } else {
+        removeDeadLockFile(lockPath);
+      }
+    } catch {}
+
+    if (Date.now() - startTime >= timeoutMs) {
+      throw new Error(`Inbox lock timeout exceeded (${timeoutMs}ms): ${lockPath}`);
+    }
+
+    await new Promise((resolve) => setTimeout(resolve, delayMs));
+    delayMs = Math.min(delayMs * 2, 1000);
+  }
+
+  try {
+    return await fn();
+  } finally {
+    try {
+      if (fs.existsSync(lockPath)) {
+        const current = JSON.parse(fs.readFileSync(lockPath, 'utf8'));
+        if (current && current.nonce === nonce) {
+          fs.unlinkSync(lockPath);
+        }
+      }
+    } catch {}
+  }
+}
 
 export function detectReadySignal(entry) {
   if (entry.hasSidecar) return 'sidecar';
@@ -394,126 +455,131 @@ export async function ingestDriveFindings(options = {}) {
     if (!fs.existsSync(source.inboxDir)) continue;
     ensureDir(source.archiveDir);
 
-    const allMobileFiles = fs.readdirSync(source.inboxDir).map(f => path.join(source.inboxDir, f)).filter(f => fs.statSync(f).isFile());
-    const candidateMobileFiles = allMobileFiles.filter(f => !f.endsWith('.ready'));
+    const safeLockRoot = ensureDir(locksDir) ? locksDir : path.join(repoRoot, '.locks');
+    const inboxLockPath = path.join(safeLockRoot, `${source.name}.inbox.lock`);
 
-    const stableMobileFiles = await batchDebounceFiles(candidateMobileFiles, debounceMs);
+    await withInboxLock(inboxLockPath, async () => {
+      const allMobileFiles = fs.readdirSync(source.inboxDir).map(f => path.join(source.inboxDir, f)).filter(f => fs.statSync(f).isFile());
+      const candidateMobileFiles = allMobileFiles.filter(f => !f.endsWith('.ready'));
 
-    for (const filePath of stableMobileFiles) {
-      if (!fs.existsSync(filePath)) continue;
-      const filename = path.basename(filePath);
+      const stableMobileFiles = await batchDebounceFiles(candidateMobileFiles, debounceMs);
 
-      if (isAudioFile(filePath)) {
-        try {
-          const res = await ingestAudioDrop({
-            filePath,
-            archiveDir: source.archiveDir,
-            conversationsDir,
-            logPath,
-            transcribe: options.transcribe,
-            sourceName: source.name
-          });
-          if (res.status === 'failed') {
-            console.warn(`[WARN] Audio drop ${filename} left in inbox for retry: ${res.error}`);
-          } else {
-            if (res.status === 'ingested') touchedFiles.push(res.notePath);
-            mobileIngestedCount++;
+      for (const filePath of stableMobileFiles) {
+        if (!fs.existsSync(filePath)) continue;
+        const filename = path.basename(filePath);
+
+        if (isAudioFile(filePath)) {
+          try {
+            const res = await ingestAudioDrop({
+              filePath,
+              archiveDir: source.archiveDir,
+              conversationsDir,
+              logPath,
+              transcribe: options.transcribe,
+              sourceName: source.name
+            });
+            if (res.status === 'failed') {
+              console.warn(`[WARN] Audio drop ${filename} left in inbox for retry: ${res.error}`);
+            } else {
+              if (res.status === 'ingested') touchedFiles.push(res.notePath);
+              mobileIngestedCount++;
+            }
+          } catch (audioErr) {
+            console.warn(`[WARN] Audio drop ${filename} failed, left in inbox: ${audioErr.message}`);
           }
-        } catch (audioErr) {
-          console.warn(`[WARN] Audio drop ${filename} failed, left in inbox: ${audioErr.message}`);
+          continue;
         }
-        continue;
-      }
 
-      let rawContent = '';
-      const isGDoc = filePath.endsWith('.gdoc');
+        let rawContent = '';
+        const isGDoc = filePath.endsWith('.gdoc');
 
-      if (isGDoc) {
-        const docId = await resolveGoogleDocId(filePath);
-        if (docId) {
-          const docRes = await fetchGoogleDocResult(docId, options);
-          if (docRes.content) {
-            rawContent = docRes.content;
-          } else if (docRes.retryableFailure) {
-            console.warn(`[WARN] Transient GDoc fetch failure for ${filename} (${docId}); leaving in inbox for retry.`);
+        if (isGDoc) {
+          const docId = await resolveGoogleDocId(filePath);
+          if (docId) {
+            const docRes = await fetchGoogleDocResult(docId, options);
+            if (docRes.content) {
+              rawContent = docRes.content;
+            } else if (docRes.retryableFailure) {
+              console.warn(`[WARN] Transient GDoc fetch failure for ${filename} (${docId}); leaving in inbox for retry.`);
+              continue;
+            }
+          }
+          if (!rawContent) {
+            try { rawContent = fs.readFileSync(filePath, 'utf8'); } catch {}
+          }
+        } else {
+          try {
+            rawContent = fs.readFileSync(filePath, 'utf8');
+          } catch {
             continue;
           }
         }
-        if (!rawContent) {
-          try { rawContent = fs.readFileSync(filePath, 'utf8'); } catch {}
-        }
-      } else {
-        try {
-          rawContent = fs.readFileSync(filePath, 'utf8');
-        } catch {
-          continue;
-        }
-      }
 
-      const validation = validateMobileInboxDrop(rawContent, filename);
-      const utcSuffix = new Date().toISOString().replace(/[:.]/g, '-');
+        const validation = validateMobileInboxDrop(rawContent, filename);
+        const utcSuffix = new Date().toISOString().replace(/[:.]/g, '-');
 
-      if (!validation.valid) {
-        if (fs.existsSync(filePath)) {
-          try {
-            fs.renameSync(filePath, path.join(archiveRejectedDir, `${filename}.${utcSuffix}`));
-          } catch {
-            try { fs.unlinkSync(filePath); } catch {}
-          }
-        }
-        continue;
-      }
-
-      const { date, slug, frontmatter, body, content_sha256 } = validation;
-      const actionId = qualifyActionId(frontmatter, slug, filename);
-      if (actionId === null) {
-        fs.renameSync(filePath, path.join(archiveRejectedDir, `${filename}.${utcSuffix}`));
-        continue;
-      }
-      const targetTopic = frontmatter.topic || 'default';
-      const targetDir = resolveTopicTargetDir({
-        topic: targetTopic,
-        date,
-        KB_SYNC_ROOT,
-        conversationsDir,
-        customTargets: options.topicTargets || {}
-      });
-      ensureDir(targetDir);
-
-      let targetFile = path.join(targetDir, `${slug}.md`);
-
-      // Idempotency and conflict handling
-      if (fs.existsSync(targetFile)) {
-        const existingContent = fs.readFileSync(targetFile, 'utf8');
-        if (existingContent.includes(content_sha256)) {
-          // Idempotent skip: identical content already in place
+        if (!validation.valid) {
           if (fs.existsSync(filePath)) {
-            try { fs.renameSync(filePath, path.join(source.archiveDir, `${filename}.${utcSuffix}`)); } catch {}
+            try {
+              fs.renameSync(filePath, path.join(archiveRejectedDir, `${filename}.${utcSuffix}`));
+            } catch {
+              try { fs.unlinkSync(filePath); } catch {}
+            }
           }
-          mobileIngestedCount++;
           continue;
         }
-        // Conflict with different content: use collision suffix
-        const timeSuffix = new Date().toISOString().replace(/[:.]/g, '-').slice(11, 19);
-        targetFile = path.join(targetDir, `${slug}.${timeSuffix}.md`);
+
+        const { date, slug, frontmatter, body, content_sha256 } = validation;
+        const actionId = qualifyActionId(frontmatter, slug, filename);
+        if (actionId === null) {
+          fs.renameSync(filePath, path.join(archiveRejectedDir, `${filename}.${utcSuffix}`));
+          continue;
+        }
+        const targetTopic = frontmatter.topic || 'default';
+        const targetDir = resolveTopicTargetDir({
+          topic: targetTopic,
+          date,
+          KB_SYNC_ROOT,
+          conversationsDir,
+          customTargets: options.topicTargets || {}
+        });
+        ensureDir(targetDir);
+
+        let targetFile = path.join(targetDir, `${slug}.md`);
+
+        // Idempotency and conflict handling
+        if (fs.existsSync(targetFile)) {
+          const existingContent = fs.readFileSync(targetFile, 'utf8');
+          if (existingContent.includes(content_sha256)) {
+            // Idempotent skip: identical content already in place
+            if (fs.existsSync(filePath)) {
+              try { fs.renameSync(filePath, path.join(source.archiveDir, `${filename}.${utcSuffix}`)); } catch {}
+            }
+            mobileIngestedCount++;
+            continue;
+          }
+          // Conflict with different content: use collision suffix
+          const timeSuffix = new Date().toISOString().replace(/[:.]/g, '-').slice(11, 19);
+          targetFile = path.join(targetDir, `${slug}.${timeSuffix}.md`);
+        }
+
+        const docContent = `---\nsource: ${frontmatter.source || 'grok'}\nskill: ${frontmatter.skill || 'drive-it'}\ntopic: ${frontmatter.topic || 'general'}\naction_type: ${frontmatter.action_type || 'antigravity_triage'}\ntitle: "${(frontmatter.title || slug).replace(/"/g, '\\"')}"\n${actionId ? `id: ${JSON.stringify(actionId)}\naction_id: ${JSON.stringify(actionId)}\n` : ''}created: ${frontmatter.created || new Date().toISOString()}\nfolder_id: ${frontmatter.folder_id || ''}\nstatus: drop\nprovenance_type: mobile_inbox_drop\ncontent_sha256: ${content_sha256}\n---\n\n${body}\n`;
+
+        writeFileAtomic(targetFile, docContent);
+        touchedFiles.push(targetFile);
+
+        if (fs.existsSync(logPath)) {
+          fs.appendFileSync(logPath, `\n- [${new Date().toISOString()}] Ingested mobile drop ${filename} (${source.name}) into ${targetTopic}/${date}/${path.basename(targetFile)}`);
+        }
+
+        // Archive source drop
+        if (fs.existsSync(filePath)) {
+          try { fs.renameSync(filePath, path.join(source.archiveDir, `${filename}.${utcSuffix}`)); } catch {}
+        }
+
+        mobileIngestedCount++;
       }
-
-      const docContent = `---\nsource: ${frontmatter.source || 'grok'}\nskill: ${frontmatter.skill || 'drive-it'}\ntopic: ${frontmatter.topic || 'general'}\naction_type: ${frontmatter.action_type || 'antigravity_triage'}\ntitle: "${(frontmatter.title || slug).replace(/"/g, '\\"')}"\n${actionId ? `id: ${JSON.stringify(actionId)}\naction_id: ${JSON.stringify(actionId)}\n` : ''}created: ${frontmatter.created || new Date().toISOString()}\nfolder_id: ${frontmatter.folder_id || ''}\nstatus: drop\nprovenance_type: mobile_inbox_drop\ncontent_sha256: ${content_sha256}\n---\n\n${body}\n`;
-
-      fs.writeFileSync(targetFile, docContent, 'utf8');
-      touchedFiles.push(targetFile);
-
-      if (fs.existsSync(logPath)) {
-        fs.appendFileSync(logPath, `\n- [${new Date().toISOString()}] Ingested mobile drop ${filename} (${source.name}) into ${targetTopic}/${date}/${path.basename(targetFile)}`);
-      }
-
-      // Archive source drop
-      if (fs.existsSync(filePath)) {
-        try { fs.renameSync(filePath, path.join(source.archiveDir, `${filename}.${utcSuffix}`)); } catch {}
-      }
-
-      mobileIngestedCount++;
-    }
+    });
   }
 
   // Git commit if requested

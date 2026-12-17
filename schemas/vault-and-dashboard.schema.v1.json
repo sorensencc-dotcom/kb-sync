@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schemaVersion": "1.0.0",
+  "description": "Canonical schema for vault_root configuration, autoheal mode, and dashboard telemetry (daily_status.json).",
+  "vaultConfig": {
+    "required": ["vault_root", "staging_dir", "wiki_dir", "lessons_dir"],
+    "defaults": {
+      "vault_root": "obsidian/vault",
+      "staging_dir": "_kb-sync-staging",
+      "wiki_dir": "wiki",
+      "lessons_dir": "lessons",
+      "autoheal_mode": "fail-soft"
+    },
+    "allowedAutohealModes": ["fail-soft", "blocking"]
+  },
+  "dashboardTelemetry": {
+    "required": [
+      "generated_at",
+      "sources_checked",
+      "sources_missing",
+      "kb_sync",
+      "pipeline_alerts"
+    ],
+    "quarantineDir": ".cache/quarantine"
+  }
+}

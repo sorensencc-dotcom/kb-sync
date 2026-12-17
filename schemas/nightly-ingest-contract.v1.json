@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "contractVersion": "1.0.0",
+  "description": "Locked runtime contract between cluster-sync-runner.mjs and scheduled KB-Sync nightly wrappers (GAP-02--cic-kb).",
+  "manifestPaths": [
+    "state/knowledge-plane-notebooks.json",
+    "//wsl$/Ubuntu/home/box/first-mate/state/knowledge-plane-notebooks.json",
+    "/home/box/first-mate/state/knowledge-plane-notebooks.json"
+  ],
+  "stateFiles": {
+    "syncStatus": ".sync-status.json",
+    "quarantine": ".nlm-quarantine.json"
+  },
+  "exitCodes": {
+    "0": "SUCCESS",
+    "1": "FAILURE_OR_PARTIAL",
+    "2": "CONTRACT_VIOLATION"
+  },
+  "requiredStatusFields": [
+    "target",
+    "timestamp",
+    "mode",
+    "total",
+    "succeeded",
+    "failed",
+    "results"
+  ],
+  "wrappers": [
+    "schedule-task-wrapper-KB-Sync-Nightly-NotebookLM.ps1",
+    "scripts/notebooklm/kb-sync-nightly.ps1"
+  ]
+}

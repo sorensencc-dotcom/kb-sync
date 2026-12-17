@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
-import { ingestDriveFindings } from '../scripts/trm-ingest-drive.mjs';
+import { ingestDriveFindings, withInboxLock } from '../scripts/trm-ingest-drive.mjs';
 import { validateMobileInboxDrop, sanitizeSlug } from '../scripts/validate-drive-findings.mjs';
 
 test('validateMobileInboxDrop parses and validates valid Grok drive-it drops', () => {
@@ -338,6 +338,45 @@ Body fetched via docFetcher [1].
   assert.equal(fs.readdirSync(mobileInboxDir).length, 0);
 
   fs.rmSync(tmpDir, { recursive: true, force: true });
+});
+
+test('withInboxLock serializes concurrent callers and recovers stale locks', async () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'trm-inbox-lock-test-'));
+  const lockPath = path.join(tmpDir, 'mobile-inbox.lock');
+  try {
+    // 1. Stale lock recovery (>30s old)
+    fs.writeFileSync(lockPath, JSON.stringify({ pid: 999999, hostname: 'stale-host', createdAt: Date.now() - 60000 }), 'utf8');
+    const oldTime = new Date(Date.now() - 60000);
+    fs.utimesSync(lockPath, oldTime, oldTime);
+
+    let ran = false;
+    await withInboxLock(lockPath, async () => {
+      ran = true;
+      assert.ok(fs.existsSync(lockPath));
+    }, { staleAgeMs: 30000, timeoutMs: 2000 });
+    assert.equal(ran, true);
+    assert.equal(fs.existsSync(lockPath), false);
+
+    // 2. Concurrent callers serialize cleanly without overlapping
+    const events = [];
+    await Promise.all([
+      withInboxLock(lockPath, async () => {
+        events.push('enter-1');
+        await new Promise((r) => setTimeout(r, 40));
+        events.push('exit-1');
+      }, { timeoutMs: 2000 }),
+      withInboxLock(lockPath, async () => {
+        events.push('enter-2');
+        await new Promise((r) => setTimeout(r, 10));
+        events.push('exit-2');
+      }, { timeoutMs: 2000 }),
+    ]);
+    assert.equal(events[1].replace('exit-', ''), events[0].replace('enter-', ''));
+    assert.equal(events[3].replace('exit-', ''), events[2].replace('enter-', ''));
+    assert.equal(fs.existsSync(lockPath), false);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
 });
 
 

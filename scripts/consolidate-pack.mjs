@@ -91,6 +91,12 @@ export const THEMATIC_PACK_MAP = [
     title: 'Personal OS (Household, Utilities, Florida Logistics)'
   },
   {
+    category: 'sigil',
+    filename: 'pack_sigil.txt',
+    notebookId: NOTEBOOK_TARGETS.sigil,
+    title: 'Sigil Protocol & Federation'
+  },
+  {
     category: 'governance',
     filename: 'pack_governance.txt',
     notebookId: NOTEBOOK_TARGETS.governance,

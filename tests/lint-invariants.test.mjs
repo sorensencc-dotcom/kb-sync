@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { lintSourceFile, lintFiles, collectDefaultFiles, checkImmutableStagingChanges } from '../scripts/lint-invariants.mjs';
+import { lintSourceFile, lintFiles, collectDefaultFiles, checkImmutableStagingChanges, checkDuplicateNotebookTargets } from '../scripts/lint-invariants.mjs';
 import fs from 'node:fs';
 
 test('lintSourceFile: catches shell: true in execFile and spawn calls', () => {
@@ -331,4 +331,32 @@ test('lintFiles: no no-inline-win-spawn violations remain under scripts, modules
   });
   const violations = lintFiles(files).filter((v) => v.rule === 'no-inline-win-spawn');
   assert.deepEqual(violations, []);
+});
+
+test('checkDuplicateNotebookTargets: flags duplicate target UUIDs in categories and manifest', () => {
+  const dupCategories = {
+    categories: {
+      alpha: { target: '11111111-1111-1111-1111-111111111111' },
+      beta: { target: '11111111-1111-1111-1111-111111111111' },
+      gamma: { target: '22222222-2222-2222-2222-222222222222' },
+    },
+  };
+  const dupManifest = {
+    clusters: {
+      c1: { notebooks: [{ key: 'n1', uuid: 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa' }] },
+      c2: { notebooks: [{ key: 'n2', uuid: 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa' }] },
+    },
+  };
+  const violations = checkDuplicateNotebookTargets(dupCategories, dupManifest);
+  assert.equal(violations.length, 2);
+  assert.equal(violations[0].rule, 'no-duplicate-notebook-targets');
+  assert.match(violations[0].message, /alpha, beta/);
+  assert.equal(violations[1].rule, 'no-duplicate-notebook-targets');
+  assert.match(violations[1].message, /c1:n1, c2:n2/);
+});
+
+test('checkDuplicateNotebookTargets: passes on live core/categories.json and state/knowledge-plane-notebooks.json', () => {
+  const categories = JSON.parse(fs.readFileSync(new URL('../core/categories.json', import.meta.url), 'utf8'));
+  const manifest = JSON.parse(fs.readFileSync(new URL('../state/knowledge-plane-notebooks.json', import.meta.url), 'utf8'));
+  assert.deepEqual(checkDuplicateNotebookTargets(categories, manifest), []);
 });

@@ -43,6 +43,43 @@ export const MANIFEST_PATHS = [
 
 export const QUARANTINE_FILE = path.resolve(REPO_ROOT, '.nlm-quarantine.json');
 export const SYNC_STATUS_FILE = path.resolve(REPO_ROOT, '.sync-status.json');
+export const NIGHTLY_INGEST_CONTRACT_PATH = path.resolve(REPO_ROOT, 'schemas/nightly-ingest-contract.v1.json');
+
+export function loadRuntimeContract(contractPath = NIGHTLY_INGEST_CONTRACT_PATH) {
+  if (!fs.existsSync(contractPath)) {
+    throw new Error(`CONTRACT_VIOLATION: Missing nightly ingest runtime contract at ${contractPath}`);
+  }
+  let contract;
+  try {
+    contract = JSON.parse(fs.readFileSync(contractPath, 'utf8'));
+  } catch (err) {
+    throw new Error(`CONTRACT_VIOLATION: Invalid runtime contract JSON: ${err.message}`);
+  }
+  if (!contract || contract.contractVersion !== '1.0.0') {
+    throw new Error(`CONTRACT_VIOLATION: Unsupported contractVersion '${contract?.contractVersion}' (expected '1.0.0')`);
+  }
+  const expectedPrimaryManifest = MANIFEST_PATHS[0].replace(/\\/g, '/');
+  const contractManifests = Array.isArray(contract.manifestPaths) ? contract.manifestPaths : [];
+  if (!contractManifests.some((p) => expectedPrimaryManifest.endsWith(String(p).replace(/\\/g, '/')))) {
+    throw new Error(`CONTRACT_VIOLATION: Contract manifestPaths drifted from runner primary manifest (${expectedPrimaryManifest})`);
+  }
+  if (!Array.isArray(contract.requiredStatusFields) || contract.requiredStatusFields.length === 0) {
+    throw new Error('CONTRACT_VIOLATION: Contract missing requiredStatusFields');
+  }
+  return contract;
+}
+
+export function validateRuntimeStatusPayload(payload, contract = loadRuntimeContract()) {
+  if (!payload || typeof payload !== 'object') {
+    throw new Error('CONTRACT_VIOLATION: Status payload must be an object');
+  }
+  for (const field of contract.requiredStatusFields) {
+    if (!(field in payload)) {
+      throw new Error(`CONTRACT_VIOLATION: Status payload missing required field '${field}'`);
+    }
+  }
+  return true;
+}
 
 function resolveQuarantineFile(customPath) {
   return customPath || process.env.NLM_QUARANTINE_FILE || QUARANTINE_FILE;
@@ -525,6 +562,7 @@ export async function executeClusterSync(options = {}) {
   const mode = options.mode || 'ops';
   const isDryRun = Boolean(options.dryRun);
   const targetNotebook = options.notebook || null;
+  const contract = loadRuntimeContract(options.contractPath);
 
   logInfo(`================================================================================`);
   logInfo(`Starting Cluster Sync Orchestrator (Mode: ${mode.toUpperCase()}, DryRun: ${isDryRun})`);
@@ -611,6 +649,7 @@ export async function executeClusterSync(options = {}) {
 
   // Persist telemetry to .sync-status.json
   const statusPayload = {
+    contractVersion: contract.contractVersion,
     target: `cluster_sync_${mode}`,
     timestamp: new Date().toISOString(),
     mode,
@@ -619,6 +658,7 @@ export async function executeClusterSync(options = {}) {
     failed,
     results,
   };
+  validateRuntimeStatusPayload(statusPayload, contract);
 
   try {
     persistClusterTelemetry(statusPayload);
@@ -678,6 +718,6 @@ if (mainFile === thisFile) {
     })
     .catch((err) => {
       logError(`FATAL: ${err.message}`);
-      process.exit(1);
+      process.exit(String(err.message).startsWith('CONTRACT_VIOLATION:') ? 2 : 1);
     });
 }
