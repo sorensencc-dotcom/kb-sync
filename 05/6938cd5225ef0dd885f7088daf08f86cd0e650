@@ -1,0 +1,21 @@
+scripts/schedule-task-wrapper-KB-Sync-Ops.ps1
+  s_d72c35bddd733d::t_18863733d9eca4 15-23
+scripts/schedule-task-wrapper-KB-Sync-Research.ps1
+  s_d72c35bddd733d::t_35dd0737370c29 15-23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "056938cd5225ef0dd885f7088daf08f86cd0e650",
+  "prompts": {},
+  "sessions": {
+    "s_d72c35bddd733d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2060f-78be-77f0-88fd-7fd63b7fea29",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
