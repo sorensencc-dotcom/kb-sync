@@ -5,7 +5,7 @@ import crypto from 'node:crypto';
 import { execSync } from 'node:child_process';
 import { resolveVaultPaths } from './config-loader.mjs';
 import { parseWikiFrontmatter, formatWikiFrontmatter } from './frontmatter.mjs';
-import { isWikiNavPartial } from './validate-contract.mjs';
+import { ALLOWED_CATEGORIES, isWikiNavPartial } from './validate-contract.mjs';
 import { VikingVFSMount } from './viking-vfs-mount-v4.mjs';
 import { replaceFileAtomically } from '../compactor/atomic-file.mjs';
 
@@ -142,7 +142,10 @@ export async function autohealMetadata(filePath, fileContent, options = {}) {
     if (match) repairs.push('added_missing_fields');
   } else {
     const origCategory = frontmatter.category;
-    frontmatter.category = slugify(origCategory);
+    const sluggedCategory = slugify(origCategory);
+    frontmatter.category = ALLOWED_CATEGORIES.has(sluggedCategory)
+      ? sluggedCategory
+      : (normalizedPath.includes('research') ? 'research' : 'wiki');
     if (origCategory !== frontmatter.category) repairs.push('normalized_category');
   }
 

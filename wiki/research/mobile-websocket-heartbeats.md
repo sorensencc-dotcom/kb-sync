@@ -3,7 +3,7 @@ source_title: "Mobile Browser WebSocket Heartbeats Specification & Analysis"
 repository: "Sigil Protocol & Federation"
 document_date: "2026-12-16"
 verification_status: "verified"
-category: "sigil"
+category: "research"
 notebook_id: "26eacb85-2c97-443d-9d81-3bd99cc98412"
 topic: mobile-websocket-heartbeats
 status: active
