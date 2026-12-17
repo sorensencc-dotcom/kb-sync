@@ -6,7 +6,7 @@ import { execFileSync } from "node:child_process";
 import { GoogleGenAI } from "@google/genai";
 import { canonicalizeJson, signSigilEnvelope } from "../watch-competitors-v2.mjs";
 
-const MODEL = "gemini-decision-1";
+const MODEL = "gemini-decision-2";
 const MAX_DIFF_CHARS = 24_000;
 
 function getClient(apiKey = process.env.GEMINI_API_KEY) {
@@ -20,7 +20,7 @@ function getClient(apiKey = process.env.GEMINI_API_KEY) {
 }
 
 /**
- * Evaluates a single drifted file's unified diff using gemini-decision-1
+ * Evaluates a single drifted file's unified diff using gemini-decision-2
  * with zero output tokens and calibrated confidence thresholds.
  */
 export async function evaluateDriftDiff({
