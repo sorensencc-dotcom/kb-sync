@@ -1,0 +1,18 @@
+modules/wiki/autoheal-engine.mjs
+  h_5c172e9b435f5a 8,145-148
+wiki/research/historical-revocation-verification.md
+  h_5c172e9b435f5a 2-6,9
+wiki/research/mobile-websocket-heartbeats.md
+  h_5c172e9b435f5a 6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "047864ee07ca104b7d5ad70f78470aee5e4d3af1",
+  "prompts": {},
+  "humans": {
+    "h_5c172e9b435f5a": {
+      "author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
