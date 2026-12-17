@@ -1,0 +1,14 @@
+scripts/triage-drift.mjs
+  h_5c172e9b435f5a 9,23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2255078d8b334b8a0f799537aff8b6f502fa26a7",
+  "prompts": {},
+  "humans": {
+    "h_5c172e9b435f5a": {
+      "author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
