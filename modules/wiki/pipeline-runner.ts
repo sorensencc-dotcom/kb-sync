@@ -17,6 +17,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import {
@@ -194,47 +195,75 @@ export interface FileLockOptions {
   pollIntervalMs?: number;
 }
 
-export function acquireFileLock(lockPath: string, opts: FileLockOptions = {}): void {
+export function acquireFileLock(lockPath: string, opts: FileLockOptions = {}): { release: () => void } {
   const nowFn = opts.now ?? Date.now;
   const maxAgeMs = opts.maxAgeMs ?? 6 * 3600 * 1000;
   const label = opts.label ?? 'PIPELINE_LOCKED';
   const deadline = nowFn() + (opts.waitTimeoutMs ?? 0);
   const pollMs = opts.pollIntervalMs ?? 500;
+  const token = crypto.randomUUID();
 
   while (true) {
     const now = nowFn();
-    const tryOnce = () => {
-      const fd = fs.openSync(lockPath, 'wx');
-      fs.writeSync(fd, JSON.stringify({ pid: process.pid, at: now }));
-      fs.closeSync(fd);
-    };
+    const body = JSON.stringify({ pid: process.pid, at: now, token });
     try {
-      tryOnce();
-      return;
+      const fd = fs.openSync(lockPath, 'wx');
+      try {
+        fs.writeSync(fd, body);
+      } finally {
+        fs.closeSync(fd);
+      }
+      let released = false;
+      return {
+        release() {
+          if (released) return;
+          released = true;
+          try {
+            if (fs.readFileSync(lockPath, 'utf8') === body) {
+              fs.rmSync(lockPath, { force: true });
+            }
+          } catch {}
+        },
+      };
     } catch (err: any) {
       if (err?.code !== 'EEXIST') throw err;
-      const held = readJson<{ pid: number; at: number }>(lockPath);
-      const alive = Boolean(held?.pid) && isPidAlive(held.pid);
-      if (alive && held && now - held.at < maxAgeMs) {
+      let raw: string;
+      try {
+        raw = fs.readFileSync(lockPath, 'utf8');
+      } catch (readErr: any) {
+        if (readErr?.code === 'ENOENT') continue;
+        throw readErr;
+      }
+      let held: { pid?: number; at?: number } | null = null;
+      try {
+        held = JSON.parse(raw);
+      } catch {
+        held = null;
+      }
+      const alive = Boolean(held?.pid) && isPidAlive(held!.pid!);
+      if (alive && held && typeof held.at === 'number' && now - held.at < maxAgeMs) {
         if (now < deadline) {
           sleepSync(pollMs);
           continue;
         }
         throw new Error(`${label}: another run (pid ${held.pid}) is in progress`);
       }
-      fs.rmSync(lockPath, { force: true }); // stale lock from a crashed run: safe to take over
-      tryOnce();
-      return;
+      // Stale lock: only unlink if the exact stale payload is still present, then retry via O_EXCL.
+      try {
+        if (fs.readFileSync(lockPath, 'utf8') === raw) {
+          fs.rmSync(lockPath, { force: true });
+        }
+      } catch {}
     }
   }
 }
 
 export async function withFileLock<T>(lockPath: string, fn: () => Promise<T> | T, opts: FileLockOptions = {}): Promise<T> {
-  acquireFileLock(lockPath, opts);
+  const handle = acquireFileLock(lockPath, opts);
   try {
     return await fn();
   } finally {
-    fs.rmSync(lockPath, { force: true });
+    handle.release();
   }
 }
 

@@ -605,6 +605,7 @@ export async function syncRollingLedgers(options = {}) {
   logInfo(`================================================================================`);
 
   const state = loadRollingLedgerState(statePath);
+  const updatedEntries = {};
   const targets = targetLedger
     ? mappings.filter((m) => m.id === targetLedger || m.sourceTitle === targetLedger)
     : mappings;
@@ -633,7 +634,7 @@ export async function syncRollingLedgers(options = {}) {
       if (res.status === 'SUCCESS') {
         synced++;
         if (!dryRun) {
-          state.entries[mapping.id] = {
+          const entry = {
             id: mapping.id,
             sourceTitle: mapping.sourceTitle,
             targetNotebookId: mapping.targetNotebookId,
@@ -643,6 +644,8 @@ export async function syncRollingLedgers(options = {}) {
             lastSyncedAt: new Date().toISOString(),
             status: 'SUCCESS',
           };
+          state.entries[mapping.id] = entry;
+          updatedEntries[mapping.id] = entry;
         }
       } else if (res.status === 'SKIPPED' || res.status === 'DRY_RUN') {
         skipped++;
@@ -659,7 +662,8 @@ export async function syncRollingLedgers(options = {}) {
         error: err.message,
       });
       if (!dryRun) {
-        state.entries[mapping.id] = {
+        const entry = {
+          ...(state.entries[mapping.id] || {}),
           id: mapping.id,
           sourceTitle: mapping.sourceTitle,
           targetNotebookId: mapping.targetNotebookId,
@@ -667,14 +671,19 @@ export async function syncRollingLedgers(options = {}) {
           status: 'FAILED',
           error: err.message,
         };
+        state.entries[mapping.id] = entry;
+        updatedEntries[mapping.id] = entry;
       }
     }
   }
 
   if (!dryRun && (synced > 0 || failed > 0)) {
-    state.lastSync = new Date().toISOString();
+    const patch = { entries: updatedEntries };
+    if (synced > 0) {
+      patch.lastSync = new Date().toISOString();
+    }
     try {
-      saveRollingLedgerState(statePath, state);
+      saveRollingLedgerState(statePath, patch);
       logInfo(`Updated state written to ${statePath}`);
     } catch (saveErr) {
       logWarn(`Failed to persist rolling ledger state: ${saveErr.message}`);

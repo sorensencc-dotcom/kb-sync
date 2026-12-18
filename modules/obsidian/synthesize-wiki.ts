@@ -3,7 +3,9 @@ import path from "path";
 import crypto from "crypto";
 import { spawnSync } from "child_process";
 import jsYaml from "js-yaml";
-import { validateLessonSchema, ALLOWED_CATEGORIES, ALLOWED_STATUSES } from "../wiki/validate-contract.mjs";
+import { validateLessonSchema } from "../wiki/validate-contract.mjs";
+import { ALLOWED_CATEGORIES, ALLOWED_STATUSES, sanitizeDirectoryFrontmatter } from "../wiki/frontmatter.mjs";
+import { acquireLock } from "../trm/storage/transaction-manager.mjs";
 import { createProvider, SynthesisProvider, SynthesisInput, SynthesisProposal, ProviderError } from "./providers/index.js";
 
 function logInfo(msg: string) {
@@ -358,6 +360,8 @@ async function main() {
   logInfo(`Resolved Vault Root: ${vaultRoot}`);
   logInfo(`Resolved Wiki Directory: ${wikiDir}`);
 
+  const wikiLock = acquireLock(path.join(wikiDir, ".synthesize-wiki.lock"));
+  process.once("exit", () => wikiLock.release());
   executeStartupRecovery(vaultRoot, wikiDir, canonicalWikiRoot);
 
   let stagingPath = cli.stagingPath;
@@ -619,53 +623,7 @@ status: "active"
   }
 
   logInfo("Running pre-flight frontmatter sanitization and schema self-healing on transaction workspace...");
-  const sanitizeTransactionWorkspaceFrontmatter = (dir: string) => {
-    if (!fs.existsSync(dir)) return;
-    const entries = fs.readdirSync(dir, { withFileTypes: true });
-    for (const entry of entries) {
-      const fullPath = path.join(dir, entry.name);
-      if (entry.isDirectory()) {
-        sanitizeTransactionWorkspaceFrontmatter(fullPath);
-      } else if (entry.isFile() && entry.name.endsWith(".md")) {
-        const content = fs.readFileSync(fullPath, "utf-8");
-        const base = path.basename(entry.name, ".md");
-        const rel = path.relative(transactWikiRoot, fullPath).replace(/\\/g, "/");
-        const title = base.replace(/[-_]+/g, " ").replace(/\b\w/g, (l) => l.toUpperCase());
-        const isResearch = rel.includes("research/");
-        const defaultCategory = isResearch ? "research" : "wiki";
-        const now = new Date().toISOString().slice(0, 10);
-
-        if (!content.startsWith("---")) {
-          const header = `---\ntitle: "${title}"\ncategory: "${defaultCategory}"\nstatus: "active"\ncreated_at: "${now}"\ntags:\n  - auto-healed\n  - ${defaultCategory}\n---\n\n`;
-          fs.writeFileSync(fullPath, header + content.trimStart(), "utf-8");
-        } else {
-          const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
-          if (match) {
-            let fm = match[1];
-            const body = match[2];
-            let changed = false;
-
-            if (fm.includes('category: "knowledge"') || fm.includes("category: knowledge")) {
-              fm = fm.replace(/category:\s*["']?knowledge["']?/g, 'category: "wiki"');
-              changed = true;
-            }
-            if (!/category:\s*/.test(fm)) {
-              fm += `\ncategory: "${defaultCategory}"`;
-              changed = true;
-            }
-            if (fm.includes('status: "drop"') || fm.includes("status: drop")) {
-              fm = fm.replace(/status:\s*["']?drop["']?/g, 'status: "draft"');
-              changed = true;
-            }
-            if (changed) {
-              fs.writeFileSync(fullPath, `---\n${fm}\n---\n${body}`, "utf-8");
-            }
-          }
-        }
-      }
-    }
-  };
-  sanitizeTransactionWorkspaceFrontmatter(transactWikiRoot);
+  sanitizeDirectoryFrontmatter(transactWikiRoot);
 
   logInfo("Executing Phase 5 Contract Validator (validate-contract.mjs) on transaction workspace...");
   const validatorScript = path.join(repoRoot, "modules", "wiki", "validate-contract.mjs");

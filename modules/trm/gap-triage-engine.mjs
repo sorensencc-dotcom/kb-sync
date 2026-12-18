@@ -15,9 +15,12 @@ import {
   extractCodeSymbols,
   fetchAstBlastRadius,
   formatAstGroundingSection,
+  isCodeDomainGap,
 } from './ast-grounding.mjs';
 import { searchWebFallback } from './web-search-fallback.mjs';
 import { filterMatchedDocuments } from './jev-filter.mjs';
+import { acquireLock } from './storage/transaction-manager.mjs';
+import { writeFileAtomic } from '../../core/atomic-write.mjs';
 
 export function parseNumericRange(valString) {
   if (!valString) return { min: 0, max: 0, unit: '' };
@@ -253,17 +256,19 @@ export async function triageGapAgainstCache(dbInstance, gap, options = {}) {
     }
   }
 
-  // 3. AST Call-Graph Grounding (Path C)
+  // 3. AST Call-Graph Grounding (Path C) — only for software_dev / code-domain gaps
   let astSection = '';
   let groundedSymbols = [];
   try {
-    const combinedSearchText = `${gap.title} ${gap.description} ${matchedDocuments.map(d => d.content || '').join(' ')}`;
-    const candidateSymbols = extractCodeSymbols(combinedSearchText);
-    if (candidateSymbols.length > 0) {
-      const astResults = fetchAstBlastRadius(candidateSymbols, { maxSymbols: 3 });
-      if (astResults.length > 0) {
-        astSection = formatAstGroundingSection(astResults);
-        groundedSymbols = astResults.map(r => r.symbol);
+    if (isCodeDomainGap(gap, matchedDocuments, options)) {
+      const combinedSearchText = `${gap.title} ${gap.description} ${matchedDocuments.map(d => d.content || '').join(' ')}`;
+      const candidateSymbols = extractCodeSymbols(combinedSearchText);
+      if (candidateSymbols.length > 0) {
+        const astResults = fetchAstBlastRadius(candidateSymbols, { maxSymbols: 3 });
+        if (astResults.length > 0) {
+          astSection = formatAstGroundingSection(astResults);
+          groundedSymbols = astResults.map(r => r.symbol);
+        }
       }
     }
   } catch {
@@ -398,16 +403,42 @@ export async function executeGapTriage(options = {}) {
   }
 
   const db = getDatabase(dbPath, { readonly: true });
-  const rawContent = fs.readFileSync(gapsPath, 'utf8');
-  const parsedGaps = parseGapItems(rawContent);
   const force = !!options.force;
-  // Default: only pending ([ ]). Skip in-progress ([/]) drafts unless --force.
-  // Resolved ([x]) gaps are never reprocessed.
-  const pendingGaps = parsedGaps.filter((g) => {
-    if (g.status === 'resolved') return false;
-    if (g.status === 'in-progress') return force;
-    return g.status === 'pending';
-  });
+
+  // Claim pending gaps under lock before starting async triage so a second
+  // concurrent process cannot select and duplicate the same [ ] gaps.
+  let rawContent;
+  let pendingGaps;
+  const reservedLines = new Map();
+  const claimLock = acquireLock(`${gapsPath}.lock`);
+  try {
+    rawContent = fs.readFileSync(gapsPath, 'utf8');
+    const parsedGaps = parseGapItems(rawContent);
+    // Default: only pending ([ ]). Skip in-progress ([/]) drafts unless --force.
+    // Resolved ([x]) gaps are never reprocessed.
+    pendingGaps = parsedGaps.filter((g) => {
+      if (g.status === 'resolved') return false;
+      if (g.status === 'in-progress') return force;
+      return g.status === 'pending';
+    });
+
+    if (!dryRun && pendingGaps.length > 0) {
+      let claimedContent = rawContent;
+      for (const gap of pendingGaps) {
+        const bracketId = gap.localId || gap.id;
+        const inProgressLine = gap.raw.replace(/^- \[[ /]\]/, '- [/]');
+        reservedLines.set(bracketId, inProgressLine);
+        if (inProgressLine !== gap.raw) {
+          claimedContent = claimedContent.replace(gap.raw, inProgressLine);
+        }
+      }
+      if (claimedContent !== rawContent) {
+        writeFileAtomic(gapsPath, claimedContent);
+      }
+    }
+  } finally {
+    claimLock.release();
+  }
 
   if (!fs.existsSync(outputDir) && !dryRun) {
     fs.mkdirSync(outputDir, { recursive: true });
@@ -431,6 +462,7 @@ export async function executeGapTriage(options = {}) {
   };
 
   const rfcFiles = [];
+  const lineUpdates = [];
   let updatedContent = rawContent;
   let processed = 0;
 
@@ -468,11 +500,30 @@ export async function executeGapTriage(options = {}) {
         ? `- [/] [${bracketId}] ${gap.title} (Drafted: [RFC](${rfcRelativePath}))`
         : `- [/] [${bracketId}] ${gap.title}: ${gap.description} (Drafted: [RFC](${rfcRelativePath}))`;
       updatedContent = updatedContent.replace(gap.raw, updatedLine);
+      lineUpdates.push({
+        from: reservedLines.get(bracketId) || gap.raw,
+        fallbackFrom: gap.raw,
+        to: updatedLine,
+      });
     }
   }
 
   if (!dryRun && processed > 0) {
-    fs.writeFileSync(gapsPath, updatedContent, 'utf8');
+    const writeLock = acquireLock(`${gapsPath}.lock`);
+    try {
+      let latestContent = fs.readFileSync(gapsPath, 'utf8');
+      for (const { from, fallbackFrom, to } of lineUpdates) {
+        if (latestContent.includes(from)) {
+          latestContent = latestContent.replace(from, to);
+        } else if (latestContent.includes(fallbackFrom)) {
+          latestContent = latestContent.replace(fallbackFrom, to);
+        }
+      }
+      writeFileAtomic(gapsPath, latestContent);
+      updatedContent = latestContent;
+    } finally {
+      writeLock.release();
+    }
   }
 
   db.close();

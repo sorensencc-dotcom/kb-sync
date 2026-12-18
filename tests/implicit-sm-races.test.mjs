@@ -460,3 +460,165 @@ test('concurrent wiki receipt writes stay valid JSON', async () => {
   assert.match(data.remote_wiki_head, /^(aaa|bbb)-\d+$/);
   fs.rmSync(tmp, { recursive: true, force: true });
 });
+
+test('syncRollingLedgers preserves lastSync and prior entry metadata on failure, and merges concurrent target updates', async () => {
+  const { syncRollingLedgers } = await import(pathToFileURL(path.join(REPO_ROOT, 'scripts/pipeline/sync-rolling-ledgers.mjs')).href);
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'kb-sync-rolling-race-'));
+  const statePath = path.join(tmp, 'rolling-state.json');
+  fs.writeFileSync(statePath, JSON.stringify({
+    lastSync: '2026-12-01T00:00:00.000Z',
+    entries: {
+      a: { id: 'a', sourceTitle: 'A', targetNotebookId: 'nb-a', contentHash: 'hash-a', sourceId: 'src-a', status: 'SUCCESS' },
+      b: { id: 'b', sourceTitle: 'B', targetNotebookId: 'nb-b', contentHash: 'hash-b', sourceId: 'src-b', status: 'SUCCESS' },
+    },
+  }));
+
+  // 1. Failure must not stamp lastSync and must preserve sourceId / contentHash
+  const missingFile = path.join(tmp, 'does-not-exist.md');
+  const failRes = await syncRollingLedgers({
+    statePath,
+    targetLedger: 'a',
+    mappings: [
+      { id: 'a', sourceTitle: 'A', targetNotebookId: 'nb-a', localFilename: missingFile, drivePath: missingFile },
+    ],
+  });
+  assert.equal(failRes.failed, 1);
+  const afterFail = JSON.parse(fs.readFileSync(statePath, 'utf8'));
+  assert.equal(afterFail.lastSync, '2026-12-01T00:00:00.000Z');
+  assert.equal(afterFail.entries.a.status, 'FAILED');
+  assert.equal(afterFail.entries.a.sourceId, 'src-a');
+  assert.equal(afterFail.entries.a.contentHash, 'hash-a');
+  assert.equal(afterFail.entries.b.status, 'SUCCESS');
+
+  // 2. Concurrent processes saving different entries via saveRollingLedgerState keep both updates
+  const ROLLING = pathToFileURL(path.join(REPO_ROOT, 'scripts/pipeline/sync-rolling-ledgers.mjs')).href;
+  const worker = writeWorker(tmp, 'rolling-worker.mjs', `
+    import { saveRollingLedgerState } from ${JSON.stringify(ROLLING)};
+    const id = process.env.LEDGER_ID;
+    saveRollingLedgerState(process.env.STATE_PATH, {
+      lastSync: new Date().toISOString(),
+      entries: {
+        [id]: { id, status: 'SUCCESS', sourceId: 'new-' + id },
+      },
+    });
+  `);
+  const [p1, p2] = await Promise.all([
+    spawnNode(worker, { STATE_PATH: statePath, LEDGER_ID: 'a' }),
+    spawnNode(worker, { STATE_PATH: statePath, LEDGER_ID: 'b' }),
+  ]);
+  assert.equal(p1.code, 0, p1.stderr);
+  assert.equal(p2.code, 0, p2.stderr);
+  const merged = JSON.parse(fs.readFileSync(statePath, 'utf8'));
+  assert.equal(merged.entries.a.sourceId, 'new-a');
+  assert.equal(merged.entries.b.sourceId, 'new-b');
+  fs.rmSync(tmp, { recursive: true, force: true });
+});
+
+test('runGC skips without deleting generations or unlinking gc.lock when another live process holds it', async () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'kb-sync-gc-lock-'));
+  const nlmDir = path.join(tmp, '.nlm_pack');
+  const gensDir = path.join(nlmDir, 'generations');
+  for (let i = 1; i <= 5; i++) {
+    fs.mkdirSync(path.join(gensDir, `gen-${i}`), { recursive: true });
+  }
+  const lockPath = path.join(nlmDir, 'gc.lock');
+  const heldFlag = path.join(tmp, 'held.flag');
+  const releaseFlag = path.join(tmp, 'release.flag');
+
+  const holder = writeWorker(tmp, 'gc-holder.mjs', `
+    import fs from 'node:fs';
+    import { acquireLock } from ${JSON.stringify(TX)};
+    const lock = acquireLock(${JSON.stringify(lockPath)});
+    fs.writeFileSync(${JSON.stringify(heldFlag)}, '1');
+    const deadline = Date.now() + 5000;
+    while (!fs.existsSync(${JSON.stringify(releaseFlag)}) && Date.now() < deadline) {
+      await new Promise((r) => setTimeout(r, 25));
+    }
+    lock.release();
+  `);
+  const gcRunner = writeWorker(tmp, 'gc-runner.mjs', `
+    import { runGC } from ${JSON.stringify(pathToFileURL(path.join(REPO_ROOT, 'scripts/build-dag.mjs')).href)};
+    runGC(${JSON.stringify(tmp)});
+  `);
+
+  const holderPromise = spawnNode(holder, {});
+  await waitForFile(heldFlag);
+  const gcRes = await spawnNode(gcRunner, {});
+  assert.equal(gcRes.code, 0, gcRes.stderr);
+  assert.equal(fs.existsSync(lockPath), true, 'runGC must not unlink another process lock');
+  assert.equal(fs.readdirSync(gensDir).length, 5, 'runGC must not prune while locked');
+  fs.writeFileSync(releaseFlag, '1');
+  const holderRes = await holderPromise;
+  assert.equal(holderRes.code, 0, holderRes.stderr);
+  fs.rmSync(tmp, { recursive: true, force: true });
+});
+
+test('two processes calling ingest saveReceipt for different keys keep both receipts', async () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'kb-sync-nlm-receipt-'));
+  const receiptFile = path.join(tmp, '.nlm-sync-receipt.json');
+  fs.writeFileSync(receiptFile, JSON.stringify({ receipts: {} }));
+  const worker = writeWorker(tmp, 'nlm-receipt-worker.mjs', `
+    import { saveReceipt } from ${JSON.stringify(INGEST)};
+    const prefix = process.env.PREFIX;
+    const target = process.env.RECEIPT;
+    const state = { receipts: {} };
+    for (let i = 0; i < 20; i++) {
+      saveReceipt(state, prefix + '-' + i, { fileName: prefix + '-' + i + '.md', sourceId: 'src-' + i }, target);
+    }
+  `);
+  const [a, b] = await Promise.all([
+    spawnNode(worker, { PREFIX: 'alpha', RECEIPT: receiptFile }),
+    spawnNode(worker, { PREFIX: 'beta', RECEIPT: receiptFile }),
+  ]);
+  assert.equal(a.code, 0, a.stderr);
+  assert.equal(b.code, 0, b.stderr);
+  const data = JSON.parse(fs.readFileSync(receiptFile, 'utf8'));
+  const keys = Object.keys(data.receipts || {});
+  assert.equal(keys.length, 40, `lost update dropped ${40 - keys.length} receipt keys`);
+  fs.rmSync(tmp, { recursive: true, force: true });
+});
+
+test('two processes running executeGapTriage claim pending gaps exclusively without duplicating work', async () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'kb-sync-gap-race-'));
+  const gapsPath = path.join(tmp, 'GAPS.md');
+  const outputDir = path.join(tmp, 'rfcs');
+  const dbPath = path.join(tmp, 'cache.db');
+  fs.writeFileSync(gapsPath, [
+    '# Gaps',
+    '- [ ] [G-1] First Gap: Check first gap',
+    '- [ ] [G-2] Second Gap: Check second gap',
+  ].join('\n') + '\n');
+
+  // Seed minimal SQLite cache schema expected by getDatabase
+  const { getDatabase } = await import(pathToFileURL(path.join(REPO_ROOT, 'modules/cache/db-schema.mjs')).href);
+  const db = getDatabase(dbPath);
+  db.close();
+
+  const GAP_ENGINE = pathToFileURL(path.join(REPO_ROOT, 'modules/trm/gap-triage-engine.mjs')).href;
+  const outA = path.join(tmp, 'res-a.json');
+  const outB = path.join(tmp, 'res-b.json');
+  const worker = writeWorker(tmp, 'gap-worker.mjs', `
+    import fs from 'node:fs';
+    import { executeGapTriage } from ${JSON.stringify(GAP_ENGINE)};
+    const res = await executeGapTriage({
+      gapsFilePath: ${JSON.stringify(gapsPath)},
+      outputDir: ${JSON.stringify(outputDir)},
+      dbPath: ${JSON.stringify(dbPath)},
+      noExpand: true,
+      concurrency: 1,
+    });
+    fs.writeFileSync(process.env.OUT, JSON.stringify({ processed: res.processed }));
+  `);
+  const [a, b] = await Promise.all([
+    spawnNode(worker, { OUT: outA }),
+    spawnNode(worker, { OUT: outB }),
+  ]);
+  assert.equal(a.code, 0, a.stderr);
+  assert.equal(b.code, 0, b.stderr);
+  const countA = JSON.parse(fs.readFileSync(outA, 'utf8')).processed;
+  const countB = JSON.parse(fs.readFileSync(outB, 'utf8')).processed;
+  assert.equal(countA + countB, 2, `expected total processed 2 across both processes, got ${countA} + ${countB}`);
+  const finalGaps = fs.readFileSync(gapsPath, 'utf8');
+  assert.equal((finalGaps.match(/- \[\/\]/g) || []).length, 2);
+  fs.rmSync(tmp, { recursive: true, force: true });
+});

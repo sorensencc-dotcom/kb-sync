@@ -6,6 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { buildDagGraph } from '../core/dag.mjs';
 import { atomicRenameSync } from '../core/atomic-write.mjs';
+import { acquireLock } from '../modules/trm/storage/transaction-manager.mjs';
 
 export { atomicRenameSync };
 
@@ -134,49 +135,54 @@ export function checkHealth(rootDir = defaultRootDir) {
 
 export function runRecovery(rootDir = defaultRootDir) {
   console.log('[Recovery] Running recovery scan across generations...');
-  const { gensDir, pointerFile, docsFile } = getPaths(rootDir);
+  const { nlmDir, gensDir, pointerFile, docsFile } = getPaths(rootDir);
   if (!fs.existsSync(gensDir)) {
     console.error('[Recovery] Generations directory does not exist.');
     return false;
   }
 
-  const dirs = fs.readdirSync(gensDir).sort().reverse();
-  for (const d of dirs) {
-    const genPath = path.join(gensDir, d);
-    if (!fs.statSync(genPath).isDirectory()) continue;
+  const lock = acquireLock(path.join(nlmDir, 'gc.lock'));
+  try {
+    const dirs = fs.readdirSync(gensDir).sort().reverse();
+    for (const d of dirs) {
+      const genPath = path.join(gensDir, d);
+      if (!fs.statSync(genPath).isDirectory()) continue;
 
-    if (!validateGeneration(rootDir, d)) {
-      continue;
+      if (!validateGeneration(rootDir, d)) {
+        continue;
+      }
+
+      try {
+        const manifestPath = path.join(genPath, 'manifest.json');
+        const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+        const srcDoc = path.join(genPath, 'KB_SYNC_DAG.md');
+
+        // Atomic doc update
+        const tmpDoc = `${docsFile}.tmp`;
+        fs.copyFileSync(srcDoc, tmpDoc);
+        atomicRenameSync(tmpDoc, docsFile);
+
+        // Atomic pointer swap
+        const tmpPtr = `${pointerFile}.tmp`;
+        fs.writeFileSync(
+          tmpPtr,
+          JSON.stringify({ active_generation: d, sha256: manifest.sha256 || manifest.content_hash }, null, 2)
+        );
+        atomicRenameSync(tmpPtr, pointerFile);
+
+        console.log(`[Recovery] Successfully recovered to generation ${d}`);
+        return true;
+      } catch (err) {
+        console.error(`[Recovery] Failed restoring generation ${d}: ${err.message}`);
+        continue;
+      }
     }
 
-    try {
-      const manifestPath = path.join(genPath, 'manifest.json');
-      const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
-      const srcDoc = path.join(genPath, 'KB_SYNC_DAG.md');
-
-      // Atomic doc update
-      const tmpDoc = `${docsFile}.tmp`;
-      fs.copyFileSync(srcDoc, tmpDoc);
-      atomicRenameSync(tmpDoc, docsFile);
-
-      // Atomic pointer swap
-      const tmpPtr = `${pointerFile}.tmp`;
-      fs.writeFileSync(
-        tmpPtr,
-        JSON.stringify({ active_generation: d, sha256: manifest.sha256 || manifest.content_hash }, null, 2)
-      );
-      atomicRenameSync(tmpPtr, pointerFile);
-
-      console.log(`[Recovery] Successfully recovered to generation ${d}`);
-      return true;
-    } catch (err) {
-      console.error(`[Recovery] Failed restoring generation ${d}: ${err.message}`);
-      continue;
-    }
+    console.error('[Recovery] No valid candidate generation found for recovery.');
+    return false;
+  } finally {
+    lock.release();
   }
-
-  console.error('[Recovery] No valid candidate generation found for recovery.');
-  return false;
 }
 
 export function runGC(rootDir = defaultRootDir) {
@@ -185,10 +191,12 @@ export function runGC(rootDir = defaultRootDir) {
 
   if (!fs.existsSync(gensDir)) return;
 
+  let lock;
   try {
-    fs.writeFileSync(lockFile, String(Date.now()), { flag: 'wx' });
+    lock = acquireLock(lockFile, { timeoutMs: 250 });
   } catch {
-    // Lock present or error, proceed carefully
+    // Active lock held by another process: skip GC rather than racing or unlinking their lock.
+    return;
   }
 
   try {
@@ -222,9 +230,7 @@ export function runGC(rootDir = defaultRootDir) {
       }
     }
   } finally {
-    if (fs.existsSync(lockFile)) {
-      try { fs.unlinkSync(lockFile); } catch {}
-    }
+    lock.release();
   }
 }
 

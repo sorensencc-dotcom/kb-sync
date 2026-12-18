@@ -40,6 +40,7 @@ import { sleepSync } from '../../core/sleep.mjs';
 import { spawnResolvedCli } from '../../core/spawn-cli.mjs';
 import { assertLiveSandbox, findActiveUploadedSource } from './sandbox-contract.mjs';
 import { isAuthScopeError, listSourcesBackend, uploadSourceBackend, useCliBackend } from './nlm-source-backend.mjs';
+import { updateJsonLocked } from '../../modules/trm/storage/transaction-manager.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -259,12 +260,23 @@ async function listSources(runner) {
   return sources;
 }
 
-function saveReceipt(receiptsData, key, details) {
-  receiptsData.receipts[key] = {
+export function saveReceipt(receiptsData, key, details, targetPath = receiptPath) {
+  const entry = {
     ...details,
     syncedAt: new Date().toISOString()
   };
-  fs.writeFileSync(receiptPath, JSON.stringify(receiptsData, null, 2), 'utf8');
+  receiptsData.receipts[key] = entry;
+  updateJsonLocked(targetPath, (curr) => {
+    const receipts = curr && typeof curr.receipts === 'object' && !Array.isArray(curr.receipts)
+      ? { ...curr.receipts }
+      : {};
+    receipts[key] = entry;
+    return {
+      ...receiptsData,
+      ...curr,
+      receipts
+    };
+  });
 }
 
 function quarantineFile(filePath, reason) {
