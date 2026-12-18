@@ -15,7 +15,7 @@ function trackedFiles() {
   return execFileSync('git', args, { cwd: repoRoot, encoding: 'utf8' })
     .split(/\r?\n/)
     .map(file => file.trim().replaceAll('\\', '/'))
-    .filter(file => file && sourceFile.test(file) && productionRoots.some(root => file.startsWith(root)));
+    .filter(file => file && sourceFile.test(file) && productionRoots.some(root => file.startsWith(root)) && fs.existsSync(path.join(repoRoot, file)));
 }
 
 export function scanDeletionPolicy(files, readFile) {

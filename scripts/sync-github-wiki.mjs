@@ -417,9 +417,10 @@ export async function publishWiki(customOptions = {}) {
       throw new Error(`[KB-SYNC WIKI PUBLISHER] publication not verified: local wiki head ${remoteHeadSha || '<none>'} != remote head ${remoteSeen || '<none>'}`);
     }
 
-    const syncStatusPath = path.join(currentRoot, '.sync-status.json');
+    // Keep GitHub Wiki sync status separate from .sync-status.json (NotebookLM pack telemetry).
+    const wikiSyncStatusPath = path.join(currentRoot, '.wiki-sync-status.json');
     try {
-      applyWikiSyncStatus(syncStatusPath);
+      applyWikiSyncStatus(wikiSyncStatusPath);
     } catch {}
   }
 

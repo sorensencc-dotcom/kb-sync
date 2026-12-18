@@ -1,5 +1,15 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import yaml from 'js-yaml';
-import { ALLOWED_CATEGORIES, ALLOWED_STATUSES } from './validate-contract.mjs';
+
+export const ALLOWED_CATEGORIES = new Set([
+  'daemons', 'utilities', 'sync-tools', 'adapters', 'mcp-servers', 'scaffolds', 'prototypes', 'wiki', 'research', 'lessons'
+]);
+
+export const ALLOWED_STATUSES = new Set([
+  'active', 'beta', 'archived', 'draft', 'proposed',
+  'resolved', 'closed_noise', 'quarantined'
+]);
 
 function invalid(message) {
   const error = new Error(`Invalid wiki frontmatter: ${message}`);
@@ -64,4 +74,85 @@ export function formatWikiFrontmatter(frontmatter, body, eol = '\n') {
   try { header = yaml.dump(frontmatter, { lineWidth: -1, noRefs: true }).replace(/\n/g, eol); }
   catch (error) { throw invalid(error.message); }
   return `---${eol}${header}${eol}---${eol}${body}`;
+}
+
+/**
+ * Normalizes legacy frontmatter values ("knowledge" -> "wiki", "drop" -> "draft")
+ * and injects a default frontmatter header when missing.
+ *
+ * @param {string} content
+ * @param {{ title: string, defaultCategory: string, createdAt: string }} defaults
+ * @returns {{ content: string, changed: boolean, action: 'added'|'fixed'|'unchanged' }}
+ */
+export function normalizeLegacyFrontmatterContent(content, { title, defaultCategory, createdAt }) {
+  if (!content.startsWith('---')) {
+    const header = `---\ntitle: "${title}"\ncategory: "${defaultCategory}"\nstatus: "active"\ncreated_at: "${createdAt}"\ntags:\n  - auto-healed\n  - ${defaultCategory}\n---\n\n`;
+    return { content: header + content.trimStart(), changed: true, action: 'added' };
+  }
+
+  const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
+  if (!match) {
+    return { content, changed: false, action: 'unchanged' };
+  }
+
+  let fm = match[1];
+  const body = match[2];
+  let changed = false;
+
+  if (fm.includes('category: "knowledge"') || fm.includes('category: knowledge')) {
+    fm = fm.replace(/category:\s*["']?knowledge["']?/g, 'category: "wiki"');
+    changed = true;
+  }
+  if (!/category:\s*/.test(fm)) {
+    fm += `\ncategory: "${defaultCategory}"`;
+    changed = true;
+  }
+  if (fm.includes('status: "drop"') || fm.includes('status: drop')) {
+    fm = fm.replace(/status:\s*["']?drop["']?/g, 'status: "draft"');
+    changed = true;
+  }
+
+  if (!changed) {
+    return { content, changed: false, action: 'unchanged' };
+  }
+
+  return { content: `---\n${fm}\n---\n${body}`, changed: true, action: 'fixed' };
+}
+
+/**
+ * Recursively normalizes legacy frontmatter across markdown files in a directory.
+ *
+ * @param {string} rootDir
+ * @param {{ skipDirPrefix?: string, useConversationDate?: boolean, onFileUpdated?: (relPath: string, action: 'added'|'fixed') => void }} [options]
+ */
+export function sanitizeDirectoryFrontmatter(rootDir, options = {}) {
+  const { skipDirPrefix = '', useConversationDate = false, onFileUpdated } = options;
+
+  function walk(dir) {
+    if (!fs.existsSync(dir)) return;
+    const entries = fs.readdirSync(dir, { withFileTypes: true });
+    for (const entry of entries) {
+      const fullPath = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        if (skipDirPrefix && entry.name.startsWith(skipDirPrefix)) continue;
+        walk(fullPath);
+      } else if (entry.isFile() && entry.name.endsWith('.md')) {
+        const content = fs.readFileSync(fullPath, 'utf8');
+        const rel = path.relative(rootDir, fullPath).replace(/\\/g, '/');
+        const base = path.basename(entry.name, '.md');
+        const title = base.replace(/[-_]+/g, ' ').replace(/\b\w/g, (l) => l.toUpperCase());
+        const defaultCategory = rel.includes('research/') ? 'research' : 'wiki';
+        const dateMatch = useConversationDate ? rel.match(/conversations\/(\d{4}-\d{2}-\d{2})\//) : null;
+        const createdAt = dateMatch ? dateMatch[1] : new Date().toISOString().slice(0, 10);
+
+        const result = normalizeLegacyFrontmatterContent(content, { title, defaultCategory, createdAt });
+        if (result.changed) {
+          fs.writeFileSync(fullPath, result.content, 'utf8');
+          onFileUpdated?.(rel, result.action);
+        }
+      }
+    }
+  }
+
+  walk(rootDir);
 }

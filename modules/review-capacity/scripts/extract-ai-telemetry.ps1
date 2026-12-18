@@ -413,7 +413,7 @@ function Get-TelemetryFromPullRequestPayload {
         rework_commits_count         = $reworkCount
         collection_status            = "ok"
         classification_reason        = $sigResult.Reason
-        telemetry_version            = "1.0"
+        telemetry_version            = "v1.1"
         query_timestamp              = [DateTime]::UtcNow.ToString('yyyy-MM-ddTHH:mm:ssZ')
     }
 }

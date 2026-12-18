@@ -4,6 +4,11 @@ export function isRetiredNotebook(entry) {
   return entry?.retired === true || entry?.sweep_status === RETIRED_SWEEP_STATUS;
 }
 
+export function notebookPartition(entry) {
+  const partition = entry?.partition;
+  return typeof partition === 'string' && partition.trim() ? partition.trim() : null;
+}
+
 function clusterEntries(cluster) {
   if (Array.isArray(cluster)) return cluster;
   if (cluster && typeof cluster === 'object' && Array.isArray(cluster.notebooks)) return cluster.notebooks;

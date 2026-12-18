@@ -40,9 +40,12 @@ notebooklm-mcp-cli/
 
 # Generated nightly by kb:drift; a committed copy goes stale and gets read as current
 .drift-report.json
-.wiki-sync-receipt.json
-# Written by the NotebookLM ingest and the wiki publisher on every run; per-machine runtime state, not source
-.sync-status.json
+**/.wiki-sync-receipt.json
+**/.wiki-sync-status.json
+# Written by the NotebookLM ingest, autoheal, and wiki publisher on every run; per-machine runtime state, not source
+**/.sync-status.json
+**/.autoheal-receipt.json
+**/.repair-manifest.json
 
 # graft's local graph cache — regenerable, not committed (run `graft build`).
 /graft/

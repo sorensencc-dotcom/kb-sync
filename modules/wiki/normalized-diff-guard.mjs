@@ -1,19 +1,20 @@
-/**
- * Allowed enum values from contract schema
- */
-export const ALLOWED_CATEGORIES = new Set([
-  "daemons", "utilities", "sync-tools", "adapters", "mcp-servers", "scaffolds", "prototypes", "wiki",
-  "manifest", "spec", "readme", "pipeline", "lessons"
-]);
+import { isDeepStrictEqual } from 'node:util';
+import { ALLOWED_CATEGORIES, ALLOWED_STATUSES, parseWikiFrontmatter } from './frontmatter.mjs';
 
-export const ALLOWED_STATUSES = new Set([
-  "active", "beta", "archived", "draft"
-]);
+export { ALLOWED_CATEGORIES, ALLOWED_STATUSES };
+
+/**
+ * Legacy category values permitted only during normalized-diff-guard repair checks
+ * for backwards-compatibility with existing repair-provider tests and fixtures.
+ * Canonical category validation uses ALLOWED_CATEGORIES from ./frontmatter.mjs.
+ */
+const LEGACY_REPAIR_CATEGORIES = new Set(['manifest', 'spec', 'readme', 'pipeline']);
+const REPAIR_ALLOWED_CATEGORIES = new Set([...ALLOWED_CATEGORIES, ...LEGACY_REPAIR_CATEGORIES]);
 
 /**
  * Parses markdown document into frontmatter object and body content.
  * @param {string} content 
- * @returns {{ frontmatter: Record<string, string>, body: string, rawYaml: string|null }}
+ * @returns {{ frontmatter: Record<string, any>, body: string, rawYaml: string|null }}
  */
 export function parseDocument(content) {
   if (typeof content !== 'string') {
@@ -25,26 +26,8 @@ export function parseDocument(content) {
     return { frontmatter: {}, body: content, rawYaml: null };
   }
 
-  const rawYaml = match[1];
-  const body = match[2] ?? '';
-  const frontmatter = {};
-
-  const lines = rawYaml.split(/\r?\n/);
-  for (const line of lines) {
-    const colonIndex = line.indexOf(':');
-    if (colonIndex !== -1) {
-      const key = line.slice(0, colonIndex).trim();
-      let val = line.slice(colonIndex + 1).trim();
-      if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
-        val = val.slice(1, -1);
-      }
-      if (key) {
-        frontmatter[key] = val;
-      }
-    }
-  }
-
-  return { frontmatter, body, rawYaml };
+  const parsed = parseWikiFrontmatter(content);
+  return { frontmatter: parsed.frontmatter, body: match[2] ?? '', rawYaml: match[1] };
 }
 
 /**
@@ -76,7 +59,7 @@ export function validateAllowedDiff(original, repaired, diagnostics = []) {
   const changedKeys = [];
 
   for (const k of allKeys) {
-    if (origFM[k] !== repFM[k]) {
+    if (!isDeepStrictEqual(origFM[k], repFM[k])) {
       changedKeys.push(k);
     }
   }
@@ -127,7 +110,7 @@ export function validateAllowedDiff(original, repaired, diagnostics = []) {
 
   // 5. Validate repaired values for category, status, title
   if (repFM.category !== undefined && changedKeys.includes('category')) {
-    if (!ALLOWED_CATEGORIES.has(repFM.category)) {
+    if (!REPAIR_ALLOWED_CATEGORIES.has(repFM.category)) {
       const err = new Error(`UNALLOWED_DIFF_REJECTED: Invalid category value '${repFM.category}'`);
       err.code = 'UNALLOWED_DIFF_REJECTED';
       throw err;

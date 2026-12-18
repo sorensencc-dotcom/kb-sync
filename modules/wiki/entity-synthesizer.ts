@@ -159,7 +159,7 @@ export function collectEntitySources(repoRoot: string): string[] {
       return;
     }
     for (const e of entries) {
-      if (SKIP_DIR_NAMES.has(e.name)) continue;
+      if (e.name.startsWith('.') || SKIP_DIR_NAMES.has(e.name)) continue;
       const rel = path.join(dirRel, e.name).replace(/\\/g, '/');
       if (e.isDirectory()) collect(rel);
       else if (e.isFile() && SOURCE_EXT_RE.test(e.name)) out.push(rel);

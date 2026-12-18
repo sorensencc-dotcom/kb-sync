@@ -19,6 +19,65 @@ const COMMON_STOP_SYMBOLS = new Set([
   'true', 'false', 'null', 'undefined', 'async', 'await', 'return', 'import', 'export'
 ]);
 
+const CODE_PARTITIONS = new Set(['software_dev', 'code', 'dev', 'engineering']);
+const NON_CODE_PARTITIONS = new Set(['historical', 'personal_os', 'ops', 'sandbox']);
+const HISTORICAL_CATEGORY_HINTS = [
+  'willow-run', 'ford-politics', 'post-war', 'willys-overland', 'cuba-claims',
+  'cuban-seizures', 'miami-estate', 'assembly-line', 'master-kb',
+  'cast-iron-charlie', 'sorensen',
+];
+const CODE_FILE_EXT_RE = /\b[a-zA-Z0-9_-]+\.(?:mjs|js|ts|tsx|jsx|py|ps1|sh)\b/;
+const CODE_PATH_PREFIX_RE = /\b(?:modules|scripts|core|tests|specs)\/[a-zA-Z0-9_./-]+/;
+
+/**
+ * Determines whether a gap belongs to the `software_dev` / code domain so AST
+ * symbol extraction (`graft callers`) is skipped on historical prose.
+ *
+ * @param {Object|null|undefined} gap
+ * @param {Array<Object>} [matchedDocuments=[]]
+ * @param {Object} [options={}]
+ * @returns {boolean}
+ */
+export function isCodeDomainGap(gap, matchedDocuments = [], options = {}) {
+  if (typeof options.enableAstGrounding === 'boolean') {
+    return options.enableAstGrounding;
+  }
+
+  const explicitPartition = String(
+    options.partition || gap?.partition || options.domain || gap?.domain || ''
+  ).toLowerCase().trim();
+  if (explicitPartition) {
+    if (CODE_PARTITIONS.has(explicitPartition)) return true;
+    if (NON_CODE_PARTITIONS.has(explicitPartition)) return false;
+  }
+
+  const category = String(gap?.category || gap?.topicKey || gap?.id || '').toLowerCase();
+  if (HISTORICAL_CATEGORY_HINTS.some((hint) => category.includes(hint))) {
+    return false;
+  }
+
+  if (gap?.action_id || gap?.sourceRepository || gap?.repository) {
+    return true;
+  }
+
+  const gapText = `${gap?.title || ''} ${gap?.description || ''}`;
+  if (CODE_FILE_EXT_RE.test(gapText) || CODE_PATH_PREFIX_RE.test(gapText) || /`[a-zA-Z_][a-zA-Z0-9_.-]{2,}`/.test(gapText)) {
+    return true;
+  }
+
+  if (Array.isArray(matchedDocuments)) {
+    for (const doc of matchedDocuments) {
+      const fp = String(doc?.file_path || '');
+      const docCat = String(doc?.category || '').toLowerCase();
+      if (CODE_FILE_EXT_RE.test(fp) || CODE_PATH_PREFIX_RE.test(fp) || CODE_PARTITIONS.has(docCat) || docCat === 'sync-tools') {
+        return true;
+      }
+    }
+  }
+
+  return false;
+}
+
 /**
  * Extracts candidate code symbols (functions, classes, variables, file paths) from text.
  *
@@ -151,6 +210,12 @@ export function fetchSymbolAstGraph(symbol, options = {}) {
 export function fetchAstBlastRadius(symbols, options = {}) {
   if (!Array.isArray(symbols) || symbols.length === 0) {
     return [];
+  }
+
+  if (options.partition || options.domain || options.gap) {
+    if (!isCodeDomainGap(options.gap, options.matchedDocuments || [], options)) {
+      return [];
+    }
   }
 
   const results = [];

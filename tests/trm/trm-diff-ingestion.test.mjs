@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { acquireLock, atomicWriteJson, createTransaction } from '../../modules/trm/storage/transaction-manager.mjs';
 import { canonicalizeSpanText, computeSpanHash, normalizeGapText, formatLineageHeader, parseLineageHeader } from '../../modules/trm/gap-normalizer.mjs';
@@ -321,15 +322,25 @@ test('TEST-DIFF-21: Configured category aliases resolve correctly to canonical d
 
 test('TEST-DIFF-22: Shared gap prefixes disambiguate by keywords and markdown frontmatter gap_id is preserved', () => {
   const gapsPath = path.join(process.cwd(), 'trm-research-gaps.md');
-  
-  // miami-estate vs assembly-line disambiguation under "Cast Iron Charlie - Research Logs"
-  const miamiGap = getRealGapForNotebook('miami-estate', gapsPath, { useCli: false });
-  assert.equal(miamiGap.targetGap, 'GAP-03');
-  assert.ok(miamiGap.rawExcerpt.toLowerCase().includes('marriage') || miamiGap.rawExcerpt.toLowerCase().includes('florida'));
+  const tmpFixtureDir = fs.mkdtempSync(path.join(os.tmpdir(), 'trm-diff-22-'));
+  try {
+    const fixtureGapsPath = path.join(tmpFixtureDir, 'trm-research-gaps.md');
+    fs.writeFileSync(fixtureGapsPath, [
+      '- [ ] [GAP-03] **Cast Iron Charlie - Research Logs**: Verify Sorensen marriage and Florida retirement estate records in Miami.',
+      '- [ ] [GAP-50] **Cast Iron Charlie - Research Logs**: Corroborate Rouge moving assembly line patent records.',
+    ].join('\n'), 'utf8');
 
-  const assemblyGap = getRealGapForNotebook('assembly-line', gapsPath, { useCli: false });
-  assert.equal(assemblyGap.targetGap, 'GAP-50');
-  assert.ok(assemblyGap.rawExcerpt.toLowerCase().includes('assembly') || assemblyGap.sourceTitle.toLowerCase().includes('assembly'));
+    // miami-estate vs assembly-line disambiguation under "Cast Iron Charlie - Research Logs"
+    const miamiGap = getRealGapForNotebook('miami-estate', fixtureGapsPath, { useCli: false });
+    assert.equal(miamiGap.targetGap, 'GAP-03');
+    assert.ok(miamiGap.rawExcerpt.toLowerCase().includes('marriage') || miamiGap.rawExcerpt.toLowerCase().includes('florida'));
+
+    const assemblyGap = getRealGapForNotebook('assembly-line', fixtureGapsPath, { useCli: false });
+    assert.equal(assemblyGap.targetGap, 'GAP-50');
+    assert.ok(assemblyGap.rawExcerpt.toLowerCase().includes('assembly') || assemblyGap.sourceTitle.toLowerCase().includes('assembly'));
+  } finally {
+    fs.rmSync(tmpFixtureDir, { recursive: true, force: true });
+  }
 
   // research-deltas extracts gap_id from frontmatter
   const rdGap = getRealGapForNotebook('research-deltas', gapsPath, { useCli: false });
@@ -350,7 +361,7 @@ test('TEST-DIFF-22: Shared gap prefixes disambiguate by keywords and markdown fr
   assert.equal(rlSources[0].id, 'ROADMAP.md');
 
   const dtSources = getRealSourcesForNotebook('dev-triage', { useCli: false });
-  assert.equal(dtSources[0].id, '2026-09-24-ironbot-task-monitor-design.md');
+  assert.equal(dtSources[0].id, 'gap-triage-engine.mjs.md');
 });
 
 

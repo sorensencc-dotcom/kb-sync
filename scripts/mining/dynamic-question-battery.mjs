@@ -17,7 +17,7 @@ import crypto from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
 import { fileURLToPath } from 'node:url';
 import { isSoftwareEntityReference } from '../consolidate-pack.mjs';
-import { HISTORICAL_NOTEBOOK_IDS, SOFTWARE_BLOCKED_NOTEBOOK_IDS } from '../nlm-pack-replace-gate.mjs';
+import { getNotebookPartition as getCoreNotebookPartition } from '../../core/config.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -128,11 +128,6 @@ export function resolveNotebookMetadata(target, categoriesPath = DEFAULT_CATEGOR
   };
 }
 
-const PERSONAL_OS_NOTEBOOK_IDS = new Set([
-  '9724e682-c5ea-4693-8e21-caf8de68611e', // personal-os
-  'a641e129-9eaf-4960-b7df-5a2b81420e51', // morning-briefings
-]);
-
 const HISTORICAL_OWNER_PREFIXES = [
   'cic ',
   'cic-',
@@ -164,8 +159,9 @@ export function getNotebookPartition(notebookOrLabel, categoriesPath = DEFAULT_C
     : (meta.title || meta.key || '');
   const normLabel = normalizeNotebookLabel(rawLabel);
 
+  let catData = {};
   if (!meta) {
-    const catData = loadCategories(categoriesPath);
+    catData = loadCategories(categoriesPath);
     const categories = catData.categories || {};
     for (const [key, catDef] of Object.entries(categories)) {
       const candidates = [
@@ -179,31 +175,34 @@ export function getNotebookPartition(notebookOrLabel, categoriesPath = DEFAULT_C
           key,
           uuid: catDef.target,
           title: catDef.title,
+          partition: catDef.partition,
           exclude_from_master_kb: Boolean(catDef.exclude_from_master_kb),
         };
         break;
       }
     }
-  } else if (meta.exclude_from_master_kb === undefined && meta.key) {
-    const catData = loadCategories(categoriesPath);
+  } else if ((meta.exclude_from_master_kb === undefined || meta.partition === undefined) && meta.key) {
+    catData = loadCategories(categoriesPath);
     const catDef = (catData.categories || {})[meta.key];
     if (catDef) {
       meta = {
         ...meta,
         uuid: meta.uuid || catDef.target,
-        exclude_from_master_kb: Boolean(catDef.exclude_from_master_kb),
+        partition: meta.partition || catDef.partition,
+        exclude_from_master_kb: meta.exclude_from_master_kb ?? Boolean(catDef.exclude_from_master_kb),
       };
     }
   }
 
-  const uuid = String(meta?.uuid || '').toLowerCase().trim();
   const key = String(meta?.key || '').toLowerCase().trim();
-
-  if (PERSONAL_OS_NOTEBOOK_IDS.has(uuid) || key === 'personal-os' || key === 'morning-briefings' || normLabel === 'personal os') {
-    return 'personal_os';
+  const corePartition = getCoreNotebookPartition(meta || notebookOrLabel, {
+    categoriesData: Object.keys(catData).length ? catData : undefined,
+  });
+  if (corePartition) {
+    return corePartition;
   }
-  if (HISTORICAL_NOTEBOOK_IDS.has(uuid) || SOFTWARE_BLOCKED_NOTEBOOK_IDS.has(uuid)) {
-    return 'historical';
+  if (key === 'personal-os' || key === 'morning-briefings' || normLabel === 'personal os') {
+    return 'personal_os';
   }
   if (HISTORICAL_OWNER_PREFIXES.some((prefix) => normLabel.startsWith(normalizeNotebookLabel(prefix)))) {
     return 'historical';
@@ -335,7 +334,8 @@ export function queryRecentlyModifiedEntities(notebookMeta, dbPath = DEFAULT_DB_
     const stmt = db.prepare(query);
     const results = stmt.all(...matchParams, limit);
     db.close();
-    const blocksSoftware = SOFTWARE_BLOCKED_NOTEBOOK_IDS.has(String(notebookMeta.uuid || '').toLowerCase());
+    const partition = getNotebookPartition(notebookMeta);
+    const blocksSoftware = partition === 'historical' || partition === 'personal_os';
     return (results || [])
       .filter((entity) => !blocksSoftware || !isSoftwareEntityReference(entity.file_path, entity.content))
       .map(({ content, ...entity }) => entity);

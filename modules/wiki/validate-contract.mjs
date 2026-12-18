@@ -4,6 +4,7 @@ import crypto from 'crypto';
 import { fileURLToPath } from 'url';
 import jsYaml from 'js-yaml';
 import { writeFileAtomic } from '../../core/atomic-write.mjs';
+import { ALLOWED_CATEGORIES, ALLOWED_STATUSES } from './frontmatter.mjs';
 
 // Define directories and ESM paths
 const __filename = fileURLToPath(import.meta.url);
@@ -20,14 +21,8 @@ const BOLD = '\x1b[1m';
 const isJsonMode = process.argv.includes('--json');
 const log = isJsonMode ? (...args) => console.error(...args) : (...args) => console.log(...args);
 
-// Allowed values from our contract
-export const ALLOWED_CATEGORIES = new Set([
-  "daemons", "utilities", "sync-tools", "adapters", "mcp-servers", "scaffolds", "prototypes", "wiki", "research", "lessons"
-]);
-export const ALLOWED_STATUSES = new Set([
-  "active", "beta", "archived", "draft", "proposed",
-  "resolved", "closed_noise", "quarantined"
-]);
+// Re-export canonical category and status enums from frontmatter.mjs
+export { ALLOWED_CATEGORIES, ALLOWED_STATUSES };
 
 // GitHub Wiki navigation partials. GitHub renders these around every wiki page and
 // shows any YAML header literally, so they carry no frontmatter by design

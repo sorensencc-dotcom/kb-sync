@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url';
 import https from 'node:https';
 import { resolveVaultPaths } from './config-loader.mjs';
 import { sweepStagingVault } from './autoheal-engine.mjs';
+import { ALLOWED_CATEGORIES, ALLOWED_STATUSES, parseWikiFrontmatter } from './frontmatter.mjs';
 
 const COLOR = { red: '\x1b[31m', green: '\x1b[32m', yellow: '\x1b[33m', reset: '\x1b[0m' };
 const logInfo = (msg) => console.error(`${COLOR.green}[VALIDATE-STAGING] [INFO]${COLOR.reset} ${msg}`);
@@ -349,25 +350,17 @@ function detectAliasDisambiguation(content, registry) {
   return suggestions;
 }
 
-// Extract frontmatter from markdown (YAML between --- delimiters)
+// Extract frontmatter from markdown using the canonical YAML frontmatter parser
 function parseFrontmatter(content) {
-  const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
-  if (!match) return null;
-  const yaml = match[1];
-  const result = {};
-  for (const line of yaml.split('\n')) {
-    const [key, ...valueParts] = line.split(':');
-    if (!key.trim() || !valueParts.length) continue;
-    const value = valueParts.join(':').trim();
-    if (value.startsWith('[') && value.endsWith(']')) {
-      result[key.trim()] = value.slice(1, -1).split(',').map(v => v.trim());
-    } else if (value.toLowerCase() === 'true' || value.toLowerCase() === 'false') {
-      result[key.trim()] = value.toLowerCase() === 'true';
-    } else {
-      result[key.trim()] = value.replace(/^['"]|['"]$/g, '');
+  try {
+    const parsed = parseWikiFrontmatter(content);
+    if (!parsed.hasFrontmatter || Object.keys(parsed.frontmatter).length === 0) {
+      return null;
     }
+    return parsed.frontmatter;
+  } catch {
+    return null;
   }
-  return Object.keys(result).length ? result : null;
 }
 
 // Validate frontmatter against schema
@@ -386,6 +379,12 @@ function validateFrontmatter(frontmatter, schema) {
         errors.push(`field "${key}": expected ${rule.type}, got ${actual}`);
       }
     }
+  }
+  if (typeof frontmatter?.category === 'string' && !ALLOWED_CATEGORIES.has(frontmatter.category.toLowerCase())) {
+    errors.push(`invalid category "${frontmatter.category}"`);
+  }
+  if (typeof frontmatter?.status === 'string' && !ALLOWED_STATUSES.has(frontmatter.status.toLowerCase())) {
+    errors.push(`invalid status "${frontmatter.status}"`);
   }
   return errors;
 }

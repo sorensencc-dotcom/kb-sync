@@ -17,7 +17,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { validateCategoriesData, updateCategoriesData } from './config.mjs';
+import { validateCategoriesData, updateCategoriesData, VALID_PARTITIONS } from './config.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -90,6 +90,9 @@ function validateSeedEntry(key, def) {
   }
   if (def.status !== 'canonical') {
     errors.push(`seed category '${key}' must have status 'canonical'`);
+  }
+  if (def.partition !== undefined && !VALID_PARTITIONS.has(def.partition)) {
+    errors.push(`seed category '${key}' has invalid partition '${def.partition}'`);
   }
   if (def.aliases !== undefined && (!Array.isArray(def.aliases) || def.aliases.some((alias) => typeof alias !== 'string' || !alias.trim()))) {
     errors.push(`seed category '${key}' 'aliases' must be an array of non-empty strings`);

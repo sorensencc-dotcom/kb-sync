@@ -8,7 +8,8 @@ import {
   computeScopeHash,
   loadGapAliases,
   resolveGapIdentity,
-  deduplicateMinedGaps
+  deduplicateMinedGaps,
+  normalizeGapId
 } from '../modules/trm/gap-normalizer.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -133,10 +134,19 @@ test('deduplicateMinedGaps suppresses resolved gaps and merges multi-notebook pr
   // 1 greenfield creation
   assert.equal(result.newGaps.length, 1);
   assert.ok(result.newGaps[0].gap_id.startsWith('GAP-'));
+  assert.equal('id' in result.newGaps[0], false);
+  assert.equal('localId' in result.newGaps[0], false);
 
   // Multi-notebook provenance merged for active gap GAP-06
   const gap06 = result.updatedRegistry.find(g => g.gap_id === 'GAP-06');
   assert.ok(gap06);
   assert.equal(gap06.source_notebooks.length, 2);
   assert.equal(gap06.source_notebooks[1].notebook_name, 'cic-daily-research');
+});
+
+test('normalizeGapId normalizes gap_id, id, and localId at the boundary', () => {
+  assert.equal(normalizeGapId({ gap_id: 'GAP-01' }), 'GAP-01');
+  assert.equal(normalizeGapId({ id: 'GAP-02' }), 'GAP-02');
+  assert.equal(normalizeGapId({ localId: 'GAP-03' }), 'GAP-03');
+  assert.equal(normalizeGapId(null), null);
 });

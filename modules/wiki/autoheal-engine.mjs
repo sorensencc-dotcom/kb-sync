@@ -320,8 +320,9 @@ export async function sweepStagingVault(options = {}) {
         manifestEntries: [],
         vfsTiersCompiled: []
       };
-      await writeAtomicText(path.join(root, '.repair-manifest.json'), JSON.stringify(blockedReport, null, 2));
-      await writeAtomicText(path.join(root, '.autoheal-receipt.json'), JSON.stringify(blockedReport, null, 2));
+      await fs.mkdir(path.join(root, '.kb_cache'), { recursive: true });
+      await writeAtomicText(path.join(root, '.kb_cache', '.repair-manifest.json'), JSON.stringify(blockedReport, null, 2));
+      await writeAtomicText(path.join(root, '.kb_cache', '.autoheal-receipt.json'), JSON.stringify(blockedReport, null, 2));
       return blockedReport;
     }
   }
@@ -374,7 +375,9 @@ export async function sweepStagingVault(options = {}) {
     }
   }
 
-  const receiptPath = path.join(root, '.autoheal-receipt.json');
+  const cacheDir = path.join(root, '.kb_cache');
+  const receiptPath = path.join(cacheDir, '.autoheal-receipt.json');
+  const repairManifestPath = path.join(cacheDir, '.repair-manifest.json');
   const priorClean = incremental && !customIndex ? await loadPriorCleanIndex(receiptPath) : {};
   const nextClean = {};
   const backupRecords = [];
@@ -577,7 +580,8 @@ export async function sweepStagingVault(options = {}) {
     await writeAtomicText(cwdReportPath, reportJson);
   }
 
-  await writeAtomicText(path.join(root, '.repair-manifest.json'), JSON.stringify(manifest, null, 2));
+  await fs.mkdir(cacheDir, { recursive: true });
+  await writeAtomicText(repairManifestPath, JSON.stringify(manifest, null, 2));
   await writeAtomicText(receiptPath, JSON.stringify(manifest, null, 2));
 
   return report;

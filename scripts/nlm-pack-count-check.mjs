@@ -10,12 +10,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { writeFileAtomic } from '../core/atomic-write.mjs';
+import { isHistoricalNotebook } from '../core/config.mjs';
 import { isRetiredNotebook, manifestNotebooks } from '../core/notebook-manifest.mjs';
 import {
   isPackFamilyTitle,
   matchesPackFamily,
   isSoftwarePack,
-  HISTORICAL_NOTEBOOK_IDS,
 } from './nlm-pack-replace-gate.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -369,7 +369,7 @@ export function classifyNotebook(notebook, rawSources = []) {
   }
 
   // POLLUTION check
-  const isHistorical = HISTORICAL_NOTEBOOK_IDS.has(String(notebookId || '').toLowerCase().trim());
+  const isHistorical = isHistoricalNotebook(notebookId);
   if (!hasPack && packSources.length > 0) {
     addFinding(
       'POLLUTION',

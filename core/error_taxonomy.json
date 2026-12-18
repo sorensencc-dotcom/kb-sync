@@ -28,7 +28,7 @@
     },
     "CATEGORY_INVARIANT_VIOLATION": {
       "code": "CATEGORY_001",
-      "description": "Category schema invariant violated (e.g. missing notebook_id or duplicate entry)",
+      "description": "Category schema invariant violated (e.g. missing target or duplicate entry)",
       "severity": "TRANSACTION_ABORTED"
     },
     "CATEGORY_CONFLICT": {

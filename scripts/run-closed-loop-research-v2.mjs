@@ -157,14 +157,14 @@ const DOMAIN_DISCOVERY = {
     gapHeaderPrefix: null
   },
   'governance': {
-    dirs: ['docs/governance'],
-    pack: null,
-    matchKeywords: ['automation-policy', 'governance', 'policy', 'charter', 'approval'],
+    dirs: ['docs/governance', '.'],
+    pack: 'pack_governance.txt',
+    matchKeywords: ['automation-policy', 'governance', 'policy', 'charter', 'approval', 'cic-governance'],
     gapHeaderPrefix: null
   },
   'meta': {
     dirs: ['docs/meta/specs', 'docs/meta/plans', 'docs/meta'],
-    pack: null,
+    pack: 'pack_meta.txt',
     matchKeywords: ['compacted-context', 'architecture', 'spec', 'meta'],
     gapHeaderPrefix: null
   },
@@ -181,9 +181,9 @@ const DOMAIN_DISCOVERY = {
     gapHeaderPrefix: null
   },
   'skills': {
-    dirs: ['docs/skills', 'skills', 'docs/governance'],
+    dirs: ['docs/skills', 'skills', 'skills/html-visual-verify/src', 'docs/governance'],
     pack: null,
-    matchKeywords: ['obsidian-ingest', 'skill-approval', 'skills', 'skill'],
+    matchKeywords: ['obsidian-ingest', 'skill-approval', 'skills', 'skill', 'render-quality'],
     gapHeaderPrefix: null
   },
   'superpowers': {

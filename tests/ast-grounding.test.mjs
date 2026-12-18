@@ -5,6 +5,7 @@ import {
   fetchSymbolAstGraph,
   fetchAstBlastRadius,
   formatAstGroundingSection,
+  isCodeDomainGap,
 } from '../modules/trm/ast-grounding.mjs';
 
 describe('AST Call-Graph Grounding (Path C)', () => {
@@ -134,6 +135,43 @@ handleQueryContextCache (covers: modules/cache/context-cache.mjs:45-80)
     test('formats fallback note when no symbols found', () => {
       const md = formatAstGroundingSection([]);
       assert.ok(md.includes('*No static call-graph symbols detected'));
+    });
+  });
+
+  describe('Domain Guard (software_dev vs historical prose)', () => {
+    test('skips historical prose gaps and runs on software_dev / code-domain gaps', () => {
+      const historicalGap = {
+        id: 'GAP-03--willow-run-videos',
+        topicKey: 'willow-run-videos',
+        title: 'Willow Run B-24 Production Figures',
+        description: 'Compare Sorensen memoirs against Ford Motor Company archival ledgers.',
+      };
+      assert.equal(isCodeDomainGap(historicalGap), false);
+
+      const explicitHistorical = {
+        partition: 'historical',
+        title: 'Check `ModelT` assembly line',
+        description: 'Historical prose mentioning a backticked term.',
+      };
+      assert.equal(isCodeDomainGap(explicitHistorical), false);
+
+      const codeGap = {
+        partition: 'software_dev',
+        title: 'Fix transaction-manager lock',
+        description: 'Investigate `acquireLock` in modules/trm/storage/transaction-manager.mjs',
+      };
+      assert.equal(isCodeDomainGap(codeGap), true);
+
+      let execCalled = false;
+      const results = fetchAstBlastRadius(['WillowRun'], {
+        partition: 'historical',
+        execFn: () => {
+          execCalled = true;
+          return 'WillowRun (a.mjs:1)';
+        },
+      });
+      assert.deepEqual(results, []);
+      assert.equal(execCalled, false);
     });
   });
 });

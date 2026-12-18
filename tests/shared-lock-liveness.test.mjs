@@ -92,6 +92,23 @@ test('release never removes a lock that another run holds', (t) => {
 
 test('the lock file names its owner from the moment it exists', async (t) => {
   const lockPath = path.join(tempDir(t), 'state.json.lock');
+  const dir = path.dirname(lockPath);
+  const probeSrc = path.join(dir, 'link-probe-src');
+  const probeDst = path.join(dir, 'link-probe-dst');
+  fs.writeFileSync(probeSrc, '');
+  try {
+    fs.linkSync(probeSrc, probeDst);
+  } catch (err) {
+    if (err?.code === 'EPERM' || err?.code === 'EACCES') {
+      t.skip(`hardlinks blocked by sandbox (${err.code})`);
+      return;
+    }
+    throw err;
+  } finally {
+    try { fs.unlinkSync(probeDst); } catch {}
+    try { fs.unlinkSync(probeSrc); } catch {}
+  }
+
   // A second process reads the lock path in a tight loop while this one takes
   // and releases the lock; it must never see an empty or half-written body.
   const reader = `

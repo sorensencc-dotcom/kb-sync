@@ -7,12 +7,11 @@ import { loadDriveConfig, KB_SYNC_ROOT, fetchWithDriveRateLimitBackoff, isTransi
 import { validateFinding, validateMobileInboxDrop } from './validate-drive-findings.mjs';
 import { sweepStaleLocks } from './reconciler/stale-lock-sweeper.mjs';
 import { isAudioFile, ingestAudioDrop } from './trm-audio-drop.mjs';
-import { createLockFile, removeDeadLockFile, ownProcessStartToken } from '../core/pid-lock.mjs';
+import { createLockFile, removeDeadLockFile, removeLockIfUnchanged, ownProcessStartToken } from '../core/pid-lock.mjs';
 import { writeFileAtomic } from '../core/atomic-write.mjs';
 
 export async function withInboxLock(lockPath, fn, options = {}) {
   const timeoutMs = options.timeoutMs ?? 5000;
-  const staleAgeMs = options.staleAgeMs ?? 30000;
   const startTime = Date.now();
   let delayMs = 50;
   const nonce = crypto.randomBytes(6).toString('hex');
@@ -30,21 +29,11 @@ export async function withInboxLock(lockPath, fn, options = {}) {
     fs.mkdirSync(lockDir, { recursive: true });
   }
 
-  let acquired = false;
-  while (!acquired) {
-    if (createLockFile(lockPath, body)) {
-      acquired = true;
-      break;
+  while (!createLockFile(lockPath, body)) {
+    const reapResult = removeDeadLockFile(lockPath);
+    if (reapResult.state === 'removed' || reapResult.state === 'missing') {
+      continue;
     }
-
-    try {
-      const stats = fs.statSync(lockPath);
-      if (Date.now() - stats.mtimeMs > staleAgeMs) {
-        try { fs.unlinkSync(lockPath); } catch {}
-      } else {
-        removeDeadLockFile(lockPath);
-      }
-    } catch {}
 
     if (Date.now() - startTime >= timeoutMs) {
       throw new Error(`Inbox lock timeout exceeded (${timeoutMs}ms): ${lockPath}`);
@@ -58,12 +47,7 @@ export async function withInboxLock(lockPath, fn, options = {}) {
     return await fn();
   } finally {
     try {
-      if (fs.existsSync(lockPath)) {
-        const current = JSON.parse(fs.readFileSync(lockPath, 'utf8'));
-        if (current && current.nonce === nonce) {
-          fs.unlinkSync(lockPath);
-        }
-      }
+      removeLockIfUnchanged(lockPath, body);
     } catch {}
   }
 }
@@ -218,6 +202,10 @@ export async function fetchGoogleDocResult(docId, options = {}) {
       await new Promise((r) => setTimeout(r, baseMs * Math.pow(2, attempt)));
     }
     return { content: null, retryableFailure: true };
+  }
+
+  if (!options.authBearer && !process.env.GOOGLE_OAUTH_TOKEN) {
+    return { content: null, retryableFailure: false };
   }
 
   const exportUrl = `https://docs.google.com/document/d/${docId}/export?format=txt`;

@@ -1,6 +1,16 @@
 import { test, describe, mock, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { validateCategoriesData, saveCategoriesData, getMasterKbExclusions, loadCategoriesData, buildNotebookTargetMap } from '../../core/config.mjs';
+import {
+  validateCategoriesData,
+  saveCategoriesData,
+  getMasterKbExclusions,
+  loadCategoriesData,
+  buildNotebookTargetMap,
+  resolveNotebookId,
+  getNotebookPartition,
+  isHistoricalNotebook,
+  NOTEBOOK_TARGETS,
+} from '../../core/config.mjs';
 import fs from 'node:fs';
 
 describe('validateCategoriesData', () => {
@@ -174,6 +184,63 @@ describe('validateCategoriesData', () => {
       () => validateCategoriesData(data),
       /CATEGORY_INVARIANT_VIOLATION: Placeholder 'placeholder::test' invalid status 'invalid-status'/
     );
+  });
+
+  test('throws if category has invalid partition', () => {
+    const data = {
+      categories: {
+        'cat-1': {
+          target: 'uuid-1',
+          title: 'Category 1',
+          status: 'canonical',
+          partition: 'unknown_partition'
+        }
+      }
+    };
+    assert.throws(
+      () => validateCategoriesData(data),
+      /CATEGORY_INVARIANT_VIOLATION: Category 'cat-1' has invalid partition 'unknown_partition'/
+    );
+  });
+
+  test('passes on live core/categories.json', () => {
+    const liveData = loadCategoriesData();
+    assert.equal(validateCategoriesData(liveData), true);
+  });
+});
+
+describe('resolveNotebookId & partition helpers', () => {
+  test('resolveNotebookId is pure and does not mutate categories.json on unknown category', () => {
+    const categoriesPath = new URL('../../core/categories.json', import.meta.url);
+    const before = fs.readFileSync(categoriesPath, 'utf8');
+    const resolved = resolveNotebookId('unmapped-pure-check-xyz');
+    const after = fs.readFileSync(categoriesPath, 'utf8');
+    assert.equal(resolved, NOTEBOOK_TARGETS['daily']);
+    assert.equal(after, before);
+  });
+
+  test('getNotebookPartition resolves all 5 partitions by key, alias, uuid, and object', () => {
+    assert.equal(getNotebookPartition('willow-run'), 'historical');
+    assert.equal(getNotebookPartition('aviation'), 'historical');
+    assert.equal(getNotebookPartition('6fd7c40b-df90-444b-9c7a-a64682925856'), 'historical');
+    assert.equal(getNotebookPartition('ironledger'), 'software_dev');
+    assert.equal(getNotebookPartition('personal-os'), 'personal_os');
+    assert.equal(getNotebookPartition('morning-briefings'), 'personal_os');
+    assert.equal(getNotebookPartition('grok-bot'), 'ops');
+    assert.equal(getNotebookPartition('kb-testing'), 'sandbox');
+    assert.equal(getNotebookPartition('d721ed70-5b37-497f-a279-10ba362c744e'), 'sandbox');
+    assert.equal(getNotebookPartition({ uuid: 'ef78168d-b7b9-4952-8e0f-fcb353a21181' }), 'historical');
+    assert.equal(getNotebookPartition('nonexistent-category-xyz'), null);
+    assert.equal(getNotebookPartition(null), null);
+  });
+
+  test('isHistoricalNotebook distinguishes historical from non-historical partitions', () => {
+    assert.equal(isHistoricalNotebook('willow-run'), true);
+    assert.equal(isHistoricalNotebook('1b4861a3-931f-4632-8fc1-343a8dd37df8'), true);
+    assert.equal(isHistoricalNotebook('ironledger'), false);
+    assert.equal(isHistoricalNotebook('personal-os'), false);
+    assert.equal(isHistoricalNotebook('grok-bot'), false);
+    assert.equal(isHistoricalNotebook('kb-testing'), false);
   });
 });
 

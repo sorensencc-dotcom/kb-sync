@@ -10,7 +10,8 @@
         "b24",
         "aviation"
       ],
-      "status": "canonical"
+      "status": "canonical",
+      "partition": "historical"
     },
     "ford-politics": {
       "title": "CIC - Ford Executive Dynamics & Politics",
@@ -26,7 +27,8 @@
         "sorensen-biography",
         "sorensen_biography"
       ],
-      "status": "canonical"
+      "status": "canonical",
+      "partition": "historical"
     },
     "post-war": {
       "title": "CIC - Post-War",
@@ -35,7 +37,8 @@
         "post_war",
         "postwar"
       ],
-      "status": "canonical"
+      "status": "canonical",
+      "partition": "historical"
     },
     "willys-overland": {
       "title": "CIC - Willys-Overland",
@@ -44,7 +47,8 @@
         "willys",
         "overland"
       ],
-      "status": "canonical"
+      "status": "canonical",
+      "partition": "historical"
     },
     "cuba-claims": {
       "title": "CIC - Cuban Seizures & Retired Assets",
@@ -55,7 +59,8 @@
         "cuban_seizures",
         "cuban"
       ],
-      "status": "canonical"
+      "status": "canonical",
+      "partition": "historical"
     },
     "miami-estate": {
       "title": "CIC - Miami Estate & Florida Retirement",
@@ -65,7 +70,8 @@
         "miami",
         "florida-retirement"
       ],
-      "status": "canonical"
+      "status": "canonical",
+      "partition": "historical"
     },
     "assembly-line": {
       "title": "CIC - Rouge, Model T & Moving Assembly Line",
@@ -76,7 +82,8 @@
         "model-t",
         "moving-assembly"
       ],
-      "status": "canonical"
+      "status": "canonical",
+      "partition": "historical"
     },
     "master-kb": {
       "title": "CIC-KB (Master Historical Pack Only)",
@@ -87,7 +94,8 @@
         "master_kb",
         "wiki"
       ],
-      "status": "canonical"
+      "status": "canonical",
+      "partition": "historical"
     },
     "daily": {
       "title": "CIC - Daily Research (Buffer/Intake)",
@@ -98,7 +106,8 @@
         "research",
         "reporting"
       ],
-      "status": "canonical"
+      "status": "canonical",
+      "partition": "historical"
     },
     "ironledger": {
       "title": "IronLedger Architecture",
@@ -110,6 +119,7 @@
         "ledger"
       ],
       "status": "canonical",
+      "partition": "software_dev",
       "exclude_from_master_kb": true
     },
     "sigil": {
@@ -121,6 +131,7 @@
         "fix-session"
       ],
       "status": "canonical",
+      "partition": "software_dev",
       "exclude_from_master_kb": true
     },
     "agent-harness": {
@@ -139,6 +150,7 @@
         "codebase"
       ],
       "status": "canonical",
+      "partition": "software_dev",
       "exclude_from_master_kb": true
     },
     "rewrite-labs": {
@@ -150,6 +162,7 @@
         "redesign"
       ],
       "status": "canonical",
+      "partition": "software_dev",
       "exclude_from_master_kb": true
     },
     "dev-triage": {
@@ -161,6 +174,7 @@
         "triage"
       ],
       "status": "canonical",
+      "partition": "software_dev",
       "exclude_from_master_kb": true
     },
     "personal-os": {
@@ -173,6 +187,7 @@
         "florida-logistics"
       ],
       "status": "canonical",
+      "partition": "personal_os",
       "exclude_from_master_kb": true
     },
     "governance": {
@@ -185,6 +200,7 @@
         "policy"
       ],
       "status": "canonical",
+      "partition": "software_dev",
       "exclude_from_master_kb": true
     },
     "meta": {
@@ -197,6 +213,7 @@
         "design"
       ],
       "status": "canonical",
+      "partition": "software_dev",
       "exclude_from_master_kb": true
     },
     "modules": {
@@ -209,6 +226,7 @@
         "sync_tools"
       ],
       "status": "canonical",
+      "partition": "software_dev",
       "exclude_from_master_kb": true
     },
     "operations": {
@@ -223,6 +241,7 @@
         "foundry_telemetry"
       ],
       "status": "canonical",
+      "partition": "software_dev",
       "exclude_from_master_kb": true
     },
     "skills": {
@@ -234,6 +253,7 @@
         "capabilities"
       ],
       "status": "canonical",
+      "partition": "software_dev",
       "exclude_from_master_kb": true
     },
     "superpowers": {
@@ -246,6 +266,7 @@
         "directives"
       ],
       "status": "canonical",
+      "partition": "software_dev",
       "exclude_from_master_kb": true
     },
     "targets": {
@@ -258,6 +279,7 @@
         "adapters"
       ],
       "status": "canonical",
+      "partition": "software_dev",
       "exclude_from_master_kb": true
     },
     "research-deltas": {
@@ -271,7 +293,8 @@
         "deltas",
         "matrix"
       ],
-      "status": "canonical"
+      "status": "canonical",
+      "partition": "historical"
     },
     "grok-bot": {
       "title": "Grok Bot Automation",
@@ -283,6 +306,7 @@
         "grok-automation"
       ],
       "status": "canonical",
+      "partition": "ops",
       "exclude_from_master_kb": true
     },
     "toolforge": {
@@ -296,6 +320,7 @@
         "ai-ideas"
       ],
       "status": "canonical",
+      "partition": "ops",
       "exclude_from_master_kb": true
     },
     "ai-news": {
@@ -308,6 +333,7 @@
         "model-news"
       ],
       "status": "canonical",
+      "partition": "ops",
       "exclude_from_master_kb": true
     },
     "digital-ops": {
@@ -321,6 +347,7 @@
         "infra"
       ],
       "status": "canonical",
+      "partition": "ops",
       "exclude_from_master_kb": true
     },
     "artifact-design": {
@@ -333,6 +360,7 @@
         "hud-patterns"
       ],
       "status": "canonical",
+      "partition": "software_dev",
       "exclude_from_master_kb": true
     },
     "operations-briefings": {
@@ -345,6 +373,7 @@
         "daily-briefings"
       ],
       "status": "canonical",
+      "partition": "ops",
       "exclude_from_master_kb": true
     },
     "morning-briefings": {
@@ -357,12 +386,14 @@
         "morning-dashboard"
       ],
       "status": "canonical",
+      "partition": "personal_os",
       "exclude_from_master_kb": true
     },
     "kb-testing": {
       "exclude_from_master_kb": true,
       "title": "KB - Testing Sandbox (Live Verification)",
-      "status": "sandbox",
+      "status": "canonical",
+      "partition": "sandbox",
       "description": "Explicit sandbox verification only",
       "target": "d721ed70-5b37-497f-a279-10ba362c744e",
       "aliases": [

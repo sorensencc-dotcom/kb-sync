@@ -9,21 +9,13 @@
 // core/dag.mjs both consumed this map directly, so a hand-copied subset
 // here meant most aliases silently failed to route or exclude). Do not
 // reintroduce a hardcoded map in this file.
-import { NOTEBOOK_TARGETS } from './config.mjs';
-
-export { NOTEBOOK_TARGETS, resolveCategoryKey } from './config.mjs';
-
-// Deliberately NOT a re-export of core/config.mjs's resolveNotebookId:
-// that resolver persists an unmapped category as a placeholder in
-// categories.json (via saveCategoriesData), which throws on read-only
-// installs and is the wrong contract for callers that only want routing.
-// This resolver stays pure and fail-soft, as it always has: unknown
-// categories fall back to the 'daily' notebook, no filesystem writes.
-export function resolveNotebookId(category) {
-  if (!category) return NOTEBOOK_TARGETS['daily'] || '1b4861a3-931f-4632-8fc1-343a8dd37df8';
-  const normalized = String(category).toLowerCase().trim();
-  return NOTEBOOK_TARGETS[normalized] || NOTEBOOK_TARGETS['daily'] || '1b4861a3-931f-4632-8fc1-343a8dd37df8';
-}
+export {
+  NOTEBOOK_TARGETS,
+  resolveCategoryKey,
+  resolveNotebookId,
+  getNotebookPartition,
+  isHistoricalNotebook,
+} from './config.mjs';
 
 export function extractFrontmatterCategory(content) {
   if (!content) return 'daily';

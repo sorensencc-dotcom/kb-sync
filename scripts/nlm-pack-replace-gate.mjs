@@ -18,6 +18,8 @@ import { isProtectedSandboxFixture, assertLiveSandbox, KB_TESTING_FIXTURE_SOURCE
 import { acquireLock } from '../modules/trm/storage/transaction-manager.mjs';
 import { sleepSync } from '../core/sleep.mjs';
 import { spawnResolvedCli } from '../core/spawn-cli.mjs';
+import { getNotebookPartition, isHistoricalNotebook, loadCategoriesData } from '../core/config.mjs';
+import { manifestNotebooks } from '../core/notebook-manifest.mjs';
 import { listSourcesBackend } from './notebooklm/nlm-source-backend.mjs';
 export { spawnResolvedCli };
 export { KB_TESTING_SANDBOX_UUID, KB_TESTING_FIXTURE_SOURCE_ID, KB_TESTING_FIXTURE_TITLE, isProtectedSandboxFixture } from './notebooklm/sandbox-contract.mjs';
@@ -40,31 +42,55 @@ export const PACK_FAMILY_TITLE_RE = [
   /^personal os \(household, utilities, florida logistics\) pack$/i,
 ];
 
-/** Canonical 8+1 Historical Domain Notebook IDs where software packs are forbidden */
-export const HISTORICAL_NOTEBOOK_IDS = new Set([
-  '6fd7c40b-df90-444b-9c7a-a64682925856', // willow-run
-  '0caf6707-f8f2-4d2a-acd2-020acead55ba', // ford-politics
-  '9c469910-a900-43a4-877c-a43c9f545b5f', // post-war
-  'fd4ebe29-9440-4f4b-97cf-0184ffbe29a0', // willys-overland
-  'c8360946-dbee-4a2c-b622-7f89b05695b0', // cuba-claims
-  '64949154-5892-4fa4-9ad0-e48b2bf5cc6c', // miami-estate
-  '70be0df3-c58a-4711-b4d3-1e4b8726faf7', // assembly-line
-  '679b8bab-2d87-42cb-a726-6dc54c83acc2', // master-kb (CIC-KB)
-  '1b4861a3-931f-4632-8fc1-343a8dd37df8', // daily
-]);
+function buildPartitionUuidSets() {
+  const historical = new Set();
+  const softwareBlocked = new Set();
+  try {
+    const categoriesData = loadCategoriesData();
+    for (const [key, catDef] of Object.entries(categoriesData.categories || {})) {
+      const uuid = String(catDef?.target || '').toLowerCase().trim();
+      if (!uuid) continue;
+      const partition = getNotebookPartition({ key, ...catDef }, { categoriesData, manifestData: null });
+      if (partition === 'historical') {
+        historical.add(uuid);
+        softwareBlocked.add(uuid);
+      } else if (partition === 'personal_os') {
+        softwareBlocked.add(uuid);
+      }
+    }
+  } catch {
+    // Fail-soft if categories.json is unavailable at import time
+  }
+  try {
+    const manifestPath = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'state', 'knowledge-plane-notebooks.json');
+    if (fs.existsSync(manifestPath)) {
+      const manifestData = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+      for (const entry of manifestNotebooks(manifestData)) {
+        const uuid = String(entry?.uuid || '').toLowerCase().trim();
+        if (!uuid) continue;
+        const partition = getNotebookPartition(entry, { manifestData });
+        if (partition === 'historical') {
+          historical.add(uuid);
+          softwareBlocked.add(uuid);
+        } else if (partition === 'personal_os') {
+          softwareBlocked.add(uuid);
+        }
+      }
+    }
+  } catch {
+    // Fail-soft if manifest is unavailable
+  }
+  return { historical, softwareBlocked };
+}
+
+const { historical: _historicalIds, softwareBlocked: _softwareBlockedIds } = buildPartitionUuidSets();
+
+/** Historical Domain Notebook IDs derived from core/categories.json and state/knowledge-plane-notebooks.json */
+export const HISTORICAL_NOTEBOOK_IDS = _historicalIds;
 
 // Notebooks that must never receive software-repository questions: historical,
-// archival media, and personal.
-export const SOFTWARE_BLOCKED_NOTEBOOK_IDS = new Set([
-  ...HISTORICAL_NOTEBOOK_IDS,
-  '48322e1d-d601-4f65-89e0-76282343680d', // research-deltas-matrix
-  'ef78168d-b7b9-4952-8e0f-fcb353a21181', // willow-run-videos
-  'b8bc161d-495f-42f9-a7d1-ed8692141f6b', // research-logs
-  'fd0e0e4e-6890-4fb9-89bf-b9e568295e7a', // photo-archive
-  '0c8dc979-319f-4e6d-8136-22275932c236', // facebook-archive
-  '039e2c13-75b3-4bf2-b58d-9bbce8f73a4d', // reddit-archive
-  '9724e682-c5ea-4693-8e21-caf8de68611e', // personal-os
-]);
+// archival media, and personal_os.
+export const SOFTWARE_BLOCKED_NOTEBOOK_IDS = _softwareBlockedIds;
 
 export const SOFTWARE_PACK_PATTERN = /^(repo[_-]?knowledge[_-]?pack|pack_agent_harness|pack_ironledger|pack_sigil|pack_rewrite_labs|pack_kb[a-z0-9._-]*|pack_toolforge[a-z0-9._-]*|agent_harness|ironledger|sigil|kb[-_]?sync[a-z0-9._-]*|toolforge[a-z0-9._-]*)|\brepo\b.*pack/i;
 
@@ -79,7 +105,7 @@ export function isSoftwarePack(packFileOrCategory) {
 
 export function assertAllowedPackNotebook(notebookId, packFile, category) {
   const nbId = String(notebookId || '').toLowerCase().trim();
-  const isHistorical = HISTORICAL_NOTEBOOK_IDS.has(nbId);
+  const isHistorical = isHistoricalNotebook(nbId) || HISTORICAL_NOTEBOOK_IDS.has(nbId);
   const isSoftware = isSoftwarePack(packFile) || isSoftwarePack(category);
   if (isHistorical && isSoftware) {
     throw new Error(

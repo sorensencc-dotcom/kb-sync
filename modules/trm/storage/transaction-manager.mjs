@@ -162,6 +162,11 @@ function readJsonObject(filePath) {
   }
 }
 
+function normalizeMutationKey(mutation) {
+  if (!mutation || typeof mutation !== 'object') return null;
+  return mutation.id || mutation.fact_id || mutation.key || mutation.gap_id || null;
+}
+
 export function createTransaction(runId, notebookId, sourceGeneration, options = {}) {
   const baseDir = options.baseDir || path.join(process.cwd(), '_kb-sync-staging', 'trm');
   const walPath = path.join(baseDir, 'transactions', `${runId}.wal.json`);
@@ -171,7 +176,11 @@ export function createTransaction(runId, notebookId, sourceGeneration, options =
   return {
     stageMutation(table, mutation) {
       stagedMutations[table] ??= [];
-      stagedMutations[table].push(mutation);
+      const canonicalId = normalizeMutationKey(mutation);
+      const normalized = canonicalId && !mutation.id
+        ? { ...mutation, id: canonicalId }
+        : mutation;
+      stagedMutations[table].push(normalized);
       if (!dryRun) {
         atomicWriteJson(walPath, { runId, notebookId, sourceGeneration, stagedMutations });
       }
@@ -188,8 +197,7 @@ export function createTransaction(runId, notebookId, sourceGeneration, options =
         const destPath = path.join(baseDir, `${table}.json`);
         const currentData = readJsonObject(destPath);
         for (const mutation of mutations) {
-          const id = mutation.id || mutation.fact_id || mutation.key;
-          if (id) currentData[id] = mutation;
+          if (mutation?.id) currentData[mutation.id] = mutation;
         }
         atomicWriteJson(destPath, currentData);
       }

@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { getDatabase, DEFAULT_DB_PATH } from './db-schema.mjs';
-import { storeVector, deterministicHeuristicVector } from './vector-store.mjs';
+import { storeVector, deterministicHeuristicVector, HEURISTIC_VECTOR_MODEL } from './vector-store.mjs';
 
 // toolforge doc-sync refuses to load product pages into a kb-sync that lacks this.
 export const SUPPORTS_ID_PREFIX = true;
@@ -188,14 +188,14 @@ export function syncKnowledgeCache(options = {}) {
     if (!existing) {
       upsertStmt.run(id, category, topic, id, abstract, content, sha256);
       const vec = deterministicHeuristicVector(`${topic} ${abstract} ${content.slice(0, 2000)}`);
-      storeVector(db, id, topic, vec);
+      storeVector(db, id, topic, vec, HEURISTIC_VECTOR_MODEL);
       inserted++;
       abstractsInjected++;
       if (verbose) console.log(`[kb-cache] Inserted (L0 abstract injected): ${id}`);
     } else if (existing.sha256 !== sha256 || !existing.abstract) {
       upsertStmt.run(id, category, topic, id, abstract, content, sha256);
       const vec = deterministicHeuristicVector(`${topic} ${abstract} ${content.slice(0, 2000)}`);
-      storeVector(db, id, topic, vec);
+      storeVector(db, id, topic, vec, HEURISTIC_VECTOR_MODEL);
       updated++;
       abstractsInjected++;
       if (verbose) console.log(`[kb-cache] Updated (L0 abstract injected): ${id}`);

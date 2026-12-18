@@ -164,6 +164,17 @@ export function loadGapAliases(aliasFilePath) {
 }
 
 /**
+ * Extracts the canonical gap primary key at the module boundary.
+ *
+ * @param {Object|null|undefined} gap
+ * @returns {string|null}
+ */
+export function normalizeGapId(gap) {
+  if (!gap || typeof gap !== 'object') return null;
+  return gap.gap_id || gap.id || gap.localId || null;
+}
+
+/**
  * Resolves the canonical identity of a gap candidate against existing registry gaps and alias maps.
  *
  * @param {Object} candidate - { title, description, raw, notebookName, entryKey, date }
@@ -182,7 +193,7 @@ export function resolveGapIdentity(candidate, existingGaps = [], aliasMap = {}) 
     return {
       tier: 1,
       matchType: 'exact_scope_hash',
-      canonicalGapId: exactMatch.gap_id || exactMatch.id || exactMatch.localId,
+      canonicalGapId: normalizeGapId(exactMatch),
       existingGap: exactMatch,
       scopeHash
     };
@@ -192,7 +203,7 @@ export function resolveGapIdentity(candidate, existingGaps = [], aliasMap = {}) 
   const normalizedTitle = normalizeGapText(candidate.title || '').toLowerCase();
   if (aliasMap[normalizedTitle]) {
     const targetId = aliasMap[normalizedTitle];
-    const aliasTarget = existingGaps.find(g => (g.gap_id || g.id || g.localId) === targetId);
+    const aliasTarget = existingGaps.find(g => normalizeGapId(g) === targetId);
     return {
       tier: 2,
       matchType: 'alias_lookup',
@@ -204,7 +215,7 @@ export function resolveGapIdentity(candidate, existingGaps = [], aliasMap = {}) 
 
   if (aliasMap[scopeHash]) {
     const targetId = aliasMap[scopeHash];
-    const aliasTarget = existingGaps.find(g => (g.gap_id || g.id || g.localId) === targetId);
+    const aliasTarget = existingGaps.find(g => normalizeGapId(g) === targetId);
     return {
       tier: 2,
       matchType: 'alias_hash_lookup',
@@ -287,8 +298,6 @@ export function deduplicateMinedGaps(minedCandidates = [], existingRegistry = []
       const newId = `GAP-${String(registry.length + newGaps.length + 1).padStart(2, '0')}`;
       const newGap = {
         gap_id: newId,
-        id: newId,
-        localId: newId,
         title: candidate.title,
         description: candidate.description,
         scope_hash: resolution.scopeHash,

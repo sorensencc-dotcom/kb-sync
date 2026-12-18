@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   isRetiredNotebook,
   manifestNotebooks,
+  notebookPartition,
   retiredNotebookIds,
 } from '../core/notebook-manifest.mjs';
 
@@ -72,4 +73,11 @@ test('manifestNotebooks ignores a non-object manifest', () => {
   assert.deepEqual(manifestNotebooks(null), []);
   assert.deepEqual(manifestNotebooks('clusters'), []);
   assert.deepEqual(retiredNotebookIds(undefined), new Set());
+});
+
+test('notebookPartition returns trimmed partition or null', () => {
+  assert.equal(notebookPartition({ partition: 'historical' }), 'historical');
+  assert.equal(notebookPartition({ partition: '  ops  ' }), 'ops');
+  assert.equal(notebookPartition({}), null);
+  assert.equal(notebookPartition(null), null);
 });

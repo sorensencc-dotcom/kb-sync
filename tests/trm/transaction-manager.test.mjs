@@ -44,3 +44,19 @@ test('createTransaction aborts on generation mismatch', () => {
   assert.equal(fs.existsSync(path.join(tmpDir, 'settled_facts.json')), false);
   fs.rmSync(tmpDir, { recursive: true, force: true });
 });
+
+test('createTransaction normalizes fact_id/key/gap_id to id at stageMutation boundary', () => {
+  const tmpDir = fs.mkdtempSync(path.join(process.cwd(), 'tmp-tx-norm-'));
+  try {
+    const tx = createTransaction('run-2', 'nb-1', 1, { baseDir: tmpDir });
+    tx.stageMutation('settled_facts', { fact_id: 'F-BOUNDARY', status: 'SETTLED' });
+    tx.stageMutation('settled_facts', { key: 'K-BOUNDARY', status: 'SETTLED' });
+    const committed = tx.commitTransaction(1);
+    assert.equal(committed, true);
+    const saved = JSON.parse(fs.readFileSync(path.join(tmpDir, 'settled_facts.json'), 'utf8'));
+    assert.equal(saved['F-BOUNDARY'].id, 'F-BOUNDARY');
+    assert.equal(saved['K-BOUNDARY'].id, 'K-BOUNDARY');
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});

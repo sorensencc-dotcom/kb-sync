@@ -4,10 +4,15 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { writeFileAtomic } from './atomic-write.mjs';
 import { updateJsonLocked } from '../modules/trm/storage/transaction-manager.mjs';
+import { manifestNotebooks, notebookPartition } from './notebook-manifest.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const CATEGORIES_PATH = path.join(__dirname, 'categories.json');
+const MANIFEST_PATH = path.join(__dirname, '..', 'state', 'knowledge-plane-notebooks.json');
+const DAILY_NOTEBOOK_FALLBACK_ID = '1b4861a3-931f-4632-8fc1-343a8dd37df8';
+
+export const VALID_PARTITIONS = new Set(['historical', 'software_dev', 'personal_os', 'ops', 'sandbox']);
 
 // Deliberately fails closed: a missing, unreadable, or unparseable
 // categories.json throws rather than returning an empty registry. An empty
@@ -54,6 +59,9 @@ export function validateCategoriesData(data) {
     }
     if (catDef.status !== 'canonical') {
       throw new Error(`CATEGORY_INVARIANT_VIOLATION: Category '${key}' must have status 'canonical'`);
+    }
+    if (catDef.partition !== undefined && !VALID_PARTITIONS.has(catDef.partition)) {
+      throw new Error(`CATEGORY_INVARIANT_VIOLATION: Category '${key}' has invalid partition '${catDef.partition}'`);
     }
 
     // Check alias collisions
@@ -159,48 +167,79 @@ export function getMasterKbExclusions(categoriesData = loadCategoriesData()) {
 }
 
 export function resolveNotebookId(category, options = {}) {
-  if (!category) return NOTEBOOK_TARGETS['daily'] || '1b4861a3-931f-4632-8fc1-343a8dd37df8';
+  const targets = options.categoriesData ? buildNotebookTargetMap(options.categoriesData) : NOTEBOOK_TARGETS;
+  const fallbackId = targets['daily'] || DAILY_NOTEBOOK_FALLBACK_ID;
+  if (!category) return fallbackId;
   const normalized = String(category).toLowerCase().trim();
-  
-  // One read for both checks: reading the targets and the placeholders from two
-  // different reads let a category added in between route to the daily notebook.
-  const snapshot = loadCategoriesData();
-  const currentTargets = buildNotebookTargetMap(snapshot);
-  if (currentTargets[normalized]) {
-    return currentTargets[normalized];
+  return targets[normalized] || fallbackId;
+}
+
+function loadManifestDataSafe() {
+  if (!fs.existsSync(MANIFEST_PATH)) return null;
+  try {
+    return JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Resolves a notebook UUID, category key, alias, or notebook/category object
+ * to its explicit domain partition ('historical' | 'software_dev' | 'personal_os' | 'ops' | 'sandbox'),
+ * or null if unknown.
+ */
+export function getNotebookPartition(notebookOrIdOrCategory, options = {}) {
+  if (!notebookOrIdOrCategory) return null;
+
+  if (typeof notebookOrIdOrCategory === 'object') {
+    const direct = notebookPartition(notebookOrIdOrCategory);
+    if (direct && VALID_PARTITIONS.has(direct)) return direct;
   }
 
-  // Deterministic Placeholder Lifecycle Management
-  const placeholderKey = `placeholder::${normalized}`;
-  let resolvedTarget = null;
-  if (!snapshot.placeholders?.[placeholderKey]) {
-    let registered = false;
-    updateCategoriesData((catData) => {
-      const lockedTargets = buildNotebookTargetMap(catData);
-      if (lockedTargets[normalized]) {
-        resolvedTarget = lockedTargets[normalized];
-        return undefined;
-      }
-      catData.placeholders ??= {};
-      if (catData.placeholders[placeholderKey]) return undefined;
-      catData.placeholders[placeholderKey] = {
-        category: placeholderKey,
-        slug: normalized,
-        created_at: new Date().toISOString(),
-        source: options.source || 'runtime',
-        status: 'unmapped',
-        candidate_files: options.candidateFiles || 1,
-        fallback_notebook_id: lockedTargets['daily'] || currentTargets['daily'] || '1b4861a3-931f-4632-8fc1-343a8dd37df8',
-        operator_required: true
-      };
-      registered = true;
-      return catData;
-    });
+  const candidateId = typeof notebookOrIdOrCategory === 'object'
+    ? (notebookOrIdOrCategory.uuid || notebookOrIdOrCategory.target || notebookOrIdOrCategory.notebook_id || '')
+    : String(notebookOrIdOrCategory);
+  const candidateKey = typeof notebookOrIdOrCategory === 'object'
+    ? (notebookOrIdOrCategory.key || notebookOrIdOrCategory.slug || notebookOrIdOrCategory.category || '')
+    : String(notebookOrIdOrCategory);
 
-    if (registered && options.warnOnPlaceholder !== false) {
-      console.warn(`[CONFIG] [PLACEHOLDER] Unmapped topic '${normalized}' detected. Registered placeholder '${placeholderKey}'. Requires operator assignment before ingestion.`);
+  const normId = String(candidateId).toLowerCase().trim();
+  const normKey = String(candidateKey).toLowerCase().trim();
+
+  const categoriesData = options.categoriesData || loadCategoriesData();
+  const categories = categoriesData.categories || {};
+
+  if (normId) {
+    for (const catDef of Object.values(categories)) {
+      if (String(catDef.target || '').toLowerCase().trim() === normId) {
+        return VALID_PARTITIONS.has(catDef.partition) ? catDef.partition : null;
+      }
     }
   }
 
-  return resolvedTarget || currentTargets['daily'] || '1b4861a3-931f-4632-8fc1-343a8dd37df8';
+  if (normKey) {
+    const canonicalKey = resolveCategoryKey(normKey, categoriesData);
+    const catDef = categories[canonicalKey];
+    if (catDef) {
+      return VALID_PARTITIONS.has(catDef.partition) ? catDef.partition : null;
+    }
+  }
+
+  const manifestData = options.manifestData !== undefined ? options.manifestData : loadManifestDataSafe();
+  if (manifestData) {
+    for (const entry of manifestNotebooks(manifestData)) {
+      const entryUuid = String(entry.uuid || '').toLowerCase().trim();
+      const entryKey = String(entry.key || '').toLowerCase().trim();
+      if ((normId && entryUuid === normId) || (normKey && entryKey === normKey)) {
+        const p = notebookPartition(entry);
+        return p && VALID_PARTITIONS.has(p) ? p : null;
+      }
+    }
+  }
+
+  return null;
+}
+
+export function isHistoricalNotebook(notebookOrIdOrCategory, options = {}) {
+  return getNotebookPartition(notebookOrIdOrCategory, options) === 'historical';
 }

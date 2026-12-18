@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { computeSha256, extractL0Abstract } from './sync-cache.mjs';
-import { storeVector, deterministicHeuristicVector } from './vector-store.mjs';
+import { storeVector, deterministicHeuristicVector, HEURISTIC_VECTOR_MODEL } from './vector-store.mjs';
 
 /**
  * Sanitize a topic id to kebab-case-ish (lowercase, alphanumeric, hyphens/underscores).
@@ -140,7 +140,7 @@ export function upsertDocumentToDiskAndCache(db, params = {}) {
   upsertStmt.run(id, category, topic, id, abstract, content, sha256);
 
   const vec = deterministicHeuristicVector(`${topic} ${abstract} ${content.slice(0, 2000)}`);
-  storeVector(db, id, topic, vec);
+  storeVector(db, id, topic, vec, HEURISTIC_VECTOR_MODEL);
 
   return {
     ok: true,

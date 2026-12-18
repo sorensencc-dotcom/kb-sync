@@ -20,6 +20,7 @@ import crypto from 'node:crypto';
 
 export const DEFAULT_VECTOR_DIMENSIONS = 384;
 export const DEFAULT_EMBEDDING_MODEL = 'nomic-embed-text';
+export const HEURISTIC_VECTOR_MODEL = 'heuristic-md5-384';
 
 /**
  * Serializes a Float32Array into a Node.js Buffer for SQLite BLOB storage.
@@ -171,7 +172,7 @@ export async function generateEmbedding(text, options = {}) {
     const vector = deterministicHeuristicVector(text, DEFAULT_VECTOR_DIMENSIONS);
     return {
       vector,
-      model: 'heuristic-ngram-384',
+      model: HEURISTIC_VECTOR_MODEL,
       dimensions: DEFAULT_VECTOR_DIMENSIONS,
       provider: 'offline',
     };
@@ -224,7 +225,7 @@ export async function generateEmbedding(text, options = {}) {
   const fallbackVec = deterministicHeuristicVector(text, DEFAULT_VECTOR_DIMENSIONS);
   return {
     vector: fallbackVec,
-    model: 'heuristic-ngram-384',
+    model: HEURISTIC_VECTOR_MODEL,
     dimensions: DEFAULT_VECTOR_DIMENSIONS,
     provider: 'heuristic-fallback',
   };
