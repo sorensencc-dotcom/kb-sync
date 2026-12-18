@@ -1,0 +1,29 @@
+tests/wiki-frontmatter-sanitization.test.mjs
+  s_5b876f2c383897::t_75375794afbe7f 3-21,23,43-97
+modules/wiki/validate-staging-docs.mjs
+  s_77c5bfa04dedc5::t_d2f8f25a1d6db7 16,353,355-358,360-362,383-388
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "db8356e64eaf4c6d0f9e047817b0be3a93078601",
+  "prompts": {},
+  "sessions": {
+    "s_5b876f2c383897": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a286bb-16c9-79a2-88ca-a433065f812c",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    },
+    "s_77c5bfa04dedc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38e40757-b862-436f-8785-4461fd7e02b9",
+        "model": "unknown"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
