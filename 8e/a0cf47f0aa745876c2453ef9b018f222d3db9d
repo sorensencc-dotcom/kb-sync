@@ -1,0 +1,22 @@
+wiki/research/rfc-gap-01-sigil-protocol-federation--sigil-protocol-federation-fol.md
+  h_5c172e9b435f5a 2-4,9,13,16,19,24-29,41-58
+wiki/research/rfc-gap-02-sigil-protocol-federation--sigil-protocol-federation-fol.md
+  h_5c172e9b435f5a 2-4,9,13,16,19,24-29,41-58
+wiki/research/rfc-gap-03-sigil-protocol-federation--sigil-protocol-federation-fol.md
+  h_5c172e9b435f5a 1-59
+wiki/research/rfc-gap-04-sigil-protocol-federation--sigil-protocol-federation-adj.md
+  h_5c172e9b435f5a 2-4,9,13,16,19,24-27,29,41-59
+wiki/research/rfc-gap-05-sigil-protocol-federation--sigil-protocol-federation-adj.md
+  h_5c172e9b435f5a 1-54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8ea0cf47f0aa745876c2453ef9b018f222d3db9d",
+  "prompts": {},
+  "humans": {
+    "h_5c172e9b435f5a": {
+      "author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
