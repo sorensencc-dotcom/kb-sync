@@ -1,0 +1,20 @@
+.agents/rules/kb-sync-testing.md
+  h_5c172e9b435f5a 6-9
+scripts/mcp-memory-daemon.mjs
+  h_5c172e9b435f5a 134-138,165,167-211,213-240,242-265,279-303,308
+scripts/mcp-memory-server.mjs
+  h_5c172e9b435f5a 65-70,72-105,107-122,124-135,139-149,151-176,180-201,208-459,551,601,651,657,676-677,686-687,703,709-729,734,741,748-757
+tests/mcp-audit-compliance.test.mjs
+  h_5c172e9b435f5a 1-275
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "370680beeaaa7b5efc507d3e5efecd995130b5b4",
+  "prompts": {},
+  "humans": {
+    "h_5c172e9b435f5a": {
+      "author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
