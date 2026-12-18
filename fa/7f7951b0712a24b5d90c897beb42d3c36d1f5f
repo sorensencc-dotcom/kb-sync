@@ -1,0 +1,19 @@
+modules/obsidian/synthesize-wiki.ts
+  s_d72c35bddd733d::t_f965c450e84cc0 6-8,363-364,626
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fa7f7951b0712a24b5d90c897beb42d3c36d1f5f",
+  "prompts": {},
+  "sessions": {
+    "s_d72c35bddd733d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2060f-78be-77f0-88fd-7fd63b7fea29",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
