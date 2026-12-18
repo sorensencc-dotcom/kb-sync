@@ -131,11 +131,11 @@ function prepareDatabaseEnv() {
       copied: false,
     };
   }
-  const source = process.env.KB_CACHE_DB_SOURCE || DEFAULT_DB_PATH;
-  const dest = path.join(path.dirname(path.resolve(source)), "knowledge.daemon-copy.db");
-  const copied = copyCacheDatabase(source, dest);
-  process.env.KB_CACHE_DB = copied.dest;
-  return { source: copied.source, dest: copied.dest, copied: true };
+  // Open the canonical knowledge.db directly in WAL mode (configured by getDatabase in
+  // modules/cache/db-schema.mjs) instead of creating a stale VACUUM INTO daemon-copy.
+  const target = path.resolve(process.env.KB_CACHE_DB_SOURCE || DEFAULT_DB_PATH);
+  process.env.KB_CACHE_DB = target;
+  return { source: target, dest: target, copied: false };
 }
 
 export async function loadOptionalSkillsCatalog(skillsDir = process.env.KB_CACHE_SKILLS_DIR) {
@@ -162,65 +162,107 @@ async function loadDaemonOnce() {
 
   const skillsCatalog = await loadOptionalSkillsCatalog();
   const ledger = createLedger();
-  const mutations = new Set(["mark_request"]);
+  const mutations = new Set(["mark_request", "vfs_upsert_document"]);
   const executions = { mark_request: 0 };
-  const handler = createMcpHandler(() => {
-    const server = new McpServer({ name: "local-context-cache", version: "1.0.0" });
-    if (skillsCatalog) {
-      skillsCatalog.attach(server);
-    }
-    const database = memory.daemonDatabase();
-    server.registerTool(
-      "mark_request",
-      {
-        description: "Record one loopback marker. A retry returns the stored row.",
-        inputSchema: z.object({ label: z.string() }),
-      },
-      async ({ label }) => {
-        executions.mark_request += 1;
-        return {
-          content: [{ type: "text", text: label }],
-          structuredContent: { label, executions: executions.mark_request },
-        };
-      },
-    );
-    server.registerTool(
-      "query_context_cache",
-      {
-        description: "Search the local SQLite topic research cache.",
-        inputSchema: z.object({
-          query: z.string(),
-          category: z.enum(["all", "research", "gap", "audit", "source"]).optional(),
-          limit: z.number().int().optional(),
-        }),
-      },
-      async (args) => memory.handleQueryContextCache(database, args),
-    );
-    server.registerTool(
-      "fetch_topic_note",
-      {
-        description: "Read one topic note from the local knowledge cache.",
-        inputSchema: z.object({ topic: z.string() }),
-      },
-      async (args) => memory.handleFetchTopicNote(database, args),
-    );
-    server.registerTool(
-      "vfs_upsert_document",
-      {
-        description: "Write a note to the workspace and the local knowledge cache.",
-        inputSchema: z.object({
-          topic: z.string(),
-          category: z.string(),
-          content: z.string(),
-          file_path: z.string().optional(),
-        }),
-      },
-      async (args) => memory.handleVfsUpsertDocument(database, args),
-    );
-    return server;
-  });
+  const handlersByScope = new Map();
 
-  return { memory, paths, handler, ledger, mutations, skillsEnabled: Boolean(skillsCatalog) };
+  const toolSchemas = {
+    mark_request: z.strictObject({
+      label: z.string().min(1),
+    }),
+    query_context_cache: z.strictObject({
+      query: z.string().min(1),
+      category: z.enum(["all", "research", "gap", "audit", "source"]).optional(),
+      limit: z.number().int().min(1).max(50).optional(),
+    }),
+    fetch_topic_note: z.strictObject({
+      topic: z.string().min(1),
+    }),
+    vfs_upsert_document: z.strictObject({
+      topic: z.string().min(1),
+      category: z.string().min(1),
+      content: z.string(),
+      file_path: z.string().min(1).optional(),
+    }),
+  };
+
+  function getScopedHandler(scope) {
+    let cached = handlersByScope.get(scope.key);
+    if (cached) return cached;
+
+    const enabledTools = memory.getEnabledToolDefinitions(scope);
+    const instructions = memory.buildDynamicInstructions(enabledTools);
+
+    cached = createMcpHandler(() => {
+      const server = new McpServer(
+        { name: "local-context-cache", version: "1.0.0" },
+        { instructions },
+      );
+      if (skillsCatalog) {
+        skillsCatalog.attach(server);
+      }
+      const database = memory.daemonDatabase();
+      for (const def of enabledTools) {
+        const inputSchema = toolSchemas[def.name];
+        if (!inputSchema) continue;
+        const config = {
+          description: def.description,
+          annotations: def.annotations,
+          inputSchema,
+        };
+        if (def.name === "mark_request") {
+          server.registerTool(def.name, config, async ({ label }) => {
+            executions.mark_request += 1;
+            return {
+              content: [{ type: "text", text: label }],
+              structuredContent: { label, executions: executions.mark_request },
+            };
+          });
+        } else if (def.name === "query_context_cache") {
+          server.registerTool(def.name, config, async (args) =>
+            memory.handleQueryContextCache(database, args),
+          );
+        } else if (def.name === "fetch_topic_note") {
+          server.registerTool(def.name, config, async (args) =>
+            memory.handleFetchTopicNote(database, args),
+          );
+        } else if (def.name === "vfs_upsert_document") {
+          server.registerTool(def.name, config, async (args) =>
+            memory.handleVfsUpsertDocument(database, args),
+          );
+        }
+      }
+      return server;
+    });
+
+    handlersByScope.set(scope.key, cached);
+    return cached;
+  }
+
+  const defaultScope = memory.resolveToolScope();
+  const handler = getScopedHandler(defaultScope);
+
+  return {
+    memory,
+    paths,
+    handler,
+    getScopedHandler,
+    ledger,
+    mutations,
+    skillsEnabled: Boolean(skillsCatalog),
+  };
+}
+
+function resolveScopeFromUrl(memory, url) {
+  const readOnlyParam = url.searchParams.get("read_only");
+  const toolsetsParam = url.searchParams.get("toolsets");
+  const baseScope = memory.resolveToolScope();
+  const queryReadOnly =
+    readOnlyParam === "1" || String(readOnlyParam || "").toLowerCase() === "true";
+  return memory.resolveToolScope({
+    readOnly: baseScope.readOnly || queryReadOnly,
+    toolsets: toolsetsParam !== null ? toolsetsParam : [...baseScope.toolsets],
+  });
 }
 
 export async function mountedFetch(request) {
@@ -234,11 +276,36 @@ export async function mountedFetch(request) {
   if (request.method === "GET" && url.pathname === "/health") {
     return createHealthResponse(started, port);
   }
+  const scope = resolveScopeFromUrl(started.memory, url);
+  if (request.method === "POST") {
+    try {
+      const parsed = await request.clone().json();
+      if (parsed && parsed.method === "tools/call") {
+        const enabledTools = started.memory.getEnabledToolDefinitions(scope);
+        const toolDef = enabledTools.find((t) => t.name === parsed.params?.name);
+        if (toolDef) {
+          const validation = started.memory.validateToolArguments(
+            toolDef,
+            parsed.params?.arguments,
+          );
+          if (!validation.ok) {
+            return jsonResponse(
+              { jsonrpc: "2.0", id: parsed.id ?? null, error: validation.error },
+              400,
+            );
+          }
+        }
+      }
+    } catch {
+      // Let downstream MCP handler report JSON parse errors
+    }
+  }
+  const scopedHandler = started.getScopedHandler(scope);
   return applyIdempotency(request, {
     mutations: started.mutations,
     ledger: started.ledger,
     fixedPrincipal: CALLER_SUBJECT,
-    fetchHandler: (next) => started.handler.fetch(next),
+    fetchHandler: (next) => scopedHandler.fetch(next),
   });
 }
 
