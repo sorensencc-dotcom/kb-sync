@@ -1,0 +1,19 @@
+scripts/consolidate-pack.mjs
+  s_b926714269ad4f::t_7a62fa8fc32b29 463
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3c5b4e3927b1e0b43e113120d376fdb6ad0da17c",
+  "prompts": {},
+  "sessions": {
+    "s_b926714269ad4f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ab54a194-db4a-4b41-9460-21e32039ca9c",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
