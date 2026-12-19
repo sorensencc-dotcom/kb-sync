@@ -1,0 +1,14 @@
+tests/notebooklm-multipart.test.mjs
+  h_5c172e9b435f5a 21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ef6421096f5dc76495369e872170d3f6a3eaa259",
+  "prompts": {},
+  "humans": {
+    "h_5c172e9b435f5a": {
+      "author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
