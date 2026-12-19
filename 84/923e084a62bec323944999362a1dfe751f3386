@@ -1,0 +1,20 @@
+.gitignore
+  h_5c172e9b435f5a 20,26,42-43,50-51,56-60
+modules/wiki/fleet-wiki-reconciler.ts
+  h_5c172e9b435f5a 241
+scripts/lint-invariants.mjs
+  h_5c172e9b435f5a 530-556,611-614,619
+tests/lint-invariants-runtime-state.test.mjs
+  h_5c172e9b435f5a 1-32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "84923e084a62bec323944999362a1dfe751f3386",
+  "prompts": {},
+  "humans": {
+    "h_5c172e9b435f5a": {
+      "author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
