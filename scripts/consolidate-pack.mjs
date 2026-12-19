@@ -460,7 +460,7 @@ export function consolidatePacks(options = {}) {
       const item = { relPath, filePath, content, frontmatter: fm };
       const softwareLeak = isSoftwareEntityLeak(relPath, content, fm);
 
-      if (softwareLeak && (cat === 'daily' || EXPLICIT_BUCKETS.has(cat))) {
+      if (softwareLeak && (cat === 'daily' || cat === 'personal-os' || EXPLICIT_BUCKETS.has(cat))) {
         partitionBlocks += 1;
       } else if (cat !== 'master-kb' && categorized[cat]) {
         categorized[cat].push(item);
