@@ -925,6 +925,8 @@ export async function runChatInjection(options = {}) {
     let sourceFilter = null;
     let queryTimeout = 120;
     let sources = [];
+    // Why this notebook got no log, kept for the audit report and exit code.
+    const failureReasons = [];
     try {
       sources = sourcesFn(notebook.uuid);
       if (notebook.uuid === KB_TESTING_SANDBOX_UUID && !sources.some((s) => (s.id || s.sourceId || s.source_id) === KB_TESTING_FIXTURE_SOURCE_ID)) {
@@ -942,6 +944,7 @@ export async function runChatInjection(options = {}) {
     } catch (err) {
       if (notebook.uuid === KB_TESTING_SANDBOX_UUID) throw err;
       console.warn(`[SOURCE-FILTER-WARN] Could not retrieve sources for ${notebook.slug}: ${err.message}`);
+      failureReasons.push(`sources: ${err.message}`);
     }
 
     let questions = [];
@@ -950,6 +953,7 @@ export async function runChatInjection(options = {}) {
       console.log(`[PROMPT-GEN] Selected ${questions.length} unasked question(s) (0 boilerplate).`);
     } catch (err) {
       console.error(`[PROMPT-GEN-ERR] ${notebook.slug}: ${err.message}`);
+      failureReasons.push(`prompt-gen: ${err.message}`);
     }
 
     const turns = [];
@@ -983,6 +987,7 @@ export async function runChatInjection(options = {}) {
           if (!isSandbox) recordMinedQuestion(notebook.uuid, q, questionManifestPath);
         } else {
           console.warn(`  -> Query failed: ${queryRes.error}`);
+          failureReasons.push(`query ${q.id}: ${queryRes.error}`);
         }
 
         // Enforce 3.5s distributed execution pacing
@@ -1041,12 +1046,16 @@ export async function runChatInjection(options = {}) {
         ...(isSandbox ? { turnRecords: turns, logPath: localLogPath } : {}),
       });
     } else {
-      console.warn(`[INJECT-WARN] 0 turns completed for ${notebook.title}.`);
+      if (questions.length === 0 && failureReasons.length === 0) failureReasons.push('no questions selected');
+      const error = failureReasons.length > 0 ? failureReasons[failureReasons.length - 1] : 'unknown';
+      console.warn(`[INJECT-WARN] 0 turns completed for ${notebook.title}: ${error}`);
       runResults.push({
         notebook: notebook.slug,
         uuid: notebook.uuid,
         turns: 0,
         status: 'FAILED',
+        error,
+        failedQueries: failureReasons.filter((r) => r.startsWith('query ')).length,
       });
     }
 
@@ -1057,13 +1066,27 @@ export async function runChatInjection(options = {}) {
   // Post-audit latency
   const postAudit = auditClusterLatency(registry, roots);
   if (!fs.existsSync(STATUS_FEED_DIR)) fs.mkdirSync(STATUS_FEED_DIR, { recursive: true });
-  fs.writeFileSync(auditReportPath, JSON.stringify({ auditedAt: new Date().toISOString(), postAudit, runResults }, null, 2), 'utf8');
+  const summary = summarizeRunResults(runResults);
+  fs.writeFileSync(auditReportPath, JSON.stringify({ auditedAt: new Date().toISOString(), summary, postAudit, runResults }, null, 2), 'utf8');
 
   console.log(`\n================================================================================`);
-  console.log(`[RUN-COMPLETE] Processed ${runResults.length} notebook(s). Audit report: ${auditReportPath}`);
+  console.log(`[RUN-COMPLETE] Processed ${runResults.length} notebook(s): ${summary.succeeded} wrote a synthesis log, ${summary.failed} failed. Audit report: ${auditReportPath}`);
   console.log(`================================================================================`);
 
-  return { runResults, postAudit };
+  return { runResults, postAudit, summary };
+}
+
+export function summarizeRunResults(runResults = []) {
+  const succeeded = runResults.filter((r) => r.status === 'SUCCESS').length;
+  return { total: runResults.length, succeeded, failed: runResults.length - succeeded };
+}
+
+// Exit code for the CLI. A run that attempted notebooks but wrote no synthesis
+// log at all must fail, so the nightly DAG stage stops reporting success.
+export function chatInjectionExitCode(result, options = {}) {
+  if (options.auditOnly || options.dryRun) return 0;
+  const summary = result?.summary || summarizeRunResults(result?.runResults);
+  return summary.total > 0 && summary.succeeded === 0 ? 1 : 0;
 }
 
 // -----------------------------------------------------------------------------
@@ -1086,7 +1109,14 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   }
 
   runChatInjection(options)
-    .then(() => process.exit(0))
+    .then((result) => {
+      const code = chatInjectionExitCode(result, options);
+      if (code !== 0) {
+        const first = result.runResults.find((r) => r.error);
+        console.error(`[FATAL] No notebook wrote a synthesis log (0/${result.summary.total}). First error: ${first ? `${first.notebook}: ${first.error}` : 'unknown'}`);
+      }
+      process.exit(code);
+    })
     .catch((err) => {
       console.error(`[FATAL] ${err.message}`);
       process.exit(1);
