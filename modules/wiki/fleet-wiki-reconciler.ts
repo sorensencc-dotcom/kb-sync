@@ -238,7 +238,7 @@ function generateDefaultSidebar(repoName: string, wikiDir: string, allowlist?: S
   let sidebar = `### **${repoName} Wiki**\n\n* [[Home]]\n\n---\n\n### **Documentation**\n`;
   const files = fs
     .readdirSync(wikiDir)
-    .filter((f: string) => f.endsWith('.md') && !f.startsWith('_') && f !== 'Home.md')
+    .filter((f: string) => f.endsWith('.md') && !f.startsWith('_') && !f.startsWith('.') && f !== 'Home.md')
     .sort();
   for (const f of files) {
     const title = f.replace(/\.md$/, '');
