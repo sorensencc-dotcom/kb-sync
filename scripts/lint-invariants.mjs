@@ -527,6 +527,33 @@ export function checkImmutableStagingChanges(diffNameStatusOutput) {
   return violations;
 }
 
+const RUNTIME_STATE_PATTERNS = [
+  /(?:^|\/)\.(?:sync-status|wiki-sync-status|wiki-sync-receipt|autoheal-receipt|repair-manifest|autoheal-report|drift-report|validation-report|pipeline-state|nightly-dag-state)\.json$/,
+  /(?:^|\/)drift-triage-report\.json$/,
+  /\.lock$/,
+  /(?:^|\/)(?:\.kb_cache|_kb-sync-staging|_status-feed)\//,
+  /^obsidian\/vault\/wiki\/kb-sync\/wiki\/\.[^/]+\.md$/,
+];
+
+export function checkRuntimeStateStaging(diffNameStatusOutput) {
+  const violations = [];
+  for (const rawLine of String(diffNameStatusOutput || '').split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line) continue;
+    const [status, ...rest] = line.split(/\s+/);
+    if (/^D/i.test(status)) continue;
+    const filePath = rest.join(' ').replace(/\\/g, '/');
+    if (RUNTIME_STATE_PATTERNS.some((re) => re.test(filePath))) {
+      violations.push({
+        rule: 'no-staged-runtime-state',
+        file: filePath,
+        message: `[LINT_NO_STAGED_RUNTIME_STATE] ${filePath}: Runtime state files must not be committed (${status}). Route to .kb_cache/ or gitignore it.`,
+      });
+    }
+  }
+  return violations;
+}
+
 export function checkDuplicateNotebookTargets(categoriesData, manifestData = null) {
   const violations = [];
 
@@ -581,12 +608,15 @@ if (process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(__fi
       encoding: 'utf8',
       windowsHide: true,
     });
-    const stagingViolations = checkImmutableStagingChanges(diffOut);
+    const stagingViolations = [
+      ...checkImmutableStagingChanges(diffOut),
+      ...checkRuntimeStateStaging(diffOut),
+    ];
     if (stagingViolations.length > 0) {
       for (const v of stagingViolations) console.error(v.message);
       process.exit(1);
     }
-    console.log('PASS: No immutable staging modifications staged.');
+    console.log('PASS: No immutable staging or runtime-state modifications staged.');
     process.exit(0);
   }
 
