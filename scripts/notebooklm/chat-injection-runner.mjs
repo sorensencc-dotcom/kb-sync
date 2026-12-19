@@ -536,20 +536,30 @@ export function buildSourceFilter(sources, options = {}) {
   };
 }
 
+// Throws when the source list cannot be read, so the runner can record why.
+export function listNotebookSources(notebookUuid) {
+  const res = spawnSync('nlm', ['source', 'list', notebookUuid, '--json'], {
+    encoding: 'utf8',
+    timeout: 30000,
+    maxBuffer: 64 * 1024 * 1024,
+    windowsHide: true,
+  });
+  if (res.error) throw new Error(`nlm source list failed: ${res.error.message}`);
+  if (res.status !== 0) {
+    const detail = (res.stderr || res.stdout || '').trim().split('\n').pop() || `exit ${res.status}`;
+    throw new Error(`nlm source list exited ${res.status}: ${detail}`);
+  }
+  if (!res.stdout) return [];
+  const parsed = JSON.parse(res.stdout);
+  return Array.isArray(parsed) ? parsed : (parsed.sources || []);
+}
+
 export function getNotebookSources(notebookUuid) {
   try {
-    const res = spawnSync('nlm', ['source', 'list', notebookUuid, '--json'], {
-      encoding: 'utf8',
-      timeout: 30000,
-      maxBuffer: 64 * 1024 * 1024,
-      windowsHide: true,
-    });
-    if (res.status === 0 && res.stdout) {
-      const parsed = JSON.parse(res.stdout);
-      return Array.isArray(parsed) ? parsed : (parsed.sources || []);
-    }
-  } catch {}
-  return [];
+    return listNotebookSources(notebookUuid);
+  } catch {
+    return [];
+  }
 }
 
 // -----------------------------------------------------------------------------
@@ -866,7 +876,7 @@ export async function runChatInjection(options = {}) {
   console.log(`[CLUSTER-PARITY] Loaded ${registry.length} notebooks from configs/notebooklm.yaml.`);
   const roots = options.outputRoots || DEFAULT_OUTPUT_ROOTS;
   const queryFn = options.queryFn || executeNlmQuery;
-  const sourcesFn = options.sourcesFn || getNotebookSources;
+  const sourcesFn = options.sourcesFn || listNotebookSources;
   const questionManifestPath = options.questionManifestPath || DEFAULT_MINING_QUESTION_MANIFEST_PATH;
   const pacingMs = options.pacingMs ?? 3500;
   const cooldownMs = options.cooldownMs ?? 2000;
@@ -919,7 +929,14 @@ export async function runChatInjection(options = {}) {
     const isSandbox = notebook.uuid === KB_TESTING_SANDBOX_UUID;
     const sandboxDir = isSandbox ? path.resolve(options.evidenceDir || path.join(STATUS_FEED_DIR, 'kb-testing', dateStr)) : null;
     if (sandboxDir) fs.mkdirSync(sandboxDir, { recursive: true });
-    const syncDirs = isSandbox ? { localDir: sandboxDir, obsidianDir: sandboxDir, driveDir: null } : ensureSyncDirectories(notebook.slug, dateStr, roots);
+    let syncDirs;
+    try {
+      syncDirs = isSandbox ? { localDir: sandboxDir, obsidianDir: sandboxDir, driveDir: null } : ensureSyncDirectories(notebook.slug, dateStr, roots);
+    } catch (err) {
+      console.error(`[PROVISION-ERR] ${notebook.slug}: ${err.message}`);
+      runResults.push({ notebook: notebook.slug, uuid: notebook.uuid, turns: 0, status: 'FAILED', error: `provision: ${err.message}`, reasons: [`provision: ${err.message}`], failedQueries: 0 });
+      continue;
+    }
 
     // Inspect, filter synthetic sources, and apply token/count pruning
     let sourceFilter = null;
@@ -970,11 +987,16 @@ export async function runChatInjection(options = {}) {
           answer: `[DRY-RUN SIMULATED ANSWER for ${q.id}]`,
         });
       } else {
-        const queryRes = await queryFn(notebook.uuid, q.text, {
-          sourceIds: sourceFilter,
-          timeoutSeconds: queryTimeout,
-          newConversation: true,
-        });
+        let queryRes;
+        try {
+          queryRes = await queryFn(notebook.uuid, q.text, {
+            sourceIds: sourceFilter,
+            timeoutSeconds: queryTimeout,
+            newConversation: true,
+          });
+        } catch (err) {
+          queryRes = { ok: false, error: err.message };
+        }
 
         if (queryRes.ok) {
           console.log(`  -> Response received (${typeof queryRes.data === 'string' ? queryRes.data.length : 'JSON'} bytes)`);
@@ -999,6 +1021,9 @@ export async function runChatInjection(options = {}) {
     }
 
     // Mirror Daily Synthesis Log
+    const written = [];
+    const writeErrors = [];
+    let localLogPath = null;
     if (turns.length > 0) {
       const logContent = formatSynthesisLog(notebook, turns, dateStr);
       const logFileName = `Daily Synthesis Log - ${dateStr}.md`;
@@ -1009,27 +1034,36 @@ export async function runChatInjection(options = {}) {
         try {
           fs.writeFileSync(driveLogPath, logContent, 'utf8');
           console.log(`[DRIVE-MIRROR] Synced Daily Synthesis Log -> ${driveLogPath}`);
+          written.push('drive');
         } catch (err) {
           console.error(`[DRIVE-MIRROR-ERR] Failed writing to Drive: ${err.message}`);
+          writeErrors.push(`drive: ${err.message}`);
         }
       }
 
       // 2. Local conversations mirror (wiki and obsidian)
-      const localLogPath = path.join(syncDirs.localDir, `${notebook.slug}.md`);
+      localLogPath = path.join(syncDirs.localDir, `${notebook.slug}.md`);
       const obsidianLogPath = path.join(syncDirs.obsidianDir, `${notebook.slug}.md`);
       try {
         fs.writeFileSync(localLogPath, logContent, 'utf8');
         console.log(`[LOCAL-MIRROR] Synced local conversation -> ${localLogPath}`);
+        written.push('local');
       } catch (err) {
         console.error(`[LOCAL-MIRROR-ERR] Failed writing to local wiki: ${err.message}`);
+        writeErrors.push(`local: ${err.message}`);
       }
       try {
         fs.writeFileSync(obsidianLogPath, logContent, 'utf8');
         console.log(`[OBSIDIAN-MIRROR] Synced obsidian conversation -> ${obsidianLogPath}`);
+        written.push('obsidian');
       } catch (err) {
         console.error(`[OBSIDIAN-MIRROR-ERR] Failed writing to obsidian vault: ${err.message}`);
+        writeErrors.push(`obsidian: ${err.message}`);
       }
+      failureReasons.push(...writeErrors.map((e) => `write ${e}`));
+    }
 
+    if (written.length > 0) {
       // Stamp per notebook so an interrupted run keeps what it finished.
       if (!options.dryRun && !isSandbox) {
         recordNotebooksMined([notebook.uuid], {
@@ -1043,18 +1077,21 @@ export async function runChatInjection(options = {}) {
         uuid: notebook.uuid,
         turns: turns.length,
         status: 'SUCCESS',
+        written,
+        ...(writeErrors.length > 0 ? { writeErrors } : {}),
         ...(isSandbox ? { turnRecords: turns, logPath: localLogPath } : {}),
       });
     } else {
       if (questions.length === 0 && failureReasons.length === 0) failureReasons.push('no questions selected');
       const error = failureReasons.length > 0 ? failureReasons[failureReasons.length - 1] : 'unknown';
-      console.warn(`[INJECT-WARN] 0 turns completed for ${notebook.title}: ${error}`);
+      console.warn(`[INJECT-WARN] No synthesis log written for ${notebook.title}: ${error}`);
       runResults.push({
         notebook: notebook.slug,
         uuid: notebook.uuid,
-        turns: 0,
+        turns: turns.length,
         status: 'FAILED',
         error,
+        reasons: failureReasons,
         failedQueries: failureReasons.filter((r) => r.startsWith('query ')).length,
       });
     }
@@ -1092,8 +1129,7 @@ export function chatInjectionExitCode(result, options = {}) {
 // -----------------------------------------------------------------------------
 // CLI Invocation
 // -----------------------------------------------------------------------------
-if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
-  const args = process.argv.slice(2);
+export function parseCliArgs(args = []) {
   const options = {
     dryRun: args.includes('--dry-run'),
     auditOnly: args.includes('--audit-only') || args.includes('--audit'),
@@ -1107,18 +1143,28 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
       i++;
     }
   }
+  return options;
+}
 
-  runChatInjection(options)
-    .then((result) => {
-      const code = chatInjectionExitCode(result, options);
-      if (code !== 0) {
-        const first = result.runResults.find((r) => r.error);
-        console.error(`[FATAL] No notebook wrote a synthesis log (0/${result.summary.total}). First error: ${first ? `${first.notebook}: ${first.error}` : 'unknown'}`);
-      }
-      process.exit(code);
-    })
-    .catch((err) => {
-      console.error(`[FATAL] ${err.message}`);
-      process.exit(1);
-    });
+export async function runCli(args = [], { run = runChatInjection, exit = (code) => process.exit(code) } = {}) {
+  const options = parseCliArgs(args);
+  let code;
+  try {
+    const result = await run(options);
+    code = chatInjectionExitCode(result, options);
+    if (code !== 0) {
+      const summary = result.summary || summarizeRunResults(result.runResults);
+      const first = (result.runResults || []).find((r) => r.error);
+      console.error(`[FATAL] No notebook wrote a synthesis log (0/${summary.total}). First error: ${first ? `${first.notebook}: ${first.error}` : 'unknown'}`);
+    }
+  } catch (err) {
+    console.error(`[FATAL] ${err.message}`);
+    code = 1;
+  }
+  exit(code);
+  return code;
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
+  runCli(process.argv.slice(2));
 }
