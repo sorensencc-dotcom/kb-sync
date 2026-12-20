@@ -1,0 +1,25 @@
+modules/review-capacity/review-capacity-baseline.csv
+  s_d6103f1c5459f3::t_20e4f3a21e8c4f 84,87,89-90,93-94,96-105,107-114,116-123,125-126
+package.json
+  s_d6103f1c5459f3::t_4af5d8edab97d1 100,110
+scripts/notebooklm/chat-injection-runner.mjs
+  s_d6103f1c5459f3::t_5cc305846ca9c9 539-556,559-562,879,932-939,945-946,964,973,990-999,1012,1024-1026,1037,1040,1045,1050,1053,1058,1061,1063-1064,1066,1080-1081,1085-1087,1091,1093-1095,1106-1107,1110,1113-1126,1132,1146-1147,1149-1169
+tests/chat-injection-fail-loud.test.mjs
+  s_d6103f1c5459f3::t_b8e1905beed0f3 1-165
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1d52d00538b0e448c0b83749878c9d8682eed976",
+  "prompts": {},
+  "sessions": {
+    "s_d6103f1c5459f3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a290bd-563e-7561-873e-33cc4fe7d899",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
