@@ -546,16 +546,23 @@ export function prepareStagedPacks({ isDryRun = false, skipConsolidate = false, 
   }
 }
 
-export function checkNlmCliAuth({ cli = 'nlm', spawnFn = spawnSync } = {}) {
-  const res = spawnFn(cli, ['login', '--check'], {
-    encoding: 'utf8',
-    timeout: 15000,
-    stdio: ['ignore', 'pipe', 'pipe'],
-    windowsHide: true,
-  });
-  const ok = res.status === 0 && !res.error;
-  const detail = (res.stderr || res.stdout || res.error?.message || '').trim();
-  return { ok, status: res.status, detail };
+export function checkNlmCliAuth({ cli = 'nlm', spawnFn = spawnSync, timeoutMs = 45000, maxAttempts = 2 } = {}) {
+  let last = { ok: false, status: null, detail: '' };
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    const res = spawnFn(cli, ['login', '--check'], {
+      encoding: 'utf8',
+      timeout: timeoutMs,
+      stdio: ['ignore', 'pipe', 'pipe'],
+      windowsHide: true,
+    });
+    const ok = res.status === 0 && !res.error;
+    const detail = (res.stderr || res.stdout || res.error?.message || '').trim();
+    last = { ok, status: res.status, detail };
+    if (ok) return last;
+    const isTimeout = res.error?.code === 'ETIMEDOUT' || /\b(ETIMEDOUT|timeout|timed out)\b/i.test(detail);
+    if (!isTimeout || attempt === maxAttempts) return last;
+  }
+  return last;
 }
 
 export async function executeClusterSync(options = {}) {

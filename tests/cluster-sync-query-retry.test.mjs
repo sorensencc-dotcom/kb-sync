@@ -1,12 +1,44 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  checkNlmCliAuth,
   defaultQueryNotebook,
   runNotebookSweep,
   recordQuarantine,
   loadQuarantine,
   clearQuarantine,
 } from '../scripts/pipeline/cluster-sync-runner.mjs';
+
+test('checkNlmCliAuth uses 45s timeout and retries once on transient ETIMEDOUT', () => {
+  const calls = [];
+  const fakeSpawn = (cmd, args, opts) => {
+    calls.push({ cmd, args, opts });
+    if (calls.length === 1) {
+      const err = new Error('spawnSync nlm ETIMEDOUT');
+      err.code = 'ETIMEDOUT';
+      return { status: null, stdout: '', stderr: '', error: err };
+    }
+    return { status: 0, stdout: 'Authentication valid!', stderr: '', error: null };
+  };
+
+  const res = checkNlmCliAuth({ spawnFn: fakeSpawn });
+  assert.equal(res.ok, true);
+  assert.equal(calls.length, 2, 'Expected 1 retry after transient ETIMEDOUT');
+  assert.equal(calls[0].opts.timeout, 45000);
+  assert.deepEqual(calls[0].args, ['login', '--check']);
+});
+
+test('checkNlmCliAuth does not retry on non-timeout auth failure', () => {
+  let calls = 0;
+  const res = checkNlmCliAuth({
+    spawnFn: () => {
+      calls++;
+      return { status: 1, stdout: '', stderr: 'not logged in', error: null };
+    },
+  });
+  assert.equal(res.ok, false);
+  assert.equal(calls, 1);
+});
 
 test('defaultQueryNotebook ignores stdin and retries once on ETIMEDOUT', () => {
   const calls = [];

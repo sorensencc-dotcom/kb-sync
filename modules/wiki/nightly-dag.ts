@@ -245,7 +245,9 @@ export async function runNightlyDag(options: NightlyDagOptions = {}): Promise<Da
         });
 
         await runStage('nlm_auth_gate', { nlm: true }, () =>
-          runCmd('npm', ['run', 'kb:sync:notebooklm', '--', '--check-auth-only']),
+          IS_WIN
+            ? runCmd('nlm', ['login', '--check'])
+            : runCmd('npm', ['run', 'kb:sync:notebooklm', '--', '--check-auth-only']),
         );
 
         await runStage('nlm_nightly_ingest', { nlm: true, requiresNlmAuth: true }, () =>
@@ -282,7 +284,9 @@ export async function runNightlyDag(options: NightlyDagOptions = {}): Promise<Da
         });
       } else {
         await runStage('nlm_auth_gate', { nlm: true }, () =>
-          runCmd('npm', ['run', 'kb:sync:notebooklm', '--', '--check-auth-only']),
+          IS_WIN
+            ? runCmd('nlm', ['login', '--check'])
+            : runCmd('npm', ['run', 'kb:sync:notebooklm', '--', '--check-auth-only']),
         );
 
         await runStage('nlm_catchup', { nlm: true, requiresNlmAuth: true }, () =>

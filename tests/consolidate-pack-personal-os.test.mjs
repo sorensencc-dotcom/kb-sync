@@ -5,14 +5,22 @@ import os from 'node:os';
 import path from 'node:path';
 import { consolidatePacks, THEMATIC_PACK_MAP } from '../scripts/consolidate-pack.mjs';
 
-test('THEMATIC_PACK_MAP includes personal-os targeting 9724e682-c5ea-4693-8e21-caf8de68611e', () => {
+test('THEMATIC_PACK_MAP includes personal-os, targets, and ironledger', () => {
   const entry = THEMATIC_PACK_MAP.find((p) => p.category === 'personal-os');
   assert.ok(entry, 'personal-os entry must exist in THEMATIC_PACK_MAP');
   assert.equal(entry.filename, 'pack_personal_os.txt');
   assert.equal(entry.notebookId, '9724e682-c5ea-4693-8e21-caf8de68611e');
+
+  const targets = THEMATIC_PACK_MAP.find((p) => p.category === 'targets');
+  assert.ok(targets, 'targets entry must exist in THEMATIC_PACK_MAP');
+  assert.equal(targets.filename, 'pack_targets.txt');
+
+  const ironledger = THEMATIC_PACK_MAP.find((p) => p.category === 'ironledger');
+  assert.ok(ironledger, 'ironledger entry must exist in THEMATIC_PACK_MAP');
+  assert.equal(ironledger.filename, 'pack_ironledger.txt');
 });
 
-test('consolidatePacks builds pack_personal_os.txt with utilities entity docs while isolating master-kb and daily', () => {
+test('consolidatePacks blocks software utilities leaks and includes genuine household utilities in pack_personal_os.txt', () => {
   const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'kb-personal-os-'));
   try {
     const entitiesDir = path.join(tmpRoot, 'wiki', 'entities');
@@ -34,6 +42,22 @@ test('consolidatePacks builds pack_personal_os.txt with utilities entity docs wh
       ].join('\n'),
       'utf8'
     );
+    const researchDir = path.join(tmpRoot, 'wiki', 'research');
+    fs.mkdirSync(researchDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(researchDir, 'florida-electric-utility-handoff.md'),
+      [
+        '---',
+        'title: Florida Electric Utility Handoff',
+        'category: utilities',
+        'status: active',
+        '---',
+        '',
+        '# Florida Electric Utility Handoff',
+        'Account transfer checklist for Florida household electric service.'
+      ].join('\n'),
+      'utf8'
+    );
 
     const outDir = path.join(tmpRoot, '.nlm_pack');
     const results = consolidatePacks({ rootDir: tmpRoot, outDir });
@@ -41,13 +65,15 @@ test('consolidatePacks builds pack_personal_os.txt with utilities entity docs wh
     assert.ok(personalOsPacks.length >= 1, 'Expected at least 1 personal-os pack file');
 
     const personalOsContent = fs.readFileSync(personalOsPacks[0].packFile, 'utf8');
-    assert.match(personalOsContent, /modules\/compactor\/index\.mjs/);
-    assert.match(personalOsContent, /224 lines/);
+    assert.doesNotMatch(personalOsContent, /modules\/compactor\/index\.mjs/);
+    assert.match(personalOsContent, /Florida Electric Utility Handoff/);
 
     const masterKbContent = fs.readFileSync(path.join(outDir, 'pack_master_kb.txt'), 'utf8');
     const dailyContent = fs.readFileSync(path.join(outDir, 'pack_daily.txt'), 'utf8');
     assert.doesNotMatch(masterKbContent, /modules\/compactor\/index\.mjs/);
     assert.doesNotMatch(dailyContent, /modules\/compactor\/index\.mjs/);
+    assert.doesNotMatch(masterKbContent, /Florida Electric Utility Handoff/);
+    assert.doesNotMatch(dailyContent, /Florida Electric Utility Handoff/);
   } finally {
     fs.rmSync(tmpRoot, { recursive: true, force: true });
   }
