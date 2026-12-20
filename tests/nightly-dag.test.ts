@@ -48,7 +48,7 @@ describe('nightly-dag', () => {
         assert.equal(state.stages[s].status, 'ok', `expected ${s} ok`);
       }
       // NLM lock was held during NLM stages and released afterwards
-      const authCall = calls.find((c) => c.args.includes('--check-auth-only'));
+      const authCall = calls.find((c) => c.args.includes('--check-auth-only') || (c.cmd === 'nlm' && c.args.includes('--check')));
       assert.ok(authCall?.nlmLockHeld, 'expected .nlm.lock held during auth gate');
       const driftCall = calls.find((c) => c.args.includes('kb:drift'));
       assert.equal(driftCall?.nlmLockHeld, false, 'expected .nlm.lock released for non-NLM drift stage');
@@ -67,8 +67,8 @@ describe('nightly-dag', () => {
         mode: 'nightly',
         repoRoot: dir,
         trmRoot: trmDir,
-        execCmd: (_cmd, args) => {
-          if (args.includes('--check-auth-only')) return { status: 1 };
+        execCmd: (cmd, args) => {
+          if (args.includes('--check-auth-only') || (cmd === 'nlm' && args.includes('--check'))) return { status: 1 };
           return { status: 0 };
         },
         runWikiPipeline: async () => ({ overall: 'LOCAL_ONLY', reasons: [] }),

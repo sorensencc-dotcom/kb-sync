@@ -119,6 +119,18 @@ export const THEMATIC_PACK_MAP = [
     filename: 'pack_meta.txt',
     notebookId: NOTEBOOK_TARGETS.meta,
     title: 'KB - Meta'
+  },
+  {
+    category: 'targets',
+    filename: 'pack_targets.txt',
+    notebookId: NOTEBOOK_TARGETS.targets,
+    title: 'KB - Targets'
+  },
+  {
+    category: 'ironledger',
+    filename: 'pack_ironledger.txt',
+    notebookId: NOTEBOOK_TARGETS.ironledger,
+    title: 'IronLedger Architecture'
   }
 ];
 
