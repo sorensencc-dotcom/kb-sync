@@ -133,7 +133,7 @@ export async function triageDriftedFiles({
   repoRoot = process.cwd(),
   baseRef = "HEAD~1",
   files = [],
-  client = getClient(),
+  client = null,
 }) {
   const results = [];
 
@@ -164,6 +164,8 @@ export async function triageDriftedFiles({
       });
       continue;
     }
+
+    client ??= getClient();
 
     const evaluation = await evaluateDriftDiff({
       filePath,
