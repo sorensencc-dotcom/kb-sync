@@ -1,0 +1,24 @@
+modules/wiki/nightly-dag.ts
+  h_5c172e9b435f5a 248-250,287-289
+scripts/consolidate-pack.mjs
+  h_5c172e9b435f5a 122-133
+scripts/pipeline/cluster-sync-runner.mjs
+  h_5c172e9b435f5a 549-565
+tests/cluster-sync-query-retry.test.mjs
+  h_5c172e9b435f5a 4,12-42
+tests/consolidate-pack-personal-os.test.mjs
+  h_5c172e9b435f5a 8,13-20,23,45-60,68-69,75-76
+tests/nightly-dag.test.ts
+  h_5c172e9b435f5a 51,70-71
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5cad7198b16dd51be205a94b83fbdf6a1a6c3cc1",
+  "prompts": {},
+  "humans": {
+    "h_5c172e9b435f5a": {
+      "author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
