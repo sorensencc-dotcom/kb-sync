@@ -156,10 +156,67 @@ const EXPLICIT_BUCKETS = new Set([
 const SOFTWARE_ENTITY_RE = /\b(?:kb-sync|toolforge|sigil|rewrite-mcp|ironledger)--[a-z0-9._-]+/i;
 const SOFTWARE_SCRIPT_PATH_RE = /\b(?:kb-sync\/)?(?:scripts|modules|core|tests|sync-tools)\/[a-z0-9._/-]+\.(?:mjs|cjs|js|ts|ps1|sh|py)\b/i;
 const SOFTWARE_ENTITY_DOC_RE = /\bwiki\/entities\/[a-z0-9._/-]+\.md\b/i;
+const SOFTWARE_DOMAIN_KEYWORD_RE = /\b(?:WebSockets?|Page Visibility API|FIX sessions?|KMS DEKs?|Graft AST|SAM mesh|Herdr PTY|Workstream H)\b|product:trm\/|docs\/kb\/notebooklm-sync\//i;
+const OFFLINE_TEMPLATE_STUB_RE = /\bOfflineTemplateProvider\b|Offline draft template for/i;
+
+export const HISTORICAL_WORKSTREAM_CATEGORIES = new Set([
+  'willow-run',
+  'ford-politics',
+  'post-war',
+  'willys-overland',
+  'cuba-claims',
+  'miami-estate',
+  'assembly-line'
+]);
 
 export function isSoftwareEntityReference(relPath, content) {
   const searchText = `${String(relPath || '').replace(/\\/g, '/')}\n${typeof content === 'string' ? content : ''}`;
   return SOFTWARE_ENTITY_RE.test(searchText) || SOFTWARE_SCRIPT_PATH_RE.test(searchText);
+}
+
+/**
+ * Detects software-plane keywords and cross-domain citations that must not enter
+ * historical workstream packs (e.g. willow-run) or master-kb.
+ */
+export function isSoftwareDomainContamination(relPath, content) {
+  const searchText = `${String(relPath || '').replace(/\\/g, '/')}\n${typeof content === 'string' ? content : ''}`;
+  return SOFTWARE_DOMAIN_KEYWORD_RE.test(searchText);
+}
+
+/**
+ * Validates required YAML frontmatter fields for wiki/research/*.md notes
+ * against authorized category keys in core/categories.json.
+ */
+export function validateResearchFrontmatter(fm = {}, authorizedCategories = new Set(Object.keys(NOTEBOOK_TARGETS))) {
+  const required = ['source_title', 'category', 'topic', 'status', 'last_updated'];
+  const missing = required.filter((k) => !fm[k] || String(fm[k]).trim() === '');
+  const rawCat = String(fm.category || '').toLowerCase().trim();
+  const resolvedCat = resolveCategoryKey(rawCat);
+  const validCategory = Boolean(rawCat && (authorizedCategories.has(rawCat) || authorizedCategories.has(resolvedCat)));
+  const errors = [];
+  if (missing.length > 0) errors.push(`missing required frontmatter field(s): ${missing.join(', ')}`);
+  if (rawCat && !validCategory) errors.push(`unauthorized category '${fm.category}'`);
+  return { valid: errors.length === 0, errors };
+}
+
+/**
+ * Evaluates master-kb Promotion Gates:
+ * 1. Domain Isolation: not excluded, zero software-domain contamination
+ * 2. Status & Corroboration: excludes draft/quarantined and single-sourced/contradicted notes
+ * 3. Primary Provenance: excludes unlocated archival-only placeholders
+ */
+export function passesMasterKbPromotionGates(relPath, content, fm = {}, nonHistoricalCategories = new Set(), resolvedCat = 'daily') {
+  if (nonHistoricalCategories.has(resolvedCat)) return { allowed: false, reason: 'non-historical-category' };
+  const status = String(fm.status || '').toLowerCase().trim();
+  if (status === 'draft' || status === 'quarantined') return { allowed: false, reason: `status-${status}` };
+  const verStatus = String(fm.verification_status || '').toLowerCase().trim();
+  if (verStatus === 'contradicted' || verStatus === 'single-sourced' || verStatus === 'unverified') {
+    return { allowed: false, reason: `verification-${verStatus}` };
+  }
+  if (isSoftwareEntityLeak(relPath, content, fm) || isSoftwareDomainContamination(relPath, content)) {
+    return { allowed: false, reason: 'software-contamination' };
+  }
+  return { allowed: true, reason: null };
 }
 
 /**
@@ -169,11 +226,12 @@ export function isSoftwareEntityReference(relPath, content) {
  */
 export function isSoftwareEntityLeak(relPath, content, _frontmatter = {}) {
   const normPath = String(relPath || '').replace(/\\/g, '/').toLowerCase();
-  if (normPath.startsWith('wiki/entities/')) return true;
+  if (normPath.startsWith('wiki/entities/') || normPath.startsWith('wiki/kb-sync/')) return true;
   if (typeof content !== 'string') return false;
   return (
     isSoftwareEntityReference(normPath, content) ||
-    SOFTWARE_ENTITY_DOC_RE.test(content)
+    SOFTWARE_ENTITY_DOC_RE.test(content) ||
+    OFFLINE_TEMPLATE_STUB_RE.test(content)
   );
 }
 
@@ -454,13 +512,20 @@ export function consolidatePacks(options = {}) {
       const relPath = path.relative(rootDir, filePath).replace(/\\/g, '/');
       const content = fs.readFileSync(filePath, 'utf8');
       const fm = extractFrontmatter(content);
+      const status = String(fm.status || '').toLowerCase().trim();
+      if (status === 'quarantined') {
+        partitionBlocks += 1;
+        continue;
+      }
+
       const sourceFile = String(fm.sourceFile || '').replace(/\\/g, '/').replace(/^\.\//, '');
       const cat = SOURCE_FILE_PACK_CATEGORIES.get(sourceFile) || resolveCategoryKey(fm.category || '');
 
       const item = { relPath, filePath, content, frontmatter: fm };
       const softwareLeak = isSoftwareEntityLeak(relPath, content, fm);
+      const softwareKeywordLeak = isSoftwareDomainContamination(relPath, content);
 
-      if (softwareLeak && (cat === 'daily' || cat === 'personal-os' || EXPLICIT_BUCKETS.has(cat))) {
+      if ((softwareLeak && (cat === 'daily' || cat === 'personal-os' || EXPLICIT_BUCKETS.has(cat))) || (cat === 'willow-run' && softwareKeywordLeak)) {
         partitionBlocks += 1;
       } else if (cat !== 'master-kb' && categorized[cat]) {
         categorized[cat].push(item);
@@ -468,14 +533,18 @@ export function consolidatePacks(options = {}) {
 
       if (!softwareLeak) {
         // Additive: notes tagged with a catch-all category still reach the
-        // post-war and Willys-Overland packs when their filename names the topic.
+        // thematic packs when their filename names the topic, unless software-contaminated.
         for (const bucket of resolveFilenameBuckets(cat, relPath, NON_HISTORICAL_CATEGORIES)) {
+          if (bucket === 'willow-run' && softwareKeywordLeak) {
+            partitionBlocks += 1;
+            continue;
+          }
           categorized[bucket].push(item);
         }
 
-        // Master KB includes all historical notes, excluding software and
-        // personal-os categories to preserve domain isolation.
-        if (!NON_HISTORICAL_CATEGORIES.has(cat)) {
+        // Master KB Promotion Gates: domain isolation, status/corroboration, and zero software contamination.
+        const gate = passesMasterKbPromotionGates(relPath, content, fm, NON_HISTORICAL_CATEGORIES, cat);
+        if (gate.allowed) {
           categorized['master-kb'].push(item);
         }
       }
