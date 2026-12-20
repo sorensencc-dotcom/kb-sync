@@ -4,6 +4,7 @@ import {
   evaluateDriftDiff,
   formatMobileInboxActionCard,
   formatSigilDriftEnvelope,
+  triageDriftedFiles,
 } from "../scripts/triage-drift.mjs";
 import { validateMobileInboxDrop } from "../scripts/validate-drive-findings.mjs";
 import { generateSigilKeyPair, verifySigilEnvelope } from "../watch-competitors-v2.mjs";
@@ -117,4 +118,24 @@ test("formats and signs stage_pr_card as RFC 8785 Sigil envelope", () => {
   );
   assert.equal(verifySigilEnvelope(envelope, keyPair.publicKeyPem), true);
   assert.equal(canonicalJson.startsWith('{"body":'), true);
+});
+
+test("triageDriftedFiles skips GEMINI_API_KEY requirement when all diffs are empty", async () => {
+  const prevKey = process.env.GEMINI_API_KEY;
+  delete process.env.GEMINI_API_KEY;
+  try {
+    const report = await triageDriftedFiles({
+      files: ["__nonexistent_empty_diff_test__.md"],
+    });
+    assert.equal(report.totalEvaluated, 1);
+    assert.equal(report.autoIgnore.length, 1);
+    assert.equal(report.autoIgnore[0].action, "auto_ignore");
+    assert.equal(report.autoIgnore[0].reason, "empty_diff");
+    assert.equal(report.autoRefreshPack.length, 0);
+    assert.equal(report.stagePrCard.length, 0);
+  } finally {
+    if (prevKey !== undefined) {
+      process.env.GEMINI_API_KEY = prevKey;
+    }
+  }
 });
