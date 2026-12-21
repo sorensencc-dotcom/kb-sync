@@ -53,6 +53,7 @@ import { isSoftwareEntityReference } from '../consolidate-pack.mjs';
 import { filterDomainSources } from './source-domain-policy.mjs';
 import { SOFTWARE_BLOCKED_NOTEBOOK_IDS } from '../nlm-pack-replace-gate.mjs';
 import { readLastMined, recordNotebooksMined } from './mining-status.mjs';
+import { buildNotebookAuditSummary, writeNotebookAuditSummary } from './notebook-audit-summary.mjs';
 
 export const BANNED_BOILERPLATE_PATTERNS = [
   /what open questions or unresolved contradictions exist across these sources/i,
@@ -593,6 +594,15 @@ export function selectInjectionQuestions(notebook, sources = [], options = {}) {
   const fresh = filterUnminedQuestions(notebook.uuid, routed, manifestPath).slice(0, base.length);
   if (fresh.length > 0) return fresh;
 
+  // Prevent repeated delta loops when no fresh source-anchored or domain questions
+  // remain and the caller indicates this notebook has already run delta fallbacks
+  // without new sources (e.g. KB - Targets repeating unanswered queries across 74+ turns).
+  const priorDeltaCount = Number(options.priorDeltaCount || 0);
+  const maxDeltaWithoutNewSources = Number(options.maxDeltaWithoutNewSources ?? 2);
+  if (options.suppressRepeatDelta === true || (priorDeltaCount >= maxDeltaWithoutNewSources && newest.length === 0)) {
+    return [];
+  }
+
   return filterUnminedQuestions(notebook.uuid, [{
     id: `delta-${dateStr}`,
     text: `As of ${dateStr}, what in ${notebook.title} is new, changed, or newly contradicted since the previous review? Cite the sources.`,
@@ -1104,7 +1114,11 @@ export async function runChatInjection(options = {}) {
   const postAudit = auditClusterLatency(registry, roots);
   if (!fs.existsSync(STATUS_FEED_DIR)) fs.mkdirSync(STATUS_FEED_DIR, { recursive: true });
   const summary = summarizeRunResults(runResults);
-  fs.writeFileSync(auditReportPath, JSON.stringify({ auditedAt: new Date().toISOString(), summary, postAudit, runResults }, null, 2), 'utf8');
+  const auditedAt = new Date().toISOString();
+  fs.writeFileSync(auditReportPath, JSON.stringify({ auditedAt, summary, postAudit, runResults }, null, 2), 'utf8');
+  const auditSummary = buildNotebookAuditSummary(registry, postAudit, runResults, { auditedAt });
+  const auditSummaryPath = options.auditSummaryPath || path.join(path.dirname(auditReportPath), 'notebook_audit_summary.json');
+  writeNotebookAuditSummary(auditSummaryPath, auditSummary);
 
   console.log(`\n================================================================================`);
   console.log(`[RUN-COMPLETE] Processed ${runResults.length} notebook(s): ${summary.succeeded} wrote a synthesis log, ${summary.failed} failed. Audit report: ${auditReportPath}`);
