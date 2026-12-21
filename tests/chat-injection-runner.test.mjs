@@ -18,6 +18,8 @@ import {
   buildSourceFilter,
   isSyntheticSource,
   filterPrimarySources,
+  selectBaselineDeltaSources,
+  resolveTurnSourceIds,
 } from '../scripts/notebooklm/chat-injection-runner.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -486,6 +488,48 @@ describe('Chat Injection Runner & Cluster Parity Audit Suite', () => {
       assert.equal(filter.isConstrained, false);
       assert.equal(filter.timeoutSeconds, 120);
       assert.deepEqual(filter.sourceIds, ['src-1', 'src-2']);
+    });
+
+    it('auto-selects baseline synthesis, daily log, and guide sources for delta-* queries', () => {
+      const mockSources = [
+        { id: 'src-primary', title: 'Primary Doc.md' },
+        { id: 'src-gaps', title: 'TRM Operational Gaps & Synthesis' },
+        { id: 'src-guide', title: 'Ecosystem Architecture Guide (Current)' },
+        { id: 'src-log', title: 'Daily Synthesis Log - 2026-12-20.md' },
+        { id: 'src-pack', title: 'pack_operations.txt' },
+      ];
+
+      const baseline = selectBaselineDeltaSources(mockSources);
+      assert.deepEqual(baseline.map((s) => s.id), ['src-gaps', 'src-guide', 'src-log']);
+
+      const primaryFilter = buildSourceFilter(mockSources);
+      assert.deepEqual(primaryFilter.sourceIds, ['src-primary', 'src-log']);
+
+      // Non-delta turns preserve the strict primary filter
+      const nonDeltaIds = resolveTurnSourceIds({ id: 'ops-turn-1' }, primaryFilter.sourceIds, mockSources);
+      assert.deepEqual(nonDeltaIds, ['src-primary', 'src-log']);
+
+      // Delta turns include TRM Operational Gaps & Synthesis, Ecosystem Architecture Guide, and prior daily logs
+      const deltaIds = resolveTurnSourceIds({ id: 'delta-2026-12-21' }, primaryFilter.sourceIds, mockSources);
+      assert.deepEqual(deltaIds, ['src-primary', 'src-log', 'src-gaps', 'src-guide']);
+    });
+
+    it('caps daily synthesis log baseline sources to the 3 newest to protect context budget', () => {
+      const mockSources = [
+        { id: 'src-gaps', title: 'TRM Operational Gaps & Synthesis' },
+        { id: 'src-log-18', title: 'Daily Synthesis Log - 2026-12-18.md' },
+        { id: 'src-log-19', title: 'Daily Synthesis Log - 2026-12-19.md' },
+        { id: 'src-log-20', title: 'Daily Synthesis Log - 2026-12-20.md' },
+        { id: 'src-log-21-p1', title: 'Daily Synthesis Log - 2026-12-21 (Part 1 of 2).md' },
+        { id: 'src-log-21-p2', title: 'Daily Synthesis Log - 2026-12-21 (Part 2 of 2).md' },
+      ];
+      const baseline = selectBaselineDeltaSources(mockSources);
+      assert.equal(baseline.length, 4); // 1 gaps doc + 3 newest daily logs
+      assert.equal(baseline[0].id, 'src-gaps');
+      assert.ok(baseline.some((s) => s.id === 'src-log-21-p1'));
+      assert.ok(baseline.some((s) => s.id === 'src-log-21-p2'));
+      assert.ok(baseline.some((s) => s.id === 'src-log-20'));
+      assert.ok(!baseline.some((s) => s.id === 'src-log-18'));
     });
   });
 });

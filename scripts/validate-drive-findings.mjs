@@ -162,10 +162,154 @@ export function sanitizeSlug(input) {
   return slug;
 }
 
+export const VALID_ACTION_TYPES = new Set(['deterministic_fix', 'antigravity_triage']);
+
+function isRawJsonDrop(contentStr, filename = '') {
+  if (/\.json$/i.test(filename)) return true;
+  const trimmed = String(contentStr || '').trim();
+  return trimmed.startsWith('{') && trimmed.endsWith('}');
+}
+
+function deriveDropDate(fm, filename = '') {
+  if (fm?.created) {
+    const parsedDate = new Date(fm.created);
+    if (!isNaN(parsedDate.getTime())) {
+      return parsedDate.toISOString().slice(0, 10);
+    }
+  }
+  if (filename) {
+    const fnDateMatch = filename.match(/^(\d{4}-\d{2}-\d{2})/);
+    if (fnDateMatch) {
+      return fnDateMatch[1];
+    }
+  }
+  return null;
+}
+
+function deriveDropSlug(fm, filename = '', fallback = 'mobile-research-drop') {
+  if (filename) {
+    const fnSlugMatch = filename.match(/^\d{4}-\d{2}-\d{2}T[0-9A-Z_-]+?__[a-zA-Z0-9_-]+?__(.+?)(?:\.(?:md|json|txt)(?:\.gdoc)?|\.gdoc)?$/i);
+    if (fnSlugMatch) {
+      return sanitizeSlug(fnSlugMatch[1]);
+    }
+  }
+  if (fm?.title) return sanitizeSlug(fm.title);
+  if (fm?.intent) return sanitizeSlug(fm.intent);
+  if (fm?.id || fm?.action_id) return sanitizeSlug(String(fm.id || fm.action_id));
+  return fallback;
+}
+
+export function validateRawActionCard(rawContent, filename = '') {
+  const contentStr = typeof rawContent === 'string'
+    ? rawContent
+    : (Buffer.isBuffer(rawContent) ? rawContent.toString('utf8') : '');
+
+  if (LINK_SCRUBBER_REGEX.test(contentStr)) {
+    return {
+      valid: false,
+      errors: ['Link scrubber corruption detected in raw action card'],
+      quarantine_reason: 'link_scrubber_corruption',
+      frontmatter: {}
+    };
+  }
+
+  let card;
+  try {
+    card = JSON.parse(contentStr);
+  } catch (err) {
+    return {
+      valid: false,
+      errors: [`JSON parse error: ${err.message}`],
+      quarantine_reason: 'invalid_json'
+    };
+  }
+
+  if (!card || typeof card !== 'object' || Array.isArray(card)) {
+    return {
+      valid: false,
+      errors: ['Raw action card JSON must be an object'],
+      quarantine_reason: 'invalid_schema'
+    };
+  }
+
+  const errors = [];
+  if (!card.source || typeof card.source !== 'string' || !card.source.trim()) {
+    errors.push("Missing or invalid 'source' field");
+  }
+  if (!card.action_type || !VALID_ACTION_TYPES.has(card.action_type)) {
+    errors.push("Invalid or missing 'action_type'; must be 'antigravity_triage' or 'deterministic_fix'");
+  }
+  if (!card.intent || typeof card.intent !== 'string' || !card.intent.trim()) {
+    errors.push("Missing or invalid 'intent' field");
+  }
+
+  const rawCriteria = Array.isArray(card.acceptance_criteria)
+    ? card.acceptance_criteria
+    : (typeof card.acceptance_criteria === 'string' ? [card.acceptance_criteria] : []);
+  const acceptanceCriteria = rawCriteria
+    .map((item) => String(item ?? '').trim())
+    .filter(Boolean);
+  if (acceptanceCriteria.length === 0) {
+    errors.push("Missing or empty 'acceptance_criteria'; at least one non-empty item is required");
+  }
+
+  const date = deriveDropDate(card, filename);
+  if (!date) {
+    errors.push("Unable to determine valid UTC date from 'created' or filename");
+  }
+
+  const slug = deriveDropSlug(card, filename, 'action-card-drop');
+  const title = card.title || card.intent || slug;
+  const bodyLines = [];
+  if (typeof card.body === 'string' && card.body.trim()) {
+    bodyLines.push(normalizePayloadBody(card.body));
+  } else {
+    bodyLines.push(`# ${title}`);
+    if (card.summary && typeof card.summary === 'string' && card.summary.trim()) {
+      bodyLines.push('', card.summary.trim());
+    } else if (card.intent && typeof card.intent === 'string' && card.intent.trim()) {
+      bodyLines.push('', card.intent.trim());
+    }
+    if (acceptanceCriteria.length > 0) {
+      bodyLines.push('', '## Acceptance Criteria', ...acceptanceCriteria.map((c) => `- [ ] ${c}`));
+    }
+  }
+  const body = normalizePayloadBody(bodyLines.join('\n'));
+  const frontmatter = {
+    ...card,
+    topic: (typeof card.topic === 'string' && card.topic.trim()) ? card.topic.trim() : 'default',
+    skill: (typeof card.skill === 'string' && card.skill.trim()) ? card.skill.trim() : 'raw-json-card',
+    status: card.status || 'drop',
+    title,
+    acceptance_criteria: acceptanceCriteria,
+  };
+
+  const content_sha256 = crypto.createHash('sha256').update(contentStr, 'utf8').digest('hex');
+  const body_sha256 = crypto.createHash('sha256').update(body, 'utf8').digest('hex');
+
+  return {
+    valid: errors.length === 0,
+    errors,
+    quarantine_reason: errors.length > 0 ? (errors.some((e) => e.includes('acceptance_criteria')) ? 'NO_ACCEPTANCE_CRITERIA' : 'invalid_schema') : null,
+    frontmatter,
+    body,
+    date,
+    slug,
+    content_sha256,
+    body_sha256,
+    unwrapped: contentStr,
+    format: 'raw_json'
+  };
+}
+
 export function validateMobileInboxDrop(rawContent, filename = '') {
   const contentStr = typeof rawContent === 'string'
     ? rawContent
     : (Buffer.isBuffer(rawContent) ? rawContent.toString('utf8') : '');
+
+  if (isRawJsonDrop(contentStr, filename)) {
+    return validateRawActionCard(contentStr, filename);
+  }
 
   const errors = [];
   const unwrapped = unwrapCodeFences(contentStr);
@@ -209,40 +353,14 @@ export function validateMobileInboxDrop(rawContent, filename = '') {
   }
 
   // Parse ISO date
-  let date = null;
-  if (fm.created) {
-    const parsedDate = new Date(fm.created);
-    if (!isNaN(parsedDate.getTime())) {
-      date = parsedDate.toISOString().slice(0, 10);
-    }
-  }
-
-  // Fallback date from filename YYYY-MM-DD
-  if (!date && filename) {
-    const fnDateMatch = filename.match(/^(\d{4}-\d{2}-\d{2})/);
-    if (fnDateMatch) {
-      date = fnDateMatch[1];
-    }
-  }
+  const date = deriveDropDate(fm, filename);
 
   if (!date) {
     errors.push("Unable to determine valid UTC date from 'created' or filename");
   }
 
   // Determine slug
-  let slug = '';
-  if (filename) {
-    const fnSlugMatch = filename.match(/^\d{4}-\d{2}-\d{2}T[0-9A-Z_-]+?__[a-zA-Z0-9_-]+?__(.+?)(?:\.md(?:\.gdoc)?|\.gdoc)?$/i);
-    if (fnSlugMatch) {
-      slug = sanitizeSlug(fnSlugMatch[1]);
-    }
-  }
-  if (!slug && fm.title) {
-    slug = sanitizeSlug(fm.title);
-  }
-  if (!slug) {
-    slug = 'mobile-research-drop';
-  }
+  const slug = deriveDropSlug(fm, filename, 'mobile-research-drop');
 
   const content_sha256 = crypto.createHash('sha256').update(rawContent, 'utf8').digest('hex');
   const body_sha256 = crypto.createHash('sha256').update(body, 'utf8').digest('hex');

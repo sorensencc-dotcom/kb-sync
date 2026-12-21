@@ -1,13 +1,21 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   validateFinding,
   validateMobileInboxDrop,
+  validateRawActionCard,
+  VALID_ACTION_TYPES,
   computeFindingId,
   LINK_SCRUBBER_REGEX,
   inferActionType,
   validatePayload
 } from '../scripts/validate-drive-findings.mjs';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const RAW_CARD_SCHEMA_PATH = path.resolve(__dirname, '..', 'schemas', 'raw-action-card.schema.json');
 
 test('validateFinding accepts valid findings and computes 0x1f finding_id', () => {
   const raw = `---
@@ -188,5 +196,46 @@ title: "Research Willow Run Wing Spars"
   const resDefault = validateMobileInboxDrop(dropWithDefault, '2026-10-23T000000Z__cic__research.md');
   assert.equal(resDefault.valid, true);
   assert.equal(resDefault.frontmatter.action_type, 'antigravity_triage');
+});
+
+test('validateRawActionCard matches shared raw-action-card.schema.json contract', () => {
+  const schema = JSON.parse(fs.readFileSync(RAW_CARD_SCHEMA_PATH, 'utf8'));
+  assert.deepEqual(
+    schema.required,
+    ['source', 'action_type', 'intent', 'acceptance_criteria']
+  );
+  assert.deepEqual(
+    [...VALID_ACTION_TYPES].sort(),
+    [...schema.properties.action_type.enum].sort()
+  );
+
+  const valid = validateRawActionCard(JSON.stringify({
+    source: 'daily-ai-news-summary',
+    action_type: 'antigravity_triage',
+    intent: 'eval_anthropic_pretraining_fallback',
+    created: '2026-12-21T12:00:00Z',
+    acceptance_criteria: ['Document fallback trigger threshold and rollback test results'],
+  }));
+  assert.equal(valid.valid, true);
+
+  const missingCriteria = validateRawActionCard(JSON.stringify({
+    source: 'daily-ai-news-summary',
+    action_type: 'antigravity_triage',
+    intent: 'missing_criteria',
+    created: '2026-12-21T12:00:00Z',
+    acceptance_criteria: [],
+  }));
+  assert.equal(missingCriteria.valid, false);
+  assert.equal(missingCriteria.quarantine_reason, 'NO_ACCEPTANCE_CRITERIA');
+
+  const invalidType = validateRawActionCard(JSON.stringify({
+    source: 'daily-ai-news-summary',
+    action_type: 'unknown_type',
+    intent: 'bad_action_type',
+    created: '2026-12-21T12:00:00Z',
+    acceptance_criteria: ['Has criterion'],
+  }));
+  assert.equal(invalidType.valid, false);
+  assert.ok(invalidType.errors.some((e) => e.includes('action_type')));
 });
 
