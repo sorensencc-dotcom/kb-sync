@@ -48,7 +48,7 @@ notebooklm-mcp-cli/
 **/.autoheal-receipt.json
 **/.repair-manifest.json
 **/_status-feed/
-obsidian/vault/wiki/kb-sync/wiki/.*.md
+**/wiki/kb-sync/wiki/.*.md
 
 # graft's local graph cache — regenerable, not committed (run `graft build`).
 /graft/
