@@ -164,6 +164,14 @@ export function sanitizeSlug(input) {
 
 export const VALID_ACTION_TYPES = new Set(['deterministic_fix', 'antigravity_triage']);
 
+const GENERIC_CRITERIA = new Set([
+  'technical directives implemented according to specifications',
+  'implements requirements according to specifications',
+  'verification test suite authored and passing',
+  'tests pass with zero regressions',
+  'pr opened referencing this issue number'
+]);
+
 function isRawJsonDrop(contentStr, filename = '') {
   if (/\.json$/i.test(filename)) return true;
   const trimmed = String(contentStr || '').trim();
@@ -228,7 +236,7 @@ export function validateRawActionCard(rawContent, filename = '') {
     return {
       valid: false,
       errors: ['Raw action card JSON must be an object'],
-      quarantine_reason: 'invalid_schema'
+      quarantine_reason: 'INVALID_SCHEMA'
     };
   }
 
@@ -243,19 +251,24 @@ export function validateRawActionCard(rawContent, filename = '') {
     errors.push("Missing or invalid 'intent' field");
   }
 
-  const rawCriteria = Array.isArray(card.acceptance_criteria)
-    ? card.acceptance_criteria
-    : (typeof card.acceptance_criteria === 'string' ? [card.acceptance_criteria] : []);
+  const rawCriteria = Array.isArray(card.acceptance_criteria) ? card.acceptance_criteria : [];
+  if (!Array.isArray(card.acceptance_criteria)) {
+    errors.push("Invalid 'acceptance_criteria'; must be an array of non-empty strings");
+  }
   const acceptanceCriteria = rawCriteria
     .map((item) => String(item ?? '').trim())
-    .filter(Boolean);
+    .filter((item) => item && !GENERIC_CRITERIA.has(item.toLowerCase()));
   if (acceptanceCriteria.length === 0) {
     errors.push("Missing or empty 'acceptance_criteria'; at least one non-empty item is required");
   }
 
-  const date = deriveDropDate(card, filename);
+  let date = deriveDropDate(card, filename);
   if (!date) {
-    errors.push("Unable to determine valid UTC date from 'created' or filename");
+    if (card.created) {
+      errors.push("Unable to determine valid UTC date from 'created' or filename");
+    } else {
+      date = new Date().toISOString().slice(0, 10);
+    }
   }
 
   const slug = deriveDropSlug(card, filename, 'action-card-drop');
@@ -290,7 +303,7 @@ export function validateRawActionCard(rawContent, filename = '') {
   return {
     valid: errors.length === 0,
     errors,
-    quarantine_reason: errors.length > 0 ? (errors.some((e) => e.includes('acceptance_criteria')) ? 'NO_ACCEPTANCE_CRITERIA' : 'invalid_schema') : null,
+    quarantine_reason: errors.length > 0 ? (errors.some((e) => e.includes('acceptance_criteria')) ? 'NO_ACCEPTANCE_CRITERIA' : 'INVALID_SCHEMA') : null,
     frontmatter,
     body,
     date,

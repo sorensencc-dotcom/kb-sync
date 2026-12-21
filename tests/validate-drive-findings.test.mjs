@@ -236,6 +236,34 @@ test('validateRawActionCard matches shared raw-action-card.schema.json contract'
     acceptance_criteria: ['Has criterion'],
   }));
   assert.equal(invalidType.valid, false);
+  assert.equal(invalidType.quarantine_reason, 'INVALID_SCHEMA');
   assert.ok(invalidType.errors.some((e) => e.includes('action_type')));
+
+  const stringCriteria = validateRawActionCard(JSON.stringify({
+    source: 'daily-ai-news-summary',
+    action_type: 'antigravity_triage',
+    intent: 'string_criteria',
+    acceptance_criteria: 'Not an array',
+  }));
+  assert.equal(stringCriteria.valid, false);
+  assert.equal(stringCriteria.quarantine_reason, 'NO_ACCEPTANCE_CRITERIA');
+
+  const genericCriteria = validateRawActionCard(JSON.stringify({
+    source: 'daily-ai-news-summary',
+    action_type: 'antigravity_triage',
+    intent: 'generic_criteria',
+    acceptance_criteria: ['tests pass with zero regressions'],
+  }));
+  assert.equal(genericCriteria.valid, false);
+  assert.equal(genericCriteria.quarantine_reason, 'NO_ACCEPTANCE_CRITERIA');
+
+  const optionalCreated = validateRawActionCard(JSON.stringify({
+    source: 'daily-ai-news-summary',
+    action_type: 'antigravity_triage',
+    intent: 'no_created_field',
+    acceptance_criteria: ['Verify fallback threshold with rollback test'],
+  }));
+  assert.equal(optionalCreated.valid, true);
+  assert.match(optionalCreated.date, /^\d{4}-\d{2}-\d{2}$/);
 });
 
