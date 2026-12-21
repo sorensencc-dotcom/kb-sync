@@ -1,7 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { lintSourceFile, lintFiles, collectDefaultFiles, checkImmutableStagingChanges, checkDuplicateNotebookTargets } from '../scripts/lint-invariants.mjs';
+import {
+  lintSourceFile,
+  lintFiles,
+  collectDefaultFiles,
+  checkImmutableStagingChanges,
+  checkDuplicateNotebookTargets,
+  checkUnreferencedPackExports,
+  checkRepoUnreferencedPackExports,
+} from '../scripts/lint-invariants.mjs';
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 
 test('lintSourceFile: catches shell: true in execFile and spawn calls', () => {
   const badSource = `
@@ -30,6 +40,8 @@ test('lintSourceFile: permits shell: false or omitted shell', () => {
 test('lintSourceFile: catches raw writes to protected state files', () => {
   const badStateSource = `
     import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
     fs.writeFileSync('.sync-status.json', JSON.stringify({ status: 'ok' }));
     fs.promises.writeFile('.nlm-quarantine.json', data);
   `;
@@ -45,6 +57,8 @@ test('lintSourceFile: catches raw writes to protected state files', () => {
 test('lintSourceFile: exempts test files from raw state write rule', () => {
   const testStateSource = `
     import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
     fs.writeFileSync('.sync-status.json', JSON.stringify({ mock: true }));
   `;
   const violations = lintSourceFile('tests/sync-status.test.mjs', testStateSource);
@@ -54,6 +68,8 @@ test('lintSourceFile: exempts test files from raw state write rule', () => {
 test('lintSourceFile: exempts dedicated lock managers from raw state write rule', () => {
   const lockManagerSource = `
     import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
     fs.writeFileSync('.nlm-sync.lock', String(process.pid));
   `;
   const violations = lintSourceFile('core/pid-lock.mjs', lockManagerSource);
@@ -359,4 +375,62 @@ test('checkDuplicateNotebookTargets: passes on live core/categories.json and sta
   const categories = JSON.parse(fs.readFileSync(new URL('../core/categories.json', import.meta.url), 'utf8'));
   const manifest = JSON.parse(fs.readFileSync(new URL('../state/knowledge-plane-notebooks.json', import.meta.url), 'utf8'));
   assert.deepEqual(checkDuplicateNotebookTargets(categories, manifest), []);
+});
+
+test('checkUnreferencedPackExports: flags dead consolidate-pack exports and names the fix', () => {
+  const violations = checkUnreferencedPackExports(
+    ['validateResearchFrontmatter', 'HISTORICAL_WORKSTREAM_CATEGORIES', 'consolidatePacks'],
+    ['import { consolidatePacks } from "../scripts/consolidate-pack.mjs";']
+  );
+  assert.equal(violations.length, 2);
+  assert.equal(violations[0].rule, 'no-unreferenced-pack-exports');
+  assert.match(violations[0].message, /\[LINT_NO_UNREFERENCED_PACK_EXPORT\]/);
+  assert.match(violations[0].message, /validateResearchFrontmatter/);
+  assert.match(violations[0].message, /Wire it into consolidatePacks or delete it; unwired gates drift \(see dead validateResearchFrontmatter from #235\)/);
+  assert.equal(violations[1].rule, 'no-unreferenced-pack-exports');
+  assert.match(violations[1].message, /HISTORICAL_WORKSTREAM_CATEGORIES/);
+});
+
+test('checkUnreferencedPackExports: passes when all exports are referenced in other files', () => {
+  const violations = checkUnreferencedPackExports(
+    ['passesMasterKbPromotionGates', 'isSoftwareEntityLeak'],
+    new Map([
+      ['tests/foo.test.mjs', 'passesMasterKbPromotionGates();'],
+      ['scripts/bar.mjs', 'if (isSoftwareEntityLeak(p, c)) return;'],
+    ])
+  );
+  assert.deepEqual(violations, []);
+});
+
+test('checkRepoUnreferencedPackExports: passes with zero violations on the live repo', () => {
+  assert.deepEqual(checkRepoUnreferencedPackExports(), []);
+});
+
+test('checkRepoUnreferencedPackExports: excludes scripts/lint-invariants.mjs and tests/lint-invariants.test.mjs from reference scan', () => {
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'kb-lint-pack-exports-'));
+  try {
+    fs.mkdirSync(path.join(tmpRoot, 'scripts'), { recursive: true });
+    fs.mkdirSync(path.join(tmpRoot, 'tests'), { recursive: true });
+    fs.writeFileSync(
+      path.join(tmpRoot, 'scripts', 'consolidate-pack.mjs'),
+      'export const DEAD_SENTINEL_EXPORT = 42;\n',
+      'utf8'
+    );
+    fs.writeFileSync(
+      path.join(tmpRoot, 'scripts', 'lint-invariants.mjs'),
+      '// mentions DEAD_SENTINEL_EXPORT in rule message\n',
+      'utf8'
+    );
+    fs.writeFileSync(
+      path.join(tmpRoot, 'tests', 'lint-invariants.test.mjs'),
+      '// fixture mentioning DEAD_SENTINEL_EXPORT\n',
+      'utf8'
+    );
+    const violations = checkRepoUnreferencedPackExports(tmpRoot);
+    assert.equal(violations.length, 1);
+    assert.equal(violations[0].rule, 'no-unreferenced-pack-exports');
+    assert.match(violations[0].message, /DEAD_SENTINEL_EXPORT/);
+  } finally {
+    fs.rmSync(tmpRoot, { recursive: true, force: true });
+  }
 });
