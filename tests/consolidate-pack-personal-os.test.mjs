@@ -78,3 +78,55 @@ test('consolidatePacks blocks software utilities leaks and includes genuine hous
     fs.rmSync(tmpRoot, { recursive: true, force: true });
   }
 });
+
+test('#233: consolidatePacks blocks wiki/entities/ note with category personal-os and includes genuine personal-os note', () => {
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'kb-promo-personal-os-'));
+  try {
+    const entitiesDir = path.join(tmpRoot, 'wiki', 'entities');
+    fs.mkdirSync(entitiesDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(entitiesDir, 'kb-sync--modules-compactor-index.mjs--b84db04f.md'),
+      [
+        '---',
+        'title: index.mjs',
+        'category: personal-os',
+        'status: active',
+        'sourceRepository: kb-sync',
+        'sourceFile: modules/compactor/index.mjs',
+        '---',
+        '',
+        '# index.mjs',
+        'Metadata inventory for `modules/compactor/index.mjs` in **kb-sync** (224 lines).'
+      ].join('\n'),
+      'utf8'
+    );
+
+    const researchDir = path.join(tmpRoot, 'wiki', 'research');
+    fs.mkdirSync(researchDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(researchDir, 'household-insurance-renewal.md'),
+      [
+        '---',
+        'title: Household Insurance Renewal',
+        'category: personal-os',
+        'status: active',
+        '---',
+        '',
+        '# Household Insurance Renewal',
+        'Annual homeowners policy renewal checklist for the Florida residence.'
+      ].join('\n'),
+      'utf8'
+    );
+
+    const outDir = path.join(tmpRoot, '.nlm_pack');
+    const results = consolidatePacks({ rootDir: tmpRoot, outDir });
+    const personalOsPacks = results.filter((r) => r.packDef.category === 'personal-os');
+    assert.ok(personalOsPacks.length >= 1, 'Expected at least 1 personal-os pack file');
+
+    const personalOsContent = fs.readFileSync(personalOsPacks[0].packFile, 'utf8');
+    assert.doesNotMatch(personalOsContent, /modules\/compactor\/index\.mjs/);
+    assert.match(personalOsContent, /Household Insurance Renewal/);
+  } finally {
+    fs.rmSync(tmpRoot, { recursive: true, force: true });
+  }
+});
