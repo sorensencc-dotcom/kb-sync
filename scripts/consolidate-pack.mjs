@@ -171,16 +171,6 @@ const SOFTWARE_ENTITY_DOC_RE = /\bwiki\/entities\/[a-z0-9._/-]+\.md\b/i;
 const SOFTWARE_DOMAIN_KEYWORD_RE = /\b(?:WebSockets?|Page Visibility API|FIX sessions?|KMS DEKs?|Graft AST|SAM mesh|Herdr PTY|Workstream H)\b|product:trm\/|docs\/kb\/notebooklm-sync\//i;
 const OFFLINE_TEMPLATE_STUB_RE = /\bOfflineTemplateProvider\b|Offline draft template for/i;
 
-export const HISTORICAL_WORKSTREAM_CATEGORIES = new Set([
-  'willow-run',
-  'ford-politics',
-  'post-war',
-  'willys-overland',
-  'cuba-claims',
-  'miami-estate',
-  'assembly-line'
-]);
-
 export function isSoftwareEntityReference(relPath, content) {
   const searchText = `${String(relPath || '').replace(/\\/g, '/')}\n${typeof content === 'string' ? content : ''}`;
   return SOFTWARE_ENTITY_RE.test(searchText) || SOFTWARE_SCRIPT_PATH_RE.test(searchText);
@@ -196,26 +186,11 @@ export function isSoftwareDomainContamination(relPath, content) {
 }
 
 /**
- * Validates required YAML frontmatter fields for wiki/research/*.md notes
- * against authorized category keys in core/categories.json.
- */
-export function validateResearchFrontmatter(fm = {}, authorizedCategories = new Set(Object.keys(NOTEBOOK_TARGETS))) {
-  const required = ['source_title', 'category', 'topic', 'status', 'last_updated'];
-  const missing = required.filter((k) => !fm[k] || String(fm[k]).trim() === '');
-  const rawCat = String(fm.category || '').toLowerCase().trim();
-  const resolvedCat = resolveCategoryKey(rawCat);
-  const validCategory = Boolean(rawCat && (authorizedCategories.has(rawCat) || authorizedCategories.has(resolvedCat)));
-  const errors = [];
-  if (missing.length > 0) errors.push(`missing required frontmatter field(s): ${missing.join(', ')}`);
-  if (rawCat && !validCategory) errors.push(`unauthorized category '${fm.category}'`);
-  return { valid: errors.length === 0, errors };
-}
-
-/**
  * Evaluates master-kb Promotion Gates:
- * 1. Domain Isolation: not excluded, zero software-domain contamination
- * 2. Status & Corroboration: excludes draft/quarantined and single-sourced/contradicted notes
- * 3. Primary Provenance: excludes unlocated archival-only placeholders
+ * 1. Domain Isolation: excludes non-historical categories
+ * 2. Status: excludes draft and quarantined notes
+ * 3. Verification Status: excludes contradicted, single-sourced, and unverified notes
+ * 4. Software Contamination: excludes software entity leaks and software-domain keywords
  */
 export function passesMasterKbPromotionGates(relPath, content, fm = {}, nonHistoricalCategories = new Set(), resolvedCat = 'daily') {
   if (nonHistoricalCategories.has(resolvedCat)) return { allowed: false, reason: 'non-historical-category' };
@@ -453,7 +428,7 @@ export function extractFrontmatter(content) {
   return data;
 }
 
-export function findPackFamilyFiles(outDir, filename) {
+function findPackFamilyFiles(outDir, filename) {
   const base = filename.replace(/\.txt$/i, '').toLowerCase();
   const partRe = new RegExp(`^${base}_part\\d+\\.txt$`);
   return fs.readdirSync(outDir).filter((f) => {

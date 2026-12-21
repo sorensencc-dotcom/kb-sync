@@ -9,6 +9,7 @@
  *   5. no-inline-sync-sleep: Banning Atomics.wait and Date.now() busy-wait loops outside core/sleep.mjs.
  *   6. no-inline-pid-probe: Banning inline process.kill(pid, 0) liveness probes outside core/pid-lock.mjs.
  *   7. no-inline-win-spawn: Banning inline ComSpec wrappers and bare 'bash' spawns outside core/spawn-cli.mjs.
+ *   8. no-unreferenced-pack-exports: Flagging named exports of scripts/consolidate-pack.mjs unreferenced in other JS/TS/MJS files.
  *   9. no-tracked-generated-wiki-stubs: Banning committed generated dot-pages and offline-template wiki stubs.
  */
 import fs from 'node:fs';
@@ -42,6 +43,7 @@ const RETIRED_SWEEP_STATUS = 'EXCLUDED_' + 'RETIRED';
 const SLEEP_MODULE = 'core/sleep.mjs';
 const PID_LOCK_MODULE = 'core/pid-lock.mjs';
 const SPAWN_CLI_MODULE = 'core/spawn-cli.mjs';
+const PACK_CONSOLIDATOR_MODULE = 'scripts/consolidate-pack.mjs';
 
 function toRepoPath(filePath) {
   return path.relative(REPO_ROOT, path.resolve(REPO_ROOT, filePath)).split(path.sep).join('/');
@@ -649,6 +651,63 @@ export function checkDuplicateNotebookTargets(categoriesData, manifestData = nul
   return violations;
 }
 
+export function checkUnreferencedPackExports(exportNames, otherFileContents) {
+  const violations = [];
+  const contents = otherFileContents instanceof Map
+    ? [...otherFileContents.values()]
+    : Array.isArray(otherFileContents)
+      ? otherFileContents
+      : [];
+
+  for (const name of exportNames || []) {
+    if (!name || typeof name !== 'string') continue;
+    const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const re = new RegExp(`\\b${escaped}\\b`);
+    const referenced = contents.some((text) => typeof text === 'string' && re.test(text));
+    if (!referenced) {
+      violations.push({
+        rule: 'no-unreferenced-pack-exports',
+        file: PACK_CONSOLIDATOR_MODULE,
+        message: `[LINT_NO_UNREFERENCED_PACK_EXPORT] ${PACK_CONSOLIDATOR_MODULE}: Export '${name}' is not referenced in any other .mjs/.ts/.js file. Wire it into consolidatePacks or delete it; unwired gates drift (see dead validateResearchFrontmatter from #235).`,
+      });
+    }
+  }
+  return violations;
+}
+
+const PACK_EXPORT_SCAN_EXCLUDES = new Set([
+  PACK_CONSOLIDATOR_MODULE,
+  'scripts/lint-invariants.mjs',
+  'tests/lint-invariants.test.mjs',
+]);
+
+export function checkRepoUnreferencedPackExports(repoRoot = REPO_ROOT) {
+  const packPath = path.join(repoRoot, PACK_CONSOLIDATOR_MODULE);
+  if (!fs.existsSync(packPath)) return [];
+  const packSource = fs.readFileSync(packPath, 'utf8');
+  const exportNames = [
+    ...packSource.matchAll(/^export\s+(?:async\s+)?(?:function|const|let|var|class)\s+([A-Za-z0-9_$]+)/gm),
+  ].map((m) => m[1]);
+
+  const otherContents = [];
+  function walk(dir) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (entry.name === 'node_modules' || entry.name === '.git') continue;
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        walk(full);
+      } else if (entry.isFile() && /\.(?:mjs|ts|js)$/.test(entry.name)) {
+        const rel = path.relative(repoRoot, full).replace(/\\/g, '/');
+        if (!PACK_EXPORT_SCAN_EXCLUDES.has(rel)) {
+          otherContents.push(fs.readFileSync(full, 'utf8'));
+        }
+      }
+    }
+  }
+  walk(repoRoot);
+  return checkUnreferencedPackExports(exportNames, otherContents);
+}
+
 if (process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(__filename)) {
   const args = process.argv.slice(2);
   if (args.includes('--check-staging')) {
@@ -681,6 +740,7 @@ if (process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(__fi
     const manifestData = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, 'utf8')) : null;
     violations.push(...checkDuplicateNotebookTargets(categoriesData, manifestData));
     violations.push(...checkRepoTrackedGeneratedWikiStubs(REPO_ROOT));
+    violations.push(...checkRepoUnreferencedPackExports(REPO_ROOT));
   }
   if (violations.length > 0) {
     console.error(`\n=== INVARIANT LINT FAILURES (${violations.length}) ===`);
