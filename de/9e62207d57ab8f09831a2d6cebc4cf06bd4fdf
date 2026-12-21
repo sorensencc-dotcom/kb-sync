@@ -1,0 +1,29 @@
+configs/global.yaml
+  s_96d25274832405::t_89ee58300eaf08 73-80
+configs/notebook_question_manifests.json
+  s_96d25274832405::t_df7d85706b1081 10
+scripts/trm-ingest-drive.mjs
+  s_96d25274832405::t_a0d37c6db63c47 554
+scripts/validate-drive-findings.mjs
+  s_96d25274832405::t_f9225b5d245e14 165-304,310-313,356,363
+tests/trm-drive-ingest.test.mjs
+  s_96d25274832405::t_c09d03078684dd 93-169
+wiki/concepts/ironledger-architecture.md
+  s_96d25274832405::t_f6b5a2b55ad18d 1-29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "de9e62207d57ab8f09831a2d6cebc4cf06bd4fdf",
+  "prompts": {},
+  "sessions": {
+    "s_96d25274832405": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6910c514-cb6c-4456-9823-69f792568caa",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
