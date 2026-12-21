@@ -140,6 +140,7 @@ const SOURCE_FILE_PACK_CATEGORIES = new Map([
   ['tests/notebooklm-deletion-policy.test.mjs', 'governance'],
   ['scripts/pipeline/sync-rolling-ledgers.mjs', 'operations'],
   ['tests/sync-rolling-ledgers.test.mjs', 'operations'],
+  ['modules/obsidian/synthesize-wiki.ts', 'targets'],
 ]);
 
 // Filename patterns for packs whose notes are rarely tagged with their own
