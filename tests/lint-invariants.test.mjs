@@ -6,12 +6,17 @@ import {
   collectDefaultFiles,
   checkImmutableStagingChanges,
   checkDuplicateNotebookTargets,
+  checkTrackedGeneratedWikiStubs,
+  checkRepoTrackedGeneratedWikiStubs,
   checkUnreferencedPackExports,
   checkRepoUnreferencedPackExports,
 } from '../scripts/lint-invariants.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 test('lintSourceFile: catches shell: true in execFile and spawn calls', () => {
   const badSource = `
@@ -375,6 +380,57 @@ test('checkDuplicateNotebookTargets: passes on live core/categories.json and sta
   const categories = JSON.parse(fs.readFileSync(new URL('../core/categories.json', import.meta.url), 'utf8'));
   const manifest = JSON.parse(fs.readFileSync(new URL('../state/knowledge-plane-notebooks.json', import.meta.url), 'utf8'));
   assert.deepEqual(checkDuplicateNotebookTargets(categories, manifest), []);
+});
+
+test('checkTrackedGeneratedWikiStubs: flags dot-pages under both wiki roots and offline-template stubs under wiki/', () => {
+  const stubBody = [
+    '---',
+    'title: "ArtifactGenerator"',
+    'draft: true',
+    '---',
+    '# ArtifactGenerator',
+    'Offline draft template for ArtifactGenerator staged from configs/artifact-generator.yaml.',
+    'Draft specification for ArtifactGenerator. Synthesized via OfflineTemplateProvider.',
+  ].join('\n');
+  const legitDoc = [
+    '# ModulesObsidianProvidersOfflineTemplateProvider',
+    'Documents how OfflineTemplateProvider synthesizes offline wiki drafts.',
+  ].join('\n');
+
+  const trackedPaths = [
+    'wiki/kb-sync/wiki/.Catalog.md',
+    'obsidian/vault/wiki/kb-sync/wiki/.SyncStatus.md',
+    'wiki/kb-sync/wiki/ArtifactGenerator.md',
+    'wiki/kb-sync/wiki/ModulesObsidianProvidersOfflineTemplateProvider.md',
+    'wiki/entities/kb-sync--modules-obsidian-providers-offlineTemplateProvider.ts--39c465cb.md',
+    'wiki/index-research.md',
+    'obsidian/vault/wiki/kb-sync/wiki/ArtifactGenerator.md',
+  ];
+  const contents = new Map([
+    ['wiki/kb-sync/wiki/ArtifactGenerator.md', stubBody],
+    ['wiki/kb-sync/wiki/ModulesObsidianProvidersOfflineTemplateProvider.md', legitDoc],
+    ['wiki/entities/kb-sync--modules-obsidian-providers-offlineTemplateProvider.ts--39c465cb.md', legitDoc],
+    ['wiki/index-research.md', legitDoc],
+    ['obsidian/vault/wiki/kb-sync/wiki/ArtifactGenerator.md', stubBody],
+  ]);
+
+  const violations = checkTrackedGeneratedWikiStubs(trackedPaths, (p) => contents.get(p) ?? '');
+  assert.equal(violations.length, 3);
+  assert.deepEqual(
+    violations.map((v) => v.file),
+    [
+      'wiki/kb-sync/wiki/.Catalog.md',
+      'obsidian/vault/wiki/kb-sync/wiki/.SyncStatus.md',
+      'wiki/kb-sync/wiki/ArtifactGenerator.md',
+    ],
+  );
+  assert.ok(violations.every((v) => v.rule === 'no-tracked-generated-wiki-stubs'));
+  assert.ok(violations.every((v) => v.message.startsWith('[LINT_NO_TRACKED_GENERATED_WIKI_STUB]')));
+  assert.ok(violations.every((v) => v.message.includes('Generated offline-template stubs must not be committed; delete the file and let the pipeline regenerate it locally (gitignored)')));
+});
+
+test('checkRepoTrackedGeneratedWikiStubs: passes on live repo with zero violations', () => {
+  assert.deepEqual(checkRepoTrackedGeneratedWikiStubs(REPO_ROOT), []);
 });
 
 test('checkUnreferencedPackExports: flags dead consolidate-pack exports and names the fix', () => {

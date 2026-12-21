@@ -10,6 +10,7 @@
  *   6. no-inline-pid-probe: Banning inline process.kill(pid, 0) liveness probes outside core/pid-lock.mjs.
  *   7. no-inline-win-spawn: Banning inline ComSpec wrappers and bare 'bash' spawns outside core/spawn-cli.mjs.
  *   8. no-unreferenced-pack-exports: Flagging named exports of scripts/consolidate-pack.mjs unreferenced in other JS/TS/MJS files.
+ *   9. no-tracked-generated-wiki-stubs: Banning committed generated dot-pages and offline-template wiki stubs.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -529,12 +530,14 @@ export function checkImmutableStagingChanges(diffNameStatusOutput) {
   return violations;
 }
 
+const GENERATED_WIKI_DOT_PAGE_RE = /(?:^|\/)wiki\/kb-sync\/wiki\/\.[^/]+\.md$/;
+
 const RUNTIME_STATE_PATTERNS = [
   /(?:^|\/)\.(?:sync-status|wiki-sync-status|wiki-sync-receipt|autoheal-receipt|repair-manifest|autoheal-report|drift-report|validation-report|pipeline-state|nightly-dag-state)\.json$/,
   /(?:^|\/)drift-triage-report\.json$/,
   /\.lock$/,
   /(?:^|\/)(?:\.kb_cache|_kb-sync-staging|_status-feed)\//,
-  /^obsidian\/vault\/wiki\/kb-sync\/wiki\/\.[^/]+\.md$/,
+  GENERATED_WIKI_DOT_PAGE_RE,
 ];
 
 export function checkRuntimeStateStaging(diffNameStatusOutput) {
@@ -554,6 +557,52 @@ export function checkRuntimeStateStaging(diffNameStatusOutput) {
     }
   }
   return violations;
+}
+
+export function checkTrackedGeneratedWikiStubs(trackedPaths, readFile) {
+  const violations = [];
+  for (const rawPath of trackedPaths || []) {
+    const filePath = String(rawPath || '').replace(/\\/g, '/');
+    if (!filePath) continue;
+    if (GENERATED_WIKI_DOT_PAGE_RE.test(filePath)) {
+      violations.push({
+        rule: 'no-tracked-generated-wiki-stubs',
+        file: filePath,
+        message: `[LINT_NO_TRACKED_GENERATED_WIKI_STUB] ${filePath}: Generated offline-template stubs must not be committed; delete the file and let the pipeline regenerate it locally (gitignored).`,
+      });
+      continue;
+    }
+    if (filePath.startsWith('wiki/') && filePath.endsWith('.md') && typeof readFile === 'function') {
+      const content = readFile(filePath);
+      if (
+        typeof content === 'string' &&
+        /^Offline draft template for/m.test(content) &&
+        content.includes('Synthesized via OfflineTemplateProvider')
+      ) {
+        violations.push({
+          rule: 'no-tracked-generated-wiki-stubs',
+          file: filePath,
+          message: `[LINT_NO_TRACKED_GENERATED_WIKI_STUB] ${filePath}: Generated offline-template stubs must not be committed; delete the file and let the pipeline regenerate it locally (gitignored).`,
+        });
+      }
+    }
+  }
+  return violations;
+}
+
+export function checkRepoTrackedGeneratedWikiStubs(repoRoot = REPO_ROOT) {
+  const raw = execFileSync('git', ['ls-files', '-z'], {
+    cwd: repoRoot,
+    encoding: 'utf8',
+    windowsHide: true,
+    maxBuffer: 64 * 1024 * 1024,
+  });
+  const trackedPaths = raw.split('\0').filter(Boolean);
+  return checkTrackedGeneratedWikiStubs(trackedPaths, (relPath) => {
+    const fullPath = path.join(repoRoot, relPath);
+    if (!fs.existsSync(fullPath)) return '';
+    return fs.readFileSync(fullPath, 'utf8');
+  });
 }
 
 export function checkDuplicateNotebookTargets(categoriesData, manifestData = null) {
@@ -690,6 +739,7 @@ if (process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(__fi
     const categoriesData = fs.existsSync(categoriesPath) ? JSON.parse(fs.readFileSync(categoriesPath, 'utf8')) : null;
     const manifestData = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, 'utf8')) : null;
     violations.push(...checkDuplicateNotebookTargets(categoriesData, manifestData));
+    violations.push(...checkRepoTrackedGeneratedWikiStubs(REPO_ROOT));
     violations.push(...checkRepoUnreferencedPackExports(REPO_ROOT));
   }
   if (violations.length > 0) {
