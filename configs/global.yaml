@@ -70,6 +70,14 @@ trm:
     mode: "local_first"
     oauth_client_json: ""
     on_missing_auth: "quarantine_gdoc_auth_expired"
+  daily_commit_reports:
+    drive_folder_id: "105ngq3rfUod1WUQvsmTUBJvkAIkDsWyr"
+    status: "retired"
+    retired_since: "2026-12-15"
+    reason: "No daily commit reports written since 2026-12-15; no active exporter job exists."
+    replacement_dedup:
+      - "daily_status.json"
+      - "github_notifications"
   taxonomy:
     agent_origin: ["copilot", "grok", "human"]
     agent_version: ["m365-copilot", "copilot-web", "copilot-mobile", "grok-mobile", "grok-web", "grok-deepsearch", "manual-paste", "field-notes"]

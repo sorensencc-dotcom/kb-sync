@@ -470,6 +470,45 @@ export const SYNTHETIC_SOURCE_PATTERNS = [
   /\.nlm_pack/i,
 ];
 
+export const BASELINE_DELTA_SOURCE_PATTERNS = [
+  /^TRM\s+(?:Research|Operational)\s+Gaps\s+&\s+Synthesis/i,
+  /^Ecosystem\s+Architecture\s+Guide/i,
+  /Daily\s+Synthesis\s+Log/i,
+  /Rolling\s+(?:7-Day\s+)?(?:Ledger|Log)/i,
+];
+
+const DAILY_LOG_SOURCE_RE = /Daily\s+Synthesis\s+Log|Rolling\s+(?:7-Day\s+)?(?:Ledger|Log)/i;
+export const MAX_DELTA_DAILY_LOG_SOURCES = 3;
+
+export function selectBaselineDeltaSources(sources) {
+  if (!Array.isArray(sources)) return [];
+  const always = [];
+  const logs = [];
+  for (const s of sources) {
+    const t = (s?.title || s?.name || '').trim();
+    if (!s?.id || !BASELINE_DELTA_SOURCE_PATTERNS.some((p) => p.test(t))) continue;
+    if (DAILY_LOG_SOURCE_RE.test(t)) logs.push(s);
+    else always.push(s);
+  }
+  const stamp = (s) => {
+    const dateMatch = String(s?.title || s?.name || '').match(/(\d{4}-\d{2}-\d{2})/);
+    const fromTitle = dateMatch ? Date.parse(dateMatch[1]) : 0;
+    const fromMeta = Date.parse(s?.updated_at || s?.created_at || '') || 0;
+    return Math.max(fromTitle, fromMeta);
+  };
+  const recentLogs = logs.sort((a, b) => stamp(b) - stamp(a)).slice(0, MAX_DELTA_DAILY_LOG_SOURCES);
+  return [...always, ...recentLogs];
+}
+
+export function resolveTurnSourceIds(question, baseSourceFilter, sources = [], { isSandbox = false } = {}) {
+  if (isSandbox) return baseSourceFilter;
+  if (!question || !String(question.id || '').startsWith('delta-')) return baseSourceFilter;
+  const baselineIds = selectBaselineDeltaSources(sources).map((s) => s.id);
+  if (baselineIds.length === 0) return baseSourceFilter;
+  const baseIds = Array.isArray(baseSourceFilter) ? baseSourceFilter : [];
+  return Array.from(new Set([...baseIds, ...baselineIds]));
+}
+
 export function isSyntheticSource(source) {
   if (!source) return false;
   const t = (source.title || source.name || '').trim();
@@ -999,8 +1038,15 @@ export async function runChatInjection(options = {}) {
       } else {
         let queryRes;
         try {
+          const turnSourceIds = resolveTurnSourceIds(q, sourceFilter, sources, { isSandbox });
+          if (!isSandbox && String(q.id || '').startsWith('delta-') && Array.isArray(turnSourceIds)) {
+            const addedCount = turnSourceIds.length - (Array.isArray(sourceFilter) ? sourceFilter.length : 0);
+            if (addedCount > 0) {
+              console.log(`  [DELTA-BASELINE] Auto-selected ${addedCount} baseline synthesis/guide/log source(s) for ${q.id}.`);
+            }
+          }
           queryRes = await queryFn(notebook.uuid, q.text, {
-            sourceIds: sourceFilter,
+            sourceIds: turnSourceIds,
             timeoutSeconds: queryTimeout,
             newConversation: true,
           });

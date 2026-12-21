@@ -551,7 +551,7 @@ export async function ingestDriveFindings(options = {}) {
           targetFile = path.join(targetDir, `${slug}.${timeSuffix}.md`);
         }
 
-        const docContent = `---\nsource: ${frontmatter.source || 'grok'}\nskill: ${frontmatter.skill || 'drive-it'}\ntopic: ${frontmatter.topic || 'general'}\naction_type: ${frontmatter.action_type || 'antigravity_triage'}\ntitle: "${(frontmatter.title || slug).replace(/"/g, '\\"')}"\n${actionId ? `id: ${JSON.stringify(actionId)}\naction_id: ${JSON.stringify(actionId)}\n` : ''}created: ${frontmatter.created || new Date().toISOString()}\nfolder_id: ${frontmatter.folder_id || ''}\nstatus: drop\nprovenance_type: mobile_inbox_drop\ncontent_sha256: ${content_sha256}\n---\n\n${body}\n`;
+        const docContent = `---\nsource: ${frontmatter.source || 'grok'}\nskill: ${frontmatter.skill || 'drive-it'}\ntopic: ${frontmatter.topic || 'general'}\naction_type: ${frontmatter.action_type || 'antigravity_triage'}\n${frontmatter.intent ? `intent: ${JSON.stringify(String(frontmatter.intent))}\n` : ''}title: "${(frontmatter.title || slug).replace(/"/g, '\\"')}"\n${actionId ? `id: ${JSON.stringify(actionId)}\naction_id: ${JSON.stringify(actionId)}\n` : ''}created: ${frontmatter.created || new Date().toISOString()}\nfolder_id: ${frontmatter.folder_id || ''}\nstatus: drop\nprovenance_type: mobile_inbox_drop\ncontent_sha256: ${content_sha256}\n---\n\n${body}\n`;
 
         writeFileAtomic(targetFile, docContent);
         touchedFiles.push(targetFile);

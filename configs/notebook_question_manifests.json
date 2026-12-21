@@ -7,7 +7,7 @@
       "target_count": 17,
       "injected_questions": [
         "What are our major accomplishments in the last day?",
-        "Where are areas for improvement, and are any identified friction points already resolved or pending review in recent daily commit reports (last 3–5 days)?",
+        "Where are areas for improvement, and are any identified friction points already resolved or pending review in daily_status.json or recent GitHub notifications (last 3–5 days)?",
         "What key enhancements should we be focusing on?",
         "For new sources recently added, how can they help us, where do they fit into our architecture, which target repository (toolforge, rewrite-mcp, sigil, kb-sync, ironledger) or canonical KB module is responsible for implementation, and should this be an IMPLEMENT task or an EVALUATE spike?"
       ],

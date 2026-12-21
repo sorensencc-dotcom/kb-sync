@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kb-sync.local/schemas/raw-action-card.schema.json",
+  "title": "Raw Action Card (Pre-Drop / Mobile Inbox Contract)",
+  "description": "Shared contract enforced upstream by toolforge/scripts/trm-card-validation.mjs (validatePreDropActionCard) and downstream by kb-sync/scripts/validate-drive-findings.mjs (validateRawActionCard).",
+  "type": "object",
+  "required": ["source", "action_type", "intent", "acceptance_criteria"],
+  "properties": {
+    "source": { "type": "string", "minLength": 1 },
+    "action_type": { "type": "string", "enum": ["antigravity_triage", "deterministic_fix"] },
+    "intent": { "type": "string", "minLength": 1 },
+    "acceptance_criteria": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "topic": { "type": "string" },
+    "title": { "type": "string" },
+    "summary": { "type": "string" },
+    "created": { "type": "string", "format": "date-time" }
+  }
+}

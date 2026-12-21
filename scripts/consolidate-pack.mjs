@@ -141,6 +141,9 @@ const SOURCE_FILE_PACK_CATEGORIES = new Map([
   ['scripts/pipeline/sync-rolling-ledgers.mjs', 'operations'],
   ['tests/sync-rolling-ledgers.test.mjs', 'operations'],
   ['modules/obsidian/synthesize-wiki.ts', 'targets'],
+  ['core/targets.mjs', 'targets'],
+  ['scripts/nlm-pack-replace-gate.mjs', 'targets'],
+  ['wiki/concepts/ironledger-architecture.md', 'ironledger'],
 ]);
 
 // Filename patterns for packs whose notes are rarely tagged with their own
@@ -507,7 +510,15 @@ export function consolidatePacks(options = {}) {
       }
 
       const sourceFile = String(fm.sourceFile || '').replace(/\\/g, '/').replace(/^\.\//, '');
-      const cat = SOURCE_FILE_PACK_CATEGORIES.get(sourceFile) || resolveCategoryKey(fm.category || '');
+      const rawCat = String(fm.category || '').toLowerCase().trim();
+      let cat = SOURCE_FILE_PACK_CATEGORIES.get(sourceFile)
+        || SOURCE_FILE_PACK_CATEGORIES.get(relPath)
+        || resolveCategoryKey(fm.category || '');
+      // Keep stub adapter metadata inventories out of KB - Targets so pack_targets.txt
+      // reflects core target/gate sources (core/targets.mjs, nlm-pack-replace-gate.mjs).
+      if (cat === 'targets' && rawCat === 'adapters' && fm.generationKind === 'metadata-inventory') {
+        cat = 'modules';
+      }
 
       const item = { relPath, filePath, content, frontmatter: fm };
       const softwareLeak = isSoftwareEntityLeak(relPath, content, fm);
