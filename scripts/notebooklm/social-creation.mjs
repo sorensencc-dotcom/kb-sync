@@ -8,7 +8,8 @@ const folders = {
   'cast-iron-charlie': 'Cast Iron Charlie',
 };
 const root =
-  process.env.NOTEBOOK_SOCIAL_DRIVE_DIR || 'G:/My Drive/Notebook Social Assets';
+  process.env.NOTEBOOK_SOCIAL_DRIVE_DIR ||
+  'G:/My Drive/Admin/Notebook Social Assets';
 const cic = 'cast-iron-charlie';
 const read = (file) =>
   JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
