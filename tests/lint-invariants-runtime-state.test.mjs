@@ -34,4 +34,40 @@ describe('checkRuntimeStateStaging', () => {
     const violations = checkRuntimeStateStaging(diff);
     assert.equal(violations.length, 0);
   });
+
+  it('checks the destination of a staged rename or copy', () => {
+    const diff = [
+      'R100\tnotes/a.json\t.sync-status.json',
+      'R087\tsrc/report.json\t_status-feed/daily.json',
+      'C100\tsrc/x.json\t.pipeline-state.json',
+      'R100\t.sync-status.json\tnotes/sync-status-archive.json',
+    ].join('\n');
+
+    const violations = checkRuntimeStateStaging(diff);
+    assert.deepEqual(
+      violations.map((v) => v.file),
+      ['.sync-status.json', '_status-feed/daily.json', '.pipeline-state.json'],
+    );
+  });
+
+  it('blocks generated reports, autoheal backups and interrupted atomic-write temp files', () => {
+    const diff = [
+      'A\t.performance-report.json',
+      'A\t.coverage-report.json',
+      'A\t.cross-repo-drift-report.json',
+      'A\t.nlm-quarantine.json',
+      'A\t.autoheal-backups/run-1/manifest.json',
+      'A\tobsidian/vault/.autoheal-backups/run-1/Page.md',
+      'A\t.sync-status.json.tmp-4242-0b1c2d3e',
+      'A\tsub/drift-triage-report.json.tmp-1-abc',
+    ].join('\n');
+
+    const violations = checkRuntimeStateStaging(diff);
+    assert.equal(violations.length, 8);
+  });
+
+  it('keeps paths with spaces intact', () => {
+    const violations = checkRuntimeStateStaging('A\tCIC/Rewrite Labs/.sync-status.json');
+    assert.deepEqual(violations.map((v) => v.file), ['CIC/Rewrite Labs/.sync-status.json']);
+  });
 });
