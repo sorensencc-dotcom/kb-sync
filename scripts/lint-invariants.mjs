@@ -532,22 +532,40 @@ export function checkImmutableStagingChanges(diffNameStatusOutput) {
 
 const GENERATED_WIKI_DOT_PAGE_RE = /(?:^|\/)wiki\/kb-sync\/wiki\/\.[^/]+\.md$/;
 
+// Optional suffix for the temp file core/atomic-write.mjs writes next to its
+// target (`<file>.tmp-<pid>-<uuid>`); an interrupted write leaves it behind.
+const ATOMIC_TMP_SUFFIX = '(?:\\.tmp-[^/]+)?';
+
 const RUNTIME_STATE_PATTERNS = [
-  /(?:^|\/)\.(?:sync-status|wiki-sync-status|wiki-sync-receipt|autoheal-receipt|repair-manifest|autoheal-report|drift-report|validation-report|pipeline-state|nightly-dag-state)\.json$/,
-  /(?:^|\/)drift-triage-report\.json$/,
+  new RegExp(
+    `(?:^|/)\\.(?:sync-status|wiki-sync-status|wiki-sync-receipt|autoheal-receipt|repair-manifest|autoheal-report|drift-report|validation-report|pipeline-state|nightly-dag-state|performance-report|coverage-report|cross-repo-drift-report|nlm-quarantine)\\.json${ATOMIC_TMP_SUFFIX}$`,
+  ),
+  new RegExp(`(?:^|/)drift-triage-report\\.json${ATOMIC_TMP_SUFFIX}$`),
   /\.lock$/,
-  /(?:^|\/)(?:\.kb_cache|_kb-sync-staging|_status-feed)\//,
+  /(?:^|\/)(?:\.kb_cache|_kb-sync-staging|_status-feed|\.autoheal-backups)\//,
   GENERATED_WIKI_DOT_PAGE_RE,
 ];
 
+// Parse one `git diff --name-status` line. Fields are tab-separated; renames
+// and copies (R<score>/C<score>) carry source and destination paths.
+function parseNameStatusLine(rawLine) {
+  const line = rawLine.replace(/\r$/, '');
+  if (!line.trim()) return null;
+  const fields = line.includes('\t') ? line.split('\t') : line.trim().split(/\s+/);
+  const [status, ...paths] = fields;
+  return { status: status.trim(), paths: paths.map((p) => p.replace(/\\/g, '/')) };
+}
+
 export function checkRuntimeStateStaging(diffNameStatusOutput) {
   const violations = [];
-  for (const rawLine of String(diffNameStatusOutput || '').split(/\r?\n/)) {
-    const line = rawLine.trim();
-    if (!line) continue;
-    const [status, ...rest] = line.split(/\s+/);
+  for (const rawLine of String(diffNameStatusOutput || '').split(/\n/)) {
+    const entry = parseNameStatusLine(rawLine);
+    if (!entry) continue;
+    const { status, paths } = entry;
     if (/^D/i.test(status)) continue;
-    const filePath = rest.join(' ').replace(/\\/g, '/');
+    // For a rename or copy, the destination is what lands in the commit.
+    const filePath = paths[paths.length - 1];
+    if (!filePath) continue;
     if (RUNTIME_STATE_PATTERNS.some((re) => re.test(filePath))) {
       violations.push({
         rule: 'no-staged-runtime-state',

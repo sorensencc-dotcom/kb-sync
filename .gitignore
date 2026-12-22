@@ -59,3 +59,6 @@ notebooklm-mcp-cli/
 **/.nightly-dag-state.json
 **/.nlm.lock
 test-vault-perf/
+# Temp files core/atomic-write.mjs leaves behind when a runtime-state write is interrupted
+**/.*.json.tmp-*
+**/drift-triage-report.json.tmp-*
