@@ -768,6 +768,15 @@ function appendToTodos(taskLine: string, signatureKey: string) {
   } catch {}
 }
 
+// Runtime telemetry rewritten in place by scheduled status aggregators; excluded from SHA-256 drift detection so live status refreshes do not report false drift.
+export const RUNTIME_TELEMETRY_EXCLUDES = new Set([
+  "modules/wiki/daily_status.json",
+]);
+
+export function isRuntimeTelemetryFile(fileRel: string): boolean {
+  return RUNTIME_TELEMETRY_EXCLUDES.has(fileRel.replace(/\\/g, "/"));
+}
+
 // A staged copy is the ground truth for what the wiki pipeline ingested; the
 // commit-vs-publish date comparison is only a fallback for unstaged files.
 export function classifySourceDrift(input: {
@@ -825,6 +834,7 @@ export function runDriftDetection(): DriftReport {
   const stagingBase = getLatestValidStagingDir();
 
   for (const fileRel of sourceFiles) {
+    if (isRuntimeTelemetryFile(fileRel)) continue;
     const fullSourcePath = path.join(REPO_ROOT, fileRel);
     const commitDateStr = getLastCommitDate(fileRel, commitMap);
     const commitDate = new Date(commitDateStr);

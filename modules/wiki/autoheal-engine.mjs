@@ -367,12 +367,9 @@ export async function sweepStagingVault(options = {}) {
 
   let scanRoot = targetDir;
   if (!scanRoot) {
-    try {
-      await fs.stat(paths.stagingDir);
-      scanRoot = paths.stagingDir;
-    } catch {
-      scanRoot = paths.wikiDir;
-    }
+    // Raw staging snapshots under _kb-sync-staging are immutable inputs used for
+    // SHA-256 drift detection; default unscoped sweeps to wikiDir instead.
+    scanRoot = paths.wikiDir || paths.stagingDir;
   }
 
   const cacheDir = path.join(root, '.kb_cache');
