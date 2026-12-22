@@ -1,0 +1,19 @@
+modules/wiki/validate-staging-docs.mjs
+  s_77c5bfa04dedc5::t_9b322289402f3a 741-757
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9ab07545a94e9255d363210d3a8a3d68a33043f4",
+  "prompts": {},
+  "sessions": {
+    "s_77c5bfa04dedc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38e40757-b862-436f-8785-4461fd7e02b9",
+        "model": "unknown"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
