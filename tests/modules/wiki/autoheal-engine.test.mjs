@@ -107,3 +107,33 @@ test('autoheal-engine skips bare CIC GitHub Wiki nav partials even with leading 
     fs.rmSync(tmpRoot, { recursive: true, force: true });
   }
 });
+
+test('autoheal-engine defaults unscoped sweeps to wikiDir and leaves _kb-sync-staging untouched', async () => {
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'autoheal-default-wikidir-'));
+  const wikiDir = path.join(tmpRoot, 'wiki');
+  const stagingDir = path.join(tmpRoot, '_kb-sync-staging', 'kb-sync', '20261222-000000');
+  fs.mkdirSync(wikiDir, { recursive: true });
+  fs.mkdirSync(stagingDir, { recursive: true });
+
+  const wikiNote = path.join(wikiDir, 'note.md');
+  const stagingNote = path.join(stagingDir, 'README.md');
+  const rawWiki = '# Note\nBody.\n';
+  const rawStaging = '# Artifact Generator\nRaw immutable source.\n';
+  fs.writeFileSync(wikiNote, rawWiki, 'utf8');
+  fs.writeFileSync(stagingNote, rawStaging, 'utf8');
+
+  try {
+    const report = await sweepStagingVault({
+      vaultRoot: tmpRoot,
+      fix: true,
+      allowDirty: true,
+      compileVFS: false
+    });
+    assert.equal(report.status, 'APPLIED');
+    assert.equal(report.filesHealed, 1);
+    assert.match(fs.readFileSync(wikiNote, 'utf8'), /^---\r?\n/);
+    assert.equal(fs.readFileSync(stagingNote, 'utf8'), rawStaging);
+  } finally {
+    fs.rmSync(tmpRoot, { recursive: true, force: true });
+  }
+});

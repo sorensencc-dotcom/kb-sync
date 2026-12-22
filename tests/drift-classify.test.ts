@@ -1,5 +1,11 @@
-import { classifySourceDrift as classifyTs } from "../modules/wiki/detect-drift.ts";
-import { classifySourceDrift as classifyJs } from "../modules/wiki/detect-drift.js";
+import {
+  classifySourceDrift as classifyTs,
+  isRuntimeTelemetryFile as isTelemetryTs,
+} from "../modules/wiki/detect-drift.ts";
+import {
+  classifySourceDrift as classifyJs,
+  isRuntimeTelemetryFile as isTelemetryJs,
+} from "../modules/wiki/detect-drift.js";
 
 console.log("[TEST] Running: Drift classification...");
 
@@ -39,6 +45,12 @@ for (const [impl, classifySourceDrift] of [["ts", classifyTs], ["js", classifyJs
     classifySourceDrift({ commitDate: before, lastSyncDate: lastSync, sourceHash: "a", stagedHash: null }),
     null,
   );
+}
+
+for (const [impl, isRuntimeTelemetryFile] of [["ts", isTelemetryTs], ["js", isTelemetryJs]] as const) {
+  expect(`${impl}: daily_status.json excluded`, isRuntimeTelemetryFile("modules/wiki/daily_status.json"), true);
+  expect(`${impl}: backslash daily_status.json excluded`, isRuntimeTelemetryFile("modules\\wiki\\daily_status.json"), true);
+  expect(`${impl}: schema.md not excluded`, isRuntimeTelemetryFile("modules/wiki/schema.md"), false);
 }
 
 console.log("[PASS] ✓ Drift classification trusts staging hashes over commit dates");

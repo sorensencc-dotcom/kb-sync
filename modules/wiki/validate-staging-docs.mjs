@@ -738,18 +738,23 @@ async function main() {
     logInfo(`Target: ${target}`);
 
     if (isAutoheal) {
-      logInfo(`Running autoheal sweeper on ${targetDir}`);
-      const healReport = await sweepStagingVault({
-        vaultRoot,
-        targetDir: targetDir,
-        fix: true,
-        index: registry,
-        allowDirty: true
-      });
-      aggregatedAutohealSummary.filesScanned += healReport.filesScanned;
-      aggregatedAutohealSummary.filesHealed += healReport.filesHealed;
-      if (healReport.repairs) aggregatedAutohealSummary.repairs.push(...healReport.repairs);
-      logInfo(`Autoheal healed ${healReport.filesHealed} of ${healReport.filesScanned} files scanned`);
+      const normalizedTargetDir = targetDir.replace(/\\/g, '/');
+      if (normalizedTargetDir.includes('/_kb-sync-staging/')) {
+        logWarn(`Skipping autoheal mutation on immutable raw staging snapshot: ${targetDir}`);
+      } else {
+        logInfo(`Running autoheal sweeper on ${targetDir}`);
+        const healReport = await sweepStagingVault({
+          vaultRoot,
+          targetDir: targetDir,
+          fix: true,
+          index: registry,
+          allowDirty: true
+        });
+        aggregatedAutohealSummary.filesScanned += healReport.filesScanned;
+        aggregatedAutohealSummary.filesHealed += healReport.filesHealed;
+        if (healReport.repairs) aggregatedAutohealSummary.repairs.push(...healReport.repairs);
+        logInfo(`Autoheal healed ${healReport.filesHealed} of ${healReport.filesScanned} files scanned`);
+      }
     }
 
     let files;
