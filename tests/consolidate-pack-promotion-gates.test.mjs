@@ -185,3 +185,117 @@ test('isSoftwareEntityLeak flags wiki/kb-sync/ paths and Offline draft template 
   assert.equal(pack.isSoftwareEntityLeak('wiki/research/foo.md', 'Offline draft template for some topic.'), true);
   assert.equal(pack.isSoftwareEntityLeak('wiki/research/foo.md', 'Historical memo on Ford River Rouge.'), false);
 });
+
+function writeNote(dir, name, frontmatter, body) {
+  fs.writeFileSync(path.join(dir, name), ['---', ...frontmatter, '---', '', body].join('\n'), 'utf8');
+}
+
+function readFamily(outDir, results, category) {
+  return results
+    .filter((r) => r.packDef.category === category)
+    .map((r) => fs.readFileSync(r.packFile, 'utf8'))
+    .join('\n');
+}
+
+test('#235 review: facts from quarantined, blocked, or gate-rejected notes stay out of fact registries', () => {
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'kb-promo-facts-'));
+  try {
+    const researchDir = path.join(tmpRoot, 'wiki', 'research');
+    fs.mkdirSync(researchDir, { recursive: true });
+    writeNote(researchDir, 'quarantined-source.md', ['category: willow-run', 'status: quarantined'], 'Quarantined body.');
+    writeNote(researchDir, 'post-war-websockets.md', ['category: post-war', 'status: active'], 'Mentions WebSockets.');
+    writeNote(researchDir, 'willow-run-draft-source.md', ['category: willow-run', 'status: draft'], 'Draft body.');
+    writeNote(researchDir, 'willow-run-clean-source.md', ['category: willow-run', 'status: active', 'verification_status: verified'], 'Clean body.');
+
+    const fact = (subject, sourcePath, category) => ({
+      fact_id: `sha256:${subject.toLowerCase()}`,
+      subject,
+      predicate: 'recorded',
+      object: 'value',
+      category,
+      source_path: sourcePath
+    });
+    const stagingDir = path.join(tmpRoot, '_kb-sync-staging');
+    fs.mkdirSync(stagingDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(stagingDir, 'settled_facts.json'),
+      JSON.stringify([
+        fact('QUARANTINED_FACT_SUBJECT', 'wiki/research/quarantined-source.md', 'willow-run'),
+        fact('KEYWORD_BLOCKED_FACT_SUBJECT', 'wiki/research/post-war-websockets.md', 'post-war'),
+        fact('DRAFT_FACT_SUBJECT', 'wiki/research/willow-run-draft-source.md', 'willow-run'),
+        fact('CLEAN_FACT_SUBJECT', 'wiki/research/willow-run-clean-source.md', 'willow-run')
+      ]),
+      'utf8'
+    );
+
+    const outDir = path.join(tmpRoot, '.nlm_pack');
+    const results = pack.consolidatePacks({ rootDir: tmpRoot, outDir });
+    const all = results.map((r) => fs.readFileSync(r.packFile, 'utf8')).join('\n');
+    const willowRun = readFamily(outDir, results, 'willow-run');
+    const postWar = readFamily(outDir, results, 'post-war');
+    const masterKb = readFamily(outDir, results, 'master-kb');
+
+    assert.doesNotMatch(all, /QUARANTINED_FACT_SUBJECT/, 'quarantined note facts leaked into a pack');
+    assert.doesNotMatch(postWar, /KEYWORD_BLOCKED_FACT_SUBJECT/, 'blocked note facts leaked into post-war');
+    assert.doesNotMatch(masterKb, /KEYWORD_BLOCKED_FACT_SUBJECT/);
+    assert.doesNotMatch(masterKb, /DRAFT_FACT_SUBJECT/, 'gate-rejected note facts leaked into master-kb');
+    // A draft note still belongs to its own thematic pack, so its facts stay there.
+    assert.match(willowRun, /DRAFT_FACT_SUBJECT/);
+    assert.match(willowRun, /CLEAN_FACT_SUBJECT/);
+    assert.match(masterKb, /CLEAN_FACT_SUBJECT/);
+  } finally {
+    fs.rmSync(tmpRoot, { recursive: true, force: true });
+  }
+});
+
+test('#235 review: software keywords are blocked from every historical workstream pack and filename bucket', () => {
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'kb-promo-keywords-'));
+  try {
+    const researchDir = path.join(tmpRoot, 'wiki', 'research');
+    fs.mkdirSync(researchDir, { recursive: true });
+    writeNote(researchDir, 'ford-politics-kms.md', ['category: ford-politics', 'status: active'], 'KEYWORD_CAT_MARKER_3301 rotates KMS DEKs.');
+    writeNote(researchDir, 'post-war-graft.md', ['category: research', 'status: active'], 'KEYWORD_BUCKET_MARKER_3302 Graft AST notes.');
+    writeNote(researchDir, 'post-war-clean.md', ['category: research', 'status: active'], 'KEYWORD_CLEAN_MARKER_3303 1946 reconversion.');
+
+    const outDir = path.join(tmpRoot, '.nlm_pack');
+    const results = pack.consolidatePacks({ rootDir: tmpRoot, outDir });
+    const fordPolitics = readFamily(outDir, results, 'ford-politics');
+    const postWar = readFamily(outDir, results, 'post-war');
+
+    assert.doesNotMatch(fordPolitics, /KEYWORD_CAT_MARKER_3301/);
+    assert.doesNotMatch(postWar, /KEYWORD_BUCKET_MARKER_3302/);
+    assert.match(postWar, /KEYWORD_CLEAN_MARKER_3303/);
+  } finally {
+    fs.rmSync(tmpRoot, { recursive: true, force: true });
+  }
+});
+
+test('#235 review: inline YAML comments on status do not bypass quarantine or draft gates', () => {
+  assert.equal(pack.normalizeFrontmatterStatus('quarantined # pending legal review'), 'quarantined');
+  assert.equal(pack.normalizeFrontmatterStatus('"Draft"'), 'draft');
+  assert.equal(pack.normalizeFrontmatterStatus(undefined), '');
+  assert.deepEqual(
+    pack.passesMasterKbPromotionGates('wiki/research/x.md', 'Clean.', { status: 'draft # wip' }, new Set(), 'willow-run'),
+    { allowed: false, reason: 'status-draft' }
+  );
+
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'kb-promo-inline-'));
+  try {
+    const researchDir = path.join(tmpRoot, 'wiki', 'research');
+    fs.mkdirSync(researchDir, { recursive: true });
+    writeNote(researchDir, 'inline-quarantine.md', ['category: willow-run', 'status: quarantined # pending review'], 'INLINE_QUARANTINE_MARKER_6610');
+    const results = pack.consolidatePacks({ rootDir: tmpRoot, outDir: path.join(tmpRoot, '.nlm_pack') });
+    for (const r of results) {
+      assert.doesNotMatch(fs.readFileSync(r.packFile, 'utf8'), /INLINE_QUARANTINE_MARKER_6610/);
+    }
+  } finally {
+    fs.rmSync(tmpRoot, { recursive: true, force: true });
+  }
+});
+
+test('#235 review: promotion gate defaults derive category and exclusions when callers omit them', () => {
+  assert.deepEqual(
+    pack.passesMasterKbPromotionGates('wiki/research/x.md', 'Household budget notes.', { status: 'active', category: 'personal-os' }),
+    { allowed: false, reason: 'non-historical-category' }
+  );
+});
