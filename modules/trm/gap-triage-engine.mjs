@@ -95,6 +95,9 @@ export function slugifyTopicKey(title) {
 
 const RFC_LINK_SUFFIX = /\s*\((?:Drafted|Resolved):\s*(?:\[RFC\]\([^)]*\)|[^)]*)\)/g;
 
+/** Removes the `(Drafted: ...)` and `(Resolved: ...)` suffixes from a registry line. */
+export const stripRfcLink = (text) => text.replace(RFC_LINK_SUFFIX, '');
+
 /**
  * RFC filename (without extension) for a gap. GAP numbers restart with every
  * notebook sweep and long titles are cut, so a hash of the full gap text keeps
@@ -144,17 +147,18 @@ export function parseGapItems(content) {
 
   for (const line of lines) {
     const trimmed = line.trim();
-    // Match - [ ] or - [x] or - [/] followed by optional [GAP-XXX] or text
-    const match = trimmed.match(/^-\s*\[([ xX/])\]\s*(?:\[(GAP-\d+)\])?\s*(.*)$/);
+    // Match - [ ], - [x], - [/] or - [~] (backlog, see scripts/trm-gap-backlog.mjs) followed by optional [GAP-XXX] or text
+    const match = trimmed.match(/^-\s*\[([ xX/~])\]\s*(?:\[(GAP-\d+)\])?\s*(.*)$/);
     if (match) {
       const checkState = match[1].toLowerCase();
       let status = 'pending';
       if (checkState === 'x') status = 'resolved';
       else if (checkState === '/') status = 'in-progress';
+      else if (checkState === '~') status = 'backlog';
 
       const localId = match[2] || `GAP-${String(gaps.length + 1).padStart(2, '0')}`;
       const rawText = match[3].trim();
-      const fullText = rawText.replace(RFC_LINK_SUFFIX, '').trim();
+      const fullText = stripRfcLink(rawText).trim();
       
       const colonIdx = fullText.indexOf(':');
       let title = fullText;

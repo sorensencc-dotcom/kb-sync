@@ -331,8 +331,8 @@ describe('TRM Automated Gap Triage & RFC Synthesis Suite', () => {
 
     // Title without colon and with Drafted suffix
     assert.equal(parsed[1].localId, 'GAP-02'); // auto-assigned since it's the 2nd parsed item
-    assert.equal(parsed[1].title, 'Title without colon)'); // the trailing parenthesis remains due to regex `\s*\(Drafted:[^)]*\)` missing trailing matching
-    assert.equal(parsed[1].description, 'Title without colon)');
+    assert.equal(parsed[1].title, 'Title without colon');
+    assert.equal(parsed[1].description, 'Title without colon');
 
     // Empty topicKey fallback to localId
     assert.equal(parsed[2].localId, 'GAP-12');

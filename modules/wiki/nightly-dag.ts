@@ -271,8 +271,10 @@ export async function runNightlyDag(options: NightlyDagOptions = {}): Promise<Da
 
         await runStage('drift_and_trm_triage', { softFail: true }, () => {
           const d = runCmd('npm', ['run', 'kb:drift'], repoRoot, true);
+          // The nightly resolver takes 5 gaps, so 2 from the backlog leave room for new ones.
+          const b = runCmd('npm', ['run', 'trm:backlog', '--', '--promote', '2', '--apply'], repoRoot, true);
           const t = runCmd('npm', ['run', 'trm:triage', '--', '--provider=auto'], repoRoot, true);
-          return `${d}; ${t}`;
+          return `${d}; ${b}; ${t}`;
         });
 
         await runStage('cleanup_and_roster', { softFail: true }, () => {
