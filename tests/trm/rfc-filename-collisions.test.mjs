@@ -6,7 +6,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { getDatabase } from '../../modules/cache/db-schema.mjs';
 import { executeGapTriage, parseGapItems, rfcSlugForGap } from '../../modules/trm/gap-triage-engine.mjs';
-import { planRfcMigration, applyRfcMigration, auditResolvedGaps } from '../../scripts/trm-migrate-rfc-filenames.mjs';
+import { planRfcMigration, applyRfcMigration, auditResolvedGaps, planResolvedRestore, applyResolvedRestore } from '../../scripts/trm-migrate-rfc-filenames.mjs';
 
 const TITLE = 'The Sorensen Photographic Archive: Industrial Giants at Willow Run';
 const line = (state, topic, text, link) => `- [${state}] [GAP-06] **${TITLE} (${topic})**: ${text}${link ? ` (Drafted: [RFC](${link}))` : ''}`;
@@ -26,7 +26,7 @@ async function withRepo(lines, fn) {
     });
     return await fn({ dir, research, gapsPath, triage });
   } finally {
-    fs.rmSync(dir, { recursive: true, force: true });
+    fs.rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
   }
 }
 
@@ -153,5 +153,86 @@ test('audit flags resolved gaps whose per-gap RFC is about another gap, not shar
     assert.deepEqual(of('other-gap'), [parseGapItems(wrong)[0].description]);
     assert.deepEqual(of('overview'), [parseGapItems(overview)[0].description]);
     assert.deepEqual(of('missing-file'), [parseGapItems(missing)[0].description]);
+  });
+});
+
+const asResolved = (rfc) => rfc.replace('"draft"', '"resolved"');
+
+test('restore gives a resolved gap its own overwritten RFC back and changes only its links', async () => {
+  const owner = line('/', 'a', 'Claim A.', SHARED);
+  const lost = `${line('x', 'b', 'Claim B.', SHARED)} (Resolved: [RFC](${SHARED}))`;
+  await withRepo([owner, lost], async ({ dir, gapsPath }) => {
+    fs.writeFileSync(path.join(dir, SHARED), rfcFor(owner));
+    // Newest first: a later draft must not win over the resolved version.
+    const history = () => [rfcFor(lost, 'later draft'), asResolved(rfcFor(lost, 'finding B')), asResolved(rfcFor(lost, 'older B'))];
+    const before = fs.readFileSync(gapsPath, 'utf8');
+    assert.equal(planResolvedRestore(before, { repoRoot: dir, history }).moves.length, 1);
+    assert.equal(fs.readFileSync(gapsPath, 'utf8'), before, 'planning must not write');
+
+    const { moves, backupPath } = applyResolvedRestore(gapsPath, { repoRoot: dir, history });
+    const { to } = moves[0];
+    const after = fs.readFileSync(gapsPath, 'utf8');
+    assert.equal(after, before.replace(lost, lost.replaceAll(SHARED, to)));
+    assert.equal(fs.readFileSync(backupPath, 'utf8'), before);
+    assert.match(fs.readFileSync(path.join(dir, to), 'utf8'), /status: "resolved"[\s\S]*finding B/);
+    assert.equal(fs.readFileSync(path.join(dir, SHARED), 'utf8'), rfcFor(owner));
+    assert.equal(planResolvedRestore(after, { repoRoot: dir, history }).moves.length, 0);
+  });
+});
+
+test('restore covers a resolved gap that is the only one left on the shared file', async () => {
+  const lost = resolved('b', 'Claim B.', SHARED);
+  await withRepo([lost], async ({ dir, gapsPath }) => {
+    fs.writeFileSync(path.join(dir, SHARED), rfcFor(line('/', 'a', 'Claim A.')));
+    const history = () => [asResolved(rfcFor(lost))];
+    assert.equal(planResolvedRestore(fs.readFileSync(gapsPath, 'utf8'), { repoRoot: dir, history }).moves.length, 1);
+  });
+});
+
+test('restore leaves open gaps, correct RFCs, overviews, missing files and draft-only history alone', async () => {
+  const open = line('/', 'a', 'Claim A.', SHARED);
+  const good = resolved('b', 'Claim B.', 'wiki/research/rfc-gap-07-good.md');
+  const overview = resolved('c', 'Claim C.', 'wiki/research/overview.md');
+  const missing = resolved('d', 'Claim D.', 'wiki/research/rfc-gap-07-gone.md');
+  const draftOnly = resolved('e', 'Claim E.', SHARED);
+  await withRepo([open, good, overview, missing, draftOnly], async ({ dir, research, gapsPath }) => {
+    fs.writeFileSync(path.join(dir, SHARED), rfcFor(line('/', 'z', 'unrelated')));
+    fs.writeFileSync(path.join(research, 'rfc-gap-07-good.md'), rfcFor(good));
+    fs.writeFileSync(path.join(research, 'overview.md'), 'Overview');
+    const history = () => [...[open, good, overview, missing].map((l) => asResolved(rfcFor(l))), rfcFor(draftOnly)];
+    const plan = planResolvedRestore(fs.readFileSync(gapsPath, 'utf8'), { repoRoot: dir, history });
+    assert.deepEqual(plan, { moves: [], skipped: [] });
+  });
+});
+
+test('restore never overwrites a file at the new name: links a resolved one, skips a draft', async () => {
+  const lost = resolved('b', 'Claim B.', SHARED);
+  await withRepo([lost], async ({ dir, gapsPath }) => {
+    fs.writeFileSync(path.join(dir, SHARED), rfcFor(line('/', 'a', 'Claim A.')));
+    const history = () => [asResolved(rfcFor(lost, 'from history'))];
+    const before = fs.readFileSync(gapsPath, 'utf8');
+    const target = path.join(dir, planResolvedRestore(before, { repoRoot: dir, history }).moves[0].to);
+
+    fs.writeFileSync(target, rfcFor(lost, 'open draft'));
+    const { moves, skipped } = applyResolvedRestore(gapsPath, { repoRoot: dir, history });
+    assert.deepEqual([moves.length, skipped.length], [0, 1]);
+    assert.equal(fs.readFileSync(gapsPath, 'utf8'), before);
+    assert.match(fs.readFileSync(target, 'utf8'), /open draft/);
+
+    fs.writeFileSync(target, asResolved(rfcFor(lost, 'already there')));
+    assert.equal(applyResolvedRestore(gapsPath, { repoRoot: dir, history }).moves[0].source, 'existing');
+    assert.match(fs.readFileSync(target, 'utf8'), /already there/);
+    assert.notEqual(links(gapsPath)[0], SHARED);
+  });
+});
+
+test('restore does not put a resolved RFC at a name an open gap with the same text would use', async () => {
+  const lost = resolved('b', 'Claim B.', SHARED);
+  const twin = line('/', 'b', 'Claim B.', SHARED);
+  await withRepo([lost, twin], async ({ dir, gapsPath }) => {
+    fs.writeFileSync(path.join(dir, SHARED), rfcFor(line('/', 'a', 'Claim A.')));
+    const history = () => [asResolved(rfcFor(lost))];
+    const plan = planResolvedRestore(fs.readFileSync(gapsPath, 'utf8'), { repoRoot: dir, history });
+    assert.deepEqual([plan.moves.length, plan.skipped.length], [0, 1]);
   });
 });
