@@ -1,0 +1,23 @@
+tests/trm/rfc-filename-collisions.test.mjs
+  s_3fee6bbc4a4f02::t_387ae050c31808 1-157
+modules/trm/gap-triage-engine.mjs
+  s_3fee6bbc4a4f02::t_ef6eb4b8602a4c 96-129,157,316,461,517-518,531,533,545-547
+scripts/trm-migrate-rfc-filenames.mjs
+  s_3fee6bbc4a4f02::t_65547d0cdcb679 1-211
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bd85640117362793062c2e4415de46fae6c47c8e",
+  "prompts": {},
+  "sessions": {
+    "s_3fee6bbc4a4f02": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f097c933-7e85-4344-ae2b-71afa0dd3d02",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
