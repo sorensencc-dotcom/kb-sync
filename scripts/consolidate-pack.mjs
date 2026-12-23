@@ -190,15 +190,23 @@ export function isSoftwareDomainContamination(relPath, content) {
 }
 
 /**
+ * Lower-cased frontmatter status with any YAML inline comment (` # ...`) removed,
+ * so `status: quarantined # pending review` still reads as quarantined.
+ */
+export function normalizeFrontmatterStatus(value) {
+  return String(value || '').replace(/\s+#.*$/, '').replace(/^['"]|['"]$/g, '').toLowerCase().trim();
+}
+
+/**
  * Evaluates master-kb Promotion Gates:
  * 1. Domain Isolation: excludes non-historical categories
  * 2. Status: excludes draft and quarantined notes
  * 3. Verification Status: excludes contradicted, single-sourced, and unverified notes
  * 4. Software Contamination: excludes software entity leaks and software-domain keywords
  */
-export function passesMasterKbPromotionGates(relPath, content, fm = {}, nonHistoricalCategories = new Set(), resolvedCat = 'daily') {
+export function passesMasterKbPromotionGates(relPath, content, fm = {}, nonHistoricalCategories = getMasterKbExclusions(), resolvedCat = resolveCategoryKey(fm?.category || '')) {
   if (nonHistoricalCategories.has(resolvedCat)) return { allowed: false, reason: 'non-historical-category' };
-  const status = String(fm.status || '').toLowerCase().trim();
+  const status = normalizeFrontmatterStatus(fm.status);
   if (status === 'draft' || status === 'quarantined') return { allowed: false, reason: `status-${status}` };
   const verStatus = String(fm.verification_status || '').toLowerCase().trim();
   if (verStatus === 'contradicted' || verStatus === 'single-sourced' || verStatus === 'unverified') {
@@ -305,9 +313,11 @@ export function formatFactRegistrySection(facts = [], maxBytes = MAX_FACT_REGIST
  * @param {string} categoryKey
  * @param {Array<Object>} constituentItems
  * @param {Set<string>} nonHistoricalCategories
+ * @param {Set<string>} excludedSources repo-relative note paths barred from this pack
+ *   (quarantined, partition-blocked, or rejected by promotion gates); their facts are dropped.
  * @returns {Array<Object>}
  */
-export function loadScopedFacts(rootDir, categoryKey, constituentItems = [], nonHistoricalCategories = new Set()) {
+export function loadScopedFacts(rootDir, categoryKey, constituentItems = [], nonHistoricalCategories = new Set(), excludedSources = new Set()) {
   const stagingPaths = [
     path.join(rootDir, '_kb-sync-staging', 'trm', 'settled_facts.json'),
     path.join(rootDir, '_kb-sync-staging', 'settled_facts.json')
@@ -351,6 +361,7 @@ export function loadScopedFacts(rootDir, categoryKey, constituentItems = [], non
     if (!fact || !fact.subject || !fact.predicate || !fact.object) continue;
 
     const sourcePath = (fact.source_path || '').replace(/\\/g, '/');
+    if (sourcePath && excludedSources.has(sourcePath)) continue;
     const matchedItem = itemMap.get(sourcePath);
 
     if (!matchedItem && categoryKey !== 'master-kb') {
@@ -497,15 +508,23 @@ export function consolidatePacks(options = {}) {
   const categorized = Object.fromEntries(THEMATIC_PACK_MAP.map((packDef) => [packDef.category, []]));
 
   let partitionBlocks = 0;
+  let quarantineSkips = 0;
+  // Notes barred from a pack must not reach it through the fact registry either.
+  const quarantinedSources = new Set();
+  const barredSources = Object.fromEntries(THEMATIC_PACK_MAP.map((packDef) => [packDef.category, new Set()]));
+  const barFrom = (packCategory, relPath) => {
+    if (barredSources[packCategory]) barredSources[packCategory].add(relPath);
+  };
 
   for (const filePath of candidateFiles) {
     try {
       const relPath = path.relative(rootDir, filePath).replace(/\\/g, '/');
       const content = fs.readFileSync(filePath, 'utf8');
       const fm = extractFrontmatter(content);
-      const status = String(fm.status || '').toLowerCase().trim();
+      const status = normalizeFrontmatterStatus(fm.status);
       if (status === 'quarantined') {
-        partitionBlocks += 1;
+        quarantineSkips += 1;
+        quarantinedSources.add(relPath);
         continue;
       }
 
@@ -524,18 +543,23 @@ export function consolidatePacks(options = {}) {
       const softwareLeak = isSoftwareEntityLeak(relPath, content, fm);
       const softwareKeywordLeak = isSoftwareDomainContamination(relPath, content);
 
-      if ((softwareLeak && (cat === 'daily' || cat === 'personal-os' || EXPLICIT_BUCKETS.has(cat))) || (cat === 'willow-run' && softwareKeywordLeak)) {
+      // Software keywords are barred from every historical workstream pack, not only willow-run.
+      if ((softwareLeak && (cat === 'daily' || cat === 'personal-os' || EXPLICIT_BUCKETS.has(cat))) || (EXPLICIT_BUCKETS.has(cat) && softwareKeywordLeak)) {
         partitionBlocks += 1;
+        barFrom(cat, relPath);
       } else if (cat !== 'master-kb' && categorized[cat]) {
         categorized[cat].push(item);
       }
 
-      if (!softwareLeak) {
+      if (softwareLeak) {
+        barFrom('master-kb', relPath);
+      } else {
         // Additive: notes tagged with a catch-all category still reach the
         // thematic packs when their filename names the topic, unless software-contaminated.
         for (const bucket of resolveFilenameBuckets(cat, relPath, NON_HISTORICAL_CATEGORIES)) {
-          if (bucket === 'willow-run' && softwareKeywordLeak) {
+          if (softwareKeywordLeak) {
             partitionBlocks += 1;
+            barFrom(bucket, relPath);
             continue;
           }
           categorized[bucket].push(item);
@@ -545,6 +569,8 @@ export function consolidatePacks(options = {}) {
         const gate = passesMasterKbPromotionGates(relPath, content, fm, NON_HISTORICAL_CATEGORIES, cat);
         if (gate.allowed) {
           categorized['master-kb'].push(item);
+        } else {
+          barFrom('master-kb', relPath);
         }
       }
     } catch (err) {
@@ -555,12 +581,16 @@ export function consolidatePacks(options = {}) {
   if (partitionBlocks > 0) {
     logWarn(`[PARTITION-GUARD] Blocked ${partitionBlocks} software script or entity note(s) from historical packs.`);
   }
+  if (quarantineSkips > 0) {
+    logWarn(`[QUARANTINE-GUARD] Skipped ${quarantineSkips} quarantined note(s) from all packs.`);
+  }
 
   const generatedPacks = [];
 
   for (const packDef of THEMATIC_PACK_MAP) {
     const items = categorized[packDef.category] || [];
-    const facts = loadScopedFacts(rootDir, packDef.category, items, NON_HISTORICAL_CATEGORIES);
+    const excludedSources = new Set([...quarantinedSources, ...(barredSources[packDef.category] || [])]);
+    const facts = loadScopedFacts(rootDir, packDef.category, items, NON_HISTORICAL_CATEGORIES, excludedSources);
 
     const shards = partitionPackIntoChunks(packDef, items, facts, {
       maxPackBytes: MAX_PACK_BYTES,
