@@ -1,0 +1,29 @@
+scripts/trm-migrate-rfc-filenames.mjs
+  s_91f0e574564a6c::t_a3d994622a19dc 9-10,90-101,139,146,152-183,185,189-190,202,214,220-222,244-250,252-253,256-257
+tests/trm/rfc-filename-collisions.test.mjs
+  s_d43ff4d471fdd8::t_5ddb6d6b814a15 9,29,158-238
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "11348e472ed183190895b5f84c588e9a42dfad11",
+  "prompts": {},
+  "sessions": {
+    "s_91f0e574564a6c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5cf6e7d2-1da0-4b58-b55e-8372b7b1e216",
+        "model": "unknown"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    },
+    "s_d43ff4d471fdd8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b2102ab8-4a85-47c7-9599-fd947dfa604a",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
