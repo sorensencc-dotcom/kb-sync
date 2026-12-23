@@ -1,0 +1,29 @@
+modules/trm/gap-triage-engine.mjs
+  s_d43ff4d471fdd8::t_1dfa60d20c3ede 98-100,150-151,157,161
+modules/wiki/nightly-dag.ts
+  s_d43ff4d471fdd8::t_2bed8449a1fcb1 274-275,277
+package.json
+  s_d43ff4d471fdd8::t_087cfa50164918 134
+scripts/trm-gap-backlog.mjs
+  s_d43ff4d471fdd8::t_39f7d897d46829 1-120
+tests/trm-gap-triage.test.ts
+  s_d43ff4d471fdd8::t_2925f62c086714 334-335
+tests/trm/gap-backlog.test.mjs
+  s_d43ff4d471fdd8::t_fcc1a7e2eec78a 1-86
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9d5f9c5fa70d3c9e1cc2446d501527628fdd6cd7",
+  "prompts": {},
+  "sessions": {
+    "s_d43ff4d471fdd8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b2102ab8-4a85-47c7-9599-fd947dfa604a",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
