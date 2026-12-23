@@ -93,6 +93,40 @@ export function slugifyTopicKey(title) {
     .replace(/-+$/, '');
 }
 
+const RFC_LINK_SUFFIX = /\s*\((?:Drafted|Resolved):\s*(?:\[RFC\]\([^)]*\)|[^)]*)\)/g;
+
+/**
+ * RFC filename (without extension) for a gap. GAP numbers restart with every
+ * notebook sweep and long titles are cut, so a hash of the full gap text keeps
+ * two gaps from sharing a file.
+ *
+ * @param {{ id: string, title: string, description: string }} gap
+ * @returns {string}
+ */
+export function rfcSlugForGap(gap) {
+  const slugify = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const prefix = `rfc-${slugify(gap.id)}-${slugify(gap.title).slice(0, 30)}`.replace(/-+$/, '');
+  const text = `${gap.title}\n${gap.description}`.replace(/\s+/g, ' ').trim();
+  const hash = crypto.createHash('sha256').update(text, 'utf8').digest('hex').slice(0, 8);
+  return `${prefix}-${hash}`;
+}
+
+/** True when an RFC holds research results that a new draft must not replace. */
+export function rfcHasFindings(content) {
+  return /^(?:status:\s*"?resolved\b|resolution_check:|## Automated Resolution|## Local Verification Check)/m.test(content);
+}
+
+/** Replaces the first line equal to `from`; null when no line matches. */
+function replaceLine(content, from, to) {
+  const parts = content.split(/(\r?\n)/);
+  const index = parts.indexOf(from);
+  if (index === -1) return null;
+  parts[index] = to;
+  return parts.join('');
+}
+
+const asInProgress = (line) => line.replace(/^- \[[ /]\]/, '- [/]');
+
 /**
  * Parses markdown gap items from trm-research-gaps.md.
  * Supports standard task list markdown: - [ ] [GAP-01] Title / Description
@@ -120,7 +154,7 @@ export function parseGapItems(content) {
 
       const localId = match[2] || `GAP-${String(gaps.length + 1).padStart(2, '0')}`;
       const rawText = match[3].trim();
-      const fullText = rawText.replace(/\s*\(Drafted:[^)]*\)/g, '').trim();
+      const fullText = rawText.replace(RFC_LINK_SUFFIX, '').trim();
       
       const colonIdx = fullText.indexOf(':');
       let title = fullText;
@@ -279,7 +313,7 @@ export async function triageGapAgainstCache(dbInstance, gap, options = {}) {
     astSection = formatAstGroundingSection([]);
   }
 
-  const topicSlug = `rfc-${gap.id.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${gap.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 30)}`.replace(/-+$/, '');
+  const topicSlug = rfcSlugForGap(gap);
 
   const citations = matchedDocuments.map((doc) => doc.file_path || doc.id);
   const evidenceList = matchedDocuments.length > 0
@@ -409,7 +443,6 @@ export async function executeGapTriage(options = {}) {
   // concurrent process cannot select and duplicate the same [ ] gaps.
   let rawContent;
   let pendingGaps;
-  const reservedLines = new Map();
   const claimLock = acquireLock(`${gapsPath}.lock`);
   try {
     rawContent = fs.readFileSync(gapsPath, 'utf8');
@@ -425,12 +458,7 @@ export async function executeGapTriage(options = {}) {
     if (!dryRun && pendingGaps.length > 0) {
       let claimedContent = rawContent;
       for (const gap of pendingGaps) {
-        const bracketId = gap.localId || gap.id;
-        const inProgressLine = gap.raw.replace(/^- \[[ /]\]/, '- [/]');
-        reservedLines.set(bracketId, inProgressLine);
-        if (inProgressLine !== gap.raw) {
-          claimedContent = claimedContent.replace(gap.raw, inProgressLine);
-        }
+        claimedContent = replaceLine(claimedContent, gap.raw, asInProgress(gap.raw)) ?? claimedContent;
       }
       if (claimedContent !== rawContent) {
         writeFileAtomic(gapsPath, claimedContent);
@@ -486,7 +514,8 @@ export async function executeGapTriage(options = {}) {
       const rfcFilename = `${triageResult.topicSlug}.md`;
       const rfcFullPath = path.join(outputDir, rfcFilename);
 
-      if (!dryRun) {
+      const keepExisting = fs.existsSync(rfcFullPath) && rfcHasFindings(fs.readFileSync(rfcFullPath, 'utf8'));
+      if (!dryRun && !keepExisting) {
         fs.writeFileSync(rfcFullPath, triageResult.rfcContent, 'utf8');
       }
       rfcFiles.push(path.relative(process.cwd(), rfcFullPath).replace(/\\/g, '/'));
@@ -499,9 +528,9 @@ export async function executeGapTriage(options = {}) {
       const updatedLine = gap.title === gap.description
         ? `- [/] [${bracketId}] ${gap.title} (Drafted: [RFC](${rfcRelativePath}))`
         : `- [/] [${bracketId}] ${gap.title}: ${gap.description} (Drafted: [RFC](${rfcRelativePath}))`;
-      updatedContent = updatedContent.replace(gap.raw, updatedLine);
+      updatedContent = replaceLine(updatedContent, gap.raw, updatedLine) ?? updatedContent;
       lineUpdates.push({
-        from: reservedLines.get(bracketId) || gap.raw,
+        from: asInProgress(gap.raw),
         fallbackFrom: gap.raw,
         to: updatedLine,
       });
@@ -513,11 +542,9 @@ export async function executeGapTriage(options = {}) {
     try {
       let latestContent = fs.readFileSync(gapsPath, 'utf8');
       for (const { from, fallbackFrom, to } of lineUpdates) {
-        if (latestContent.includes(from)) {
-          latestContent = latestContent.replace(from, to);
-        } else if (latestContent.includes(fallbackFrom)) {
-          latestContent = latestContent.replace(fallbackFrom, to);
-        }
+        latestContent = replaceLine(latestContent, from, to)
+          ?? replaceLine(latestContent, fallbackFrom, to)
+          ?? latestContent;
       }
       writeFileAtomic(gapsPath, latestContent);
       updatedContent = latestContent;
