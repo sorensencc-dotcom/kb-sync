@@ -64,7 +64,7 @@ $ExitCode = 0
 try {
     # 1. Ingest mobile action cards and sync receipts to mobile-outbox (Live Action Receipts)
     $devRoot = (Resolve-Path "$RepoRoot\..").Path
-    $watcherScript = Join-Path $devRoot "scripts\trm-ingress-watcher.mjs"
+    $watcherScript = Join-Path $devRoot "toolforge\scripts\trm-ingress-watcher.mjs"
     if (Test-Path $watcherScript) {
         Write-LogInfo "Running TRM Action Card Ingress and Receipt Sync..."
         & node $watcherScript --once 2>&1 | Tee-Object -FilePath $LogFile -Append | Out-Null
@@ -73,6 +73,8 @@ try {
         } else {
             Write-LogInfo "TRM Ingress Watcher completed successfully."
         }
+    } else {
+        Write-LogWarn "TRM Ingress Watcher not found at $watcherScript"
     }
 
     # 2. Ingest completed findings from Google Drive
