@@ -6,6 +6,8 @@
  *   node scripts/trm-migrate-rfc-filenames.mjs            dry run (default)
  *   node scripts/trm-migrate-rfc-filenames.mjs --apply    back up the registry, then migrate
  *   node scripts/trm-migrate-rfc-filenames.mjs --audit    report on resolved gaps (read-only)
+ *   node scripts/trm-migrate-rfc-filenames.mjs --restore-resolved [--apply]
+ *       give resolved gaps their own resolved RFC back from git history
  *
  * Options: --repo <dir> (default: current directory), --json
  */
@@ -85,6 +87,18 @@ function readRegistry(content, repoRoot) {
   return { gaps, read };
 }
 
+/** Resolved gaps that point at another gap's RFC, with the committed versions of their own RFC. */
+function findOverwritten(gaps, read, history) {
+  return gaps
+    .filter((gap) => gap.status === 'resolved' && isPerGapRfc(gap.link))
+    .filter((gap) => read(gap.link) !== null && !describesGap(read(gap.link), gap))
+    .map((gap) => ({ gap, earlier: history(gap.link).filter((old) => describesGap(old, gap)) }));
+}
+
+const isResolvedRfc = (content) => rfcStatus(content) === 'resolved';
+const relink = (gap, to) => gap.raw.replaceAll(`](${gap.link})`, () => `](${to})`);
+const withTopic = (rfc, slug) => rfc.replace(/^topic:.*$/m, () => `topic: "${slug}"`);
+
 function freshDraft(gap, slug) {
   const title = JSON.stringify(`RFC: ${gap.id} - ${gap.title}`);
   return `---
@@ -122,28 +136,58 @@ export function planRfcMigration(content, { repoRoot, history = gitHistory(repoR
     const slug = rfcSlugForGap(gap);
     const to = path.posix.join(path.posix.dirname(gap.link), `${slug}.md`);
     if (to === gap.link) continue;
-    const move = { gap, from: gap.link, to, line: gap.raw.replaceAll(`](${gap.link})`, () => `](${to})`) };
+    const move = { gap, from: gap.link, to, line: relink(gap, to) };
     if (read(to) !== null) {
       moves.push({ ...move, source: 'existing', rfc: null, status: rfcStatus(read(to)) });
       continue;
     }
     const earlier = history(gap.link).filter((old) => describesGap(old, gap));
     const restored = earlier.find(rfcHasFindings) ?? earlier[0];
-    const rfc = restored
-      ? restored.replace(/^topic:.*$/m, () => `topic: "${slug}"`)
-      : freshDraft(gap, slug);
+    const rfc = restored ? withTopic(restored, slug) : freshDraft(gap, slug);
     moves.push({ ...move, source: restored ? 'history' : 'new-draft', rfc, status: rfcStatus(rfc) });
   }
   return { moves };
 }
 
+/**
+ * Works out which resolved gaps can get their own resolved RFC back from git
+ * history. Does not write. `skipped` lists gaps whose new filename belongs to
+ * an unresolved gap or RFC: a resolved file there could close that gap.
+ */
+export function planResolvedRestore(content, { repoRoot, history = gitHistory(repoRoot) }) {
+  const { gaps, read } = readRegistry(content, repoRoot);
+  const unresolvedSlugs = new Set(parseGapItems(content).filter((gap) => gap.status !== 'resolved').map(rfcSlugForGap));
+  const moves = [];
+  const skipped = [];
+  for (const { gap, earlier } of findOverwritten(gaps, read, history)) {
+    const restored = earlier.find(isResolvedRfc);
+    if (!restored) continue;
+    const slug = rfcSlugForGap(gap);
+    const to = path.posix.join(path.posix.dirname(gap.link), `${slug}.md`);
+    const existing = read(to);
+    if (unresolvedSlugs.has(slug) || (existing !== null && !(isResolvedRfc(existing) && describesGap(existing, gap)))) {
+      skipped.push({ gap, from: gap.link, to });
+      continue;
+    }
+    const rfc = existing === null ? withTopic(restored, slug) : null;
+    moves.push({ gap, from: gap.link, to, line: relink(gap, to), source: rfc ? 'history' : 'existing', rfc, status: 'resolved' });
+  }
+  return { moves, skipped };
+}
+
+/** Moves open gaps to their own RFC files. */
+export const applyRfcMigration = (gapsPath, options) => applyPlan(gapsPath, options, planRfcMigration);
+
+/** Restores overwritten RFCs of resolved gaps. */
+export const applyResolvedRestore = (gapsPath, options) => applyPlan(gapsPath, options, planResolvedRestore);
+
 /** Backs up the registry, writes the new RFC files, then updates the registry links. */
-export function applyRfcMigration(gapsPath, options) {
+function applyPlan(gapsPath, options, plan) {
   const lock = acquireLock(`${gapsPath}.lock`);
   try {
     const content = fs.readFileSync(gapsPath, 'utf8');
-    const { moves } = planRfcMigration(content, options);
-    if (moves.length === 0) return { backupPath: null, moves };
+    const { moves, skipped = [] } = plan(content, options);
+    if (moves.length === 0) return { backupPath: null, moves, skipped };
     // Ignored by git, so sync jobs do not commit the backup.
     const backupDir = path.join(options.repoRoot, '.kb_cache', 'backups');
     fs.mkdirSync(backupDir, { recursive: true });
@@ -155,7 +199,7 @@ export function applyRfcMigration(gapsPath, options) {
     }
     const newLines = new Map(moves.map((move) => [move.gap.raw, move.line]));
     writeFileAtomic(gapsPath, content.split(/(\r?\n)/).map((part) => newLines.get(part) ?? part).join(''));
-    return { backupPath, moves };
+    return { backupPath, moves, skipped };
   } finally {
     lock.release();
   }
@@ -167,14 +211,15 @@ export function applyRfcMigration(gapsPath, options) {
  */
 export function auditResolvedGaps(content, { repoRoot, history = gitHistory(repoRoot) }) {
   const { gaps, read } = readRegistry(content, repoRoot);
+  const overwritten = new Map(findOverwritten(gaps, read, history).map(({ gap, earlier }) => [gap, earlier]));
   return gaps.filter((gap) => gap.status === 'resolved').map((gap) => {
     const current = read(gap.link);
     const row = { id: gap.localId, title: gap.title, description: gap.description, link: gap.link };
     if (current === null) return { ...row, verdict: 'missing-file' };
     if (!isPerGapRfc(gap.link)) return { ...row, verdict: 'overview', status: rfcStatus(current) };
-    if (describesGap(current, gap)) return { ...row, verdict: 'ok', status: rfcStatus(current) };
-    const earlier = history(gap.link).filter((old) => describesGap(old, gap));
-    const past = earlier.some((old) => rfcStatus(old) === 'resolved') ? 'resolved' : earlier.length ? 'draft' : 'none';
+    const earlier = overwritten.get(gap);
+    if (!earlier) return { ...row, verdict: 'ok', status: rfcStatus(current) };
+    const past = earlier.some(isResolvedRfc) ? 'resolved' : earlier.length ? 'draft' : 'none';
     return { ...row, verdict: 'other-gap', status: rfcStatus(current), history: past };
   });
 }
@@ -196,14 +241,20 @@ function main(argv) {
     return;
   }
   const apply = argv.includes('--apply');
-  const { moves, backupPath } = apply
-    ? applyRfcMigration(gapsPath, { repoRoot })
-    : planRfcMigration(fs.readFileSync(gapsPath, 'utf8'), { repoRoot });
+  const restore = argv.includes('--restore-resolved');
+  const [plan, applyMoves] = restore
+    ? [planResolvedRestore, applyResolvedRestore]
+    : [planRfcMigration, applyRfcMigration];
+  const { moves, skipped = [], backupPath } = apply
+    ? applyMoves(gapsPath, { repoRoot })
+    : plan(fs.readFileSync(gapsPath, 'utf8'), { repoRoot });
   if (json) {
-    console.log(JSON.stringify(moves.map(({ gap, from, to, source, status }) => ({ id: gap.localId, title: gap.title, description: gap.description, from, to, source, status })), null, 2));
+    const rows = [...moves, ...skipped.map((row) => ({ ...row, source: 'skipped' }))];
+    console.log(JSON.stringify(rows.map(({ gap, from, to, source, status }) => ({ id: gap.localId, title: gap.title, description: gap.description, from, to, source, status })), null, 2));
     return;
   }
-  console.log(`${apply ? 'Moved' : 'Dry run: would move'} ${moves.length} open gaps to their own RFC file.`);
+  console.log(`${apply ? 'Moved' : 'Dry run: would move'} ${moves.length} ${restore ? 'resolved' : 'open'} gaps to their own RFC file.`);
+  if (skipped.length) console.log(`Skipped ${skipped.length}: the new filename belongs to an unresolved gap or RFC.`);
   console.log(JSON.stringify(tally(moves, (m) => `${m.source} / ${m.status}`), null, 2));
   if (backupPath) console.log(`Registry backup: ${backupPath}`);
 }
