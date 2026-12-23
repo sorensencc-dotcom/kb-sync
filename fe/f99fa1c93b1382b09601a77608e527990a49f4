@@ -1,0 +1,21 @@
+scripts/schedule-task-wrapper-TRM-Drive-Sync.ps1
+  s_4db2221d3df11c::t_466dc47841c236 67,76-77
+tests/trm-drive-sync-wrapper.test.mjs
+  s_4db2221d3df11c::t_a0caa5b9c59cbe 1-38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fef99fa1c93b1382b09601a77608e527990a49f4",
+  "prompts": {},
+  "sessions": {
+    "s_4db2221d3df11c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_4db2221d3df11c",
+        "model": "unknown"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
