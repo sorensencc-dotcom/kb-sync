@@ -131,6 +131,7 @@
     "kb:cache:server": "node scripts/mcp-memory-server.mjs",
     "kb:cache:daemon": "node scripts/mcp-memory-daemon.mjs",
     "trm:triage": "node scripts/trm-triage.mjs",
+    "trm:backlog": "node scripts/trm-gap-backlog.mjs",
     "trm:triage:auto": "node scripts/trm-triage.mjs --provider=auto",
     "trm:triage:offline": "node scripts/trm-triage.mjs --provider=offline",
     "trm:triage:dry-run": "node scripts/trm-triage.mjs --dry-run",
