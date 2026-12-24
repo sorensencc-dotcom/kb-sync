@@ -1,0 +1,21 @@
+wiki/research/helene-reno-crew-email-2026-10-27.md
+  s_096572f8b34caf::t_1e770453684d8e 12,19,22
+wiki/research/helene-reno-crew-follow-up-2026-10-28.md
+  s_096572f8b34caf::t_af2850f5d217ae 12,18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "99456486fdbf289dadf813f3bc91c3dc4b25cd14",
+  "prompts": {},
+  "sessions": {
+    "s_096572f8b34caf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a2f718eb-bbe5-4968-9090-79027f5d72e1",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
