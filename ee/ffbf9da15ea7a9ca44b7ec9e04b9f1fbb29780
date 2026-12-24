@@ -1,0 +1,19 @@
+tests/integration/nlm-live.test.mjs
+  s_c23a04915564cd::t_0b40d7e17bf2f2 8,46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "eeffbf9da15ea7a9ca44b7ec9e04b9f1fbb29780",
+  "prompts": {},
+  "sessions": {
+    "s_c23a04915564cd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "411705dc-81b5-499e-8e34-14c3276290a8",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
