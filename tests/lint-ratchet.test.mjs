@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { applyBaseline, checkMissingMaxBuffer, checkUnlockedReadModifyWrite, checkUnreachedTests } from '../scripts/lint-ratchet.mjs';
+import { applyBaseline, checkMissingMaxBuffer, checkRuleTable, checkUnlockedReadModifyWrite, checkUnreachedTests } from '../scripts/lint-ratchet.mjs';
 
 const lint = (source) => checkUnlockedReadModifyWrite('scripts/sample.mjs', source);
 
@@ -83,4 +83,12 @@ execFileSync('git', args, { ...options });
 spawnSync('git', args, options);
 /x/.exec(text);
 pattern.exec(text);`), []);
+});
+
+test('rule table: flags an unlisted rule and a listed code nothing reports', () => {
+  const messages = checkRuleTable('CLAUDE.md', '| a | `LINT_KEPT` |\n| b | `LINT_GONE` |', ["'[LINT_KEPT] x'", "'[LINT_NEW] x'"])
+    .map((violation) => violation.message);
+  assert.equal(messages.length, 2);
+  assert.match(messages[0], /LINT_NEW is enforced but not listed/);
+  assert.match(messages[1], /LINT_GONE is listed but no rule reports it/);
 });

@@ -16,5 +16,12 @@ Run `npm test`, `npm run lint:invariants`, and `npm run test:formal` to verify c
 | Wiki category and status lists come from `modules/wiki/frontmatter.mjs`, in code and in prompts | `LINT_NO_INLINE_WIKI_VOCABULARY` |
 | Child-process calls that capture output pass `maxBuffer: CLI_MAX_BUFFER` or use `spawnResolvedCli`, both from `core/spawn-cli.mjs` | `LINT_NO_DEFAULT_MAX_BUFFER` |
 | Every test file is named by a `package.json` script that `test:all` runs | `LINT_NO_UNREACHED_TEST` |
+| Files in `_kb-sync-staging/` are append-only: add a new one, never edit or delete a committed one | `LINT_IMMUTABLE_STAGING` |
+| Runtime state stays out of git: write it to `.kb_cache/` or gitignore it | `LINT_NO_STAGED_RUNTIME_STATE` |
+| Generated offline wiki stubs stay out of git; the pipeline rebuilds them | `LINT_NO_TRACKED_GENERATED_WIKI_STUB` |
+| Each notebook UUID belongs to one category and one knowledge-plane entry | `LINT_DUPLICATE_NOTEBOOK_TARGET` |
+| Every export of the pack consolidator is used by another file; wire it in or delete it | `LINT_NO_UNREFERENCED_PACK_EXPORT` |
+| Counts in `scripts/lint-baseline.json` match the code: lower a count when you fix a case | `LINT_STALE_BASELINE` |
+| Every lint code has a row in this table, and every row has a rule | `LINT_RULE_TABLE_MISMATCH` |
 
 Rules in `scripts/lint-ratchet.mjs` allow the old cases counted in `scripts/lint-baseline.json`. Fix the new case; never raise a count. When you fix an old one, lower its count.

@@ -141,6 +141,18 @@ export function checkUnreachedTests(testPaths, workflowSources, scripts) {
     }));
 }
 
+/** Flags a lint code the rule table does not list, and a listed code no rule reports. */
+export function checkRuleTable(tablePath, tableText, ruleSources) {
+  const codes = (text) => new Set(text.match(/\bLINT_[A-Z_]+\b/g) ?? []);
+  const listed = codes(tableText);
+  const reported = codes(ruleSources.join('\n'));
+  const report = (code, text) => ({ rule: 'rule-table-mismatch', file: tablePath, message: `[LINT_RULE_TABLE_MISMATCH] ${tablePath}: ${code} ${text}` });
+  return [
+    ...[...reported].filter((code) => !listed.has(code)).map((code) => report(code, 'is enforced but not listed. Add a row that says what to do instead.')),
+    ...[...listed].filter((code) => !reported.has(code)).map((code) => report(code, 'is listed but no rule reports it. Delete the row or restore the rule.')),
+  ];
+}
+
 /** Compares violations with the baseline and returns only what the change must fix. */
 export function applyBaseline(violations, baseline, { requireTight = false, toKey = (file) => file } = {}) {
   const groups = new Map();
