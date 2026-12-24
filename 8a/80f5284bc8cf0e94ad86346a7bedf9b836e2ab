@@ -1,0 +1,37 @@
+CLAUDE.md
+  s_c23a04915564cd::t_8c41efc7ca54b6 16
+modules/obsidian/providers/anthropicProvider.ts
+  s_c23a04915564cd::t_a6e28b49863d67 2,46-47
+modules/obsidian/providers/index.ts
+  s_c23a04915564cd::t_482fdbe9626019 15-16
+modules/obsidian/providers/localProvider.ts
+  s_c23a04915564cd::t_8786c5b02e6939 2,140-141,298,303
+modules/wiki/frontmatter.mjs
+  s_c23a04915564cd::t_2800fbb47b9032 14-21
+package.json
+  s_c23a04915564cd::t_32cac00253a0b9 88
+scripts/lint-invariants.mjs
+  s_c23a04915564cd::t_580712103d5906 14,23,50,87,112-142
+tests/lint-invariants.test.mjs
+  s_c23a04915564cd::t_b77e9cd9432f71 493-504
+tests/modules/wiki/contract-schema.test.mjs
+  s_c23a04915564cd::t_41026ef611f175 1-44
+tests/wiki-frontmatter-sanitization.test.mjs
+  s_c23a04915564cd::t_258ae2af336385 98-105
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8a80f5284bc8cf0e94ad86346a7bedf9b836e2ab",
+  "prompts": {},
+  "sessions": {
+    "s_c23a04915564cd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "411705dc-81b5-499e-8e34-14c3276290a8",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
