@@ -39,7 +39,9 @@ function writeWorker(dir, name, source) {
   return file;
 }
 
-async function waitForFile(file, timeoutMs = 5000) {
+// Only a hang guard. On Windows a worker spends about 3s reading its own start time
+// through PowerShell before it can lock, and longer on a busy machine.
+async function waitForFile(file, timeoutMs = 30000) {
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {
     if (fs.existsSync(file)) return;
