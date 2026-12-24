@@ -1,0 +1,31 @@
+modules/wiki/nightly-dag.ts
+  s_214b51051d06f0::t_948ab1666ed302 302
+scripts/notebooklm/replace-pack-family-cli.mjs
+  s_960d8568a22a91::t_f9441e31ab682c 38
+scripts/schedule-task-wrapper-KB-Sync-Ops.ps1
+  s_214b51051d06f0::t_248034490805f3 47-50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "60505a93d83ac8753f2e8b44e944d7a76a2353e0",
+  "prompts": {},
+  "sessions": {
+    "s_214b51051d06f0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4bf4207d-7499-4a38-95db-0d9578cb57e4",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    },
+    "s_960d8568a22a91": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "32c24b80-b855-4b4c-a54e-6024869f5cbd",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
