@@ -175,6 +175,8 @@ runTest("Staging script stages raw sources into timestamped directory", () => {
       cwd: REPO_ROOT,
       encoding: "utf8",
       timeout: 90000,
+      // The script prints one line per staged file, which passes the 1 MiB default.
+      maxBuffer: 64 * 1024 * 1024,
     });
 
     const stagingDir = path.join(tempVaultRoot, "_kb-sync-staging");
