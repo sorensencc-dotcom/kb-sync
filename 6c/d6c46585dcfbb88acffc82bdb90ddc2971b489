@@ -1,0 +1,55 @@
+tests/lost-update-writers.test.mjs
+  s_6465d04ee79642::t_2974cfc3cd95be 1-102
+scripts/lint-ratchet.mjs
+  s_6465d04ee79642::t_9bae5cf313ad24 1-113
+CLAUDE.md
+  s_2972d5780f9bf0::t_133d470117abf4 10,16-17
+modules/trm/gap-triage-engine.mjs
+  s_c23a04915564cd::t_3373d3d0147634 590,641,647-659,662
+modules/trm/storage/transaction-manager.mjs
+  s_c23a04915564cd::t_f4af700732a501 190-194
+package.json
+  s_2972d5780f9bf0::t_e3a42657ecbe92 178
+scripts/lint-baseline.json
+  s_c23a04915564cd::t_6f94f8fec29db5 1-26
+scripts/lint-invariants.mjs
+  s_c23a04915564cd::t_47b464bdb772a9 14,21,474-483,766-770
+scripts/trm-ingest-drive.mjs
+  s_c23a04915564cd::t_2aa01dc8257eea 12,244-252,254-259
+tests/lint-ratchet.test.mjs
+  s_2972d5780f9bf0::t_fed2596b0019ec 1-59
+tests/trm/gap-triage-engine.test.mjs
+  s_2972d5780f9bf0::t_c27796772fba19 3-6,32-43,45-49,53-55,57,60-61,63,67,69,73,75
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6cd6c46585dcfbb88acffc82bdb90ddc2971b489",
+  "prompts": {},
+  "sessions": {
+    "s_2972d5780f9bf0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6673d709-e29f-46d7-9092-045a2b7559c4",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    },
+    "s_6465d04ee79642": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "eb154f62-bbf1-4dfc-9b97-95ef5bee5af8",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    },
+    "s_c23a04915564cd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "411705dc-81b5-499e-8e34-14c3276290a8",
+        "model": "unknown"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
