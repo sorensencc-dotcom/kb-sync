@@ -9,13 +9,13 @@ created: "2026-10-28"
 # Helene Reno crew follow-up (2026-10-28)
 
 ## Context
-Follow-up email from renochrs@aol.com (Reno / Chris) in the Yacht Helene thread, received 27 Oct 2026. Updates crew timeline, describes a physical builder’s plate, supplies Jeremy Dimick contact at Detroit Historical Society for the donated photos, and offers further book references. Primary source for Cast Iron Charlie / Helene research.
+Follow-up email from Reno / Chris in the Yacht Helene thread, received 27 Oct 2026. Updates crew timeline, describes a physical builder’s plate, supplies Jeremy Dimick contact at Detroit Historical Society for the donated photos, and offers further book references. Primary source for Cast Iron Charlie / Helene research.
 
 ## Research Log
 
 | Date | Finding | Source | Status | Notes / Gap |
 |------|---------|--------|--------|-------------|
-| 2026-10-28 | Crew service revised to summers of 1967 and 1968 | renochrs@aol.com email (msg 1a17eef020c6ae3c), thread 1a17d00daffae36d | Verified | Earlier statements (email + Michigan Exposures) gave 1968–69 or 1969–70. New date tied to Defoe 40th-anniversary visit. |
+| 2026-10-28 | Crew service revised to summers of 1967 and 1968 | [private email redacted] email (msg 1a17eef020c6ae3c), thread 1a17d00daffae36d | Verified | Earlier statements (email + Michigan Exposures) gave 1968–69 or 1969–70. New date tied to Defoe 40th-anniversary visit. |
 | 2026-10-28 | Helene taken to Defoe Shipyard for 40th anniversary of 1927 build (i.e., 1967) | Same email | Verified | Direct recollection. Aligns with hull #121 / ON 226316 records. |
 | 2026-10-28 | Round brass plate set in teak deck on rear fantail showing year 1927 and builder (Defoe) | Same email | Verified | Physical detail of the vessel under Verbiest ownership. |
 | 2026-10-28 | Photos donated to Detroit Historical Society / Dossin; contact Jeremy Dimick, phone 313-297-8391 | Same email | Verified | Reno will forward email if located. Photos described as inexpensive-camera but useful documentation of maintained yacht. |
