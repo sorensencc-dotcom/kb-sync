@@ -1,0 +1,16 @@
+{
+  "timestamp": "2026-12-22T06:41:35.6344386-05:00",
+  "dryRun": false,
+  "replayedCount": 0,
+  "findings": [
+    {
+      "exitCode": 267009,
+      "task": "KB-Sync-Catchup"
+    },
+    {
+      "exitCode": 1,
+      "task": "KB-Sync-Master-Pipeline"
+    }
+  ],
+  "healedCount": 0
+}
