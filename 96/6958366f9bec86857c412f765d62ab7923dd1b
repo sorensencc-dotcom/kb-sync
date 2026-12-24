@@ -1,0 +1,37 @@
+CLAUDE.md
+  s_c23a04915564cd::t_19e489040b61ee 16
+package.json
+  s_c23a04915564cd::t_e7de0d4fda15be 100,178-179
+scripts/lint-baseline.json
+  s_c23a04915564cd::t_0969a371532036 25-156
+scripts/lint-invariants.mjs
+  s_c23a04915564cd::t_ccc492d16d831b 21,484-497,781
+scripts/lint-ratchet.mjs
+  s_c23a04915564cd::t_f30a222b8da25b 76-103
+tests/lint-ratchet.test.mjs
+  s_2972d5780f9bf0::t_c02e7bbb4ff884 3,60-72
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "966958366f9bec86857c412f765d62ab7923dd1b",
+  "prompts": {},
+  "sessions": {
+    "s_2972d5780f9bf0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6673d709-e29f-46d7-9092-045a2b7559c4",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    },
+    "s_c23a04915564cd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "411705dc-81b5-499e-8e34-14c3276290a8",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
