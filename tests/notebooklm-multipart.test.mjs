@@ -24,7 +24,7 @@ function run(t, options = {}) {
   }
   fs.cpSync(path.join(repo, 'modules', 'notebooklm'), path.join(dir, 'modules', 'notebooklm'), { recursive: true });
   fs.mkdirSync(path.join(dir, 'scripts', 'notebooklm'), { recursive: true });
-  for (const file of ['replace-pack-family-cli.mjs', 'nlm-source-backend.mjs']) {
+  for (const file of ['replace-pack-family-cli.mjs', 'upload-with-reconcile.mjs', 'nlm-source-backend.mjs']) {
     fs.copyFileSync(path.join(repo, 'scripts', 'notebooklm', file), path.join(dir, 'scripts', 'notebooklm', file));
   }
   fs.copyFileSync(path.join(repo, 'scripts', 'notebooklm', 'sandbox-contract.mjs'), path.join(dir, 'scripts', 'notebooklm', 'sandbox-contract.mjs'));
