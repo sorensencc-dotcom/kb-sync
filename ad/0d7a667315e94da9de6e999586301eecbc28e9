@@ -1,0 +1,19 @@
+obsidian/vault/wiki/Log.md
+  s_76d4864dbcf4f3::t_4b333dbe58ae33 6669-6686
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ad0d7a667315e94da9de6e999586301eecbc28e9",
+  "prompts": {},
+  "sessions": {
+    "s_76d4864dbcf4f3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "adca92ff-e6f7-4c44-b174-73f75efe637a",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
