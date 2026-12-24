@@ -73,6 +73,46 @@ export function checkUnlockedReadModifyWrite(filePath, content) {
       `Reads and writes back '${write.target}' without a lock, so a second process loses its update. Use updateJsonLocked for JSON, or acquireLock(\`\${file}.lock\`) around the read and writeFileAtomic for text (both locks are in modules/trm/storage/transaction-manager.mjs).`));
 }
 
+const CAPTURE_CALL = /^(?:execSync|execFileSync|spawnSync|exec|execFile|execAsync|execFileAsync)$/;
+
+/** Flags child-process calls that capture output with Node's 1 MiB default buffer. */
+export function checkMissingMaxBuffer(filePath, content) {
+  const sourceFile = parse(filePath, content);
+  const violations = [];
+
+  function capturesWithDefaultBuffer(node) {
+    const callee = node.expression;
+    // A bare name or child_process.x; `pattern.exec(text)` is a regular expression.
+    const isChildProcess = ts.isIdentifier(callee)
+      || (ts.isPropertyAccessExpression(callee) && /^(?:cp|childProcess|child_process)$/.test(callee.expression.getText(sourceFile)));
+    if (!isChildProcess || !CAPTURE_CALL.test(calleeName(callee))) return false;
+
+    const options = node.arguments.slice(1).find((arg) => ts.isObjectLiteralExpression(arg));
+    if (!options) {
+      // An options variable in the last position is out of sight for this rule.
+      const optionsIndex = /^exec(?:Sync|Async)?$/.test(calleeName(callee)) ? 1 : 2;
+      const candidate = node.arguments[optionsIndex];
+      return !candidate || ts.isArrowFunction(candidate) || ts.isFunctionExpression(candidate);
+    }
+    return !options.properties.some((prop) => {
+      if (ts.isSpreadAssignment(prop)) return true;
+      const name = prop.name?.getText(sourceFile);
+      if (name === 'maxBuffer') return true;
+      return name === 'stdio' && ts.isPropertyAssignment(prop) && /^['"](?:inherit|ignore)['"]$/.test(prop.initializer.getText(sourceFile));
+    });
+  }
+
+  function walk(node) {
+    if (ts.isCallExpression(node) && capturesWithDefaultBuffer(node)) {
+      violations.push(violation('no-default-max-buffer', 'LINT_NO_DEFAULT_MAX_BUFFER', filePath, sourceFile, node,
+        `Output past Node's 1 MiB default kills the child with ENOBUFS, or reaches spawnSync callers truncated. Pass maxBuffer: CLI_MAX_BUFFER from core/spawn-cli.mjs, or use spawnResolvedCli, which sets it.`));
+    }
+    ts.forEachChild(node, walk);
+  }
+  walk(sourceFile);
+  return violations;
+}
+
 const TEST_FILE = /\.test\.(?:mjs|cjs|js|ts|sh|ps1)$/;
 
 /** The commands CI runs: every workflow, plus each npm script a workflow reaches. */

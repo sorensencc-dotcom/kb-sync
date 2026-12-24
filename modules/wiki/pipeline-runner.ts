@@ -20,6 +20,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { CLI_MAX_BUFFER } from '../../core/spawn-cli.mjs';
 import {
   checkGeneratedFreshness,
   computeSourceInputs,
@@ -183,7 +184,7 @@ function defaultValidateContract(repoRoot: string) {
 }
 
 function defaultRunSemantic(repoRoot: string, provider: string) {
-  const r = spawnSync(resolveBashExecutable(), ['modules/obsidian/ingest-wiki.sh', '--provider', provider], { cwd: repoRoot, encoding: 'utf8' });
+  const r = spawnSync(resolveBashExecutable(), ['modules/obsidian/ingest-wiki.sh', '--provider', provider], { cwd: repoRoot, encoding: 'utf8', maxBuffer: CLI_MAX_BUFFER });
   return { ok: r.status === 0, detail: `bash modules/obsidian/ingest-wiki.sh --provider ${provider} exited ${r.status}` };
 }
 

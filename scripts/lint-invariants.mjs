@@ -19,7 +19,8 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
-import { BASELINE_PATH, applyBaseline, checkUnlockedReadModifyWrite, checkUnreachedTests, toRepoKey } from './lint-ratchet.mjs';
+import { BASELINE_PATH, applyBaseline, checkUnlockedReadModifyWrite, checkMissingMaxBuffer, checkUnreachedTests, toRepoKey } from './lint-ratchet.mjs';
+import { CLI_MAX_BUFFER } from '../core/spawn-cli.mjs';
 import { ALLOWED_CATEGORIES, ALLOWED_STATUSES } from '../modules/wiki/frontmatter.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -510,8 +511,10 @@ function checkRawStateWrite(node, sourceFile, filePath, violations) {
 export function lintRatchetedFiles(filePaths) {
   const violations = [];
   for (const file of filePaths) {
+    const content = fs.readFileSync(file, 'utf8');
+    violations.push(...checkMissingMaxBuffer(file, content));
     if (/(?:^|[\\/])tests[\\/]|\.test\.[a-z]+$/i.test(file)) continue;
-    violations.push(...checkUnlockedReadModifyWrite(file, fs.readFileSync(file, 'utf8')));
+    violations.push(...checkUnlockedReadModifyWrite(file, content));
   }
   return violations;
 }
@@ -527,7 +530,9 @@ export function collectRatchetedViolations(repoRoot = REPO_ROOT, files = collect
   const workflowsDir = path.join(repoRoot, '.github', 'workflows');
   const workflows = fs.readdirSync(workflowsDir).map((name) => fs.readFileSync(path.join(workflowsDir, name), 'utf8'));
   const { scripts } = JSON.parse(fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf8'));
-  return [...lintRatchetedFiles(files), ...checkUnreachedTests(testPaths, workflows, scripts)];
+  const testFiles = [];
+  collectRecursive(path.join(repoRoot, 'tests'), testFiles);
+  return [...lintRatchetedFiles([...files, ...testFiles]), ...checkUnreachedTests(testPaths, workflows, scripts)];
 }
 
 export function lintFiles(filePaths) {
@@ -791,6 +796,7 @@ if (process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(__fi
   const args = process.argv.slice(2);
   if (args.includes('--check-staging')) {
     const diffOut = execFileSync('git', ['diff', '--cached', '--name-status'], {
+      maxBuffer: CLI_MAX_BUFFER,
       cwd: REPO_ROOT,
       encoding: 'utf8',
       windowsHide: true,

@@ -4,6 +4,7 @@ import crypto from "node:crypto";
 import { pathToFileURL } from "node:url";
 import { execFileSync } from "node:child_process";
 import { GoogleGenAI } from "@google/genai";
+import { CLI_MAX_BUFFER } from "../core/spawn-cli.mjs";
 import { canonicalizeJson, signSigilEnvelope } from "../watch-competitors-v2.mjs";
 
 const MODEL = "gemini-decision-2";
@@ -147,7 +148,7 @@ export async function triageDriftedFiles({
       diffText = execFileSync(
         "git",
         ["-C", repoRoot, "diff", baseRef, "--", filePath],
-        { encoding: "utf8", windowsHide: true }
+        { encoding: "utf8", windowsHide: true, maxBuffer: CLI_MAX_BUFFER }
       );
     } catch {
       const absPath = path.resolve(repoRoot, filePath);

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { applyBaseline, checkUnlockedReadModifyWrite, checkUnreachedTests } from '../scripts/lint-ratchet.mjs';
+import { applyBaseline, checkMissingMaxBuffer, checkUnlockedReadModifyWrite, checkUnreachedTests } from '../scripts/lint-ratchet.mjs';
 
 const lint = (source) => checkUnlockedReadModifyWrite('scripts/sample.mjs', source);
 
@@ -69,4 +69,18 @@ test('unreached tests: follows npm scripts from the workflow and flags what none
   const found = checkUnreachedTests(['tests/a.test.mjs', 'tests/b.test.ts', 'tests/c.test.mjs', 'tests/helper.mjs'], [workflow], scripts);
   assert.deepEqual(found.map((v) => v.file), ['tests/c.test.mjs']);
   assert.match(found[0].message, /LINT_NO_UNREACHED_TEST.*test:invariants.*test:vitest/);
+});
+
+test('max buffer: flags captures that keep the 1 MiB default', () => {
+  const lines = (source) => checkMissingMaxBuffer('scripts/sample.mjs', source).map((v) => v.line);
+  assert.deepEqual(lines(`spawnSync('nlm', args, { encoding: 'utf8' });
+execSync('git ls-files');
+execFile('nlm', args, (error, stdout) => {});
+cp.execFileSync('git', args, { stdio: ['ignore', 'pipe', 'pipe'] });`), [1, 2, 3, 4]);
+  assert.deepEqual(lines(`spawnSync('nlm', args, { maxBuffer: CLI_MAX_BUFFER });
+execFileSync('git', args, { stdio: 'inherit' });
+execFileSync('git', args, { ...options });
+spawnSync('git', args, options);
+/x/.exec(text);
+pattern.exec(text);`), []);
 });
