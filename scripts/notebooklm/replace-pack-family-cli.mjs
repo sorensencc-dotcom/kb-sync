@@ -35,7 +35,7 @@ const runCli = commandArgs => {
   const result = spawnResolvedCli(spawnSync, invocation, {
     encoding: 'utf8',
     windowsHide: true,
-    timeout: 120000,
+    timeout: Math.max(120000, timeoutMs),
   });
   if (result.stderr) process.stderr.write(result.stderr);
   if (result.status !== 0) {

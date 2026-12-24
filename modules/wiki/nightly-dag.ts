@@ -299,7 +299,7 @@ export async function runNightlyDag(options: NightlyDagOptions = {}): Promise<Da
           if (options.skipTrm) return 'skipped (--skip-trm)';
           const script = path.join(trmRoot, 'schedule-task-wrapper-TRM-Notebooklm-Mine.ps1');
           if (!fs.existsSync(script)) return `skipped (missing ${script})`;
-          return runCmd('pwsh', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', script], trmRoot);
+          return runCmd('pwsh', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', script, '-BatchSize', '4', '-MaxExecutionMinutes', '75'], trmRoot);
         });
       }
 

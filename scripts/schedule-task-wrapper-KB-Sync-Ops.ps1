@@ -44,6 +44,10 @@ function Write-LogError($Message) {
     $msg | Tee-Object -FilePath $LogFile -Append | Out-Null
 }
 
+if (-not $env:NLM_CLI) {
+    $env:NLM_CLI = "nlm"
+}
+
 Write-LogInfo "Starting KB Sync Operations Pipeline (Clusters C, D, E)..."
 Write-LogInfo "Repo Root: $RepoRoot"
 
