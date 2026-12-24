@@ -1,0 +1,51 @@
+CLAUDE.md
+  s_c23a04915564cd::t_8cc459c55d7113 17
+core/flatten-manifest.mjs
+  s_c23a04915564cd::t_cfd9c8c4d6387b 15,94,103,112
+core/spawn-cli.mjs
+  s_994c1307a17e5d::t_12fcf059f4cffd 5-7,34,41,45
+modules/wiki/pipeline-runner.ts
+  s_c23a04915564cd::t_865b2bbf71ee4c 23,187
+package.json
+  s_c23a04915564cd::t_a85f6538d83419 178
+scripts/lint-baseline.json
+  s_c23a04915564cd::t_60c04fa52a1f9b 2-70
+scripts/lint-invariants.mjs
+  s_c23a04915564cd::t_9866d987f1d1a4 22-23,514-515,517,533-535,799
+scripts/lint-ratchet.mjs
+  s_c23a04915564cd::t_84362fcbd5323a 76-115
+scripts/notebooklm/scan-nlm-deletion-policy.mjs
+  s_c23a04915564cd::t_64bd381a4c184e 5,16
+scripts/secret-scan.mjs
+  s_c23a04915564cd::t_f9cbf3b5834243 2,17-18,24-25
+scripts/triage-drift.mjs
+  s_c23a04915564cd::t_05c92178ca83ac 7,151
+tests/lint-ratchet.test.mjs
+  s_c23a04915564cd::t_fb9b1b0ed0525b 3,73-86
+tests/secret-scan-staged.test.mjs
+  s_c23a04915564cd::t_d23661f9ee8e0a 1-39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "30a0aaaffd79dfb5dbe4f5898861ed66ca329bba",
+  "prompts": {},
+  "sessions": {
+    "s_994c1307a17e5d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a7b7-e63c-7ac1-9aac-2c99cbb9339e",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    },
+    "s_c23a04915564cd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "411705dc-81b5-499e-8e34-14c3276290a8",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
