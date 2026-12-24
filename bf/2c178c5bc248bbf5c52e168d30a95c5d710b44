@@ -1,0 +1,27 @@
+package.json
+  s_1c823f189cf07f::t_6e17d1bf4f3aaa 43
+scripts/notebooklm/replace-pack-family-cli.mjs
+  s_1c823f189cf07f::t_bb950df6a6625d 10,73-80
+scripts/notebooklm/upload-with-timeout-retry.mjs
+  s_1c823f189cf07f::t_5375674a0b8d96 4-9,11,16,19,24,27
+tests/notebooklm-multipart.test.mjs
+  s_1c823f189cf07f::t_e9ec1b7580f812 27
+tests/upload-with-timeout-retry.test.mjs
+  s_1c823f189cf07f::t_87f77f9245473d 9,13-16,20-21,23,26-27,30-33,42-47,50-57,60,62-64,67-82,84,86-92,94-96,101,104,107,109-113,116-118,120,124-130,132,139-141,143-153,158-161,167-190,193-196,198-219
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bf2c178c5bc248bbf5c52e168d30a95c5d710b44",
+  "prompts": {},
+  "sessions": {
+    "s_1c823f189cf07f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "aa1e3c43-daff-4786-bd89-921e1fb30548",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
