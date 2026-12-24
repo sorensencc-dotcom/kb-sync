@@ -619,7 +619,12 @@ runTest("scripts/consolidate-pack.mjs excludes aliased non-historical categories
     );
     fs.writeFileSync(
       path.join(wikiDir, "historical-note.md"),
-      `---\ncategory: willow-run\n---\n# Historical note\n`,
+      `---\ncategory: willow-run\n---\n# Historical documentary note\n`,
+      "utf8"
+    );
+    fs.writeFileSync(
+      path.join(wikiDir, "engineering-note.md"),
+      `---\ncategory: research\nstatus: active\n---\n# Engineering platform note\n`,
       "utf8"
     );
 
@@ -627,11 +632,18 @@ runTest("scripts/consolidate-pack.mjs excludes aliased non-historical categories
     consolidatePackModule.consolidatePacks({ rootDir: tempDir, outDir });
 
     const master = fs.readFileSync(path.join(outDir, "pack_master_kb.txt"), "utf8");
+    const willowRun = fs.readFileSync(path.join(outDir, "pack_willow_run.txt"), "utf8");
     if (master.includes("aliased-note.md")) {
       throw new Error("Alias 'household' (-> personal-os) leaked into pack_master_kb.txt");
     }
-    if (!master.includes("historical-note.md")) {
-      throw new Error("Historical note was incorrectly excluded from pack_master_kb.txt");
+    if (master.includes("historical-note.md")) {
+      throw new Error("Documentary note 'willow-run' leaked into pack_master_kb.txt");
+    }
+    if (!willowRun.includes("historical-note.md")) {
+      throw new Error("Documentary note 'willow-run' was incorrectly excluded from pack_willow_run.txt");
+    }
+    if (!master.includes("engineering-note.md")) {
+      throw new Error("Engineering note was incorrectly excluded from pack_master_kb.txt");
     }
   } finally {
     if (fs.existsSync(tempDir)) fs.rmSync(tempDir, { recursive: true, force: true });
