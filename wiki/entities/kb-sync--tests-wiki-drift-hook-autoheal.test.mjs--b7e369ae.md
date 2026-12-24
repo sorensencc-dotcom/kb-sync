@@ -8,10 +8,10 @@ entityId: kb-sync--tests-wiki-drift-hook-autoheal.test.mjs--b7e369ae
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 8656d7118e7de96eac6d520bf7cf54ce469747541e6bf15a2a829a6b2613a2a4
-sha256: 5d56e1e1f2a7e4902cb5e27d480d4b7ad6d67658669641746d84d7bfbcf7c4d5
-lastCommit: 2026-10-15T16:06:03-04:00
-summary: Metadata inventory for tests/wiki-drift-hook-autoheal.test.mjs in kb-sync (104 lines).
+inputHash: cda04849c39187d594f6142f6c69cae75f9dc912f241c57f714b93b90a48be77
+sha256: ea7e5b7e94efdc24bd9ee09f4b7d943453d2d99219c9081d5454e7eb46cb37fb
+lastCommit: 2026-12-14T12:04:37-05:00
+summary: Metadata inventory for tests/wiki-drift-hook-autoheal.test.mjs in kb-sync (127 lines).
 ---
 
 # wiki-drift-hook-autoheal.test.mjs
@@ -25,9 +25,9 @@ summary: Metadata inventory for tests/wiki-drift-hook-autoheal.test.mjs in kb-sy
 Metadata inventory for `tests/wiki-drift-hook-autoheal.test.mjs` in **kb-sync**.
 
 - **File Path:** `tests/wiki-drift-hook-autoheal.test.mjs`
-- **Lines of Code:** 104
-- **Last Modified:** `2026-10-15T16:06:03-04:00`
-- **SHA-256:** `5d56e1e1f2a7e4902cb5e27d480d4b7ad6d67658669641746d84d7bfbcf7c4d5`
+- **Lines of Code:** 127
+- **Last Modified:** `2026-12-14T12:04:37-05:00`
+- **SHA-256:** `ea7e5b7e94efdc24bd9ee09f4b7d943453d2d99219c9081d5454e7eb46cb37fb`
 
 ## Source Citations
 - Source: `tests/wiki-drift-hook-autoheal.test.mjs`

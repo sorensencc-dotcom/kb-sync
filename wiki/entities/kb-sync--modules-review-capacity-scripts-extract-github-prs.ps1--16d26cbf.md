@@ -8,10 +8,10 @@ entityId: kb-sync--modules-review-capacity-scripts-extract-github-prs.ps1--16d26
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 54b3a630941f30bfe985e61bc07cc5563be6177c510b003a98d699c3b351de32
-sha256: 326738a87f1e7bbe1e44c0dc313f4dfa445b4bd7b124bd025afd5998fb957094
-lastCommit: 2026-08-22T09:18:56-04:00
-summary: Metadata inventory for modules/review-capacity/scripts/extract-github-prs.ps1 in kb-sync (146 lines).
+inputHash: 8c2ce9ad095aac9a81f728c67e34888cdd38ff6a916fc95d1edc96114b3a1266
+sha256: 0bf648d20f79c6e6e428b7681172630d33aedf089f408d43585dd610e694eb06
+lastCommit: 2026-11-21T14:05:03-05:00
+summary: Metadata inventory for modules/review-capacity/scripts/extract-github-prs.ps1 in kb-sync (156 lines).
 ---
 
 # extract-github-prs.ps1
@@ -25,9 +25,9 @@ summary: Metadata inventory for modules/review-capacity/scripts/extract-github-p
 Metadata inventory for `modules/review-capacity/scripts/extract-github-prs.ps1` in **kb-sync**.
 
 - **File Path:** `modules/review-capacity/scripts/extract-github-prs.ps1`
-- **Lines of Code:** 146
-- **Last Modified:** `2026-08-22T09:18:56-04:00`
-- **SHA-256:** `326738a87f1e7bbe1e44c0dc313f4dfa445b4bd7b124bd025afd5998fb957094`
+- **Lines of Code:** 156
+- **Last Modified:** `2026-11-21T14:05:03-05:00`
+- **SHA-256:** `0bf648d20f79c6e6e428b7681172630d33aedf089f408d43585dd610e694eb06`
 
 ## Source Citations
 - Source: `modules/review-capacity/scripts/extract-github-prs.ps1`

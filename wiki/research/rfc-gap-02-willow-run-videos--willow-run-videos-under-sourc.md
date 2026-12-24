@@ -18,4 +18,4 @@ VERDICT: NEEDS_EXTERNAL_SOURCE
 
 - Local record explicitly marks `RFC: GAP-02--willow-run-videos` as unresolved (`needs_external_source`).
 - It confirms only general forming behavior, not alloy-specific evidence or temper details.
-- Citation: [cic-willow-run-aviation-engineering.md:1187-1188](C:/dev/kb-sync/obsidian/vault/wiki/conversations/2026-12-16/cic-willow-run-aviation-engineering.md#L1188).
+- Citation: `cic-willow-run-aviation-engineering.md:1187-1188` (2026-12-16 conversation log, no longer in the vault).

@@ -8,10 +8,10 @@ entityId: kb-sync--scripts-run-closed-loop-research.mjs--fe2330ec
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 2ee5ea0a146b1fe8372b644a2af42ffd44204553939749c7e8e0ce91a26ae51e
-sha256: 6275bb67983dcac36c53781b781dbe4d4707e67b328c16662f9eb00e4ab71a68
-lastCommit: 2026-10-25T22:20:08-04:00
-summary: Metadata inventory for scripts/run-closed-loop-research.mjs in kb-sync (248 lines).
+inputHash: 9f0628ac8559264388f8f6385184f619ba04a02b35bfbfeef04eb9920203a23f
+sha256: b50fdfe557e974f7946a2c05a951b34ab613b5ff3cc93ea63ce8424b39b173ba
+lastCommit: 2026-12-18T11:19:45-05:00
+summary: Metadata inventory for scripts/run-closed-loop-research.mjs in kb-sync (47 lines).
 ---
 
 # run-closed-loop-research.mjs
@@ -25,9 +25,9 @@ summary: Metadata inventory for scripts/run-closed-loop-research.mjs in kb-sync 
 Metadata inventory for `scripts/run-closed-loop-research.mjs` in **kb-sync**.
 
 - **File Path:** `scripts/run-closed-loop-research.mjs`
-- **Lines of Code:** 248
-- **Last Modified:** `2026-10-25T22:20:08-04:00`
-- **SHA-256:** `6275bb67983dcac36c53781b781dbe4d4707e67b328c16662f9eb00e4ab71a68`
+- **Lines of Code:** 47
+- **Last Modified:** `2026-12-18T11:19:45-05:00`
+- **SHA-256:** `b50fdfe557e974f7946a2c05a951b34ab613b5ff3cc93ea63ce8424b39b173ba`
 
 ## Source Citations
 - Source: `scripts/run-closed-loop-research.mjs`

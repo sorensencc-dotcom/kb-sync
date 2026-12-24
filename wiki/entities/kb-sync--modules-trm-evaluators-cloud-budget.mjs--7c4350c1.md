@@ -8,10 +8,10 @@ entityId: kb-sync--modules-trm-evaluators-cloud-budget.mjs--7c4350c1
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 186036fe3734274018f3e8f297d5fdcb3fe79d8bc5adb3d8f3eb2f9cdb75c1ea
-sha256: d1baa96c1440f059257fd33b1429e8dd998303b9e1f5a24a094a293f256d8fbd
-lastCommit: 2026-09-29T21:14:24-04:00
-summary: Metadata inventory for modules/trm/evaluators/cloud-budget.mjs in kb-sync (54 lines). Exports: canDispatchCloudCall, recordCloudCallSuccess, recordCloudCallRateLimit.
+inputHash: 3bd6f3ff8706325b557f7a4cb0b84573a007d457c2abbba36b4c506cb89375bd
+sha256: 97de1726806d1d5c19a3d83174efbabe1d94273efee02b4a98821626b275022e
+lastCommit: 2026-12-06T18:10:06-05:00
+summary: Metadata inventory for modules/trm/evaluators/cloud-budget.mjs in kb-sync (51 lines). Exports: canDispatchCloudCall, recordCloudCallSuccess, recordCloudCallRateLimit.
 ---
 
 # cloud-budget.mjs
@@ -25,9 +25,9 @@ summary: Metadata inventory for modules/trm/evaluators/cloud-budget.mjs in kb-sy
 Metadata inventory for `modules/trm/evaluators/cloud-budget.mjs` in **kb-sync**.
 
 - **File Path:** `modules/trm/evaluators/cloud-budget.mjs`
-- **Lines of Code:** 54
-- **Last Modified:** `2026-09-29T21:14:24-04:00`
-- **SHA-256:** `d1baa96c1440f059257fd33b1429e8dd998303b9e1f5a24a094a293f256d8fbd`
+- **Lines of Code:** 51
+- **Last Modified:** `2026-12-06T18:10:06-05:00`
+- **SHA-256:** `97de1726806d1d5c19a3d83174efbabe1d94273efee02b4a98821626b275022e`
 
 ## Exported Symbols & API
 - `canDispatchCloudCall`

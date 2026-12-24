@@ -5,47 +5,44 @@
 - [[concepts/2026-09-25/deterministic-fs-sync-patterns-nodejs]] — Node's official fs module documents synchronous, callback, and promise-based forms of every file operation;
 - [[concepts/deterministic-sync-pipeline]] — The Deterministic Sync Pipeline is the core state management and publication protocol of KB-Sync. It ensures that all synchronizations betw…
 - [[concepts/fail-soft-orchestration]] — Fail-Soft Orchestration is the operational safety pattern governing all automated background daemons, scheduled tasks, and Git hooks across…
+- [[concepts/historical-docket-dispositions]] — Canonical primary-record dispositions for disputed claims across master-kb, cuba-claims, willow-run, assembly-line, and daily packs.
 - [[concepts/immutable-staging]] — Immutable Staging is the filesystem isolation contract used by KB-Sync to separate active code trees from staged synthesis payloads.
+- [[concepts/ironledger-architecture]] — IronLedger is a local-first, single-operator financial OS:
 - [[concepts/karpathy-llm-wiki-pattern]] — The Karpathy LLM-Wiki Pattern models knowledge distillation as a compilation pipeline where LLMs compile raw, noisy source corpora into str…
 - [[concepts/local-context-cache]] — The Local Context Cache is a zero-cloud, embedded SQLite knowledge engine (knowledge.db) providing ultra-fast semantic and full-text retrie…
 - [[concepts/manifest-mode]] — Manifest Mode is an operational execution mode where KB-Sync processes only explicitly declared files listed in a target manifest file (FIL…
 - [[concepts/pack-based-knowledge-management]] — Type: Core Architecture Specification
 - [[concepts/trm-closed-loop-research]] — TRM Closed-Loop Research is the autonomous gap detection, triage, and RFC materialization workflow connecting TRM and KB-Sync.
-- [[entities/.dream-state-v2.json.md]] — Legacy page name for .dream-state-v2.json; redirects to 1 entity page.
-- [[entities/.dream-state.json.md]] — Legacy page name for .dream-state.json; redirects to 1 entity page.
-- [[entities/.transcript-cursor.json.md]] — Legacy page name for .transcript-cursor.json; redirects to 1 entity page.
 - [[entities/2026-09-17.json.md]] — Legacy page name for 2026-09-17.json; redirects to 1 entity page.
 - [[entities/2026-09-18.json.md]] — Legacy page name for 2026-09-18.json; redirects to 1 entity page.
 - [[entities/2026-09-19.json.md]] — Legacy page name for 2026-09-19.json; redirects to 1 entity page.
 - [[entities/2026-09-20.json.md]] — Legacy page name for 2026-09-20.json; redirects to 1 entity page.
-- [[entities/2026-09-28.json.md]] — Legacy page name for 2026-09-28.json; redirects to 1 entity page.
-- [[entities/2026-09-29.json.md]] — Legacy page name for 2026-09-29.json; redirects to 1 entity page.
-- [[entities/2026-09-30.json.md]] — Legacy page name for 2026-09-30.json; redirects to 1 entity page.
-- [[entities/2026-10-01.json.md]] — Legacy page name for 2026-10-01.json; redirects to 1 entity page.
-- [[entities/2026-10-03.json.md]] — Legacy page name for 2026-10-03.json; redirects to 1 entity page.
-- [[entities/2026-10-04.json.md]] — Legacy page name for 2026-10-04.json; redirects to 1 entity page.
-- [[entities/2026-10-05.json.md]] — Legacy page name for 2026-10-05.json; redirects to 1 entity page.
-- [[entities/2026-10-06.json.md]] — Legacy page name for 2026-10-06.json; redirects to 1 entity page.
-- [[entities/2026-10-07.json.md]] — Legacy page name for 2026-10-07.json; redirects to 1 entity page.
-- [[entities/2026-10-08.json.md]] — Legacy page name for 2026-10-08.json; redirects to 1 entity page.
 - [[entities/LocalFileAdapterTransport.mjs.md]] — Legacy page name for LocalFileAdapterTransport.mjs; redirects to 1 entity page.
 - [[entities/README.md.md]] — Legacy page name for README.md; redirects to 2 entity pages.
 - [[entities/_adherence.oxlintrc.json.md]] — Legacy page name for _adherence.oxlintrc.json; redirects to 1 entity page.
 - [[entities/_ds_bundle.js.md]] — Legacy page name for _ds_bundle.js; redirects to 1 entity page.
 - [[entities/_ds_manifest.json.md]] — Legacy page name for _ds_manifest.json; redirects to 1 entity page.
 - [[entities/adversarial-compactor.test.mjs.md]] — Legacy page name for adversarial-compactor.test.mjs; redirects to 1 entity page.
+- [[entities/anthropicProvider.test.ts.md]] — Legacy page name for anthropicProvider.test.ts; redirects to 1 entity page.
 - [[entities/anthropicProvider.ts.md]] — Legacy page name for anthropicProvider.ts; redirects to 1 entity page.
+- [[entities/archive-rolling-docs.mjs.md]] — Legacy page name for archive-rolling-docs.mjs; redirects to 1 entity page.
+- [[entities/archive-rolling-docs.test.mjs.md]] — Legacy page name for archive-rolling-docs.test.mjs; redirects to 1 entity page.
 - [[entities/ast-grounding.mjs.md]] — Legacy page name for ast-grounding.mjs; redirects to 1 entity page.
 - [[entities/ast-grounding.test.mjs.md]] — Legacy page name for ast-grounding.test.mjs; redirects to 1 entity page.
 - [[entities/atomic-file.mjs.md]] — Legacy page name for atomic-file.mjs; redirects to 1 entity page.
-- [[entities/autoheal-sweeper-v2.mjs.md]] — Legacy page name for autoheal-sweeper-v2.mjs; redirects to 1 entity page.
-- [[entities/autoheal-sweeper.mjs.md]] — Legacy page name for autoheal-sweeper.mjs; redirects to 1 entity page.
+- [[entities/atomic-write.mjs.md]] — Legacy page name for atomic-write.mjs; redirects to 1 entity page.
+- [[entities/autoheal-engine.mjs.md]] — Legacy page name for autoheal-engine.mjs; redirects to 1 entity page.
+- [[entities/autoheal-engine.test.mjs.md]] — Legacy page name for autoheal-engine.test.mjs; redirects to 1 entity page.
 - [[entities/autoheal-sweeper.test.mjs.md]] — Legacy page name for autoheal-sweeper.test.mjs; redirects to 1 entity page.
 - [[entities/bash-resolver.mjs.md]] — Legacy page name for bash-resolver.mjs; redirects to 1 entity page.
 - [[entities/bash-resolver.test.mjs.md]] — Legacy page name for bash-resolver.test.mjs; redirects to 1 entity page.
+- [[entities/build-architecture-guide.mjs.md]] — Legacy page name for build-architecture-guide.mjs; redirects to 1 entity page.
 - [[entities/build-dag-cli.test.mjs.md]] — Legacy page name for build-dag-cli.test.mjs; redirects to 1 entity page.
 - [[entities/build-dag.mjs.md]] — Legacy page name for build-dag.mjs; redirects to 1 entity page.
+- [[entities/build-packs.mjs.md]] — Legacy page name for build-packs.mjs; redirects to 1 entity page.
+- [[entities/categories-concurrency.test.mjs.md]] — Legacy page name for categories-concurrency.test.mjs; redirects to 1 entity page.
 - [[entities/categories.json.md]] — Legacy page name for categories.json; redirects to 1 entity page.
+- [[entities/chat-injection-fail-loud.test.mjs.md]] — Legacy page name for chat-injection-fail-loud.test.mjs; redirects to 1 entity page.
 - [[entities/chat-injection-runner.mjs.md]] — Legacy page name for chat-injection-runner.mjs; redirects to 1 entity page.
 - [[entities/chat-injection-runner.test.mjs.md]] — Legacy page name for chat-injection-runner.test.mjs; redirects to 1 entity page.
 - [[entities/check-status.mjs.md]] — Legacy page name for check-status.mjs; redirects to 1 entity page.
@@ -54,13 +51,14 @@
 - [[entities/cleanup-logs-and-backups.mjs.md]] — Legacy page name for cleanup-logs-and-backups.mjs; redirects to 1 entity page.
 - [[entities/cleanup-pack-dir.sh.md]] — Legacy page name for cleanup-pack-dir.sh; redirects to 1 entity page.
 - [[entities/cleanup-staging-archives.mjs.md]] — Legacy page name for cleanup-staging-archives.mjs; redirects to 1 entity page.
-- [[entities/cli.mjs.md]] — Legacy page name for cli.mjs; redirects to 1 entity page.
+- [[entities/cli.mjs.md]] — Legacy page name for cli.mjs; redirects to 2 entity pages.
 - [[entities/cloud-budget.mjs.md]] — Legacy page name for cloud-budget.mjs; redirects to 1 entity page.
 - [[entities/cloud-budget.test.mjs.md]] — Legacy page name for cloud-budget.test.mjs; redirects to 1 entity page.
+- [[entities/cluster-sync-consolidate-step.test.mjs.md]] — Legacy page name for cluster-sync-consolidate-step.test.mjs; redirects to 1 entity page.
+- [[entities/cluster-sync-query-retry.test.mjs.md]] — Legacy page name for cluster-sync-query-retry.test.mjs; redirects to 1 entity page.
 - [[entities/cluster-sync-runner.mjs.md]] — Legacy page name for cluster-sync-runner.mjs; redirects to 1 entity page.
 - [[entities/cluster-sync-staging.test.mjs.md]] — Legacy page name for cluster-sync-staging.test.mjs; redirects to 1 entity page.
 - [[entities/compactor-integration.test.mjs.md]] — Legacy page name for compactor-integration.test.mjs; redirects to 1 entity page.
-- [[entities/competitor_watchlist.json.md]] — Legacy page name for competitor_watchlist.json; redirects to 1 entity page.
 - [[entities/compute-weekly-metrics.ps1.md]] — Legacy page name for compute-weekly-metrics.ps1; redirects to 1 entity page.
 - [[entities/concept.md.md]] — Legacy page name for concept.md; redirects to 1 entity page.
 - [[entities/config-loader-array.test.mjs.md]] — Legacy page name for config-loader-array.test.mjs; redirects to 1 entity page.
@@ -68,6 +66,10 @@
 - [[entities/config-loader.test.mjs.md]] — Legacy page name for config-loader.test.mjs; redirects to 1 entity page.
 - [[entities/config.mjs.md]] — Legacy page name for config.mjs; redirects to 1 entity page.
 - [[entities/config.test.mjs.md]] — Legacy page name for config.test.mjs; redirects to 1 entity page.
+- [[entities/consolidate-pack-filename-buckets.test.mjs.md]] — Legacy page name for consolidate-pack-filename-buckets.test.mjs; redirects to 1 entity page.
+- [[entities/consolidate-pack-personal-os.test.mjs.md]] — Legacy page name for consolidate-pack-personal-os.test.mjs; redirects to 1 entity page.
+- [[entities/consolidate-pack-promotion-gates.test.mjs.md]] — Legacy page name for consolidate-pack-promotion-gates.test.mjs; redirects to 1 entity page.
+- [[entities/consolidate-pack-sharding.test.mjs.md]] — Legacy page name for consolidate-pack-sharding.test.mjs; redirects to 1 entity page.
 - [[entities/consolidate-pack.mjs.md]] — Legacy page name for consolidate-pack.mjs; redirects to 1 entity page.
 - [[entities/context-cache.test.ts.md]] — Legacy page name for context-cache.test.ts; redirects to 1 entity page.
 - [[entities/contract-schema.test.mjs.md]] — Legacy page name for contract-schema.test.mjs; redirects to 1 entity page.
@@ -88,8 +90,8 @@
 - [[entities/drift-detection.test.ts.md]] — Legacy page name for drift-detection.test.ts; redirects to 1 entity page.
 - [[entities/dynamic-question-battery.mjs.md]] — Legacy page name for dynamic-question-battery.mjs; redirects to 1 entity page.
 - [[entities/dynamic-question-battery.test.mjs.md]] — Legacy page name for dynamic-question-battery.test.mjs; redirects to 1 entity page.
+- [[entities/enrich-pending-lessons.test.mjs.md]] — Legacy page name for enrich-pending-lessons.test.mjs; redirects to 1 entity page.
 - [[entities/ensure-dashboard-server.ps1.md]] — Legacy page name for ensure-dashboard-server.ps1; redirects to 1 entity page.
-- [[entities/entities_cuban_seizures.json.md]] — Legacy page name for entities_cuban_seizures.json; redirects to 1 entity page.
 - [[entities/entity-synthesizer.ts.md]] — Legacy page name for entity-synthesizer.ts; redirects to 1 entity page.
 - [[entities/entity.md.md]] — Legacy page name for entity.md; redirects to 1 entity page.
 - [[entities/error_taxonomy.json.md]] — Legacy page name for error_taxonomy.json; redirects to 1 entity page.
@@ -115,25 +117,32 @@
 - [[entities/generate-kb-sync-artifact.ts.md]] — Legacy page name for generate-kb-sync-artifact.ts; redirects to 1 entity page.
 - [[entities/generate-mermaid-maps.mjs.md]] — Legacy page name for generate-mermaid-maps.mjs; redirects to 1 entity page.
 - [[entities/generate-report.mjs.md]] — Legacy page name for generate-report.mjs; redirects to 1 entity page.
+- [[entities/generate-wiki-index.mjs.md]] — Legacy page name for generate-wiki-index.mjs; redirects to 1 entity page.
+- [[entities/generate-wiki-index.test.mjs.md]] — Legacy page name for generate-wiki-index.test.mjs; redirects to 1 entity page.
 - [[entities/generate.sh.md]] — Legacy page name for generate.sh; redirects to 1 entity page.
 - [[entities/generated-ownership.mjs.md]] — Legacy page name for generated-ownership.mjs; redirects to 1 entity page.
 - [[entities/git-inspector.mjs.md]] — Legacy page name for git-inspector.mjs; redirects to 1 entity page.
 - [[entities/git-inspector.test.mjs.md]] — Legacy page name for git-inspector.test.mjs; redirects to 1 entity page.
 - [[entities/git-sync-preflight.ps1.md]] — Legacy page name for git-sync-preflight.ps1; redirects to 1 entity page.
+- [[entities/graph-sync-cli.test.mjs.md]] — Legacy page name for graph-sync-cli.test.mjs; redirects to 1 entity page.
+- [[entities/graph-sync-queue.test.mjs.md]] — Legacy page name for graph-sync-queue.test.mjs; redirects to 1 entity page.
 - [[entities/grounding-citations.mjs.md]] — Legacy page name for grounding-citations.mjs; redirects to 1 entity page.
 - [[entities/grounding-citations.test.mjs.md]] — Legacy page name for grounding-citations.test.mjs; redirects to 1 entity page.
 - [[entities/harness-safeguards-verification.ts.md]] — Legacy page name for harness-safeguards-verification.ts; redirects to 1 entity page.
 - [[entities/harvest_registry.json.md]] — Legacy page name for harvest_registry.json; redirects to 1 entity page.
 - [[entities/heal-frontmatter.mjs.md]] — Legacy page name for heal-frontmatter.mjs; redirects to 1 entity page.
+- [[entities/implicit-sm-races.test.mjs.md]] — Legacy page name for implicit-sm-races.test.mjs; redirects to 1 entity page.
 - [[entities/incremental-delta-sync.test.ts.md]] — Legacy page name for incremental-delta-sync.test.ts; redirects to 1 entity page.
 - [[entities/index.md.md]] — Legacy page name for index.md; redirects to 1 entity page.
 - [[entities/index.mjs.md]] — Legacy page name for index.mjs; redirects to 2 entity pages.
+- [[entities/index.test.ts.md]] — Legacy page name for index.test.ts; redirects to 1 entity page.
 - [[entities/index.ts.md]] — Legacy page name for index.ts; redirects to 1 entity page.
 - [[entities/ingest-nlm-reconciliation.test.mjs.md]] — Legacy page name for ingest-nlm-reconciliation.test.mjs; redirects to 1 entity page.
 - [[entities/ingest-nlm-runner.mjs.md]] — Legacy page name for ingest-nlm-runner.mjs; redirects to 1 entity page.
 - [[entities/ingest-nlm-runner.test.mjs.md]] — Legacy page name for ingest-nlm-runner.test.mjs; redirects to 1 entity page.
 - [[entities/ingest-notebooklm.sh.md]] — Legacy page name for ingest-notebooklm.sh; redirects to 1 entity page.
 - [[entities/ingest-obsidian.sh.md]] — Legacy page name for ingest-obsidian.sh; redirects to 1 entity page.
+- [[entities/ingest-wiki-drift-gate.test.mjs.md]] — Legacy page name for ingest-wiki-drift-gate.test.mjs; redirects to 1 entity page.
 - [[entities/ingest-wiki.sh.md]] — Legacy page name for ingest-wiki.sh; redirects to 2 entity pages.
 - [[entities/install-git-hooks.mjs.md]] — Legacy page name for install-git-hooks.mjs; redirects to 1 entity page.
 - [[entities/invoke-process-janitor.ps1.md]] — Legacy page name for invoke-process-janitor.ps1; redirects to 1 entity page.
@@ -142,25 +151,32 @@
 - [[entities/ironbot-task-monitor.test.mjs.md]] — Legacy page name for ironbot-task-monitor.test.mjs; redirects to 1 entity page.
 - [[entities/jev-filter.mjs.md]] — Legacy page name for jev-filter.mjs; redirects to 1 entity page.
 - [[entities/jev-filter.test.mjs.md]] — Legacy page name for jev-filter.test.mjs; redirects to 1 entity page.
-- [[entities/kb-sync--core-categories.json--639163bf.md]] — Metadata inventory for core/categories.json in kb-sync (376 lines).
+- [[entities/kb-content-lint.mjs.md]] — Legacy page name for kb-content-lint.mjs; redirects to 1 entity page.
+- [[entities/kb-file-answer.mjs.md]] — Legacy page name for kb-file-answer.mjs; redirects to 1 entity page.
+- [[entities/kb-file-back-and-lint.test.mjs.md]] — Legacy page name for kb-file-back-and-lint.test.mjs; redirects to 1 entity page.
+- [[entities/kb-sync--core-atomic-write.mjs--584081f5.md]] — Metadata inventory for core/atomic-write.mjs in kb-sync (33 lines). Exports: atomicRenameSync, writeFileAtomic.
+- [[entities/kb-sync--core-categories.json--639163bf.md]] — Metadata inventory for core/categories.json in kb-sync (406 lines).
 - [[entities/kb-sync--core-chunk.sh--9bed1c1f.md]] — Metadata inventory for core/chunk.sh in kb-sync (126 lines).
-- [[entities/kb-sync--core-competitor_watchlist.json--9d57c0d4.md]] — Metadata inventory for core/competitor_watchlist.json in kb-sync (61 lines).
 - [[entities/kb-sync--core-config-loader.mjs--c76876d2.md]] — Metadata inventory for core/config-loader.mjs in kb-sync (119 lines). Exports: readConfigValue.
-- [[entities/kb-sync--core-config.mjs--cc763f02.md]] — Metadata inventory for core/config.mjs in kb-sync (185 lines). Exports: loadCategoriesData, validateCategoriesData, saveCategoriesData, bui…
+- [[entities/kb-sync--core-config.mjs--cc763f02.md]] — Metadata inventory for core/config.mjs in kb-sync (246 lines). Exports: VALID_PARTITIONS, loadCategoriesData, validateCategoriesData, saveC…
 - [[entities/kb-sync--core-dag.mjs--376bc893.md]] — Metadata inventory for core/dag.mjs in kb-sync (260 lines). Exports: countNonTrivialSCCs, canonicalize, buildDagGraph.
-- [[entities/kb-sync--core-entities_cuban_seizures.json--27a12c74.md]] — Metadata inventory for core/entities_cuban_seizures.json in kb-sync (69 lines).
 - [[entities/kb-sync--core-error_taxonomy.json--e642e3ca.md]] — Metadata inventory for core/error_taxonomy.json in kb-sync (46 lines).
 - [[entities/kb-sync--core-flatten-manifest.mjs--ea9696a5.md]] — Metadata inventory for core/flatten-manifest.mjs in kb-sync (210 lines). Exports: globToRegExp, generateManifest.
 - [[entities/kb-sync--core-flatten.sh--da0a054b.md]] — Metadata inventory for core/flatten.sh in kb-sync (308 lines).
 - [[entities/kb-sync--core-harvest_registry.json--7351b681.md]] — Metadata inventory for core/harvest_registry.json in kb-sync (60 lines).
-- [[entities/kb-sync--core-migrate-categories-schema.mjs--44bb4109.md]] — Metadata inventory for core/migrate-categories-schema.mjs in kb-sync (207 lines).
+- [[entities/kb-sync--core-migrate-categories-schema.mjs--44bb4109.md]] — Metadata inventory for core/migrate-categories-schema.mjs in kb-sync (173 lines).
+- [[entities/kb-sync--core-nlm-chunker.mjs--e319568a.md]] — Metadata inventory for core/nlm-chunker.mjs in kb-sync (234 lines). Exports: MAX_PACK_BYTES, MAX_FACT_REGISTRY_BYTES, computeSha256, format…
+- [[entities/kb-sync--core-notebook-manifest.mjs--fc63691c.md]] — Metadata inventory for core/notebook-manifest.mjs in kb-sync (43 lines). Exports: isRetiredNotebook, notebookPartition, manifestNotebooks, …
 - [[entities/kb-sync--core-path-normalizer.mjs--d4cbb8c9.md]] — Metadata inventory for core/path-normalizer.mjs in kb-sync (59 lines). Exports: toPosixPath, toWindowsPath, toWslPath, normalizeNativePath.
+- [[entities/kb-sync--core-pid-lock.mjs--c6b274e6.md]] — Metadata inventory for core/pid-lock.mjs in kb-sync (227 lines). Exports: isPidAlive, processStartToken, ownProcessStartToken, isSameOwner,…
 - [[entities/kb-sync--core-property_entities.json--82efbf93.md]] — Metadata inventory for core/property_entities.json in kb-sync (59 lines).
 - [[entities/kb-sync--core-property_input_modalities.json--68e07af6.md]] — Metadata inventory for core/property_input_modalities.json in kb-sync (16 lines).
 - [[entities/kb-sync--core-research_pipeline.json--b4873759.md]] — Metadata inventory for core/research_pipeline.json in kb-sync (55 lines).
 - [[entities/kb-sync--core-rollback.sh--0627f594.md]] — Metadata inventory for core/rollback.sh in kb-sync (163 lines).
 - [[entities/kb-sync--core-run-all.sh--f58b1910.md]] — Metadata inventory for core/run-all.sh in kb-sync (334 lines).
-- [[entities/kb-sync--core-targets.mjs--006eee0f.md]] — Metadata inventory for core/targets.mjs in kb-sync (36 lines). Exports: resolveNotebookId, extractFrontmatterCategory.
+- [[entities/kb-sync--core-sleep.mjs--17aa8e45.md]] — Metadata inventory for core/sleep.mjs in kb-sync (5 lines). Exports: sleepSync.
+- [[entities/kb-sync--core-spawn-cli.mjs--a4de7a28.md]] — Metadata inventory for core/spawn-cli.mjs in kb-sync (42 lines). Exports: isWindowsBashScript, spawnResolvedCli.
+- [[entities/kb-sync--core-targets.mjs--006eee0f.md]] — Metadata inventory for core/targets.mjs in kb-sync (28 lines). Exports: extractFrontmatterCategory.
 - [[entities/kb-sync--core-validate.sh--d7d4fabd.md]] — Metadata inventory for core/validate.sh in kb-sync (105 lines).
 - [[entities/kb-sync--modules-adapters-LocalFileAdapterTransport.mjs--bafb0356.md]] — Metadata inventory for modules/adapters/LocalFileAdapterTransport.mjs in kb-sync (26 lines). Exports: LocalFileAdapterTransport.
 - [[entities/kb-sync--modules-artifact-generator-README.md--29de2d79.md]] — Metadata inventory for modules/artifact-generator/README.md in kb-sync (38 lines).
@@ -168,19 +184,14 @@
 - [[entities/kb-sync--modules-artifact-generator-generate.sh--8d6826db.md]] — Metadata inventory for modules/artifact-generator/generate.sh in kb-sync (104 lines).
 - [[entities/kb-sync--modules-cache-db-schema.mjs--9afef38d.md]] — Metadata inventory for modules/cache/db-schema.mjs in kb-sync (152 lines). Exports: DEFAULT_DB_PATH, SCHEMA_SQL, getDatabase, walCheckpoint…
 - [[entities/kb-sync--modules-cache-sync-cache.mjs--292b1907.md]] — Metadata inventory for modules/cache/sync-cache.mjs in kb-sync (268 lines). Exports: SUPPORTS_ID_PREFIX, computeSha256, inferDocumentMetada…
-- [[entities/kb-sync--modules-cache-vector-store.mjs--3d0a2094.md]] — Metadata inventory for modules/cache/vector-store.mjs in kb-sync (376 lines). Exports: DEFAULT_VECTOR_DIMENSIONS, DEFAULT_EMBEDDING_MODEL, …
-- [[entities/kb-sync--modules-cache-vfs-upsert.mjs--30075143.md]] — Metadata inventory for modules/cache/vfs-upsert.mjs in kb-sync (147 lines). Exports: sanitizeTopic, normalizeRelPath, resolveSafeWorkspaceP…
-- [[entities/kb-sync--modules-compactor-.ijfw-.dream-state-v2.json--e9ec2387.md]] — Metadata inventory for modules/compactor/.ijfw/.dream-state-v2.json in kb-sync (55 lines).
-- [[entities/kb-sync--modules-compactor-.ijfw-.dream-state.json--7e58e5d6.md]] — Metadata inventory for modules/compactor/.ijfw/.dream-state.json in kb-sync (2 lines).
-- [[entities/kb-sync--modules-compactor-.ijfw-memory-project-journal.md--fb1570a2.md]] — Metadata inventory for modules/compactor/.ijfw/memory/project-journal.md in kb-sync (4 lines).
-- [[entities/kb-sync--modules-compactor-.ijfw-metrics-.transcript-cursor.json--77febbbf.md]] — Metadata inventory for modules/compactor/.ijfw/metrics/.transcript-cursor.json in kb-sync (1 lines).
-- [[entities/kb-sync--modules-compactor-.ijfw-sessions-session_2026-08-11_18-15-17.md--57fd907b.md]] — Metadata inventory for modules/compactor/.ijfw/sessions/session_2026-08-11_18-15-17.md in kb-sync (6 lines).
+- [[entities/kb-sync--modules-cache-vector-store.mjs--3d0a2094.md]] — Metadata inventory for modules/cache/vector-store.mjs in kb-sync (377 lines). Exports: DEFAULT_VECTOR_DIMENSIONS, DEFAULT_EMBEDDING_MODEL, …
+- [[entities/kb-sync--modules-cache-vfs-upsert.mjs--30075143.md]] — Metadata inventory for modules/cache/vfs-upsert.mjs in kb-sync (154 lines). Exports: sanitizeTopic, normalizeRelPath, resolveSafeWorkspaceP…
 - [[entities/kb-sync--modules-compactor-atomic-file.mjs--10a1b6f7.md]] — Metadata inventory for modules/compactor/atomic-file.mjs in kb-sync (42 lines). Exports: replaceFileAtomically.
 - [[entities/kb-sync--modules-compactor-classifier.mjs--6dae041f.md]] — Metadata inventory for modules/compactor/classifier.mjs in kb-sync (88 lines). Exports: classifyFile.
 - [[entities/kb-sync--modules-compactor-cli.mjs--57e713da.md]] — Metadata inventory for modules/compactor/cli.mjs in kb-sync (83 lines). Exports: runCompactCli.
 - [[entities/kb-sync--modules-compactor-config-loader.mjs--b135a2b5.md]] — Metadata inventory for modules/compactor/config-loader.mjs in kb-sync (48 lines). Exports: loadCompactionConfig.
 - [[entities/kb-sync--modules-compactor-git-inspector.mjs--9ea25965.md]] — Metadata inventory for modules/compactor/git-inspector.mjs in kb-sync (93 lines). Exports: getFileContentHash, getGitDirtyFiles, getBulkRec…
-- [[entities/kb-sync--modules-compactor-index.mjs--b84db04f.md]] — Metadata inventory for modules/compactor/index.mjs in kb-sync (229 lines). Exports: loadGlobalSkipPatterns, buildCompactedPack.
+- [[entities/kb-sync--modules-compactor-index.mjs--b84db04f.md]] — Metadata inventory for modules/compactor/index.mjs in kb-sync (224 lines). Exports: loadGlobalSkipPatterns, buildCompactedPack.
 - [[entities/kb-sync--modules-compactor-manifest-loader.mjs--a42c89bf.md]] — Metadata inventory for modules/compactor/manifest-loader.mjs in kb-sync (35 lines). Exports: loadNormalizedManifest.
 - [[entities/kb-sync--modules-compactor-outliner.mjs--2ceec96c.md]] — Metadata inventory for modules/compactor/outliner.mjs in kb-sync (50 lines). Exports: OUTLINE_ALLOWLIST_EXT, isOutlineAllowedFile, outlineF…
 - [[entities/kb-sync--modules-compactor-overrides-manager.mjs--4e95e146.md]] — Metadata inventory for modules/compactor/overrides-manager.mjs in kb-sync (75 lines). Exports: loadActiveOverrides, saveOverrides.
@@ -188,68 +199,67 @@
 - [[entities/kb-sync--modules-compactor-secret-pii-sanitizer.mjs--0a4dae31.md]] — Metadata inventory for modules/compactor/secret-pii-sanitizer.mjs in kb-sync (105 lines). Exports: stripHiddenDirectives, scanAndSanitizeTe…
 - [[entities/kb-sync--modules-compactor-skeletonizer.mjs--f99e6e6d.md]] — Metadata inventory for modules/compactor/skeletonizer.mjs in kb-sync (155 lines). Exports: skeletonizeFile.
 - [[entities/kb-sync--modules-compactor-telemetry.mjs--466ee4ee.md]] — Metadata inventory for modules/compactor/telemetry.mjs in kb-sync (26 lines). Exports: countTokens.
+- [[entities/kb-sync--modules-graph-sync-cli.mjs--beae5e68.md]] — Metadata inventory for modules/graph-sync/cli.mjs in kb-sync (103 lines). Exports: CLI_EXIT_CODES, runCli.
+- [[entities/kb-sync--modules-graph-sync-queue.mjs--51729b27.md]] — Metadata inventory for modules/graph-sync/queue.mjs in kb-sync (545 lines). Exports: GRAPH_FORMAT, GraphSyncError, hashSnapshot, canonicali…
 - [[entities/kb-sync--modules-notebooklm-cleanup-pack-dir.sh--77554626.md]] — Metadata inventory for modules/notebooklm/cleanup-pack-dir.sh in kb-sync (26 lines).
-- [[entities/kb-sync--modules-notebooklm-ingest-notebooklm.sh--da452df9.md]] — Metadata inventory for modules/notebooklm/ingest-notebooklm.sh in kb-sync (727 lines).
+- [[entities/kb-sync--modules-notebooklm-ingest-notebooklm.sh--da452df9.md]] — Metadata inventory for modules/notebooklm/ingest-notebooklm.sh in kb-sync (630 lines).
 - [[entities/kb-sync--modules-notebooklm-lib-bash-resolver.mjs--63bd8339.md]] — Metadata inventory for modules/notebooklm/lib/bash-resolver.mjs in kb-sync (33 lines). Exports: resolveBashExecutable.
 - [[entities/kb-sync--modules-notebooklm-lib-grounding-citations.mjs--7f44c1ac.md]] — Metadata inventory for modules/notebooklm/lib/grounding-citations.mjs in kb-sync (13 lines). Exports: resolveCitations, hasPackGrounding.
-- [[entities/kb-sync--modules-notebooklm-lib-nlm-cli.sh--63c25f85.md]] — Metadata inventory for modules/notebooklm/lib/nlm-cli.sh in kb-sync (221 lines).
+- [[entities/kb-sync--modules-notebooklm-lib-nlm-cli.sh--63c25f85.md]] — Metadata inventory for modules/notebooklm/lib/nlm-cli.sh in kb-sync (208 lines).
 - [[entities/kb-sync--modules-notebooklm-session-health-check.mjs--9a3aafb9.md]] — Metadata inventory for modules/notebooklm/session-health-check.mjs in kb-sync (52 lines). Exports: checkSessionHealth.
 - [[entities/kb-sync--modules-obsidian-ingest-obsidian.sh--07e021cf.md]] — Metadata inventory for modules/obsidian/ingest-obsidian.sh in kb-sync (340 lines).
-- [[entities/kb-sync--modules-obsidian-ingest-wiki.sh--f9ccb6f0.md]] — Metadata inventory for modules/obsidian/ingest-wiki.sh in kb-sync (337 lines).
+- [[entities/kb-sync--modules-obsidian-ingest-wiki.sh--f9ccb6f0.md]] — Metadata inventory for modules/obsidian/ingest-wiki.sh in kb-sync (358 lines).
 - [[entities/kb-sync--modules-obsidian-providers-anthropicProvider.ts--d4de665a.md]] — Metadata inventory for modules/obsidian/providers/anthropicProvider.ts in kb-sync (162 lines). Exports: AnthropicProvider.
 - [[entities/kb-sync--modules-obsidian-providers-index.ts--57f292cc.md]] — Metadata inventory for modules/obsidian/providers/index.ts in kb-sync (70 lines). Exports: ProviderError, SynthesisProposal, ProviderOutput…
 - [[entities/kb-sync--modules-obsidian-providers-localProvider.ts--0442308d.md]] — Metadata inventory for modules/obsidian/providers/localProvider.ts in kb-sync (344 lines). Exports: LocalProvider.
 - [[entities/kb-sync--modules-obsidian-providers-offlineTemplateProvider.ts--39c465cb.md]] — Metadata inventory for modules/obsidian/providers/offlineTemplateProvider.ts in kb-sync (95 lines). Exports: OfflineTemplateProvider.
-- [[entities/kb-sync--modules-obsidian-synthesize-wiki.ts--90e04332.md]] — Metadata inventory for modules/obsidian/synthesize-wiki.ts in kb-sync (1033 lines). Exports: RecoveryManifest, validateProposalSchema, Less…
+- [[entities/kb-sync--modules-obsidian-synthesize-wiki.ts--90e04332.md]] — Metadata inventory for modules/obsidian/synthesize-wiki.ts in kb-sync (972 lines). Exports: RecoveryManifest, validateProposalSchema, Lesso…
 - [[entities/kb-sync--modules-review-capacity-scripts-compute-weekly-metrics.ps1--76110de8.md]] — Metadata inventory for modules/review-capacity/scripts/compute-weekly-metrics.ps1 in kb-sync (70 lines).
 - [[entities/kb-sync--modules-review-capacity-scripts-extract-ai-telemetry.ps1--fdf2f780.md]] — Metadata inventory for modules/review-capacity/scripts/extract-ai-telemetry.ps1 in kb-sync (508 lines).
-- [[entities/kb-sync--modules-review-capacity-scripts-extract-github-prs.ps1--16d26cbf.md]] — Metadata inventory for modules/review-capacity/scripts/extract-github-prs.ps1 in kb-sync (146 lines).
-- [[entities/kb-sync--modules-review-capacity-tests-test-ai-telemetry.ps1--daa7ca8a.md]] — Metadata inventory for modules/review-capacity/tests/test-ai-telemetry.ps1 in kb-sync (648 lines).
-- [[entities/kb-sync--modules-review-capacity-weekly-metrics.md--7105422b.md]] — Metadata inventory for modules/review-capacity/weekly-metrics.md in kb-sync (116 lines).
-- [[entities/kb-sync--modules-trm-ast-grounding.mjs--f23d898e.md]] — Metadata inventory for modules/trm/ast-grounding.mjs in kb-sync (195 lines). Exports: extractCodeSymbols, fetchSymbolAstGraph, fetchAstBlas…
-- [[entities/kb-sync--modules-trm-evaluators-cloud-budget.mjs--7c4350c1.md]] — Metadata inventory for modules/trm/evaluators/cloud-budget.mjs in kb-sync (54 lines). Exports: canDispatchCloudCall, recordCloudCallSuccess…
+- [[entities/kb-sync--modules-review-capacity-scripts-extract-github-prs.ps1--16d26cbf.md]] — Metadata inventory for modules/review-capacity/scripts/extract-github-prs.ps1 in kb-sync (156 lines).
+- [[entities/kb-sync--modules-review-capacity-tests-test-ai-telemetry.ps1--daa7ca8a.md]] — Metadata inventory for modules/review-capacity/tests/test-ai-telemetry.ps1 in kb-sync (673 lines).
+- [[entities/kb-sync--modules-review-capacity-weekly-metrics.md--7105422b.md]] — Metadata inventory for modules/review-capacity/weekly-metrics.md in kb-sync (115 lines).
+- [[entities/kb-sync--modules-telemetry-spur-content-telemetry.mjs--201e08b0.md]] — Metadata inventory for modules/telemetry/spur-content-telemetry.mjs in kb-sync (426 lines). Exports: SPUR_SCHEMA_VERSION, SUPPORTED_EVENT_T…
+- [[entities/kb-sync--modules-telemetry-spur-content-telemetry.test.mjs--7dd87ab6.md]] — Metadata inventory for modules/telemetry/spur-content-telemetry.test.mjs in kb-sync (220 lines).
+- [[entities/kb-sync--modules-trm-ast-grounding.mjs--f23d898e.md]] — Metadata inventory for modules/trm/ast-grounding.mjs in kb-sync (270 lines). Exports: isCodeDomainGap, extractCodeSymbols, isSafeGraftSymbo…
+- [[entities/kb-sync--modules-trm-evaluators-cloud-budget.mjs--7c4350c1.md]] — Metadata inventory for modules/trm/evaluators/cloud-budget.mjs in kb-sync (51 lines). Exports: canDispatchCloudCall, recordCloudCallSuccess…
 - [[entities/kb-sync--modules-trm-evaluators-index.mjs--59776e31.md]] — Metadata inventory for modules/trm/evaluators/index.mjs in kb-sync (84 lines). Exports: dispatchEvaluator.
 - [[entities/kb-sync--modules-trm-jev-filter.mjs--869bb035.md]] — Metadata inventory for modules/trm/jev-filter.mjs in kb-sync (59 lines). Exports: filterMatchedDocuments.
 - [[entities/kb-sync--modules-trm-query-expander.mjs--3a6cbced.md]] — Metadata inventory for modules/trm/query-expander.mjs in kb-sync (376 lines). Exports: createCircuitBreaker, validateFts5Query, heuristicFa…
-- [[entities/kb-sync--modules-trm-storage-transaction-manager.mjs--6b8367ab.md]] — Metadata inventory for modules/trm/storage/transaction-manager.mjs in kb-sync (117 lines). Exports: acquireLock, atomicWriteJson, createTra…
-- [[entities/kb-sync--modules-trm-trm-worker.mjs--7e4e7b82.md]] — Metadata inventory for modules/trm/trm-worker.mjs in kb-sync (215 lines).
+- [[entities/kb-sync--modules-trm-storage-transaction-manager.mjs--6b8367ab.md]] — Metadata inventory for modules/trm/storage/transaction-manager.mjs in kb-sync (218 lines). Exports: acquireLock, atomicWriteJson, updateJso…
 - [[entities/kb-sync--modules-trm-web-search-fallback.mjs--70c95f48.md]] — Metadata inventory for modules/trm/web-search-fallback.mjs in kb-sync (138 lines). Exports: searchWebFallback.
 - [[entities/kb-sync--modules-wiki-_ds-cast-iron-charlie-design-system-019de132-e506-71df-a7ae-fb03115c075e-README.md--70f2247e.md]] — Metadata inventory for modules/wiki/_ds/cast-iron-charlie-design-system-019de132-e506-71df-a7ae-fb03115c075e/README.md in kb-sync (236 line…
 - [[entities/kb-sync--modules-wiki-_ds-cast-iron-charlie-design-system-019de132-e506-71df-a7ae-fb03115c075e-_adherence.oxl--01744f36.md]] — Metadata inventory for modules/wiki/_ds/cast-iron-charlie-design-system-019de132-e506-71df-a7ae-fb03115c075e/_adherence.oxlintrc.json in kb…
 - [[entities/kb-sync--modules-wiki-_ds-cast-iron-charlie-design-system-019de132-e506-71df-a7ae-fb03115c075e-_ds_bundle.js--1bd1f4ce.md]] — Metadata inventory for modules/wiki/_ds/cast-iron-charlie-design-system-019de132-e506-71df-a7ae-fb03115c075e/_ds_bundle.js in kb-sync (2518…
 - [[entities/kb-sync--modules-wiki-_ds-cast-iron-charlie-design-system-019de132-e506-71df-a7ae-fb03115c075e-_ds_manifest.j--990900e3.md]] — Metadata inventory for modules/wiki/_ds/cast-iron-charlie-design-system-019de132-e506-71df-a7ae-fb03115c075e/_ds_manifest.json in kb-sync (…
-- [[entities/kb-sync--modules-wiki-autoheal-sweeper-v2.mjs--e4b07306.md]] — Metadata inventory for modules/wiki/autoheal-sweeper-v2.mjs in kb-sync (430 lines). Exports: DETERMINISTIC_RULES, SEMANTIC_RULES, validateT…
-- [[entities/kb-sync--modules-wiki-autoheal-sweeper.mjs--ea5d43e5.md]] — Metadata inventory for modules/wiki/autoheal-sweeper.mjs in kb-sync (429 lines). Exports: DETERMINISTIC_RULES, SEMANTIC_RULES, validateTime…
+- [[entities/kb-sync--modules-wiki-autoheal-engine.mjs--351fe787.md]] — Metadata inventory for modules/wiki/autoheal-engine.mjs in kb-sync (656 lines). Exports: DETERMINISTIC_RULES, SEMANTIC_RULES, validateTimes…
 - [[entities/kb-sync--modules-wiki-cleanup-staging-archives.mjs--a975b4ea.md]] — Metadata inventory for modules/wiki/cleanup-staging-archives.mjs in kb-sync (174 lines).
 - [[entities/kb-sync--modules-wiki-config-loader.mjs--8cbbaaa8.md]] — Metadata inventory for modules/wiki/config-loader.mjs in kb-sync (28 lines). Exports: resolveVaultPaths.
 - [[entities/kb-sync--modules-wiki-credential-redaction.mjs--69e834e6.md]] — Metadata inventory for modules/wiki/credential-redaction.mjs in kb-sync (45 lines). Exports: redactRemoteUrl, redactCredentialsInText.
 - [[entities/kb-sync--modules-wiki-cross-repo-drift-scanner.ts--70aa4aad.md]] — Metadata inventory for modules/wiki/cross-repo-drift-scanner.ts in kb-sync (503 lines). Exports: CanonicalRepoEntry, CANONICAL_REPOSITORIES…
-- [[entities/kb-sync--modules-wiki-daily_status.json--40ba5737.md]] — Metadata inventory for modules/wiki/daily_status.json in kb-sync (7175 lines).
-- [[entities/kb-sync--modules-wiki-detect-drift.js--ff10e9c4.md]] — Metadata inventory for modules/wiki/detect-drift.js in kb-sync (805 lines). Exports: sanitizeRelativePath, resolveStagingPaths, validateSna…
-- [[entities/kb-sync--modules-wiki-detect-drift.ts--5238c655.md]] — Metadata inventory for modules/wiki/detect-drift.ts in kb-sync (924 lines). Exports: validateIsoUtcTimestamp, DriftReport, StagingPathOptio…
-- [[entities/kb-sync--modules-wiki-entity-synthesizer.ts--021c75ea.md]] — Metadata inventory for modules/wiki/entity-synthesizer.ts in kb-sync (609 lines). Exports: ENTITY_GENERATOR_VERSION, ENTITY_SCAN_DIRS, ENTI…
-- [[entities/kb-sync--modules-wiki-fleet-wiki-reconciler.ts--128dc843.md]] — Metadata inventory for modules/wiki/fleet-wiki-reconciler.ts in kb-sync (717 lines). Exports: PRODUCT_SIDEBAR_ALLOWLISTS, KB_SYNC_ONLY_SIDE…
-- [[entities/kb-sync--modules-wiki-frontmatter.mjs--f21da93e.md]] — Metadata inventory for modules/wiki/frontmatter.mjs in kb-sync (34 lines). Exports: parseWikiFrontmatter, formatWikiFrontmatter.
-- [[entities/kb-sync--modules-wiki-gated-climb-repair.mjs--366e9d5f.md]] — Metadata inventory for modules/wiki/gated-climb-repair.mjs in kb-sync (645 lines). Exports: acquireLock, verifyPathContainment, runGatedCli…
+- [[entities/kb-sync--modules-wiki-daily_status.json--40ba5737.md]] — Metadata inventory for modules/wiki/daily_status.json in kb-sync (9420 lines).
+- [[entities/kb-sync--modules-wiki-detect-drift.js--ff10e9c4.md]] — Metadata inventory for modules/wiki/detect-drift.js in kb-sync (4 lines).
+- [[entities/kb-sync--modules-wiki-detect-drift.ts--5238c655.md]] — Metadata inventory for modules/wiki/detect-drift.ts in kb-sync (950 lines). Exports: validateIsoUtcTimestamp, DriftReport, StagingPathOptio…
+- [[entities/kb-sync--modules-wiki-entity-synthesizer.ts--021c75ea.md]] — Metadata inventory for modules/wiki/entity-synthesizer.ts in kb-sync (614 lines). Exports: ENTITY_GENERATOR_VERSION, ENTITY_SCAN_DIRS, ENTI…
+- [[entities/kb-sync--modules-wiki-fleet-wiki-reconciler.ts--128dc843.md]] — Metadata inventory for modules/wiki/fleet-wiki-reconciler.ts in kb-sync (718 lines). Exports: PRODUCT_SIDEBAR_ALLOWLISTS, KB_SYNC_ONLY_SIDE…
+- [[entities/kb-sync--modules-wiki-frontmatter.mjs--f21da93e.md]] — Metadata inventory for modules/wiki/frontmatter.mjs in kb-sync (159 lines). Exports: ALLOWED_CATEGORIES, ALLOWED_STATUSES, parseWikiFrontma…
+- [[entities/kb-sync--modules-wiki-gated-climb-repair.mjs--366e9d5f.md]] — Metadata inventory for modules/wiki/gated-climb-repair.mjs in kb-sync (639 lines). Exports: acquireLock, verifyPathContainment, runGatedCli…
 - [[entities/kb-sync--modules-wiki-generate-delta-summary.ts--8150cf46.md]] — Metadata inventory for modules/wiki/generate-delta-summary.ts in kb-sync (170 lines). Exports: FileDiff, DeltaSummaryResult, generateDeltaS…
-- [[entities/kb-sync--modules-wiki-generated-ownership.mjs--660354f4.md]] — Metadata inventory for modules/wiki/generated-ownership.mjs in kb-sync (161 lines). Exports: OWNERSHIP_MANIFEST_VERSION, PUBLISH_MANIFEST_N…
+- [[entities/kb-sync--modules-wiki-generated-ownership.mjs--660354f4.md]] — Metadata inventory for modules/wiki/generated-ownership.mjs in kb-sync (158 lines). Exports: OWNERSHIP_MANIFEST_VERSION, PUBLISH_MANIFEST_N…
 - [[entities/kb-sync--modules-wiki-ingest-wiki.sh--41eee419.md]] — Metadata inventory for modules/wiki/ingest-wiki.sh in kb-sync (115 lines).
 - [[entities/kb-sync--modules-wiki-link-sanitizer.ts--0bf99ca1.md]] — Metadata inventory for modules/wiki/link-sanitizer.ts in kb-sync (162 lines). Exports: LinkValidationFinding, LinkSanitizerResult, sanitize…
-- [[entities/kb-sync--modules-wiki-lint-rules.md--b803f889.md]] — Metadata inventory for modules/wiki/lint-rules.md in kb-sync (141 lines).
 - [[entities/kb-sync--modules-wiki-materialize-approved-result.mjs--ca70ac23.md]] — Metadata inventory for modules/wiki/materialize-approved-result.mjs in kb-sync (18 lines). Exports: materializeApprovedResult.
-- [[entities/kb-sync--modules-wiki-mental-model-generator.mjs--7d41d6f1.md]] — Metadata inventory for modules/wiki/mental-model-generator.mjs in kb-sync (110 lines). Exports: generateMentalModels.
-- [[entities/kb-sync--modules-wiki-mental-model-generator.test.mjs--c7e56822.md]] — Metadata inventory for modules/wiki/mental-model-generator.test.mjs in kb-sync (36 lines).
-- [[entities/kb-sync--modules-wiki-normalized-diff-guard.mjs--6372c63b.md]] — Metadata inventory for modules/wiki/normalized-diff-guard.mjs in kb-sync (155 lines). Exports: ALLOWED_CATEGORIES, ALLOWED_STATUSES, parseD…
-- [[entities/kb-sync--modules-wiki-operator-workflow.md--9b2e9bb5.md]] — Metadata inventory for modules/wiki/operator-workflow.md in kb-sync (701 lines).
-- [[entities/kb-sync--modules-wiki-pipeline-runner.ts--16aade8e.md]] — Metadata inventory for modules/wiki/pipeline-runner.ts in kb-sync (487 lines). Exports: STAGES, StageName, StageRecord, PipelineOverall, Pi…
+- [[entities/kb-sync--modules-wiki-nightly-dag.ts--7c62b9b7.md]] — Metadata inventory for modules/wiki/nightly-dag.ts in kb-sync (356 lines). Exports: DagMode, NIGHTLY_STAGES, CATCHUP_STAGES, NightlyStageNa…
+- [[entities/kb-sync--modules-wiki-normalized-diff-guard.mjs--6372c63b.md]] — Metadata inventory for modules/wiki/normalized-diff-guard.mjs in kb-sync (138 lines). Exports: parseDocument, validateAllowedDiff.
+- [[entities/kb-sync--modules-wiki-pipeline-runner.ts--16aade8e.md]] — Metadata inventory for modules/wiki/pipeline-runner.ts in kb-sync (595 lines). Exports: STAGES, StageName, StageRecord, PipelineOverall, Pi…
 - [[entities/kb-sync--modules-wiki-repair-provider.mjs--2950c184.md]] — Metadata inventory for modules/wiki/repair-provider.mjs in kb-sync (133 lines). Exports: RepairProvider, OllamaRepairProvider, applyFrontma…
-- [[entities/kb-sync--modules-wiki-run-sibling-check.mjs--49273a72.md]] — Metadata inventory for modules/wiki/run-sibling-check.mjs in kb-sync (185 lines).
+- [[entities/kb-sync--modules-wiki-run-sibling-check.mjs--49273a72.md]] — Metadata inventory for modules/wiki/run-sibling-check.mjs in kb-sync (120 lines).
 - [[entities/kb-sync--modules-wiki-schedule-task-wrapper-Autoheal.ps1--01dcf9dd.md]] — Metadata inventory for modules/wiki/schedule-task-wrapper-Autoheal.ps1 in kb-sync (161 lines).
-- [[entities/kb-sync--modules-wiki-schema.md--dde78ba7.md]] — Metadata inventory for modules/wiki/schema.md in kb-sync (225 lines).
-- [[entities/kb-sync--modules-wiki-sibling-checker.mjs--8038bab6.md]] — Metadata inventory for modules/wiki/sibling-checker.mjs in kb-sync (425 lines). Exports: loadObsidianConfig, mapSourceToWikiSibling, extrac…
+- [[entities/kb-sync--modules-wiki-schema.md--dde78ba7.md]] — Metadata inventory for modules/wiki/schema.md in kb-sync (224 lines).
+- [[entities/kb-sync--modules-wiki-sibling-checker.mjs--8038bab6.md]] — Metadata inventory for modules/wiki/sibling-checker.mjs in kb-sync (435 lines). Exports: loadObsidianConfig, mapSourceToWikiSibling, extrac…
 - [[entities/kb-sync--modules-wiki-support.js--ba100eb2.md]] — Metadata inventory for modules/wiki/support.js in kb-sync (1912 lines).
-- [[entities/kb-sync--modules-wiki-templates-concept.md--aeef3547.md]] — Metadata inventory for modules/wiki/templates/concept.md in kb-sync (141 lines).
-- [[entities/kb-sync--modules-wiki-templates-entity.md--7715d695.md]] — Metadata inventory for modules/wiki/templates/entity.md in kb-sync (92 lines).
+- [[entities/kb-sync--modules-wiki-templates-concept.md--aeef3547.md]] — Metadata inventory for modules/wiki/templates/concept.md in kb-sync (140 lines).
+- [[entities/kb-sync--modules-wiki-templates-entity.md--7715d695.md]] — Metadata inventory for modules/wiki/templates/entity.md in kb-sync (91 lines).
 - [[entities/kb-sync--modules-wiki-templates-index.md--c096c948.md]] — Metadata inventory for modules/wiki/templates/index.md in kb-sync (113 lines).
 - [[entities/kb-sync--modules-wiki-templates-lesson.md--4f382a84.md]] — Metadata inventory for modules/wiki/templates/lesson.md in kb-sync (24 lines).
 - [[entities/kb-sync--modules-wiki-toolforge-kbsync-contract.json--d674c42b.md]] — Metadata inventory for modules/wiki/toolforge-kbsync-contract.json in kb-sync (124 lines).
@@ -257,190 +267,242 @@
 - [[entities/kb-sync--modules-wiki-trm_history-2026-09-18.json--6dae1c33.md]] — Metadata inventory for modules/wiki/trm_history/2026-09-18.json in kb-sync (980 lines).
 - [[entities/kb-sync--modules-wiki-trm_history-2026-09-19.json--6deabad7.md]] — Metadata inventory for modules/wiki/trm_history/2026-09-19.json in kb-sync (2057 lines).
 - [[entities/kb-sync--modules-wiki-trm_history-2026-09-20.json--f281032b.md]] — Metadata inventory for modules/wiki/trm_history/2026-09-20.json in kb-sync (2057 lines).
-- [[entities/kb-sync--modules-wiki-trm_history-2026-09-28.json--e7151a7e.md]] — Metadata inventory for modules/wiki/trm_history/2026-09-28.json in kb-sync (2134 lines).
-- [[entities/kb-sync--modules-wiki-trm_history-2026-09-29.json--af9640e0.md]] — Metadata inventory for modules/wiki/trm_history/2026-09-29.json in kb-sync (2134 lines).
-- [[entities/kb-sync--modules-wiki-trm_history-2026-09-30.json--a6908f0e.md]] — Metadata inventory for modules/wiki/trm_history/2026-09-30.json in kb-sync (2134 lines).
-- [[entities/kb-sync--modules-wiki-trm_history-2026-10-01.json--ff6db0ff.md]] — Metadata inventory for modules/wiki/trm_history/2026-10-01.json in kb-sync (2134 lines).
-- [[entities/kb-sync--modules-wiki-trm_history-2026-10-03.json--7adb11bb.md]] — Metadata inventory for modules/wiki/trm_history/2026-10-03.json in kb-sync (2134 lines).
-- [[entities/kb-sync--modules-wiki-trm_history-2026-10-04.json--539fb8dd.md]] — Metadata inventory for modules/wiki/trm_history/2026-10-04.json in kb-sync (2134 lines).
-- [[entities/kb-sync--modules-wiki-trm_history-2026-10-05.json--b355db38.md]] — Metadata inventory for modules/wiki/trm_history/2026-10-05.json in kb-sync (2883 lines).
-- [[entities/kb-sync--modules-wiki-trm_history-2026-10-06.json--f4a7b5a0.md]] — Metadata inventory for modules/wiki/trm_history/2026-10-06.json in kb-sync (2883 lines).
-- [[entities/kb-sync--modules-wiki-trm_history-2026-10-07.json--a6c75b28.md]] — Metadata inventory for modules/wiki/trm_history/2026-10-07.json in kb-sync (2883 lines).
-- [[entities/kb-sync--modules-wiki-trm_history-2026-10-08.json--87e63d2b.md]] — Metadata inventory for modules/wiki/trm_history/2026-10-08.json in kb-sync (2883 lines).
-- [[entities/kb-sync--modules-wiki-update-rules.md--af6df14a.md]] — Metadata inventory for modules/wiki/update-rules.md in kb-sync (227 lines).
-- [[entities/kb-sync--modules-wiki-validate-contract.mjs--17323309.md]] — Metadata inventory for modules/wiki/validate-contract.mjs in kb-sync (476 lines). Exports: ALLOWED_CATEGORIES, ALLOWED_STATUSES, resolveCan…
-- [[entities/kb-sync--modules-wiki-validate-staging-docs.mjs--fa12e839.md]] — Metadata inventory for modules/wiki/validate-staging-docs.mjs in kb-sync (970 lines).
+- [[entities/kb-sync--modules-wiki-validate-contract.mjs--17323309.md]] — Metadata inventory for modules/wiki/validate-contract.mjs in kb-sync (577 lines). Exports: WIKI_NAV_PARTIALS, isWikiNavPartial, VAULT_DASHB…
+- [[entities/kb-sync--modules-wiki-validate-staging-docs.mjs--fa12e839.md]] — Metadata inventory for modules/wiki/validate-staging-docs.mjs in kb-sync (980 lines).
 - [[entities/kb-sync--modules-wiki-validate-trm-semantics.mjs--c1922eae.md]] — Metadata inventory for modules/wiki/validate-trm-semantics.mjs in kb-sync (206 lines). Exports: normalizePath, computeStreamHash, validateT…
-- [[entities/kb-sync--modules-wiki-vane-infra.mjs--a14a0b6e.md]] — Metadata inventory for modules/wiki/vane-infra.mjs in kb-sync (145 lines). Exports: validateLoopbackUrl, GPULock, CircuitBreaker.
-- [[entities/kb-sync--modules-wiki-vane-trm-fallback-adapter.mjs--5d49e8e1.md]] — Metadata inventory for modules/wiki/vane-trm-fallback-adapter.mjs in kb-sync (195 lines). Exports: VaneTRMFallbackAdapter.
 - [[entities/kb-sync--modules-wiki-verify-frontmatter.mjs--1d86e897.md]] — Metadata inventory for modules/wiki/verify-frontmatter.mjs in kb-sync (388 lines).
 - [[entities/kb-sync--modules-wiki-viking-vfs-mount-v4.mjs--f42a6450.md]] — Metadata inventory for modules/wiki/viking-vfs-mount-v4.mjs in kb-sync (258 lines). Exports: VikingVFSMount, provisionSampleFixtures.
 - [[entities/kb-sync--modules-wiki-weekly-reporting-dashboard.mjs--4f21a448.md]] — Metadata inventory for modules/wiki/weekly-reporting-dashboard.mjs in kb-sync (60 lines).
-- [[entities/kb-sync--modules-wiki-why-verifier.mjs--f4677974.md]] — Metadata inventory for modules/wiki/why-verifier.mjs in kb-sync (238 lines). Exports: parseGapTableRows, verifyTopicGaps, formatWhyEvidence…
-- [[entities/kb-sync--modules-wiki-why-verifier.test.mjs--757c24ba.md]] — Metadata inventory for modules/wiki/why-verifier.test.mjs in kb-sync (91 lines).
-- [[entities/kb-sync--scripts-build-dag.mjs--5465d38b.md]] — Metadata inventory for scripts/build-dag.mjs in kb-sync (350 lines). Exports: getPaths, getDeterministicTimestamp, ensureDirs, validateGene…
+- [[entities/kb-sync--scripts-build-architecture-guide.mjs--1a0ab6cc.md]] — Metadata inventory for scripts/build-architecture-guide.mjs in kb-sync (132 lines). Exports: buildArchitectureGuide.
+- [[entities/kb-sync--scripts-build-dag.mjs--5465d38b.md]] — Metadata inventory for scripts/build-dag.mjs in kb-sync (340 lines). Exports: getPaths, getDeterministicTimestamp, ensureDirs, validateGene…
+- [[entities/kb-sync--scripts-build-packs.mjs--3c450999.md]] — Metadata inventory for scripts/build-packs.mjs in kb-sync (28 lines). Exports: buildPacks.
 - [[entities/kb-sync--scripts-check-status.mjs--77152e14.md]] — Metadata inventory for scripts/check-status.mjs in kb-sync (133 lines).
 - [[entities/kb-sync--scripts-cleanup-logs-and-backups.mjs--dbed1d5e.md]] — Metadata inventory for scripts/cleanup-logs-and-backups.mjs in kb-sync (138 lines).
-- [[entities/kb-sync--scripts-consolidate-pack.mjs--2d0ade00.md]] — Metadata inventory for scripts/consolidate-pack.mjs in kb-sync (416 lines). Exports: MAX_FACT_REGISTRY_BYTES, MAX_PACK_BYTES, THEMATIC_PACK…
-- [[entities/kb-sync--scripts-ensure-dashboard-server.ps1--b7df880b.md]] — Metadata inventory for scripts/ensure-dashboard-server.ps1 in kb-sync (58 lines).
+- [[entities/kb-sync--scripts-consolidate-pack.mjs--2d0ade00.md]] — Metadata inventory for scripts/consolidate-pack.mjs in kb-sync (618 lines). Exports: MAX_FACT_REGISTRY_BYTES, MAX_PACK_BYTES, THEMATIC_PACK…
+- [[entities/kb-sync--scripts-ensure-dashboard-server.ps1--b7df880b.md]] — Metadata inventory for scripts/ensure-dashboard-server.ps1 in kb-sync (106 lines).
 - [[entities/kb-sync--scripts-fix-wiki-frontmatter.mjs--56c14522.md]] — Metadata inventory for scripts/fix-wiki-frontmatter.mjs in kb-sync (21 lines).
 - [[entities/kb-sync--scripts-fix-wiki-links.mjs--35762777.md]] — Metadata inventory for scripts/fix-wiki-links.mjs in kb-sync (16 lines).
 - [[entities/kb-sync--scripts-generate-mermaid-maps.mjs--51841dd4.md]] — Metadata inventory for scripts/generate-mermaid-maps.mjs in kb-sync (281 lines).
+- [[entities/kb-sync--scripts-generate-wiki-index.mjs--e2f20494.md]] — Metadata inventory for scripts/generate-wiki-index.mjs in kb-sync (86 lines). Exports: generateWikiIndex.
 - [[entities/kb-sync--scripts-git-sync-preflight.ps1--2dbf770d.md]] — Metadata inventory for scripts/git-sync-preflight.ps1 in kb-sync (191 lines).
-- [[entities/kb-sync--scripts-heal-frontmatter.mjs--09d01576.md]] — Metadata inventory for scripts/heal-frontmatter.mjs in kb-sync (57 lines).
-- [[entities/kb-sync--scripts-install-git-hooks.mjs--ec0784c8.md]] — Metadata inventory for scripts/install-git-hooks.mjs in kb-sync (129 lines).
+- [[entities/kb-sync--scripts-heal-frontmatter.mjs--09d01576.md]] — Metadata inventory for scripts/heal-frontmatter.mjs in kb-sync (17 lines).
+- [[entities/kb-sync--scripts-install-git-hooks.mjs--ec0784c8.md]] — Metadata inventory for scripts/install-git-hooks.mjs in kb-sync (105 lines).
 - [[entities/kb-sync--scripts-invoke-process-janitor.ps1--8a359c52.md]] — Metadata inventory for scripts/invoke-process-janitor.ps1 in kb-sync (79 lines).
 - [[entities/kb-sync--scripts-ironbot-ironbot-playbooks.mjs--cb30d40b.md]] — Metadata inventory for scripts/ironbot/ironbot-playbooks.mjs in kb-sync (112 lines). Exports: REPO_ROOT, parseTaskDagConfig, getDownstreamT…
-- [[entities/kb-sync--scripts-ironbot-ironbot-task-monitor.ps1--79e20e00.md]] — Metadata inventory for scripts/ironbot/ironbot-task-monitor.ps1 in kb-sync (65 lines).
+- [[entities/kb-sync--scripts-ironbot-ironbot-task-monitor.ps1--79e20e00.md]] — Metadata inventory for scripts/ironbot/ironbot-task-monitor.ps1 in kb-sync (70 lines).
 - [[entities/kb-sync--scripts-ironbot-register-ironbot-task.ps1--2f235c45.md]] — Metadata inventory for scripts/ironbot/register-ironbot-task.ps1 in kb-sync (49 lines).
 - [[entities/kb-sync--scripts-ironbot-task-dag-definitions.json--876a3812.md]] — Metadata inventory for scripts/ironbot/task-dag-definitions.json in kb-sync (43 lines).
-- [[entities/kb-sync--scripts-launch-nlm-chrome.ps1--9714e3d4.md]] — Metadata inventory for scripts/launch-nlm-chrome.ps1 in kb-sync (154 lines).
+- [[entities/kb-sync--scripts-kb-content-lint.mjs--6853a871.md]] — Metadata inventory for scripts/kb-content-lint.mjs in kb-sync (130 lines). Exports: DEFAULT_MAX_AGE_DAYS, gitLastCommitTimes, lintContent, …
+- [[entities/kb-sync--scripts-kb-file-answer.mjs--d1783007.md]] — Metadata inventory for scripts/kb-file-answer.mjs in kb-sync (83 lines). Exports: ANSWERS_SUBDIR, slugify, buildNote, fileAnswer.
+- [[entities/kb-sync--scripts-launch-nlm-chrome.ps1--9714e3d4.md]] — Metadata inventory for scripts/launch-nlm-chrome.ps1 in kb-sync (156 lines).
+- [[entities/kb-sync--scripts-lint-invariants.mjs--aa74ea88.md]] — Metadata inventory for scripts/lint-invariants.mjs in kb-sync (775 lines). Exports: lintSourceFile, lintFiles, collectDefaultFiles, checkIm…
 - [[entities/kb-sync--scripts-materialize-approved-result.mjs--63ae60c9.md]] — Metadata inventory for scripts/materialize-approved-result.mjs in kb-sync (53 lines).
 - [[entities/kb-sync--scripts-mcp-context-server.mjs--cd342ce0.md]] — Metadata inventory for scripts/mcp-context-server.mjs in kb-sync (7 lines).
 - [[entities/kb-sync--scripts-mcp-idempotency.mjs--0787e497.md]] — Metadata inventory for scripts/mcp-idempotency.mjs in kb-sync (200 lines). Exports: CLIENT_REQUEST_ID, RETRY_AFTER_SECONDS, FAILED_RETRY_CA…
-- [[entities/kb-sync--scripts-mcp-memory-daemon.mjs--882034a3.md]] — Metadata inventory for scripts/mcp-memory-daemon.mjs in kb-sync (197 lines). Exports: CALLER_SUBJECT, copyCacheDatabase, loadDaemon, mounte…
-- [[entities/kb-sync--scripts-mcp-memory-server.mjs--37108451.md]] — Metadata inventory for scripts/mcp-memory-server.mjs in kb-sync (401 lines). Exports: daemonDatabase, daemonDatabasePath, handleVfsUpsertDo…
-- [[entities/kb-sync--scripts-mining-dynamic-question-battery.mjs--9e6b268e.md]] — Metadata inventory for scripts/mining/dynamic-question-battery.mjs in kb-sync (311 lines). Exports: DEFAULT_DB_PATH, DEFAULT_CATEGORIES_PAT…
-- [[entities/kb-sync--scripts-nlm-pack-count-check.mjs--5932fba4.md]] — Metadata inventory for scripts/nlm-pack-count-check.mjs in kb-sync (537 lines). Exports: loadNotebooks, defaultRunner, looksLikePackFileTit…
-- [[entities/kb-sync--scripts-nlm-pack-replace-gate.mjs--fda931d1.md]] — Metadata inventory for scripts/nlm-pack-replace-gate.mjs in kb-sync (737 lines). Exports: PACK_FAMILY_TITLE_RE, HISTORICAL_NOTEBOOK_IDS, SO…
-- [[entities/kb-sync--scripts-notebooklm-chat-injection-runner.mjs--8bad2a6a.md]] — Metadata inventory for scripts/notebooklm/chat-injection-runner.mjs in kb-sync (969 lines). Exports: BANNED_BOILERPLATE_PATTERNS, MIN_ENTRO…
+- [[entities/kb-sync--scripts-mcp-loopback-watchdog.mjs--46a7cca6.md]] — Metadata inventory for scripts/mcp/loopback-watchdog.mjs in kb-sync (245 lines). Exports: DEFAULT_PORT, DEFAULT_INTERVAL_MS, DEFAULT_TIMEOU…
+- [[entities/kb-sync--scripts-mcp-memory-daemon.mjs--882034a3.md]] — Metadata inventory for scripts/mcp-memory-daemon.mjs in kb-sync (369 lines). Exports: CALLER_SUBJECT, assertDaemonAuth, createHealthRespons…
+- [[entities/kb-sync--scripts-mcp-memory-server.mjs--37108451.md]] — Metadata inventory for scripts/mcp-memory-server.mjs in kb-sync (816 lines). Exports: daemonDatabase, daemonDatabasePath, MAX_RESPONSE_BYTE…
+- [[entities/kb-sync--scripts-mining-dynamic-question-battery.mjs--9e6b268e.md]] — Metadata inventory for scripts/mining/dynamic-question-battery.mjs in kb-sync (459 lines). Exports: DEFAULT_DB_PATH, DEFAULT_CATEGORIES_PAT…
+- [[entities/kb-sync--scripts-mining-mining-question-manifest.mjs--0ac9f897.md]] — Metadata inventory for scripts/mining/mining-question-manifest.mjs in kb-sync (89 lines). Exports: DEFAULT_MINING_QUESTION_MANIFEST_PATH, D…
+- [[entities/kb-sync--scripts-nlm-pack-count-check.mjs--5932fba4.md]] — Metadata inventory for scripts/nlm-pack-count-check.mjs in kb-sync (545 lines). Exports: loadNotebooks, defaultRunner, normalizePackFamilyK…
+- [[entities/kb-sync--scripts-nlm-pack-replace-gate.mjs--fda931d1.md]] — Metadata inventory for scripts/nlm-pack-replace-gate.mjs in kb-sync (1070 lines). Exports: PACK_FAMILY_TITLE_RE, HISTORICAL_NOTEBOOK_IDS, S…
+- [[entities/kb-sync--scripts-notebooklm-chat-injection-runner.mjs--8bad2a6a.md]] — Metadata inventory for scripts/notebooklm/chat-injection-runner.mjs in kb-sync (1231 lines). Exports: BANNED_BOILERPLATE_PATTERNS, MIN_ENTR…
 - [[entities/kb-sync--scripts-notebooklm-generate-kb-sync-artifact.js--dc55b1fc.md]] — Metadata inventory for scripts/notebooklm/generate-kb-sync-artifact.js in kb-sync (430 lines).
-- [[entities/kb-sync--scripts-notebooklm-generate-kb-sync-artifact.mjs--7f121f1a.md]] — Metadata inventory for scripts/notebooklm/generate-kb-sync-artifact.mjs in kb-sync (439 lines).
+- [[entities/kb-sync--scripts-notebooklm-generate-kb-sync-artifact.mjs--7f121f1a.md]] — Metadata inventory for scripts/notebooklm/generate-kb-sync-artifact.mjs in kb-sync (435 lines). Exports: applyArtifactSyncStatus.
 - [[entities/kb-sync--scripts-notebooklm-generate-kb-sync-artifact.ts--27bd2004.md]] — Metadata inventory for scripts/notebooklm/generate-kb-sync-artifact.ts in kb-sync (475 lines).
-- [[entities/kb-sync--scripts-notebooklm-ingest-nlm-runner.mjs--65cfcff8.md]] — Metadata inventory for scripts/notebooklm/ingest-nlm-runner.mjs in kb-sync (418 lines).
+- [[entities/kb-sync--scripts-notebooklm-ingest-nlm-runner.mjs--65cfcff8.md]] — Metadata inventory for scripts/notebooklm/ingest-nlm-runner.mjs in kb-sync (518 lines). Exports: acquireIngestLock, saveReceipt.
 - [[entities/kb-sync--scripts-notebooklm-kb-sync-nightly.ps1--f2b2a9bc.md]] — Metadata inventory for scripts/notebooklm/kb-sync-nightly.ps1 in kb-sync (265 lines).
 - [[entities/kb-sync--scripts-notebooklm-kb-sync-nightly.sh--33234b22.md]] — Metadata inventory for scripts/notebooklm/kb-sync-nightly.sh in kb-sync (134 lines).
+- [[entities/kb-sync--scripts-notebooklm-mining-status.mjs--8bb7b3ef.md]] — Metadata inventory for scripts/notebooklm/mining-status.mjs in kb-sync (83 lines). Exports: DEFAULT_VAULT_REGISTRY_PATH, DEFAULT_STATUS_PAT…
 - [[entities/kb-sync--scripts-notebooklm-post-commit-hook-example.sh--c3ee04e2.md]] — Metadata inventory for scripts/notebooklm/post-commit-hook-example.sh in kb-sync (28 lines).
+- [[entities/kb-sync--scripts-notebooklm-publish-immersive-briefing.mjs--63693d6c.md]] — Metadata inventory for scripts/notebooklm/publish-immersive-briefing.mjs in kb-sync (343 lines).
+- [[entities/kb-sync--scripts-notebooklm-register-social-creation.ps1--a03cede1.md]] — Metadata inventory for scripts/notebooklm/register-social-creation.ps1 in kb-sync (23 lines).
+- [[entities/kb-sync--scripts-notebooklm-replace-pack-family-cli.mjs--4a5824de.md]] — Metadata inventory for scripts/notebooklm/replace-pack-family-cli.mjs in kb-sync (95 lines).
 - [[entities/kb-sync--scripts-notebooklm-run-nlm-chat.sh--946b3e22.md]] — Metadata inventory for scripts/notebooklm/run-nlm-chat.sh in kb-sync (48 lines).
 - [[entities/kb-sync--scripts-notebooklm-sandbox-contract.mjs--4d248f9d.md]] — Metadata inventory for scripts/notebooklm/sandbox-contract.mjs in kb-sync (22 lines). Exports: KB_TESTING_SANDBOX_UUID, KB_TESTING_FIXTURE_…
+- [[entities/kb-sync--scripts-notebooklm-scan-nlm-deletion-policy.mjs--69b1ef1b.md]] — Metadata inventory for scripts/notebooklm/scan-nlm-deletion-policy.mjs in kb-sync (42 lines). Exports: scanDeletionPolicy.
 - [[entities/kb-sync--scripts-notebooklm-setup-auth.mjs--16bdcfb7.md]] — Metadata inventory for scripts/notebooklm/setup-auth.mjs in kb-sync (97 lines).
-- [[entities/kb-sync--scripts-notebooklm-verify-grounding-gate.mjs--732edd1c.md]] — Metadata inventory for scripts/notebooklm/verify-grounding-gate.mjs in kb-sync (105 lines).
-- [[entities/kb-sync--scripts-pipeline-cluster-sync-runner.mjs--b492b5c3.md]] — Metadata inventory for scripts/pipeline/cluster-sync-runner.mjs in kb-sync (449 lines). Exports: MANIFEST_PATHS, QUARANTINE_FILE, SYNC_STAT…
-- [[entities/kb-sync--scripts-process-sigil-approvals.mjs--4b1a8799.md]] — Metadata inventory for scripts/process-sigil-approvals.mjs in kb-sync (118 lines). Exports: loadPendingEnvelopes, processApprovals.
+- [[entities/kb-sync--scripts-notebooklm-social-creation.mjs--d72c1679.md]] — Metadata inventory for scripts/notebooklm/social-creation.mjs in kb-sync (440 lines). Exports: publish.
+- [[entities/kb-sync--scripts-notebooklm-verify-grounding-gate.mjs--732edd1c.md]] — Metadata inventory for scripts/notebooklm/verify-grounding-gate.mjs in kb-sync (214 lines). Exports: GROUNDING_PROMPT, resolveGroundingQues…
+- [[entities/kb-sync--scripts-pipeline-archive-rolling-docs.mjs--e44718af.md]] — Metadata inventory for scripts/pipeline/archive-rolling-docs.mjs in kb-sync (206 lines). Exports: DEFAULT_RETENTION_DAYS, DEFAULT_ROLLING_D…
+- [[entities/kb-sync--scripts-pipeline-cluster-sync-runner.mjs--b492b5c3.md]] — Metadata inventory for scripts/pipeline/cluster-sync-runner.mjs in kb-sync (731 lines). Exports: MANIFEST_PATHS, QUARANTINE_FILE, SYNC_STAT…
+- [[entities/kb-sync--scripts-pipeline-sync-rolling-ledgers.mjs--883dc84c.md]] — Metadata inventory for scripts/pipeline/sync-rolling-ledgers.mjs in kb-sync (742 lines). Exports: DEFAULT_STATE_FILE, ROLLING_LEDGER_MAPPIN…
+- [[entities/kb-sync--scripts-process-sigil-approvals.mjs--4b1a8799.md]] — Metadata inventory for scripts/process-sigil-approvals.mjs in kb-sync (127 lines). Exports: loadPendingEnvelopes, processApprovals.
 - [[entities/kb-sync--scripts-profile-gate-baselines.ps1--a2ab1db8.md]] — Metadata inventory for scripts/profile-gate-baselines.ps1 in kb-sync (69 lines).
 - [[entities/kb-sync--scripts-prune-studio-notes.mjs--eb7c9b36.md]] — Metadata inventory for scripts/prune-studio-notes.mjs in kb-sync (77 lines).
-- [[entities/kb-sync--scripts-reconciler-stale-lock-sweeper.mjs--89ab2301.md]] — Metadata inventory for scripts/reconciler/stale-lock-sweeper.mjs in kb-sync (138 lines). Exports: KB_SYNC_ROOT, DEFAULT_LOCK_MAX_AGE_MS, is…
+- [[entities/kb-sync--scripts-reconciler-stale-lock-sweeper.mjs--89ab2301.md]] — Metadata inventory for scripts/reconciler/stale-lock-sweeper.mjs in kb-sync (114 lines). Exports: KB_SYNC_ROOT, DEFAULT_LOCK_MAX_AGE_MS, no…
 - [[entities/kb-sync--scripts-register-dashboard-server-task.ps1--c178cbb0.md]] — Metadata inventory for scripts/register-dashboard-server-task.ps1 in kb-sync (58 lines).
 - [[entities/kb-sync--scripts-register-kb-sync-task.ps1--4a878ca1.md]] — Metadata inventory for scripts/register-kb-sync-task.ps1 in kb-sync (64 lines).
 - [[entities/kb-sync--scripts-register-nlm-pack-count-task.ps1--52f202df.md]] — Metadata inventory for scripts/register-nlm-pack-count-task.ps1 in kb-sync (82 lines).
 - [[entities/kb-sync--scripts-register-trm-triage-task.ps1--6121e55f.md]] — Metadata inventory for scripts/register-trm-triage-task.ps1 in kb-sync (103 lines).
-- [[entities/kb-sync--scripts-run-closed-loop-research-v2.mjs--97f95973.md]] — Metadata inventory for scripts/run-closed-loop-research-v2.mjs in kb-sync (651 lines). Exports: computeManifestHash, evaluateSourceDelta, c…
-- [[entities/kb-sync--scripts-run-closed-loop-research.mjs--fe2330ec.md]] — Metadata inventory for scripts/run-closed-loop-research.mjs in kb-sync (264 lines).
-- [[entities/kb-sync--scripts-run-closed-loop-research.py--392c6b33.md]] — Metadata inventory for scripts/run-closed-loop-research.py in kb-sync (276 lines). Exports: _load_notebook_targets, resolve_notebook_id, ex…
-- [[entities/kb-sync--scripts-schedule-task-wrapper-KB-Sync-Catchup.ps1--4a85c922.md]] — Metadata inventory for scripts/schedule-task-wrapper-KB-Sync-Catchup.ps1 in kb-sync (62 lines).
-- [[entities/kb-sync--scripts-schedule-task-wrapper-KB-Sync-Master.ps1--f63f9dde.md]] — Metadata inventory for scripts/schedule-task-wrapper-KB-Sync-Master.ps1 in kb-sync (303 lines).
+- [[entities/kb-sync--scripts-run-closed-loop-research-v2.mjs--97f95973.md]] — Metadata inventory for scripts/run-closed-loop-research-v2.mjs in kb-sync (659 lines). Exports: computeManifestHash, evaluateSourceDelta, c…
+- [[entities/kb-sync--scripts-run-closed-loop-research.mjs--fe2330ec.md]] — Metadata inventory for scripts/run-closed-loop-research.mjs in kb-sync (47 lines).
+- [[entities/kb-sync--scripts-schedule-task-wrapper-KB-Sync-Catchup.ps1--4a85c922.md]] — Metadata inventory for scripts/schedule-task-wrapper-KB-Sync-Catchup.ps1 in kb-sync (66 lines).
+- [[entities/kb-sync--scripts-schedule-task-wrapper-KB-Sync-Master.ps1--f63f9dde.md]] — Metadata inventory for scripts/schedule-task-wrapper-KB-Sync-Master.ps1 in kb-sync (84 lines).
 - [[entities/kb-sync--scripts-schedule-task-wrapper-KB-Sync-Mermaid-Map.ps1--52f2ad1e.md]] — Metadata inventory for scripts/schedule-task-wrapper-KB-Sync-Mermaid-Map.ps1 in kb-sync (32 lines).
 - [[entities/kb-sync--scripts-schedule-task-wrapper-KB-Sync-NLM-Pack-Count.ps1--2b3caaaf.md]] — Metadata inventory for scripts/schedule-task-wrapper-KB-Sync-NLM-Pack-Count.ps1 in kb-sync (98 lines).
-- [[entities/kb-sync--scripts-schedule-task-wrapper-KB-Sync-Ops-Audit.ps1--f061b351.md]] — Metadata inventory for scripts/schedule-task-wrapper-KB-Sync-Ops-Audit.ps1 in kb-sync (68 lines).
-- [[entities/kb-sync--scripts-schedule-task-wrapper-KB-Sync-Ops.ps1--6e5e04d4.md]] — Metadata inventory for scripts/schedule-task-wrapper-KB-Sync-Ops.ps1 in kb-sync (62 lines).
-- [[entities/kb-sync--scripts-schedule-task-wrapper-KB-Sync-Research-Audit.ps1--44709308.md]] — Metadata inventory for scripts/schedule-task-wrapper-KB-Sync-Research-Audit.ps1 in kb-sync (82 lines).
-- [[entities/kb-sync--scripts-schedule-task-wrapper-KB-Sync-Research.ps1--00d8ca28.md]] — Metadata inventory for scripts/schedule-task-wrapper-KB-Sync-Research.ps1 in kb-sync (62 lines).
+- [[entities/kb-sync--scripts-schedule-task-wrapper-KB-Sync-Ops-Audit.ps1--f061b351.md]] — Metadata inventory for scripts/schedule-task-wrapper-KB-Sync-Ops-Audit.ps1 in kb-sync (72 lines).
+- [[entities/kb-sync--scripts-schedule-task-wrapper-KB-Sync-Ops.ps1--6e5e04d4.md]] — Metadata inventory for scripts/schedule-task-wrapper-KB-Sync-Ops.ps1 in kb-sync (72 lines).
+- [[entities/kb-sync--scripts-schedule-task-wrapper-KB-Sync-Research-Audit.ps1--44709308.md]] — Metadata inventory for scripts/schedule-task-wrapper-KB-Sync-Research-Audit.ps1 in kb-sync (95 lines).
+- [[entities/kb-sync--scripts-schedule-task-wrapper-KB-Sync-Research.ps1--00d8ca28.md]] — Metadata inventory for scripts/schedule-task-wrapper-KB-Sync-Research.ps1 in kb-sync (72 lines).
 - [[entities/kb-sync--scripts-schedule-task-wrapper-KB-Sync-Wiki-Automate.ps1--3e9c82e3.md]] — Metadata inventory for scripts/schedule-task-wrapper-KB-Sync-Wiki-Automate.ps1 in kb-sync (46 lines).
-- [[entities/kb-sync--scripts-schedule-task-wrapper-TRM-Drive-Sync.ps1--813323b1.md]] — Metadata inventory for scripts/schedule-task-wrapper-TRM-Drive-Sync.ps1 in kb-sync (108 lines).
+- [[entities/kb-sync--scripts-schedule-task-wrapper-TRM-Drive-Sync.ps1--813323b1.md]] — Metadata inventory for scripts/schedule-task-wrapper-TRM-Drive-Sync.ps1 in kb-sync (113 lines).
 - [[entities/kb-sync--scripts-schedule-task-wrapper-TRM-Triage.ps1--887d6fbc.md]] — Metadata inventory for scripts/schedule-task-wrapper-TRM-Triage.ps1 in kb-sync (143 lines).
 - [[entities/kb-sync--scripts-secret-scan-hook.sh--544b19bf.md]] — Metadata inventory for scripts/secret-scan-hook.sh in kb-sync (36 lines).
 - [[entities/kb-sync--scripts-secret-scan.mjs--4e399018.md]] — Metadata inventory for scripts/secret-scan.mjs in kb-sync (51 lines).
+- [[entities/kb-sync--scripts-serial-merge-queue.mjs--4a76a308.md]] — Metadata inventory for scripts/serial-merge-queue.mjs in kb-sync (8 lines).
 - [[entities/kb-sync--scripts-setup-master-schedule.ps1--b0307ded.md]] — Metadata inventory for scripts/setup-master-schedule.ps1 in kb-sync (109 lines).
 - [[entities/kb-sync--scripts-setup-scheduled-tasks.ps1--7af351cd.md]] — Metadata inventory for scripts/setup-scheduled-tasks.ps1 in kb-sync (233 lines).
-- [[entities/kb-sync--scripts-sync-github-wiki.mjs--dfcb36ad.md]] — Metadata inventory for scripts/sync-github-wiki.mjs in kb-sync (457 lines). Exports: deriveWikiSshUrl, removeDirRobust, publishWiki.
+- [[entities/kb-sync--scripts-sync-github-wiki.mjs--dfcb36ad.md]] — Metadata inventory for scripts/sync-github-wiki.mjs in kb-sync (463 lines). Exports: applyWikiSyncStatus, deriveWikiSshUrl, removeDirRobust…
 - [[entities/kb-sync--scripts-sync-kb-cache.mjs--cc4d9d96.md]] — Metadata inventory for scripts/sync-kb-cache.mjs in kb-sync (119 lines).
 - [[entities/kb-sync--scripts-test-frontier-rescue.ts--990f4abd.md]] — Metadata inventory for scripts/test-frontier-rescue.ts in kb-sync (63 lines).
-- [[entities/kb-sync--scripts-trm-drive-common.mjs--a5d1e8b3.md]] — Metadata inventory for scripts/trm-drive-common.mjs in kb-sync (46 lines). Exports: KB_SYNC_ROOT, DEFAULT_CONFIG, loadDriveConfig.
-- [[entities/kb-sync--scripts-trm-ingest-drive.mjs--a0084f0c.md]] — Metadata inventory for scripts/trm-ingest-drive.mjs in kb-sync (433 lines). Exports: detectReadySignal, resolveTopicTargetDir, hashFile, ba…
+- [[entities/kb-sync--scripts-triage-drift.mjs--a2506dc9.md]] — Metadata inventory for scripts/triage-drift.mjs in kb-sync (322 lines). Exports: evaluateDriftDiff, triageDriftedFiles, formatMobileInboxAc…
+- [[entities/kb-sync--scripts-trm-audio-drop.mjs--9215b68e.md]] — Metadata inventory for scripts/trm-audio-drop.mjs in kb-sync (117 lines). Exports: AUDIO_EXTS, isAudioFile, hashFileStream, whisperTranscri…
+- [[entities/kb-sync--scripts-trm-drive-common.mjs--a5d1e8b3.md]] — Metadata inventory for scripts/trm-drive-common.mjs in kb-sync (96 lines). Exports: KB_SYNC_ROOT, DEFAULT_CONFIG, loadDriveConfig, isDriveR…
+- [[entities/kb-sync--scripts-trm-ingest-drive.mjs--a0084f0c.md]] — Metadata inventory for scripts/trm-ingest-drive.mjs in kb-sync (610 lines). Exports: withInboxLock, detectReadySignal, resolveTopicTargetDi…
 - [[entities/kb-sync--scripts-trm-review-queue.mjs--33e7c2bd.md]] — Metadata inventory for scripts/trm-review-queue.mjs in kb-sync (64 lines). Exports: listCandidateEvidence, promoteCandidateEvidence.
 - [[entities/kb-sync--scripts-trm-triage.mjs--b359105a.md]] — Metadata inventory for scripts/trm-triage.mjs in kb-sync (68 lines).
-- [[entities/kb-sync--scripts-trm-trigger-research.sh--1b78e652.md]] — Metadata inventory for scripts/trm-trigger-research.sh in kb-sync (56 lines).
 - [[entities/kb-sync--scripts-validate-chunks.mjs--0cc731ff.md]] — Metadata inventory for scripts/validate-chunks.mjs in kb-sync (143 lines). Exports: REQUIRED_PROVENANCE_FIELDS, extractFrontmatter, validat…
-- [[entities/kb-sync--scripts-validate-drive-findings.mjs--967c64d0.md]] — Metadata inventory for scripts/validate-drive-findings.mjs in kb-sync (176 lines). Exports: GAP_ID_REGEX, EMPTY_SHA256, computeFindingId, n…
+- [[entities/kb-sync--scripts-validate-drive-findings.mjs--967c64d0.md]] — Metadata inventory for scripts/validate-drive-findings.mjs in kb-sync (395 lines). Exports: GAP_ID_REGEX, EMPTY_SHA256, LINK_SCRUBBER_REGEX…
 - [[entities/kb-sync--scripts-verify-dependencies.mjs--f9202d26.md]] — Metadata inventory for scripts/verify-dependencies.mjs in kb-sync (35 lines). Exports: REQUIRED, verifyDependencies.
 - [[entities/kb-sync--scripts-verify-dependencies.test.mjs--83a4de3e.md]] — Metadata inventory for scripts/verify-dependencies.test.mjs in kb-sync (43 lines).
 - [[entities/kb-sync--scripts-wiki-contract-backfill.mjs--312b2bf4.md]] — Metadata inventory for scripts/wiki-contract-backfill.mjs in kb-sync (195 lines).
-- [[entities/kb-sync--scripts-wiki-drift-repair.mjs--e9d83513.md]] — Metadata inventory for scripts/wiki-drift-repair.mjs in kb-sync (61 lines). Exports: runRepair.
-- [[entities/kb-sync--scripts-wiki-validate-precommit.sh--231a7bd8.md]] — Metadata inventory for scripts/wiki-validate-precommit.sh in kb-sync (88 lines).
+- [[entities/kb-sync--scripts-wiki-drift-repair.mjs--e9d83513.md]] — Metadata inventory for scripts/wiki-drift-repair.mjs in kb-sync (62 lines). Exports: runRepair.
+- [[entities/kb-sync--scripts-wiki-validate-precommit.sh--231a7bd8.md]] — Metadata inventory for scripts/wiki-validate-precommit.sh in kb-sync (96 lines).
 - [[entities/kb-sync--scripts-wiki-validate-prepush.sh--5029b38e.md]] — Metadata inventory for scripts/wiki-validate-prepush.sh in kb-sync (30 lines).
 - [[entities/kb-sync--src-vfs-viking-bridge.ts--1f091d86.md]] — Metadata inventory for src/vfs/viking-bridge.ts in kb-sync (115 lines). Exports: VikingResolutionTier, VikingBridgeEvidence, VikingBridgeRe…
 - [[entities/kb-sync--tests-adversarial-compactor.test.mjs--9df0e1ec.md]] — Metadata inventory for tests/adversarial-compactor.test.mjs in kb-sync (123 lines).
-- [[entities/kb-sync--tests-ast-grounding.test.mjs--6ccbda36.md]] — Metadata inventory for tests/ast-grounding.test.mjs in kb-sync (108 lines).
+- [[entities/kb-sync--tests-archive-rolling-docs.test.mjs--049ced78.md]] — Metadata inventory for tests/archive-rolling-docs.test.mjs in kb-sync (93 lines).
+- [[entities/kb-sync--tests-ast-grounding.test.mjs--6ccbda36.md]] — Metadata inventory for tests/ast-grounding.test.mjs in kb-sync (178 lines).
 - [[entities/kb-sync--tests-build-dag-cli.test.mjs--e3c11691.md]] — Metadata inventory for tests/build-dag-cli.test.mjs in kb-sync (73 lines).
-- [[entities/kb-sync--tests-chat-injection-runner.test.mjs--38b9e85e.md]] — Metadata inventory for tests/chat-injection-runner.test.mjs in kb-sync (402 lines).
-- [[entities/kb-sync--tests-cluster-sync-staging.test.mjs--03f3614a.md]] — Metadata inventory for tests/cluster-sync-staging.test.mjs in kb-sync (333 lines).
+- [[entities/kb-sync--tests-categories-concurrency.test.mjs--09145d34.md]] — Metadata inventory for tests/categories-concurrency.test.mjs in kb-sync (81 lines).
+- [[entities/kb-sync--tests-chat-injection-fail-loud.test.mjs--3b3495eb.md]] — Metadata inventory for tests/chat-injection-fail-loud.test.mjs in kb-sync (166 lines).
+- [[entities/kb-sync--tests-chat-injection-runner.test.mjs--38b9e85e.md]] — Metadata inventory for tests/chat-injection-runner.test.mjs in kb-sync (536 lines).
+- [[entities/kb-sync--tests-cluster-sync-consolidate-step.test.mjs--f57942b0.md]] — Metadata inventory for tests/cluster-sync-consolidate-step.test.mjs in kb-sync (37 lines).
+- [[entities/kb-sync--tests-cluster-sync-query-retry.test.mjs--78b92107.md]] — Metadata inventory for tests/cluster-sync-query-retry.test.mjs in kb-sync (111 lines).
+- [[entities/kb-sync--tests-cluster-sync-staging.test.mjs--03f3614a.md]] — Metadata inventory for tests/cluster-sync-staging.test.mjs in kb-sync (548 lines).
 - [[entities/kb-sync--tests-compactor-integration.test.mjs--be18bee6.md]] — Metadata inventory for tests/compactor-integration.test.mjs in kb-sync (59 lines).
 - [[entities/kb-sync--tests-config-loader-array.test.mjs--3b2a1372.md]] — Metadata inventory for tests/config-loader-array.test.mjs in kb-sync (32 lines).
+- [[entities/kb-sync--tests-consolidate-pack-filename-buckets.test.mjs--b35c2800.md]] — Metadata inventory for tests/consolidate-pack-filename-buckets.test.mjs in kb-sync (229 lines).
+- [[entities/kb-sync--tests-consolidate-pack-personal-os.test.mjs--10c1f38d.md]] — Metadata inventory for tests/consolidate-pack-personal-os.test.mjs in kb-sync (133 lines).
+- [[entities/kb-sync--tests-consolidate-pack-promotion-gates.test.mjs--503dae96.md]] — Metadata inventory for tests/consolidate-pack-promotion-gates.test.mjs in kb-sync (188 lines).
+- [[entities/kb-sync--tests-consolidate-pack-sharding.test.mjs--6938b066.md]] — Metadata inventory for tests/consolidate-pack-sharding.test.mjs in kb-sync (66 lines).
 - [[entities/kb-sync--tests-context-cache.test.ts--fe4ab315.md]] — Metadata inventory for tests/context-cache.test.ts in kb-sync (317 lines).
-- [[entities/kb-sync--tests-core-config.test.mjs--95fe7cf1.md]] — Metadata inventory for tests/core/config.test.mjs in kb-sync (178 lines).
+- [[entities/kb-sync--tests-core-config.test.mjs--95fe7cf1.md]] — Metadata inventory for tests/core/config.test.mjs in kb-sync (495 lines).
+- [[entities/kb-sync--tests-core-path-normalizer.test.mjs--ec2c5387.md]] — Metadata inventory for tests/core/path-normalizer.test.mjs in kb-sync (113 lines).
 - [[entities/kb-sync--tests-core-scripts-verification.ts--95f858eb.md]] — Metadata inventory for tests/core-scripts-verification.ts in kb-sync (704 lines). Exports: isBashAvailable, HAS_BASH, runTest.
 - [[entities/kb-sync--tests-cross-repo-drift-scanner.test.ts--8d31ca44.md]] — Metadata inventory for tests/cross-repo-drift-scanner.test.ts in kb-sync (134 lines).
 - [[entities/kb-sync--tests-dag-builder.test.mjs--ffba9598.md]] — Metadata inventory for tests/dag-builder.test.mjs in kb-sync (556 lines).
 - [[entities/kb-sync--tests-dag-core.test.mjs--182752a6.md]] — Metadata inventory for tests/dag-core.test.mjs in kb-sync (194 lines).
 - [[entities/kb-sync--tests-delta-summary.test.ts--307e8ec1.md]] — Metadata inventory for tests/delta-summary.test.ts in kb-sync (73 lines).
 - [[entities/kb-sync--tests-dependency-sync.test.mjs--c914ea4e.md]] — Metadata inventory for tests/dependency-sync.test.mjs in kb-sync (113 lines).
-- [[entities/kb-sync--tests-drift-classify.test.ts--4dd53441.md]] — Metadata inventory for tests/drift-classify.test.ts in kb-sync (45 lines).
+- [[entities/kb-sync--tests-drift-classify.test.ts--4dd53441.md]] — Metadata inventory for tests/drift-classify.test.ts in kb-sync (57 lines).
 - [[entities/kb-sync--tests-drift-detection.test.ts--07b9d42c.md]] — Metadata inventory for tests/drift-detection.test.ts in kb-sync (40 lines).
-- [[entities/kb-sync--tests-dynamic-question-battery.test.mjs--87dd8222.md]] — Metadata inventory for tests/dynamic-question-battery.test.mjs in kb-sync (61 lines).
+- [[entities/kb-sync--tests-dynamic-question-battery.test.mjs--87dd8222.md]] — Metadata inventory for tests/dynamic-question-battery.test.mjs in kb-sync (212 lines).
+- [[entities/kb-sync--tests-enrich-pending-lessons.test.mjs--0e5891b8.md]] — Metadata inventory for tests/enrich-pending-lessons.test.mjs in kb-sync (129 lines).
 - [[entities/kb-sync--tests-fact-extraction-pack.test.mjs--5c878e45.md]] — Metadata inventory for tests/fact-extraction-pack.test.mjs in kb-sync (135 lines).
 - [[entities/kb-sync--tests-flatten-manifest.test.mjs--01f5ccaf.md]] — Metadata inventory for tests/flatten-manifest.test.mjs in kb-sync (239 lines). Exports: a, add.
 - [[entities/kb-sync--tests-fleet-wiki-reconciler.test.ts--0dc1dc5c.md]] — Metadata inventory for tests/fleet-wiki-reconciler.test.ts in kb-sync (199 lines).
 - [[entities/kb-sync--tests-gated-climb-lock-security.test.js--d7bc42fb.md]] — Metadata inventory for tests/gated-climb-lock-security.test.js in kb-sync (137 lines).
 - [[entities/kb-sync--tests-gated-climb-pipeline.test.js--f5412016.md]] — Metadata inventory for tests/gated-climb-pipeline.test.js in kb-sync (239 lines).
 - [[entities/kb-sync--tests-gated-climb-repair-lessons.test.mjs--35f07a14.md]] — Metadata inventory for tests/gated-climb-repair-lessons.test.mjs in kb-sync (112 lines).
+- [[entities/kb-sync--tests-generate-wiki-index.test.mjs--d4b1e4fc.md]] — Metadata inventory for tests/generate-wiki-index.test.mjs in kb-sync (48 lines).
 - [[entities/kb-sync--tests-git-inspector.test.mjs--d5950a07.md]] — Metadata inventory for tests/git-inspector.test.mjs in kb-sync (46 lines).
-- [[entities/kb-sync--tests-grounding-citations.test.mjs--33046ac5.md]] — Metadata inventory for tests/grounding-citations.test.mjs in kb-sync (36 lines).
+- [[entities/kb-sync--tests-graph-sync-cli.test.mjs--e293004f.md]] — Metadata inventory for tests/graph-sync-cli.test.mjs in kb-sync (84 lines).
+- [[entities/kb-sync--tests-graph-sync-queue.test.mjs--fb6ddf0b.md]] — Metadata inventory for tests/graph-sync-queue.test.mjs in kb-sync (192 lines).
+- [[entities/kb-sync--tests-grounding-citations.test.mjs--33046ac5.md]] — Metadata inventory for tests/grounding-citations.test.mjs in kb-sync (81 lines).
 - [[entities/kb-sync--tests-harness-safeguards-verification.ts--2ad89ef1.md]] — Metadata inventory for tests/harness-safeguards-verification.ts in kb-sync (99 lines).
+- [[entities/kb-sync--tests-implicit-sm-races.test.mjs--506e4b16.md]] — Metadata inventory for tests/implicit-sm-races.test.mjs in kb-sync (625 lines).
 - [[entities/kb-sync--tests-incremental-delta-sync.test.ts--d7f41d79.md]] — Metadata inventory for tests/incremental-delta-sync.test.ts in kb-sync (231 lines).
 - [[entities/kb-sync--tests-ingest-nlm-reconciliation.test.mjs--e56ee7f3.md]] — Metadata inventory for tests/ingest-nlm-reconciliation.test.mjs in kb-sync (213 lines).
-- [[entities/kb-sync--tests-ingest-nlm-runner.test.mjs--d055d60b.md]] — Metadata inventory for tests/ingest-nlm-runner.test.mjs in kb-sync (252 lines).
-- [[entities/kb-sync--tests-integration-nlm-live.test.mjs--f5fcb6f4.md]] — Metadata inventory for tests/integration/nlm-live.test.mjs in kb-sync (264 lines).
+- [[entities/kb-sync--tests-ingest-nlm-runner.test.mjs--d055d60b.md]] — Metadata inventory for tests/ingest-nlm-runner.test.mjs in kb-sync (311 lines).
+- [[entities/kb-sync--tests-ingest-wiki-drift-gate.test.mjs--116893a1.md]] — Metadata inventory for tests/ingest-wiki-drift-gate.test.mjs in kb-sync (50 lines).
+- [[entities/kb-sync--tests-integration-nlm-live.test.mjs--f5fcb6f4.md]] — Metadata inventory for tests/integration/nlm-live.test.mjs in kb-sync (337 lines).
 - [[entities/kb-sync--tests-ironbot-task-monitor.test.mjs--1e49d728.md]] — Metadata inventory for tests/ironbot-task-monitor.test.mjs in kb-sync (58 lines).
 - [[entities/kb-sync--tests-jev-filter.test.mjs--73ab4924.md]] — Metadata inventory for tests/jev-filter.test.mjs in kb-sync (113 lines).
+- [[entities/kb-sync--tests-kb-file-back-and-lint.test.mjs--a233b3cf.md]] — Metadata inventory for tests/kb-file-back-and-lint.test.mjs in kb-sync (51 lines).
 - [[entities/kb-sync--tests-kb-sync-cli-integration.test.ts--8179068e.md]] — Metadata inventory for tests/kb-sync-cli-integration.test.ts in kb-sync (191 lines).
-- [[entities/kb-sync--tests-kb-testing-sandbox.test.mjs--64305ff0.md]] — Metadata inventory for tests/kb-testing-sandbox.test.mjs in kb-sync (112 lines).
+- [[entities/kb-sync--tests-kb-sync-nightly-cli-args.test.mjs--8a99f3bd.md]] — Metadata inventory for tests/kb-sync-nightly-cli-args.test.mjs in kb-sync (49 lines).
+- [[entities/kb-sync--tests-kb-testing-sandbox.test.mjs--64305ff0.md]] — Metadata inventory for tests/kb-testing-sandbox.test.mjs in kb-sync (106 lines).
+- [[entities/kb-sync--tests-key-registry-concurrency.test.mjs--4ddc2047.md]] — Metadata inventory for tests/key-registry-concurrency.test.mjs in kb-sync (59 lines).
 - [[entities/kb-sync--tests-link-sanitizer.test.ts--88db243b.md]] — Metadata inventory for tests/link-sanitizer.test.ts in kb-sync (43 lines).
+- [[entities/kb-sync--tests-lint-invariants-runtime-state.test.mjs--094727d8.md]] — Metadata inventory for tests/lint-invariants-runtime-state.test.mjs in kb-sync (74 lines).
+- [[entities/kb-sync--tests-lint-invariants.test.mjs--ce248bb1.md]] — Metadata inventory for tests/lint-invariants.test.mjs in kb-sync (493 lines). Exports: saveCategoriesData, writeFileAtomic, isPidAlive, DEA…
 - [[entities/kb-sync--tests-lint-question-configs.test.mjs--81510275.md]] — Metadata inventory for tests/lint-question-configs.test.mjs in kb-sync (65 lines).
+- [[entities/kb-sync--tests-local-file-adapter-transport.test.mjs--db8bbcb3.md]] — Metadata inventory for tests/local-file-adapter-transport.test.mjs in kb-sync (51 lines).
 - [[entities/kb-sync--tests-materialize-approved-result-cli.test.mjs--7acab434.md]] — Metadata inventory for tests/materialize-approved-result-cli.test.mjs in kb-sync (366 lines).
 - [[entities/kb-sync--tests-materialize-approved-result.test.mjs--ceb8cb18.md]] — Metadata inventory for tests/materialize-approved-result.test.mjs in kb-sync (24 lines).
 - [[entities/kb-sync--tests-mcp-idempotency.test.mjs--60f7e835.md]] — Metadata inventory for tests/mcp-idempotency.test.mjs in kb-sync (184 lines).
+- [[entities/kb-sync--tests-mcp-loopback-watchdog.test.mjs--41d72733.md]] — Metadata inventory for tests/mcp-loopback-watchdog.test.mjs in kb-sync (175 lines).
+- [[entities/kb-sync--tests-mcp-memory-daemon-health.test.mjs--dfc9aee3.md]] — Metadata inventory for tests/mcp-memory-daemon-health.test.mjs in kb-sync (104 lines).
 - [[entities/kb-sync--tests-mock-nlm-cli.mjs--0fbd4b7a.md]] — Metadata inventory for tests/mock-nlm-cli.mjs in kb-sync (19 lines).
 - [[entities/kb-sync--tests-modules-notebooklm-lib-bash-resolver.test.mjs--e3658739.md]] — Metadata inventory for tests/modules/notebooklm/lib/bash-resolver.test.mjs in kb-sync (106 lines).
+- [[entities/kb-sync--tests-modules-obsidian-providers-anthropicProvider.test.ts--5c5310cc.md]] — Metadata inventory for tests/modules/obsidian/providers/anthropicProvider.test.ts in kb-sync (61 lines).
+- [[entities/kb-sync--tests-modules-obsidian-providers-index.test.ts--72945bc5.md]] — Metadata inventory for tests/modules/obsidian/providers/index.test.ts in kb-sync (54 lines).
+- [[entities/kb-sync--tests-modules-obsidian-synthesize-wiki.test.ts--273378c4.md]] — Metadata inventory for tests/modules/obsidian/synthesize-wiki.test.ts in kb-sync (128 lines).
 - [[entities/kb-sync--tests-modules-test-notebooklm-ingest.sh--3b60c961.md]] — Metadata inventory for tests/modules/test-notebooklm-ingest.sh in kb-sync (267 lines).
+- [[entities/kb-sync--tests-modules-wiki-autoheal-engine.test.mjs--a35ed504.md]] — Metadata inventory for tests/modules/wiki/autoheal-engine.test.mjs in kb-sync (140 lines).
 - [[entities/kb-sync--tests-modules-wiki-autoheal-sweeper.test.mjs--46036eeb.md]] — Metadata inventory for tests/modules/wiki/autoheal-sweeper.test.mjs in kb-sync (232 lines).
 - [[entities/kb-sync--tests-modules-wiki-config-loader.test.mjs--5a12e94a.md]] — Metadata inventory for tests/modules/wiki/config-loader.test.mjs in kb-sync (71 lines).
 - [[entities/kb-sync--tests-modules-wiki-contract-schema.test.mjs--864e8c12.md]] — Metadata inventory for tests/modules/wiki/contract-schema.test.mjs in kb-sync (49 lines).
 - [[entities/kb-sync--tests-modules-wiki-validation-gate-autoheal.test.mjs--93b2202b.md]] — Metadata inventory for tests/modules/wiki/validation-gate-autoheal.test.mjs in kb-sync (28 lines).
 - [[entities/kb-sync--tests-modules-wiki-viking-vfs-mount-v4.test.mjs--437a938f.md]] — Metadata inventory for tests/modules/wiki/viking-vfs-mount-v4.test.mjs in kb-sync (90 lines).
-- [[entities/kb-sync--tests-nlm-pack-count-check.test.mjs--fd9cdb00.md]] — Metadata inventory for tests/nlm-pack-count-check.test.mjs in kb-sync (518 lines).
-- [[entities/kb-sync--tests-nlm-pack-replace-gate.test.mjs--172da6cd.md]] — Metadata inventory for tests/nlm-pack-replace-gate.test.mjs in kb-sync (1104 lines).
+- [[entities/kb-sync--tests-nightly-dag.test.ts--72b6b89a.md]] — Metadata inventory for tests/nightly-dag.test.ts in kb-sync (139 lines).
+- [[entities/kb-sync--tests-nightly-ingest-contract.test.mjs--dc4ef8d9.md]] — Metadata inventory for tests/nightly-ingest-contract.test.mjs in kb-sync (51 lines).
+- [[entities/kb-sync--tests-nlm-enobufs-chunking.test.mjs--d8be29a6.md]] — Metadata inventory for tests/nlm-enobufs-chunking.test.mjs in kb-sync (125 lines).
+- [[entities/kb-sync--tests-nlm-pack-count-check.test.mjs--fd9cdb00.md]] — Metadata inventory for tests/nlm-pack-count-check.test.mjs in kb-sync (660 lines).
+- [[entities/kb-sync--tests-nlm-pack-family-contract.test.mjs--35094371.md]] — Metadata inventory for tests/nlm-pack-family-contract.test.mjs in kb-sync (94 lines).
+- [[entities/kb-sync--tests-nlm-pack-replace-cutover-failure.test.mjs--f4f260e3.md]] — Metadata inventory for tests/nlm-pack-replace-cutover-failure.test.mjs in kb-sync (52 lines).
+- [[entities/kb-sync--tests-nlm-pack-replace-gate-fuzz.test.mjs--7273aece.md]] — Metadata inventory for tests/nlm-pack-replace-gate-fuzz.test.mjs in kb-sync (311 lines).
+- [[entities/kb-sync--tests-nlm-pack-replace-gate.test.mjs--172da6cd.md]] — Metadata inventory for tests/nlm-pack-replace-gate.test.mjs in kb-sync (1308 lines).
 - [[entities/kb-sync--tests-normalized-diff-guard.test.js--f6dee78a.md]] — Metadata inventory for tests/normalized-diff-guard.test.js in kb-sync (163 lines).
+- [[entities/kb-sync--tests-notebook-manifest.test.mjs--4904d87c.md]] — Metadata inventory for tests/notebook-manifest.test.mjs in kb-sync (84 lines).
 - [[entities/kb-sync--tests-notebooklm-chat-timestamp.test.mjs--b1a84ce1.md]] — Metadata inventory for tests/notebooklm-chat-timestamp.test.mjs in kb-sync (27 lines).
-- [[entities/kb-sync--tests-notebooklm-multipart.test.mjs--50358e33.md]] — Metadata inventory for tests/notebooklm-multipart.test.mjs in kb-sync (165 lines).
-- [[entities/kb-sync--tests-notebooklm-polling.test.sh--54629e1e.md]] — Metadata inventory for tests/notebooklm-polling.test.sh in kb-sync (87 lines).
+- [[entities/kb-sync--tests-notebooklm-deletion-policy.test.mjs--68b0435b.md]] — Metadata inventory for tests/notebooklm-deletion-policy.test.mjs in kb-sync (22 lines).
+- [[entities/kb-sync--tests-notebooklm-multipart.test.mjs--50358e33.md]] — Metadata inventory for tests/notebooklm-multipart.test.mjs in kb-sync (173 lines).
+- [[entities/kb-sync--tests-notebooklm-polling.test.sh--54629e1e.md]] — Metadata inventory for tests/notebooklm-polling.test.sh in kb-sync (6 lines).
 - [[entities/kb-sync--tests-notebooklm-ps1-verification.test.ps1--547026dc.md]] — Metadata inventory for tests/notebooklm-ps1-verification.test.ps1 in kb-sync (56 lines).
 - [[entities/kb-sync--tests-notebooklm-session-health-check.test.mjs--c03f5515.md]] — Metadata inventory for tests/notebooklm-session-health-check.test.mjs in kb-sync (122 lines).
+- [[entities/kb-sync--tests-notebooklm-shell-json-contract.test.mjs--6e3912d7.md]] — Metadata inventory for tests/notebooklm-shell-json-contract.test.mjs in kb-sync (69 lines).
+- [[entities/kb-sync--tests-notebooklm-social-creation.test.mjs--785fc1a8.md]] — Metadata inventory for tests/notebooklm-social-creation.test.mjs in kb-sync (178 lines). Exports: spawnResolvedCli.
 - [[entities/kb-sync--tests-notebooklm-submodule-guard.test.sh--e572371d.md]] — Metadata inventory for tests/notebooklm-submodule-guard.test.sh in kb-sync (106 lines).
 - [[entities/kb-sync--tests-notebooklm-sync-verification.ts--d241ca27.md]] — Metadata inventory for tests/notebooklm-sync-verification.ts in kb-sync (465 lines).
-- [[entities/kb-sync--tests-notebooklm-telemetry-contract.test.mjs--f4bf4dfa.md]] — Metadata inventory for tests/notebooklm-telemetry-contract.test.mjs in kb-sync (30 lines).
+- [[entities/kb-sync--tests-notebooklm-telemetry-contract.test.mjs--f4bf4dfa.md]] — Metadata inventory for tests/notebooklm-telemetry-contract.test.mjs in kb-sync (37 lines).
 - [[entities/kb-sync--tests-obsidian-coverage-policy.test.mjs--82c060c0.md]] — Metadata inventory for tests/obsidian-coverage-policy.test.mjs in kb-sync (38 lines).
+- [[entities/kb-sync--tests-obsidian-providers-localProvider.test.ts--cd63164e.md]] — Metadata inventory for tests/obsidian/providers/localProvider.test.ts in kb-sync (58 lines).
 - [[entities/kb-sync--tests-obsidian-sync-verification.ts--459bdcc1.md]] — Metadata inventory for tests/obsidian-sync-verification.ts in kb-sync (272 lines).
-- [[entities/kb-sync--tests-path-normalizer-verification.ts--4e501233.md]] — Metadata inventory for tests/path-normalizer-verification.ts in kb-sync (37 lines).
+- [[entities/kb-sync--tests-offline-template-provider.test.ts--f54b8218.md]] — Metadata inventory for tests/offline-template-provider.test.ts in kb-sync (125 lines).
+- [[entities/kb-sync--tests-pack-registry-coverage.test.mjs--c6ed5d57.md]] — Metadata inventory for tests/pack-registry-coverage.test.mjs in kb-sync (48 lines).
+- [[entities/kb-sync--tests-path-normalizer-verification.ts--4e501233.md]] — Metadata inventory for tests/path-normalizer-verification.ts in kb-sync (61 lines).
 - [[entities/kb-sync--tests-performance-benchmark-harness.mjs--3748e3b1.md]] — Metadata inventory for tests/performance-benchmark-harness.mjs in kb-sync (94 lines).
 - [[entities/kb-sync--tests-performance-benchmark.ts--4ecb3bf6.md]] — Metadata inventory for tests/performance-benchmark.ts in kb-sync (125 lines). Exports: PlatformThresholds, BenchmarkTarget, TARGET_DEFINITI…
 - [[entities/kb-sync--tests-pipeline-fallback.test.mjs--03825ac9.md]] — Metadata inventory for tests/pipeline-fallback.test.mjs in kb-sync (165 lines).
-- [[entities/kb-sync--tests-pipeline-freshness.test.ts--716166f2.md]] — Metadata inventory for tests/pipeline-freshness.test.ts in kb-sync (878 lines). Exports: login, charge, logout, extra, a, b, d, logoutEvery…
+- [[entities/kb-sync--tests-pipeline-freshness.test.ts--716166f2.md]] — Metadata inventory for tests/pipeline-freshness.test.ts in kb-sync (954 lines). Exports: login, charge, x, logout, extra, a, b, d, logoutEv…
+- [[entities/kb-sync--tests-pre-sync-ci-gate.test.mjs--770229a8.md]] — Metadata inventory for tests/pre-sync-ci-gate.test.mjs in kb-sync (192 lines).
+- [[entities/kb-sync--tests-process-unenriched-lessons.test.ts--1b7a7641.md]] — Metadata inventory for tests/process-unenriched-lessons.test.ts in kb-sync (184 lines).
 - [[entities/kb-sync--tests-query-expander.test.mjs--e9ce2121.md]] — Metadata inventory for tests/query-expander.test.mjs in kb-sync (335 lines).
 - [[entities/kb-sync--tests-review-capacity.test.ts--209d3776.md]] — Metadata inventory for tests/review-capacity.test.ts in kb-sync (50 lines).
+- [[entities/kb-sync--tests-scheduled-cluster-sync-stale-guide.test.mjs--de5bc6b0.md]] — Metadata inventory for tests/scheduled-cluster-sync-stale-guide.test.mjs in kb-sync (29 lines).
 - [[entities/kb-sync--tests-scheduled-task-wrappers.test.mjs--6f30b633.md]] — Metadata inventory for tests/scheduled-task-wrappers.test.mjs in kb-sync (78 lines).
 - [[entities/kb-sync--tests-schema-validation.test.mjs--33de216e.md]] — Metadata inventory for tests/schema-validation.test.mjs in kb-sync (11 lines).
 - [[entities/kb-sync--tests-schema-validation.test.ts--e6db9ef6.md]] — Metadata inventory for tests/schema-validation.test.ts in kb-sync (40 lines).
+- [[entities/kb-sync--tests-shared-lock-liveness.test.mjs--eb9fa97c.md]] — Metadata inventory for tests/shared-lock-liveness.test.mjs in kb-sync (271 lines).
 - [[entities/kb-sync--tests-sibling-checking-verification.test.ts--7a1e244f.md]] — Metadata inventory for tests/sibling-checking-verification.test.ts in kb-sync (136 lines). Exports: toPosixPath, toWindowsPath, PathNormali…
 - [[entities/kb-sync--tests-skeletonizer.test.mjs--906bdc7c.md]] — Metadata inventory for tests/skeletonizer.test.mjs in kb-sync (70 lines). Exports: add.
-- [[entities/kb-sync--tests-stale-lock-sweeper.test.mjs--e31dbf37.md]] — Metadata inventory for tests/stale-lock-sweeper.test.mjs in kb-sync (196 lines).
+- [[entities/kb-sync--tests-sleep.test.mjs--99bb1eee.md]] — Metadata inventory for tests/sleep.test.mjs in kb-sync (26 lines).
+- [[entities/kb-sync--tests-stale-lock-sweeper.test.mjs--e31dbf37.md]] — Metadata inventory for tests/stale-lock-sweeper.test.mjs in kb-sync (224 lines).
 - [[entities/kb-sync--tests-sync-cache-prefix.test.mjs--5fa9979e.md]] — Metadata inventory for tests/sync-cache-prefix.test.mjs in kb-sync (47 lines).
+- [[entities/kb-sync--tests-sync-rolling-ledgers.test.mjs--8e75cb39.md]] — Metadata inventory for tests/sync-rolling-ledgers.test.mjs in kb-sync (615 lines).
 - [[entities/kb-sync--tests-synthesize-lessons-enrichment.test.ts--21b650ee.md]] — Metadata inventory for tests/synthesize-lessons-enrichment.test.ts in kb-sync (221 lines).
 - [[entities/kb-sync--tests-synthesize-worker-verification.ts--6194af24.md]] — Metadata inventory for tests/synthesize-worker-verification.ts in kb-sync (411 lines).
 - [[entities/kb-sync--tests-targets.test.mjs--1d15c3cf.md]] — Metadata inventory for tests/targets.test.mjs in kb-sync (53 lines).
 - [[entities/kb-sync--tests-test_wsl_path_normalization.sh--d936f4e7.md]] — Metadata inventory for tests/test_wsl_path_normalization.sh in kb-sync (136 lines).
-- [[entities/kb-sync--tests-trm-act-kbsync-mcp-gateway-loopback-watchdog.test.mjs--4d22c029.md]] — Metadata inventory for tests/trm-act-kbsync-mcp-gateway-loopback-watchdog.test.mjs in kb-sync (19 lines).
-- [[entities/kb-sync--tests-trm-act-kbsync-spur-content-telemetry-attribution.test.mjs--de5a7887.md]] — Metadata inventory for tests/trm-act-kbsync-spur-content-telemetry-attribution.test.mjs in kb-sync (19 lines).
-- [[entities/kb-sync--tests-trm-act-kbsync-trm-dynamic-question-battery-generator.test.mjs--c99b8e5d.md]] — Metadata inventory for tests/trm-act-kbsync-trm-dynamic-question-battery-generator.test.mjs in kb-sync (19 lines).
+- [[entities/kb-sync--tests-triage-drift.test.mjs--4e3fa8e7.md]] — Metadata inventory for tests/triage-drift.test.mjs in kb-sync (142 lines).
+- [[entities/kb-sync--tests-trm-act-kbsync-20261206-nlm-toolforge-omission-stale-registry.test.mjs--2f090422.md]] — Metadata inventory for tests/trm-act-kbsync-20261206-nlm-toolforge-omission-stale-registry.test.mjs in kb-sync (233 lines).
+- [[entities/kb-sync--tests-trm-act-kbsync-20261214-sync-failed-9page-drift-and-entropy.test.mjs--f4eb133f.md]] — Metadata inventory for tests/trm-act-kbsync-20261214-sync-failed-9page-drift-and-entropy.test.mjs in kb-sync (69 lines).
+- [[entities/kb-sync--tests-trm-act-kbsync-atomic-pack-replacement-guardrail.test.mjs--95281064.md]] — Metadata inventory for tests/trm-act-kbsync-atomic-pack-replacement-guardrail.test.mjs in kb-sync (79 lines).
+- [[entities/kb-sync--tests-trm-act-kbsync-main-ci-failures-and-9page-wiki-drift.test.mjs--d2e59fb4.md]] — Metadata inventory for tests/trm-act-kbsync-main-ci-failures-and-9page-wiki-drift.test.mjs in kb-sync (80 lines).
+- [[entities/kb-sync--tests-trm-act-kbsync-spur-content-telemetry-attribution.test.mjs--de5a7887.md]] — Metadata inventory for tests/trm-act-kbsync-spur-content-telemetry-attribution.test.mjs in kb-sync (57 lines).
 - [[entities/kb-sync--tests-trm-cache-boundary.test.mjs--0fb9ff61.md]] — Metadata inventory for tests/trm-cache-boundary.test.mjs in kb-sync (114 lines).
 - [[entities/kb-sync--tests-trm-cache-e2e-pipeline.test.ts--7f72e70d.md]] — Metadata inventory for tests/trm-cache-e2e-pipeline.test.ts in kb-sync (113 lines).
 - [[entities/kb-sync--tests-trm-cloud-budget.test.mjs--60262cd4.md]] — Metadata inventory for tests/trm/cloud-budget.test.mjs in kb-sync (37 lines).
@@ -448,27 +510,31 @@
 - [[entities/kb-sync--tests-trm-drive-config.test.mjs--2db0ecfa.md]] — Metadata inventory for tests/trm-drive-config.test.mjs in kb-sync (14 lines).
 - [[entities/kb-sync--tests-trm-drive-debounce.test.mjs--8bc50373.md]] — Metadata inventory for tests/trm-drive-debounce.test.mjs in kb-sync (22 lines).
 - [[entities/kb-sync--tests-trm-drive-dedup.test.mjs--9bdd8f8e.md]] — Metadata inventory for tests/trm-drive-dedup.test.mjs in kb-sync (38 lines).
-- [[entities/kb-sync--tests-trm-drive-export.test.mjs--21c01ac5.md]] — Metadata inventory for tests/trm-drive-export.test.mjs in kb-sync (36 lines).
+- [[entities/kb-sync--tests-trm-drive-export.test.mjs--21c01ac5.md]] — Metadata inventory for tests/trm-drive-export.test.mjs in kb-sync (122 lines).
 - [[entities/kb-sync--tests-trm-drive-gdoc-auth-failure.test.mjs--72b329c7.md]] — Metadata inventory for tests/trm-drive-gdoc-auth-failure.test.mjs in kb-sync (82 lines).
-- [[entities/kb-sync--tests-trm-drive-gdoc-export.test.mjs--8ccc5edd.md]] — Metadata inventory for tests/trm-drive-gdoc-export.test.mjs in kb-sync (63 lines).
-- [[entities/kb-sync--tests-trm-drive-ingest.test.mjs--dc969da5.md]] — Metadata inventory for tests/trm-drive-ingest.test.mjs in kb-sync (48 lines).
+- [[entities/kb-sync--tests-trm-drive-gdoc-export.test.mjs--8ccc5edd.md]] — Metadata inventory for tests/trm-drive-gdoc-export.test.mjs in kb-sync (207 lines).
+- [[entities/kb-sync--tests-trm-drive-ingest.test.mjs--dc969da5.md]] — Metadata inventory for tests/trm-drive-ingest.test.mjs in kb-sync (170 lines).
 - [[entities/kb-sync--tests-trm-drive-merge-abort.test.mjs--7a6107de.md]] — Metadata inventory for tests/trm-drive-merge-abort.test.mjs in kb-sync (47 lines).
 - [[entities/kb-sync--tests-trm-drive-mixed-agent.test.mjs--5cdfb75b.md]] — Metadata inventory for tests/trm-drive-mixed-agent.test.mjs in kb-sync (14 lines).
-- [[entities/kb-sync--tests-trm-drive-mobile-inbox.test.mjs--deabb1b7.md]] — Metadata inventory for tests/trm-drive-mobile-inbox.test.mjs in kb-sync (296 lines).
+- [[entities/kb-sync--tests-trm-drive-mobile-inbox.test.mjs--deabb1b7.md]] — Metadata inventory for tests/trm-drive-mobile-inbox.test.mjs in kb-sync (384 lines).
 - [[entities/kb-sync--tests-trm-drive-ready-precedence.test.mjs--e924860b.md]] — Metadata inventory for tests/trm-drive-ready-precedence.test.mjs in kb-sync (18 lines).
 - [[entities/kb-sync--tests-trm-evaluators.test.mjs--10d6419a.md]] — Metadata inventory for tests/trm/evaluators.test.mjs in kb-sync (17 lines).
+- [[entities/kb-sync--tests-trm-ingest-audio.test.mjs--96ae3a84.md]] — Metadata inventory for tests/trm-ingest-audio.test.mjs in kb-sync (93 lines).
 - [[entities/kb-sync--tests-trm-manifest-runner.test.mjs--4edb5e84.md]] — Metadata inventory for tests/trm/manifest-runner.test.mjs in kb-sync (43 lines).
 - [[entities/kb-sync--tests-trm-pipeline.test.ts--162fcb2f.md]] — Metadata inventory for tests/trm-pipeline.test.ts in kb-sync (362 lines).
 - [[entities/kb-sync--tests-trm-review-queue.test.mjs--4dbd7e2e.md]] — Metadata inventory for tests/trm-review-queue.test.mjs in kb-sync (32 lines).
 - [[entities/kb-sync--tests-trm-scheduler.test.ps1--79717717.md]] — Metadata inventory for tests/trm/scheduler.test.ps1 in kb-sync (16 lines).
-- [[entities/kb-sync--tests-trm-transaction-manager.test.mjs--54726d5e.md]] — Metadata inventory for tests/trm/transaction-manager.test.mjs in kb-sync (47 lines).
-- [[entities/kb-sync--tests-trm-trm-diff-ingestion.test.mjs--61e7c0f7.md]] — Metadata inventory for tests/trm/trm-diff-ingestion.test.mjs in kb-sync (357 lines).
-- [[entities/kb-sync--tests-validate-contract-json.test.js--6a3d4e43.md]] — Metadata inventory for tests/validate-contract-json.test.js in kb-sync (111 lines).
-- [[entities/kb-sync--tests-validate-drive-findings.test.mjs--c50de3e2.md]] — Metadata inventory for tests/validate-drive-findings.test.mjs in kb-sync (42 lines).
-- [[entities/kb-sync--tests-validate-proposal-schema.test.ts--4671adbd.md]] — Metadata inventory for tests/validate-proposal-schema.test.ts in kb-sync (80 lines).
+- [[entities/kb-sync--tests-trm-transaction-manager.test.mjs--54726d5e.md]] — Metadata inventory for tests/trm/transaction-manager.test.mjs in kb-sync (63 lines).
+- [[entities/kb-sync--tests-trm-trm-diff-ingestion.test.mjs--61e7c0f7.md]] — Metadata inventory for tests/trm/trm-diff-ingestion.test.mjs in kb-sync (368 lines).
+- [[entities/kb-sync--tests-validate-contract-json.test.js--6a3d4e43.md]] — Metadata inventory for tests/validate-contract-json.test.js in kb-sync (185 lines).
+- [[entities/kb-sync--tests-validate-drive-findings.test.mjs--c50de3e2.md]] — Metadata inventory for tests/validate-drive-findings.test.mjs in kb-sync (270 lines).
+- [[entities/kb-sync--tests-validate-proposal-schema.test.ts--4671adbd.md]] — Metadata inventory for tests/validate-proposal-schema.test.ts in kb-sync (88 lines).
+- [[entities/kb-sync--tests-validate-staging-diff-subdir.test.mjs--b61b5f12.md]] — Metadata inventory for tests/validate-staging-diff-subdir.test.mjs in kb-sync (28 lines).
 - [[entities/kb-sync--tests-validate-staging-v12-features.ts--6c9da47a.md]] — Metadata inventory for tests/validate-staging-v12-features.ts in kb-sync (277 lines).
+- [[entities/kb-sync--tests-vault-dashboard-schema.test.mjs--e904a9a1.md]] — Metadata inventory for tests/vault-dashboard-schema.test.mjs in kb-sync (50 lines).
 - [[entities/kb-sync--tests-vector-store.test.mjs--7f5a7e3f.md]] — Metadata inventory for tests/vector-store.test.mjs in kb-sync (189 lines).
-- [[entities/kb-sync--tests-vfs-write-through.test.ts--7db0279c.md]] — Metadata inventory for tests/vfs-write-through.test.ts in kb-sync (222 lines).
+- [[entities/kb-sync--tests-verify-grounding-gate.test.mjs--d0579497.md]] — Metadata inventory for tests/verify-grounding-gate.test.mjs in kb-sync (122 lines).
+- [[entities/kb-sync--tests-vfs-write-through.test.ts--7db0279c.md]] — Metadata inventory for tests/vfs-write-through.test.ts in kb-sync (281 lines).
 - [[entities/kb-sync--tests-viking-bridge.test.ts--6eef1641.md]] — Metadata inventory for tests/viking-bridge.test.ts in kb-sync (84 lines). Exports: target, Core.
 - [[entities/kb-sync--tests-wal-concurrency-spike.test.mjs--4fd66b49.md]] — Metadata inventory for tests/wal-concurrency-spike.test.mjs in kb-sync (195 lines).
 - [[entities/kb-sync--tests-watch-competitors-v2.test.mjs--001b6f6d.md]] — Metadata inventory for tests/watch-competitors-v2.test.mjs in kb-sync (87 lines).
@@ -477,21 +543,29 @@
 - [[entities/kb-sync--tests-weekly-review-capacity-workflow.test.ts--71e5d4c9.md]] — Metadata inventory for tests/weekly-review-capacity-workflow.test.ts in kb-sync (83 lines).
 - [[entities/kb-sync--tests-wiki-contract-cleanup-verification.ts--b5ffd7f0.md]] — Metadata inventory for tests/wiki-contract-cleanup-verification.ts in kb-sync (521 lines).
 - [[entities/kb-sync--tests-wiki-dashboard-cli.test.mjs--e1ed2b44.md]] — Metadata inventory for tests/wiki-dashboard-cli.test.mjs in kb-sync (65 lines).
-- [[entities/kb-sync--tests-wiki-drift-hook-autoheal.test.mjs--b7e369ae.md]] — Metadata inventory for tests/wiki-drift-hook-autoheal.test.mjs in kb-sync (104 lines).
+- [[entities/kb-sync--tests-wiki-drift-hook-autoheal.test.mjs--b7e369ae.md]] — Metadata inventory for tests/wiki-drift-hook-autoheal.test.mjs in kb-sync (127 lines).
 - [[entities/kb-sync--tests-wiki-drift-repair.test.mjs--00b74805.md]] — Metadata inventory for tests/wiki-drift-repair.test.mjs in kb-sync (45 lines).
+- [[entities/kb-sync--tests-wiki-frontmatter-sanitization.test.mjs--f6d89727.md]] — Metadata inventory for tests/wiki-frontmatter-sanitization.test.mjs in kb-sync (98 lines). Exports: x, ok.
 - [[entities/kb-sync--tests-wiki-metadata-root-causes.test.mjs--2893608c.md]] — Metadata inventory for tests/wiki-metadata-root-causes.test.mjs in kb-sync (76 lines).
 - [[entities/kb-sync--tests-wiki-vault-root-default.test.mjs--45b3e0a8.md]] — Metadata inventory for tests/wiki-vault-root-default.test.mjs in kb-sync (55 lines).
 - [[entities/kb-sync-cli-integration.test.ts.md]] — Legacy page name for kb-sync-cli-integration.test.ts; redirects to 1 entity page.
+- [[entities/kb-sync-nightly-cli-args.test.mjs.md]] — Legacy page name for kb-sync-nightly-cli-args.test.mjs; redirects to 1 entity page.
 - [[entities/kb-sync-nightly.ps1.md]] — Legacy page name for kb-sync-nightly.ps1; redirects to 1 entity page.
 - [[entities/kb-sync-nightly.sh.md]] — Legacy page name for kb-sync-nightly.sh; redirects to 1 entity page.
 - [[entities/kb-testing-sandbox.test.mjs.md]] — Legacy page name for kb-testing-sandbox.test.mjs; redirects to 1 entity page.
+- [[entities/key-registry-concurrency.test.mjs.md]] — Legacy page name for key-registry-concurrency.test.mjs; redirects to 1 entity page.
 - [[entities/launch-nlm-chrome.ps1.md]] — Legacy page name for launch-nlm-chrome.ps1; redirects to 1 entity page.
 - [[entities/lesson.md.md]] — Legacy page name for lesson.md; redirects to 1 entity page.
 - [[entities/link-sanitizer.test.ts.md]] — Legacy page name for link-sanitizer.test.ts; redirects to 1 entity page.
 - [[entities/link-sanitizer.ts.md]] — Legacy page name for link-sanitizer.ts; redirects to 1 entity page.
+- [[entities/lint-invariants-runtime-state.test.mjs.md]] — Legacy page name for lint-invariants-runtime-state.test.mjs; redirects to 1 entity page.
+- [[entities/lint-invariants.mjs.md]] — Legacy page name for lint-invariants.mjs; redirects to 1 entity page.
+- [[entities/lint-invariants.test.mjs.md]] — Legacy page name for lint-invariants.test.mjs; redirects to 1 entity page.
 - [[entities/lint-question-configs.test.mjs.md]] — Legacy page name for lint-question-configs.test.mjs; redirects to 1 entity page.
-- [[entities/lint-rules.md.md]] — Legacy page name for lint-rules.md; redirects to 1 entity page.
+- [[entities/local-file-adapter-transport.test.mjs.md]] — Legacy page name for local-file-adapter-transport.test.mjs; redirects to 1 entity page.
+- [[entities/localProvider.test.ts.md]] — Legacy page name for localProvider.test.ts; redirects to 1 entity page.
 - [[entities/localProvider.ts.md]] — Legacy page name for localProvider.ts; redirects to 1 entity page.
+- [[entities/loopback-watchdog.mjs.md]] — Legacy page name for loopback-watchdog.mjs; redirects to 1 entity page.
 - [[entities/manifest-loader.mjs.md]] — Legacy page name for manifest-loader.mjs; redirects to 1 entity page.
 - [[entities/manifest-runner.test.mjs.md]] — Legacy page name for manifest-runner.test.mjs; redirects to 1 entity page.
 - [[entities/materialize-approved-result-cli.test.mjs.md]] — Legacy page name for materialize-approved-result-cli.test.mjs; redirects to 1 entity page.
@@ -500,67 +574,90 @@
 - [[entities/mcp-context-server.mjs.md]] — Legacy page name for mcp-context-server.mjs; redirects to 1 entity page.
 - [[entities/mcp-idempotency.mjs.md]] — Legacy page name for mcp-idempotency.mjs; redirects to 1 entity page.
 - [[entities/mcp-idempotency.test.mjs.md]] — Legacy page name for mcp-idempotency.test.mjs; redirects to 1 entity page.
+- [[entities/mcp-loopback-watchdog.test.mjs.md]] — Legacy page name for mcp-loopback-watchdog.test.mjs; redirects to 1 entity page.
+- [[entities/mcp-memory-daemon-health.test.mjs.md]] — Legacy page name for mcp-memory-daemon-health.test.mjs; redirects to 1 entity page.
 - [[entities/mcp-memory-daemon.mjs.md]] — Legacy page name for mcp-memory-daemon.mjs; redirects to 1 entity page.
 - [[entities/mcp-memory-server.mjs.md]] — Legacy page name for mcp-memory-server.mjs; redirects to 1 entity page.
-- [[entities/mental-model-generator.mjs.md]] — Legacy page name for mental-model-generator.mjs; redirects to 1 entity page.
-- [[entities/mental-model-generator.test.mjs.md]] — Legacy page name for mental-model-generator.test.mjs; redirects to 1 entity page.
 - [[entities/migrate-categories-schema.mjs.md]] — Legacy page name for migrate-categories-schema.mjs; redirects to 1 entity page.
+- [[entities/mining-question-manifest.mjs.md]] — Legacy page name for mining-question-manifest.mjs; redirects to 1 entity page.
+- [[entities/mining-status.mjs.md]] — Legacy page name for mining-status.mjs; redirects to 1 entity page.
 - [[entities/mock-nlm-cli.mjs.md]] — Legacy page name for mock-nlm-cli.mjs; redirects to 1 entity page.
+- [[entities/nightly-dag.test.ts.md]] — Legacy page name for nightly-dag.test.ts; redirects to 1 entity page.
+- [[entities/nightly-dag.ts.md]] — Legacy page name for nightly-dag.ts; redirects to 1 entity page.
+- [[entities/nightly-ingest-contract.test.mjs.md]] — Legacy page name for nightly-ingest-contract.test.mjs; redirects to 1 entity page.
+- [[entities/nlm-chunker.mjs.md]] — Legacy page name for nlm-chunker.mjs; redirects to 1 entity page.
 - [[entities/nlm-cli.sh.md]] — Legacy page name for nlm-cli.sh; redirects to 1 entity page.
+- [[entities/nlm-enobufs-chunking.test.mjs.md]] — Legacy page name for nlm-enobufs-chunking.test.mjs; redirects to 1 entity page.
 - [[entities/nlm-live.test.mjs.md]] — Legacy page name for nlm-live.test.mjs; redirects to 1 entity page.
 - [[entities/nlm-pack-count-check.mjs.md]] — Legacy page name for nlm-pack-count-check.mjs; redirects to 1 entity page.
 - [[entities/nlm-pack-count-check.test.mjs.md]] — Legacy page name for nlm-pack-count-check.test.mjs; redirects to 1 entity page.
+- [[entities/nlm-pack-family-contract.test.mjs.md]] — Legacy page name for nlm-pack-family-contract.test.mjs; redirects to 1 entity page.
+- [[entities/nlm-pack-replace-cutover-failure.test.mjs.md]] — Legacy page name for nlm-pack-replace-cutover-failure.test.mjs; redirects to 1 entity page.
+- [[entities/nlm-pack-replace-gate-fuzz.test.mjs.md]] — Legacy page name for nlm-pack-replace-gate-fuzz.test.mjs; redirects to 1 entity page.
 - [[entities/nlm-pack-replace-gate.mjs.md]] — Legacy page name for nlm-pack-replace-gate.mjs; redirects to 1 entity page.
 - [[entities/nlm-pack-replace-gate.test.mjs.md]] — Legacy page name for nlm-pack-replace-gate.test.mjs; redirects to 1 entity page.
 - [[entities/normalized-diff-guard.mjs.md]] — Legacy page name for normalized-diff-guard.mjs; redirects to 1 entity page.
 - [[entities/normalized-diff-guard.test.js.md]] — Legacy page name for normalized-diff-guard.test.js; redirects to 1 entity page.
+- [[entities/notebook-manifest.mjs.md]] — Legacy page name for notebook-manifest.mjs; redirects to 1 entity page.
+- [[entities/notebook-manifest.test.mjs.md]] — Legacy page name for notebook-manifest.test.mjs; redirects to 1 entity page.
 - [[entities/notebooklm-chat-timestamp.test.mjs.md]] — Legacy page name for notebooklm-chat-timestamp.test.mjs; redirects to 1 entity page.
+- [[entities/notebooklm-deletion-policy.test.mjs.md]] — Legacy page name for notebooklm-deletion-policy.test.mjs; redirects to 1 entity page.
 - [[entities/notebooklm-multipart.test.mjs.md]] — Legacy page name for notebooklm-multipart.test.mjs; redirects to 1 entity page.
 - [[entities/notebooklm-polling.test.sh.md]] — Legacy page name for notebooklm-polling.test.sh; redirects to 1 entity page.
 - [[entities/notebooklm-ps1-verification.test.ps1.md]] — Legacy page name for notebooklm-ps1-verification.test.ps1; redirects to 1 entity page.
 - [[entities/notebooklm-session-health-check.test.mjs.md]] — Legacy page name for notebooklm-session-health-check.test.mjs; redirects to 1 entity page.
+- [[entities/notebooklm-shell-json-contract.test.mjs.md]] — Legacy page name for notebooklm-shell-json-contract.test.mjs; redirects to 1 entity page.
+- [[entities/notebooklm-social-creation.test.mjs.md]] — Legacy page name for notebooklm-social-creation.test.mjs; redirects to 1 entity page.
 - [[entities/notebooklm-submodule-guard.test.sh.md]] — Legacy page name for notebooklm-submodule-guard.test.sh; redirects to 1 entity page.
 - [[entities/notebooklm-sync-verification.ts.md]] — Legacy page name for notebooklm-sync-verification.ts; redirects to 1 entity page.
 - [[entities/notebooklm-telemetry-contract.test.mjs.md]] — Legacy page name for notebooklm-telemetry-contract.test.mjs; redirects to 1 entity page.
 - [[entities/obsidian-coverage-policy.test.mjs.md]] — Legacy page name for obsidian-coverage-policy.test.mjs; redirects to 1 entity page.
 - [[entities/obsidian-sync-verification.ts.md]] — Legacy page name for obsidian-sync-verification.ts; redirects to 1 entity page.
+- [[entities/offline-template-provider.test.ts.md]] — Legacy page name for offline-template-provider.test.ts; redirects to 1 entity page.
 - [[entities/offlineTemplateProvider.ts.md]] — Legacy page name for offlineTemplateProvider.ts; redirects to 1 entity page.
-- [[entities/operator-workflow.md.md]] — Legacy page name for operator-workflow.md; redirects to 1 entity page.
 - [[entities/outliner.mjs.md]] — Legacy page name for outliner.mjs; redirects to 1 entity page.
 - [[entities/overrides-manager.mjs.md]] — Legacy page name for overrides-manager.mjs; redirects to 1 entity page.
+- [[entities/pack-registry-coverage.test.mjs.md]] — Legacy page name for pack-registry-coverage.test.mjs; redirects to 1 entity page.
 - [[entities/path-normalizer-verification.ts.md]] — Legacy page name for path-normalizer-verification.ts; redirects to 1 entity page.
 - [[entities/path-normalizer.mjs.md]] — Legacy page name for path-normalizer.mjs; redirects to 1 entity page.
+- [[entities/path-normalizer.test.mjs.md]] — Legacy page name for path-normalizer.test.mjs; redirects to 1 entity page.
 - [[entities/path-utils.mjs.md]] — Legacy page name for path-utils.mjs; redirects to 1 entity page.
 - [[entities/performance-benchmark-harness.mjs.md]] — Legacy page name for performance-benchmark-harness.mjs; redirects to 1 entity page.
 - [[entities/performance-benchmark.ts.md]] — Legacy page name for performance-benchmark.ts; redirects to 1 entity page.
+- [[entities/pid-lock.mjs.md]] — Legacy page name for pid-lock.mjs; redirects to 1 entity page.
 - [[entities/pipeline-fallback.test.mjs.md]] — Legacy page name for pipeline-fallback.test.mjs; redirects to 1 entity page.
 - [[entities/pipeline-freshness.test.ts.md]] — Legacy page name for pipeline-freshness.test.ts; redirects to 1 entity page.
 - [[entities/pipeline-runner.ts.md]] — Legacy page name for pipeline-runner.ts; redirects to 1 entity page.
 - [[entities/post-commit-hook-example.sh.md]] — Legacy page name for post-commit-hook-example.sh; redirects to 1 entity page.
+- [[entities/pre-sync-ci-gate.test.mjs.md]] — Legacy page name for pre-sync-ci-gate.test.mjs; redirects to 1 entity page.
 - [[entities/process-sigil-approvals.mjs.md]] — Legacy page name for process-sigil-approvals.mjs; redirects to 1 entity page.
+- [[entities/process-unenriched-lessons.test.ts.md]] — Legacy page name for process-unenriched-lessons.test.ts; redirects to 1 entity page.
 - [[entities/profile-gate-baselines.ps1.md]] — Legacy page name for profile-gate-baselines.ps1; redirects to 1 entity page.
-- [[entities/project-journal.md.md]] — Legacy page name for project-journal.md; redirects to 1 entity page.
 - [[entities/property_entities.json.md]] — Legacy page name for property_entities.json; redirects to 1 entity page.
 - [[entities/property_input_modalities.json.md]] — Legacy page name for property_input_modalities.json; redirects to 1 entity page.
 - [[entities/prune-studio-notes.mjs.md]] — Legacy page name for prune-studio-notes.mjs; redirects to 1 entity page.
+- [[entities/publish-immersive-briefing.mjs.md]] — Legacy page name for publish-immersive-briefing.mjs; redirects to 1 entity page.
 - [[entities/query-expander.mjs.md]] — Legacy page name for query-expander.mjs; redirects to 1 entity page.
 - [[entities/query-expander.test.mjs.md]] — Legacy page name for query-expander.test.mjs; redirects to 1 entity page.
+- [[entities/queue.mjs.md]] — Legacy page name for queue.mjs; redirects to 1 entity page.
 - [[entities/register-dashboard-server-task.ps1.md]] — Legacy page name for register-dashboard-server-task.ps1; redirects to 1 entity page.
 - [[entities/register-ironbot-task.ps1.md]] — Legacy page name for register-ironbot-task.ps1; redirects to 1 entity page.
 - [[entities/register-kb-sync-task.ps1.md]] — Legacy page name for register-kb-sync-task.ps1; redirects to 1 entity page.
 - [[entities/register-nlm-pack-count-task.ps1.md]] — Legacy page name for register-nlm-pack-count-task.ps1; redirects to 1 entity page.
+- [[entities/register-social-creation.ps1.md]] — Legacy page name for register-social-creation.ps1; redirects to 1 entity page.
 - [[entities/register-trm-triage-task.ps1.md]] — Legacy page name for register-trm-triage-task.ps1; redirects to 1 entity page.
 - [[entities/repair-provider.mjs.md]] — Legacy page name for repair-provider.mjs; redirects to 1 entity page.
+- [[entities/replace-pack-family-cli.mjs.md]] — Legacy page name for replace-pack-family-cli.mjs; redirects to 1 entity page.
 - [[entities/research_pipeline.json.md]] — Legacy page name for research_pipeline.json; redirects to 1 entity page.
 - [[entities/review-capacity.test.ts.md]] — Legacy page name for review-capacity.test.ts; redirects to 1 entity page.
 - [[entities/rollback.sh.md]] — Legacy page name for rollback.sh; redirects to 1 entity page.
 - [[entities/run-all.sh.md]] — Legacy page name for run-all.sh; redirects to 1 entity page.
 - [[entities/run-closed-loop-research-v2.mjs.md]] — Legacy page name for run-closed-loop-research-v2.mjs; redirects to 1 entity page.
 - [[entities/run-closed-loop-research.mjs.md]] — Legacy page name for run-closed-loop-research.mjs; redirects to 1 entity page.
-- [[entities/run-closed-loop-research.py.md]] — Legacy page name for run-closed-loop-research.py; redirects to 1 entity page.
 - [[entities/run-nlm-chat.sh.md]] — Legacy page name for run-nlm-chat.sh; redirects to 1 entity page.
 - [[entities/run-sibling-check.mjs.md]] — Legacy page name for run-sibling-check.mjs; redirects to 1 entity page.
 - [[entities/sandbox-contract.mjs.md]] — Legacy page name for sandbox-contract.mjs; redirects to 1 entity page.
+- [[entities/scan-nlm-deletion-policy.mjs.md]] — Legacy page name for scan-nlm-deletion-policy.mjs; redirects to 1 entity page.
 - [[entities/schedule-task-wrapper-Autoheal.ps1.md]] — Legacy page name for schedule-task-wrapper-Autoheal.ps1; redirects to 1 entity page.
 - [[entities/schedule-task-wrapper-KB-Sync-Catchup.ps1.md]] — Legacy page name for schedule-task-wrapper-KB-Sync-Catchup.ps1; redirects to 1 entity page.
 - [[entities/schedule-task-wrapper-KB-Sync-Master.ps1.md]] — Legacy page name for schedule-task-wrapper-KB-Sync-Master.ps1; redirects to 1 entity page.
@@ -573,6 +670,7 @@
 - [[entities/schedule-task-wrapper-KB-Sync-Wiki-Automate.ps1.md]] — Legacy page name for schedule-task-wrapper-KB-Sync-Wiki-Automate.ps1; redirects to 1 entity page.
 - [[entities/schedule-task-wrapper-TRM-Drive-Sync.ps1.md]] — Legacy page name for schedule-task-wrapper-TRM-Drive-Sync.ps1; redirects to 1 entity page.
 - [[entities/schedule-task-wrapper-TRM-Triage.ps1.md]] — Legacy page name for schedule-task-wrapper-TRM-Triage.ps1; redirects to 1 entity page.
+- [[entities/scheduled-cluster-sync-stale-guide.test.mjs.md]] — Legacy page name for scheduled-cluster-sync-stale-guide.test.mjs; redirects to 1 entity page.
 - [[entities/scheduled-task-wrappers.test.mjs.md]] — Legacy page name for scheduled-task-wrappers.test.mjs; redirects to 1 entity page.
 - [[entities/scheduler.test.ps1.md]] — Legacy page name for scheduler.test.ps1; redirects to 1 entity page.
 - [[entities/schema-validation.test.mjs.md]] — Legacy page name for schema-validation.test.mjs; redirects to 1 entity page.
@@ -581,15 +679,22 @@
 - [[entities/secret-pii-sanitizer.mjs.md]] — Legacy page name for secret-pii-sanitizer.mjs; redirects to 1 entity page.
 - [[entities/secret-scan-hook.sh.md]] — Legacy page name for secret-scan-hook.sh; redirects to 1 entity page.
 - [[entities/secret-scan.mjs.md]] — Legacy page name for secret-scan.mjs; redirects to 1 entity page.
+- [[entities/serial-merge-queue.mjs.md]] — Legacy page name for serial-merge-queue.mjs; redirects to 1 entity page.
 - [[entities/session-health-check.mjs.md]] — Legacy page name for session-health-check.mjs; redirects to 1 entity page.
-- [[entities/session_2026-08-11_18-15-17.md.md]] — Legacy page name for session_2026-08-11_18-15-17.md; redirects to 1 entity page.
 - [[entities/setup-auth.mjs.md]] — Legacy page name for setup-auth.mjs; redirects to 1 entity page.
 - [[entities/setup-master-schedule.ps1.md]] — Legacy page name for setup-master-schedule.ps1; redirects to 1 entity page.
 - [[entities/setup-scheduled-tasks.ps1.md]] — Legacy page name for setup-scheduled-tasks.ps1; redirects to 1 entity page.
+- [[entities/shared-lock-liveness.test.mjs.md]] — Legacy page name for shared-lock-liveness.test.mjs; redirects to 1 entity page.
 - [[entities/sibling-checker.mjs.md]] — Legacy page name for sibling-checker.mjs; redirects to 1 entity page.
 - [[entities/sibling-checking-verification.test.ts.md]] — Legacy page name for sibling-checking-verification.test.ts; redirects to 1 entity page.
 - [[entities/skeletonizer.mjs.md]] — Legacy page name for skeletonizer.mjs; redirects to 1 entity page.
 - [[entities/skeletonizer.test.mjs.md]] — Legacy page name for skeletonizer.test.mjs; redirects to 1 entity page.
+- [[entities/sleep.mjs.md]] — Legacy page name for sleep.mjs; redirects to 1 entity page.
+- [[entities/sleep.test.mjs.md]] — Legacy page name for sleep.test.mjs; redirects to 1 entity page.
+- [[entities/social-creation.mjs.md]] — Legacy page name for social-creation.mjs; redirects to 1 entity page.
+- [[entities/spawn-cli.mjs.md]] — Legacy page name for spawn-cli.mjs; redirects to 1 entity page.
+- [[entities/spur-content-telemetry.mjs.md]] — Legacy page name for spur-content-telemetry.mjs; redirects to 1 entity page.
+- [[entities/spur-content-telemetry.test.mjs.md]] — Legacy page name for spur-content-telemetry.test.mjs; redirects to 1 entity page.
 - [[entities/stale-lock-sweeper.mjs.md]] — Legacy page name for stale-lock-sweeper.mjs; redirects to 1 entity page.
 - [[entities/stale-lock-sweeper.test.mjs.md]] — Legacy page name for stale-lock-sweeper.test.mjs; redirects to 1 entity page.
 - [[entities/support.js.md]] — Legacy page name for support.js; redirects to 1 entity page.
@@ -597,7 +702,10 @@
 - [[entities/sync-cache.mjs.md]] — Legacy page name for sync-cache.mjs; redirects to 1 entity page.
 - [[entities/sync-github-wiki.mjs.md]] — Legacy page name for sync-github-wiki.mjs; redirects to 1 entity page.
 - [[entities/sync-kb-cache.mjs.md]] — Legacy page name for sync-kb-cache.mjs; redirects to 1 entity page.
+- [[entities/sync-rolling-ledgers.mjs.md]] — Legacy page name for sync-rolling-ledgers.mjs; redirects to 1 entity page.
+- [[entities/sync-rolling-ledgers.test.mjs.md]] — Legacy page name for sync-rolling-ledgers.test.mjs; redirects to 1 entity page.
 - [[entities/synthesize-lessons-enrichment.test.ts.md]] — Legacy page name for synthesize-lessons-enrichment.test.ts; redirects to 1 entity page.
+- [[entities/synthesize-wiki.test.ts.md]] — Legacy page name for synthesize-wiki.test.ts; redirects to 1 entity page.
 - [[entities/synthesize-wiki.ts.md]] — Legacy page name for synthesize-wiki.ts; redirects to 1 entity page.
 - [[entities/synthesize-worker-verification.ts.md]] — Legacy page name for synthesize-worker-verification.ts; redirects to 1 entity page.
 - [[entities/targets.mjs.md]] — Canonical NotebookLM target routing map and frontmatter extraction utilities for the kb-sync pipeline.
@@ -612,9 +720,14 @@
 - [[entities/toolforge-kbsync-contract.json.md]] — Legacy page name for toolforge-kbsync-contract.json; redirects to 1 entity page.
 - [[entities/transaction-manager.mjs.md]] — Legacy page name for transaction-manager.mjs; redirects to 1 entity page.
 - [[entities/transaction-manager.test.mjs.md]] — Legacy page name for transaction-manager.test.mjs; redirects to 1 entity page.
-- [[entities/trm-act-kbsync-mcp-gateway-loopback-watchdog.test.mjs.md]] — Legacy page name for trm-act-kbsync-mcp-gateway-loopback-watchdog.test.mjs; redirects to 1 entity page.
+- [[entities/triage-drift.mjs.md]] — Legacy page name for triage-drift.mjs; redirects to 1 entity page.
+- [[entities/triage-drift.test.mjs.md]] — Legacy page name for triage-drift.test.mjs; redirects to 1 entity page.
+- [[entities/trm-act-kbsync-20261206-nlm-toolforge-omission-stale-registry.test.mjs.md]] — Legacy page name for trm-act-kbsync-20261206-nlm-toolforge-omission-stale-registry.test.mjs; redirects to 1 entity page.
+- [[entities/trm-act-kbsync-20261214-sync-failed-9page-drift-and-entropy.test.mjs.md]] — Legacy page name for trm-act-kbsync-20261214-sync-failed-9page-drift-and-entropy.test.mjs; redirects to 1 entity page.
+- [[entities/trm-act-kbsync-atomic-pack-replacement-guardrail.test.mjs.md]] — Legacy page name for trm-act-kbsync-atomic-pack-replacement-guardrail.test.mjs; redirects to 1 entity page.
+- [[entities/trm-act-kbsync-main-ci-failures-and-9page-wiki-drift.test.mjs.md]] — Legacy page name for trm-act-kbsync-main-ci-failures-and-9page-wiki-drift.test.mjs; redirects to 1 entity page.
 - [[entities/trm-act-kbsync-spur-content-telemetry-attribution.test.mjs.md]] — Legacy page name for trm-act-kbsync-spur-content-telemetry-attribution.test.mjs; redirects to 1 entity page.
-- [[entities/trm-act-kbsync-trm-dynamic-question-battery-generator.test.mjs.md]] — Legacy page name for trm-act-kbsync-trm-dynamic-question-battery-generator.test.mjs; redirects to 1 entity page.
+- [[entities/trm-audio-drop.mjs.md]] — Legacy page name for trm-audio-drop.mjs; redirects to 1 entity page.
 - [[entities/trm-cache-boundary.test.mjs.md]] — Legacy page name for trm-cache-boundary.test.mjs; redirects to 1 entity page.
 - [[entities/trm-cache-e2e-pipeline.test.ts.md]] — Legacy page name for trm-cache-e2e-pipeline.test.ts; redirects to 1 entity page.
 - [[entities/trm-diff-ingestion.test.mjs.md]] — Legacy page name for trm-diff-ingestion.test.mjs; redirects to 1 entity page.
@@ -631,33 +744,32 @@
 - [[entities/trm-drive-mixed-agent.test.mjs.md]] — Legacy page name for trm-drive-mixed-agent.test.mjs; redirects to 1 entity page.
 - [[entities/trm-drive-mobile-inbox.test.mjs.md]] — Legacy page name for trm-drive-mobile-inbox.test.mjs; redirects to 1 entity page.
 - [[entities/trm-drive-ready-precedence.test.mjs.md]] — Legacy page name for trm-drive-ready-precedence.test.mjs; redirects to 1 entity page.
+- [[entities/trm-ingest-audio.test.mjs.md]] — Legacy page name for trm-ingest-audio.test.mjs; redirects to 1 entity page.
 - [[entities/trm-ingest-drive.mjs.md]] — Legacy page name for trm-ingest-drive.mjs; redirects to 1 entity page.
 - [[entities/trm-pipeline.test.ts.md]] — Legacy page name for trm-pipeline.test.ts; redirects to 1 entity page.
 - [[entities/trm-review-queue.mjs.md]] — Legacy page name for trm-review-queue.mjs; redirects to 1 entity page.
 - [[entities/trm-review-queue.test.mjs.md]] — Legacy page name for trm-review-queue.test.mjs; redirects to 1 entity page.
 - [[entities/trm-triage.mjs.md]] — Legacy page name for trm-triage.mjs; redirects to 1 entity page.
-- [[entities/trm-trigger-research.sh.md]] — Legacy page name for trm-trigger-research.sh; redirects to 1 entity page.
-- [[entities/trm-worker.mjs.md]] — Legacy page name for trm-worker.mjs; redirects to 1 entity page.
-- [[entities/update-rules.md.md]] — Legacy page name for update-rules.md; redirects to 1 entity page.
 - [[entities/validate-chunks.mjs.md]] — Legacy page name for validate-chunks.mjs; redirects to 1 entity page.
 - [[entities/validate-contract-json.test.js.md]] — Legacy page name for validate-contract-json.test.js; redirects to 1 entity page.
 - [[entities/validate-contract.mjs.md]] — Legacy page name for validate-contract.mjs; redirects to 1 entity page.
 - [[entities/validate-drive-findings.mjs.md]] — Legacy page name for validate-drive-findings.mjs; redirects to 1 entity page.
 - [[entities/validate-drive-findings.test.mjs.md]] — Legacy page name for validate-drive-findings.test.mjs; redirects to 1 entity page.
 - [[entities/validate-proposal-schema.test.ts.md]] — Legacy page name for validate-proposal-schema.test.ts; redirects to 1 entity page.
+- [[entities/validate-staging-diff-subdir.test.mjs.md]] — Legacy page name for validate-staging-diff-subdir.test.mjs; redirects to 1 entity page.
 - [[entities/validate-staging-docs.mjs.md]] — Legacy page name for validate-staging-docs.mjs; redirects to 1 entity page.
 - [[entities/validate-staging-v12-features.ts.md]] — Legacy page name for validate-staging-v12-features.ts; redirects to 1 entity page.
 - [[entities/validate-trm-semantics.mjs.md]] — Legacy page name for validate-trm-semantics.mjs; redirects to 1 entity page.
 - [[entities/validate.sh.md]] — Legacy page name for validate.sh; redirects to 1 entity page.
 - [[entities/validation-gate-autoheal.test.mjs.md]] — Legacy page name for validation-gate-autoheal.test.mjs; redirects to 1 entity page.
-- [[entities/vane-infra.mjs.md]] — Legacy page name for vane-infra.mjs; redirects to 1 entity page.
-- [[entities/vane-trm-fallback-adapter.mjs.md]] — Legacy page name for vane-trm-fallback-adapter.mjs; redirects to 1 entity page.
+- [[entities/vault-dashboard-schema.test.mjs.md]] — Legacy page name for vault-dashboard-schema.test.mjs; redirects to 1 entity page.
 - [[entities/vector-store.mjs.md]] — Legacy page name for vector-store.mjs; redirects to 1 entity page.
 - [[entities/vector-store.test.mjs.md]] — Legacy page name for vector-store.test.mjs; redirects to 1 entity page.
 - [[entities/verify-dependencies.mjs.md]] — Legacy page name for verify-dependencies.mjs; redirects to 1 entity page.
 - [[entities/verify-dependencies.test.mjs.md]] — Legacy page name for verify-dependencies.test.mjs; redirects to 1 entity page.
 - [[entities/verify-frontmatter.mjs.md]] — Legacy page name for verify-frontmatter.mjs; redirects to 1 entity page.
 - [[entities/verify-grounding-gate.mjs.md]] — Legacy page name for verify-grounding-gate.mjs; redirects to 1 entity page.
+- [[entities/verify-grounding-gate.test.mjs.md]] — Legacy page name for verify-grounding-gate.test.mjs; redirects to 1 entity page.
 - [[entities/vfs-upsert.mjs.md]] — Legacy page name for vfs-upsert.mjs; redirects to 1 entity page.
 - [[entities/vfs-write-through.test.ts.md]] — Legacy page name for vfs-write-through.test.ts; redirects to 1 entity page.
 - [[entities/viking-bridge.test.ts.md]] — Legacy page name for viking-bridge.test.ts; redirects to 1 entity page.
@@ -674,14 +786,13 @@
 - [[entities/weekly-metrics.md.md]] — Legacy page name for weekly-metrics.md; redirects to 1 entity page.
 - [[entities/weekly-reporting-dashboard.mjs.md]] — Legacy page name for weekly-reporting-dashboard.mjs; redirects to 1 entity page.
 - [[entities/weekly-review-capacity-workflow.test.ts.md]] — Legacy page name for weekly-review-capacity-workflow.test.ts; redirects to 1 entity page.
-- [[entities/why-verifier.mjs.md]] — Legacy page name for why-verifier.mjs; redirects to 1 entity page.
-- [[entities/why-verifier.test.mjs.md]] — Legacy page name for why-verifier.test.mjs; redirects to 1 entity page.
 - [[entities/wiki-contract-backfill.mjs.md]] — Legacy page name for wiki-contract-backfill.mjs; redirects to 1 entity page.
 - [[entities/wiki-contract-cleanup-verification.ts.md]] — Legacy page name for wiki-contract-cleanup-verification.ts; redirects to 1 entity page.
 - [[entities/wiki-dashboard-cli.test.mjs.md]] — Legacy page name for wiki-dashboard-cli.test.mjs; redirects to 1 entity page.
 - [[entities/wiki-drift-hook-autoheal.test.mjs.md]] — Legacy page name for wiki-drift-hook-autoheal.test.mjs; redirects to 1 entity page.
 - [[entities/wiki-drift-repair.mjs.md]] — Legacy page name for wiki-drift-repair.mjs; redirects to 1 entity page.
 - [[entities/wiki-drift-repair.test.mjs.md]] — Legacy page name for wiki-drift-repair.test.mjs; redirects to 1 entity page.
+- [[entities/wiki-frontmatter-sanitization.test.mjs.md]] — Legacy page name for wiki-frontmatter-sanitization.test.mjs; redirects to 1 entity page.
 - [[entities/wiki-metadata-root-causes.test.mjs.md]] — Legacy page name for wiki-metadata-root-causes.test.mjs; redirects to 1 entity page.
 - [[entities/wiki-validate-precommit.sh.md]] — Legacy page name for wiki-validate-precommit.sh; redirects to 1 entity page.
 - [[entities/wiki-validate-prepush.sh.md]] — Legacy page name for wiki-validate-prepush.sh; redirects to 1 entity page.
@@ -689,13 +800,26 @@
 - [[research/2026-09-25/closed-loop-pipeline-adversarial]] — Proposed architecture: remote agents drop via drive-it <slug> into Google Drive mobile-inbox; Desktop trm-ingest-drive.mjs dispatches by fr…
 - [[research/2026-10-05/fifo-week-qa]] — Weekly rollup of the daily TRM Drive FIFO gap job (1/day). Window: Monday 2026-09-28 00:00 America/NewYork through Monday 2026-10-05 06:31 …
 - [[research/2026-10-12/fifo-week-qa]] — Weekly rollup of daily TRM Drive FIFO gap (1/day) research for prior 7 days (Mon 2026-10-05 to Mon 2026-10-12 America/NewYork). Source of t…
+- [[research/b24-ditching-naca-survival-rates]] — Expanded drop of the research thread on B-24 Liberator ditching characteristics for the Cast Iron Charlie (CIC) documentary. Covers full-sc…
 - [[research/bombard-williamson-redaction-index]] — Line-by-line collation of redactions introduced by Samuel T. Williamson into the 1956 published memoir My Forty Years with Ford from Charle…
+- [[research/cast-iron-charlie-weekly-scan-2026-11-09]] — Weekly Facebook + Instagram sweep for the "Cast Iron Charlie" documentary, run Nov 9, 2026 (last scan Nov 2). Four Facebook groups searched…
 - [[research/cic-ford-executive-dynamics-unresolved-contradictions]] — Analysis of historical contradictions between executive memoirs, oral histories, and external archival documentation.
+- [[research/cuban-seizures-and-retired-assets-overview]] — This page is a navigation index. Use the linked RFCs for the underlying claims and evidence.
+- [[research/familysearch-lv7q-dgw-charles-emil-sorensen]] — Detailed research entry covering the full conversation thread on FamilySearch person LV7Q-DGW (Carl Emil Sørensen / Charles Emil Sorensen, …
+- [[research/fifo-week-qa-2026-11-02-to-2026-11-09]] — Weekly rollup of daily TRM Drive FIFO gap (1/day) research. Source of truth: dated findings files (GAP-NN-findings.md) under TRM-Research /…
+- [[research/ford-werke-research-findings-full-log]] — Full extraction and structured research log from Research Findings About Ford-Werke Under the Nazi Regime (Ford Motor Company, 2001) plus t…
+- [[research/ford-werke-sorensen-research-log-forced-labor]] — Incremental extraction from six PDFs on Ford Motor Company / Ford-Werke under the Nazi regime, Charles Sorensen’s role, wartime production,…
+- [[research/ford-werke-sorensen-trm-harvest-claims-brief]] — Companion files in this drop folder:
+- [[research/helene-defoe-1927-michigan-exposures-blog]] — User shared Michigan Exposures blog post on the first Helene (Defoe Boat & Motor Works, Bay City, MI, 1927). Page includes multiple crew or…
 - [[research/historical-revocation-verification]] — When verifying historical signatures:
+- [[research/maryland-vital-records-sorensen-death-certificate]] — In 01actionablegaps (GAP-01.md and GAP-64.md), a fundamental evidentiary conflict persists regarding the death of Charles E. Sorensen:
 - [[research/mobile-websocket-heartbeats]] — Mobile operating systems heavily throttle background JS intervals (e.g., locking setInterval to 1 ping/minute or pausing it entirely).
 - [[research/rfc-act-03-evaluate-muse-wonder-active-focus]] — Conduct a benchmark evaluation of the Meta Muse Wonder API across Rewrite Labs client workflow test suites, analyzing task completion fidel…
 - [[research/rfc-act-04-junior-developer-displacement-dynamics]] — Mobile action item: Junior Developer Displacement Dynamics
+- [[research/rfc-act-sigil-offline-agent-memory-dreaming-consolidation]] — This task was ingested from a mobile .gdoc drop with structured plain-text synthesis from filename metadata.
 - [[research/rfc-act-toolforge-decoupled-post-promote-enricher-and-spike-runner]] — Promoting action cards to GitHub issues is currently a static passthrough of card text that lacks post-harvest commit overlap detection, li…
+- [[research/rfc-act-trm-ingest-action-type-fallback]] — Canonical document located at [[rfc-trm-ingest-action-type-fallback]].
 - [[research/rfc-frontier-lab-verification-standards-dissent]] — Frontier AI laboratories (Anthropic, OpenAI, Google DeepMind, Meta, xAI) have diverged significantly on automated verification protocols, e…
+- [[research/rfc-trm-ingest-action-type-fallback]] — In mobile and asynchronous out-of-band ingress pipelines (Google Drive .gdoc stubs, mobile drop cards, multi-agent mailboxes), action paylo…
 - [[research/the-henry-ford-sorensen-photographic-accessions]] — Source Repository: The Henry Ford / Benson Ford Research Center (Dearborn, Michigan)
 - [[research/trm-drive-transport-adapter-spec]] — Authority Reference: Locked 2026-09-20 TRM Git Write Authority Model

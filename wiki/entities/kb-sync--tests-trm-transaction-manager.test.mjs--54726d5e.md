@@ -8,10 +8,10 @@ entityId: kb-sync--tests-trm-transaction-manager.test.mjs--54726d5e
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 06be58a995e84c843965b5102a6f6812e6afb7e154ef261f6cf683168d17c0da
-sha256: 15ab505c6e43d3d8fb38039f60505d96ba029d422f04f6d81519a7641b943246
-lastCommit: 2026-09-29T21:14:24-04:00
-summary: Metadata inventory for tests/trm/transaction-manager.test.mjs in kb-sync (47 lines).
+inputHash: c00630b887a8cffd94df6f4b243057fa6fd70ea41ab348b73e553a58b6fd4ff2
+sha256: d52388145ad559543971325fe9c78949daca441944179adb77d49b4d21741d45
+lastCommit: 2026-12-18T11:19:45-05:00
+summary: Metadata inventory for tests/trm/transaction-manager.test.mjs in kb-sync (63 lines).
 ---
 
 # transaction-manager.test.mjs
@@ -25,9 +25,9 @@ summary: Metadata inventory for tests/trm/transaction-manager.test.mjs in kb-syn
 Metadata inventory for `tests/trm/transaction-manager.test.mjs` in **kb-sync**.
 
 - **File Path:** `tests/trm/transaction-manager.test.mjs`
-- **Lines of Code:** 47
-- **Last Modified:** `2026-09-29T21:14:24-04:00`
-- **SHA-256:** `15ab505c6e43d3d8fb38039f60505d96ba029d422f04f6d81519a7641b943246`
+- **Lines of Code:** 63
+- **Last Modified:** `2026-12-18T11:19:45-05:00`
+- **SHA-256:** `d52388145ad559543971325fe9c78949daca441944179adb77d49b4d21741d45`
 
 ## Source Citations
 - Source: `tests/trm/transaction-manager.test.mjs`

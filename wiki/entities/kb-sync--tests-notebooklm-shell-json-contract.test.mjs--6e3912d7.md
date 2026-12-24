@@ -8,10 +8,10 @@ entityId: kb-sync--tests-notebooklm-shell-json-contract.test.mjs--6e3912d7
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 988ed89f9b7203327ec2f220bfd5f34c9877d0e097a08098a68d4901ae902098
-sha256: 49e5691cd6e8e9cee656773634b7cfd32f2b1703e18209e73bc56d16c6fc6d58
-lastCommit: 2026-10-25T22:20:08-04:00
-summary: Metadata inventory for tests/notebooklm-shell-json-contract.test.mjs in kb-sync (68 lines).
+inputHash: cd40c7fa56a6dc5c1cfaa05ac313d20c9760493ae3f1331afaaaf6f60a9e5ee9
+sha256: b2f2ce0ad19e0e59e8e03ff7be73892072385528c975c6f62dba897283471811
+lastCommit: 2026-12-10T22:14:18-05:00
+summary: Metadata inventory for tests/notebooklm-shell-json-contract.test.mjs in kb-sync (69 lines).
 ---
 
 # notebooklm-shell-json-contract.test.mjs
@@ -25,9 +25,9 @@ summary: Metadata inventory for tests/notebooklm-shell-json-contract.test.mjs in
 Metadata inventory for `tests/notebooklm-shell-json-contract.test.mjs` in **kb-sync**.
 
 - **File Path:** `tests/notebooklm-shell-json-contract.test.mjs`
-- **Lines of Code:** 68
-- **Last Modified:** `2026-10-25T22:20:08-04:00`
-- **SHA-256:** `49e5691cd6e8e9cee656773634b7cfd32f2b1703e18209e73bc56d16c6fc6d58`
+- **Lines of Code:** 69
+- **Last Modified:** `2026-12-10T22:14:18-05:00`
+- **SHA-256:** `b2f2ce0ad19e0e59e8e03ff7be73892072385528c975c6f62dba897283471811`
 
 ## Source Citations
 - Source: `tests/notebooklm-shell-json-contract.test.mjs`

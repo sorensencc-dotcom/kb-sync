@@ -8,10 +8,10 @@ entityId: kb-sync--tests-drift-classify.test.ts--4dd53441
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: f99f6531f24626caf271722291b2d82189ddf9426bc5b17fd823c77dde3d9d0a
-sha256: 079bbf8eb0a354ae66e580afd34f99884f84bbc008a46432c884003f4134a3d0
-lastCommit: 2026-09-30T10:23:48-04:00
-summary: Metadata inventory for tests/drift-classify.test.ts in kb-sync (45 lines).
+inputHash: bb8ed4952cc32374e255860b10cbe97ab90709d4053651a4adb8d813df8a4fff
+sha256: fc1e1662329637e7e71328d189e459ca7ce239c273faf0385a07b57c4852ebc7
+lastCommit: 2026-12-22T00:54:23-05:00
+summary: Metadata inventory for tests/drift-classify.test.ts in kb-sync (57 lines).
 ---
 
 # drift-classify.test.ts
@@ -25,9 +25,9 @@ summary: Metadata inventory for tests/drift-classify.test.ts in kb-sync (45 line
 Metadata inventory for `tests/drift-classify.test.ts` in **kb-sync**.
 
 - **File Path:** `tests/drift-classify.test.ts`
-- **Lines of Code:** 45
-- **Last Modified:** `2026-09-30T10:23:48-04:00`
-- **SHA-256:** `079bbf8eb0a354ae66e580afd34f99884f84bbc008a46432c884003f4134a3d0`
+- **Lines of Code:** 57
+- **Last Modified:** `2026-12-22T00:54:23-05:00`
+- **SHA-256:** `fc1e1662329637e7e71328d189e459ca7ce239c273faf0385a07b57c4852ebc7`
 
 ## Source Citations
 - Source: `tests/drift-classify.test.ts`

@@ -8,9 +8,9 @@ entityId: kb-sync--tests-wiki-dashboard-cli.test.mjs--e1ed2b44
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: e80ca3602f9bdf8c2d4522c21ea721842a4e7769859f8cc22d168766d37a9bc7
-sha256: 744db466c32dfd94f8817aad60ee77c637d3ed3b999a9abc317ff682c31ab084
-lastCommit: 2026-09-07T23:23:51-04:00
+inputHash: d53d9845e21393ce6ee4d368efecddf8f69c401b70ef71088ad13db502e0d17f
+sha256: 0312a9a485239d2654adc037ce268d451457559762722ddc229240528cf77e3c
+lastCommit: 2026-11-16T10:36:51-05:00
 summary: Metadata inventory for tests/wiki-dashboard-cli.test.mjs in kb-sync (65 lines).
 ---
 
@@ -26,8 +26,8 @@ Metadata inventory for `tests/wiki-dashboard-cli.test.mjs` in **kb-sync**.
 
 - **File Path:** `tests/wiki-dashboard-cli.test.mjs`
 - **Lines of Code:** 65
-- **Last Modified:** `2026-09-07T23:23:51-04:00`
-- **SHA-256:** `744db466c32dfd94f8817aad60ee77c637d3ed3b999a9abc317ff682c31ab084`
+- **Last Modified:** `2026-11-16T10:36:51-05:00`
+- **SHA-256:** `0312a9a485239d2654adc037ce268d451457559762722ddc229240528cf77e3c`
 
 ## Source Citations
 - Source: `tests/wiki-dashboard-cli.test.mjs`

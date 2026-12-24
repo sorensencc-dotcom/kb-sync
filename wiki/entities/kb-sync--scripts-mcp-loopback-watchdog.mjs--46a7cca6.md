@@ -8,10 +8,10 @@ entityId: kb-sync--scripts-mcp-loopback-watchdog.mjs--46a7cca6
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: cc8b60a8ccac45e1b7f9f6610b290d3509ce155ef56ad29ad7e5d1a3b434651e
-sha256: 0e348588825b1a8494026c1c15e3d79929033d5ac03d09e8622887009e114ff2
-lastCommit: 2026-11-01T10:54:24-05:00
-summary: Metadata inventory for scripts/mcp/loopback-watchdog.mjs in kb-sync (248 lines). Exports: DEFAULT_PORT, DEFAULT_INTERVAL_MS, DEFAULT_TIMEOUT_MS, MAX_RESTARTS, RESTART_WINDOW_MS, DEFAULT_TELEMETRY_PATH, sanitizeError, writeHealthTelemetry, isPortOccupied, probeHealth, LoopbackWatchdog.
+inputHash: cc48a259af77dbbd81bfa76cc2e1661c2eb5b1cf7ef1d8593ff672a46aafca3e
+sha256: 9882876932a387e0d83856a54943a3db8400fc4645bfdf51bb7b62d9f3ffbacd
+lastCommit: 2026-12-06T18:10:06-05:00
+summary: Metadata inventory for scripts/mcp/loopback-watchdog.mjs in kb-sync (245 lines). Exports: DEFAULT_PORT, DEFAULT_INTERVAL_MS, DEFAULT_TIMEOUT_MS, MAX_RESTARTS, RESTART_WINDOW_MS, DEFAULT_TELEMETRY_PATH, sanitizeError, writeHealthTelemetry, isPortOccupied, probeHealth, LoopbackWatchdog.
 ---
 
 # loopback-watchdog.mjs
@@ -25,9 +25,9 @@ summary: Metadata inventory for scripts/mcp/loopback-watchdog.mjs in kb-sync (24
 Metadata inventory for `scripts/mcp/loopback-watchdog.mjs` in **kb-sync**.
 
 - **File Path:** `scripts/mcp/loopback-watchdog.mjs`
-- **Lines of Code:** 248
-- **Last Modified:** `2026-11-01T10:54:24-05:00`
-- **SHA-256:** `0e348588825b1a8494026c1c15e3d79929033d5ac03d09e8622887009e114ff2`
+- **Lines of Code:** 245
+- **Last Modified:** `2026-12-06T18:10:06-05:00`
+- **SHA-256:** `9882876932a387e0d83856a54943a3db8400fc4645bfdf51bb7b62d9f3ffbacd`
 
 ## Exported Symbols & API
 - `DEFAULT_PORT`

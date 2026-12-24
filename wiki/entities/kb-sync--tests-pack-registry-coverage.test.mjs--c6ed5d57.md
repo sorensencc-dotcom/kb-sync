@@ -8,10 +8,10 @@ entityId: kb-sync--tests-pack-registry-coverage.test.mjs--c6ed5d57
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 722d1df85d883b931d08539387a34ab012df1512d00ca57c09f02c5967e32262
-sha256: 6e64ca3f73d72a7271231869a78acf311c2174a6cdeadd5e57a446fd49208243
-lastCommit: 2026-11-07T08:27:05-05:00
-summary: Metadata inventory for tests/pack-registry-coverage.test.mjs in kb-sync (27 lines).
+inputHash: 5cb6e3cdba3344be78bd5c4bb532e71a0b673468c3e1f381b9e8d4c4042bea6a
+sha256: 266e7949268314f008a6c139fd547bd9e1ddbfb3d39d1162dec7e5a335babaa0
+lastCommit: 2026-12-10T04:36:29-05:00
+summary: Metadata inventory for tests/pack-registry-coverage.test.mjs in kb-sync (48 lines).
 ---
 
 # pack-registry-coverage.test.mjs
@@ -25,9 +25,9 @@ summary: Metadata inventory for tests/pack-registry-coverage.test.mjs in kb-sync
 Metadata inventory for `tests/pack-registry-coverage.test.mjs` in **kb-sync**.
 
 - **File Path:** `tests/pack-registry-coverage.test.mjs`
-- **Lines of Code:** 27
-- **Last Modified:** `2026-11-07T08:27:05-05:00`
-- **SHA-256:** `6e64ca3f73d72a7271231869a78acf311c2174a6cdeadd5e57a446fd49208243`
+- **Lines of Code:** 48
+- **Last Modified:** `2026-12-10T04:36:29-05:00`
+- **SHA-256:** `266e7949268314f008a6c139fd547bd9e1ddbfb3d39d1162dec7e5a335babaa0`
 
 ## Source Citations
 - Source: `tests/pack-registry-coverage.test.mjs`

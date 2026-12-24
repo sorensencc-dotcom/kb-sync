@@ -8,10 +8,10 @@ entityId: kb-sync--scripts-pipeline-cluster-sync-runner.mjs--b492b5c3
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 9775ef1068142face09072d2e1d05b774b94f94019dd97d10bdbaa1732bccd5e
-sha256: 3a4f3a6c31d95c166d51709b18e3ed161c82dd7052fb747d4831068095fa435a
-lastCommit: 2026-11-10T00:39:06-05:00
-summary: Metadata inventory for scripts/pipeline/cluster-sync-runner.mjs in kb-sync (558 lines). Exports: MANIFEST_PATHS, QUARANTINE_FILE, SYNC_STATUS_FILE, loadManifest, loadQuarantine, checkQuarantineState, runQuarantineCheck, recordQuarantine, clearQuarantine, persistClusterTelemetry, getClusterNotebooks, PACK_FAMILY_ALIASES.
+inputHash: 3052efa0ebb30046f20bcae64da3957a7e36bd0f91b0be80f3f4c3ba7adeb0f2
+sha256: c8bda9a90d7bf4a590767b1879e48aff8a0f1b9a0c4056a6518f460bca1e6720
+lastCommit: 2026-12-20T15:57:53-05:00
+summary: Metadata inventory for scripts/pipeline/cluster-sync-runner.mjs in kb-sync (731 lines). Exports: MANIFEST_PATHS, QUARANTINE_FILE, SYNC_STATUS_FILE, NIGHTLY_INGEST_CONTRACT_PATH, loadRuntimeContract, validateRuntimeStatusPayload, loadManifest, loadQuarantine, checkQuarantineState, runQuarantineCheck, recordQuarantine, clearQuarantine.
 ---
 
 # cluster-sync-runner.mjs
@@ -25,14 +25,17 @@ summary: Metadata inventory for scripts/pipeline/cluster-sync-runner.mjs in kb-s
 Metadata inventory for `scripts/pipeline/cluster-sync-runner.mjs` in **kb-sync**.
 
 - **File Path:** `scripts/pipeline/cluster-sync-runner.mjs`
-- **Lines of Code:** 558
-- **Last Modified:** `2026-11-10T00:39:06-05:00`
-- **SHA-256:** `3a4f3a6c31d95c166d51709b18e3ed161c82dd7052fb747d4831068095fa435a`
+- **Lines of Code:** 731
+- **Last Modified:** `2026-12-20T15:57:53-05:00`
+- **SHA-256:** `c8bda9a90d7bf4a590767b1879e48aff8a0f1b9a0c4056a6518f460bca1e6720`
 
 ## Exported Symbols & API
 - `MANIFEST_PATHS`
 - `QUARANTINE_FILE`
 - `SYNC_STATUS_FILE`
+- `NIGHTLY_INGEST_CONTRACT_PATH`
+- `loadRuntimeContract`
+- `validateRuntimeStatusPayload`
 - `loadManifest`
 - `loadQuarantine`
 - `checkQuarantineState`
@@ -50,6 +53,7 @@ Metadata inventory for `scripts/pipeline/cluster-sync-runner.mjs` in **kb-sync**
 - `defaultQueryNotebook`
 - `runNotebookSweep`
 - `prepareStagedPacks`
+- `checkNlmCliAuth`
 - `executeClusterSync`
 - `clusterSyncExitCode`
 

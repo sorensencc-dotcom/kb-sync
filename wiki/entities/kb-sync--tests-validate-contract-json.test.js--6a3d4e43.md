@@ -8,10 +8,10 @@ entityId: kb-sync--tests-validate-contract-json.test.js--6a3d4e43
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: c2a9aafaf51cc04c59b4051ee161f0e0f0604074562eedbad88879c3f4a548a2
-sha256: ce38ddf5e052f04333644f627bf37d7b8ed44a4fcb6587bc0d97904d7daa3425
-lastCommit: 2026-10-15T16:06:03-04:00
-summary: Metadata inventory for tests/validate-contract-json.test.js in kb-sync (111 lines).
+inputHash: 47973c793c55be31327d2f12f9b0887d8424be97c1feb89c8f6a8573b3a2503f
+sha256: e28f979663ab71bfc798c164a366b62b13013eeaa63ee3d9b9722bfbbb5e1c94
+lastCommit: 2026-12-09T18:40:58-05:00
+summary: Metadata inventory for tests/validate-contract-json.test.js in kb-sync (185 lines).
 ---
 
 # validate-contract-json.test.js
@@ -25,9 +25,9 @@ summary: Metadata inventory for tests/validate-contract-json.test.js in kb-sync 
 Metadata inventory for `tests/validate-contract-json.test.js` in **kb-sync**.
 
 - **File Path:** `tests/validate-contract-json.test.js`
-- **Lines of Code:** 111
-- **Last Modified:** `2026-10-15T16:06:03-04:00`
-- **SHA-256:** `ce38ddf5e052f04333644f627bf37d7b8ed44a4fcb6587bc0d97904d7daa3425`
+- **Lines of Code:** 185
+- **Last Modified:** `2026-12-09T18:40:58-05:00`
+- **SHA-256:** `e28f979663ab71bfc798c164a366b62b13013eeaa63ee3d9b9722bfbbb5e1c94`
 
 ## Source Citations
 - Source: `tests/validate-contract-json.test.js`

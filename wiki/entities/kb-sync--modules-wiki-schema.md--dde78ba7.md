@@ -8,10 +8,10 @@ entityId: kb-sync--modules-wiki-schema.md--dde78ba7
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 7d3b4fbd9d8f50d15a48f26a8982825cb23a7598e263136ef6bf0a3995280580
-sha256: 78c1eca8eef4e7fcbcf97e4e6fd5a2317349407236a3fccb53e009ede4e96b80
-lastCommit: 2026-08-06T09:29:21-04:00
-summary: Metadata inventory for modules/wiki/schema.md in kb-sync (225 lines).
+inputHash: 3256e9f1ffb799c80f406640bb19097c326495f5392a1e45c92d16bbf61ca316
+sha256: 7ad57a76c7769977678a2795e0fdb7ad5753e4b513a523bf287afc3335ea56c3
+lastCommit: 2026-11-15T00:22:12-05:00
+summary: Metadata inventory for modules/wiki/schema.md in kb-sync (224 lines).
 ---
 
 # schema.md
@@ -25,9 +25,9 @@ summary: Metadata inventory for modules/wiki/schema.md in kb-sync (225 lines).
 Metadata inventory for `modules/wiki/schema.md` in **kb-sync**.
 
 - **File Path:** `modules/wiki/schema.md`
-- **Lines of Code:** 225
-- **Last Modified:** `2026-08-06T09:29:21-04:00`
-- **SHA-256:** `78c1eca8eef4e7fcbcf97e4e6fd5a2317349407236a3fccb53e009ede4e96b80`
+- **Lines of Code:** 224
+- **Last Modified:** `2026-11-15T00:22:12-05:00`
+- **SHA-256:** `7ad57a76c7769977678a2795e0fdb7ad5753e4b513a523bf287afc3335ea56c3`
 
 ## Source Citations
 - Source: `modules/wiki/schema.md`

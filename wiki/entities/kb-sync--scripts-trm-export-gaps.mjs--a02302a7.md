@@ -8,10 +8,10 @@ entityId: kb-sync--scripts-trm-export-gaps.mjs--a02302a7
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 976b2cb7b5951e74de1eea7d885726e8efddfd749d0d3ac0a40948fe85dcf0e5
-sha256: 43e79fa30bfb0ffce19d9fc828ab3a14f49f2a53fdebf7972ecbf59734800bc2
-lastCommit: 2026-10-25T22:20:08-04:00
-summary: Metadata inventory for scripts/trm-export-gaps.mjs in kb-sync (270 lines). Exports: BANNED_MODERN_TERMS, validateGapCardForExport, evaluateCardIntegrity, redactContext, parseGapsRegistry, exportGapsToDrive.
+inputHash: 1c0b7b7e8867a234b0054cd464a1801d7e9b2f1f954c79bf989b5a6b546548b9
+sha256: 0a77bfd1b98b96c091f459b1213e01152bb52a848c87c60e75685c1288ad6bda
+lastCommit: 2026-12-15T08:40:47-05:00
+summary: Metadata inventory for scripts/trm-export-gaps.mjs in kb-sync (279 lines). Exports: BANNED_MODERN_TERMS, validateGapCardForExport, evaluateCardIntegrity, redactContext, parseGapsRegistry, exportGapsToDrive.
 ---
 
 # trm-export-gaps.mjs
@@ -25,9 +25,9 @@ summary: Metadata inventory for scripts/trm-export-gaps.mjs in kb-sync (270 line
 Metadata inventory for `scripts/trm-export-gaps.mjs` in **kb-sync**.
 
 - **File Path:** `scripts/trm-export-gaps.mjs`
-- **Lines of Code:** 270
-- **Last Modified:** `2026-10-25T22:20:08-04:00`
-- **SHA-256:** `43e79fa30bfb0ffce19d9fc828ab3a14f49f2a53fdebf7972ecbf59734800bc2`
+- **Lines of Code:** 279
+- **Last Modified:** `2026-12-15T08:40:47-05:00`
+- **SHA-256:** `0a77bfd1b98b96c091f459b1213e01152bb52a848c87c60e75685c1288ad6bda`
 
 ## Exported Symbols & API
 - `BANNED_MODERN_TERMS`

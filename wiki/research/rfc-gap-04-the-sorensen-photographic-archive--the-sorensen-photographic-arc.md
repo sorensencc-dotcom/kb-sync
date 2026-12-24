@@ -4,27 +4,27 @@ category: "research"
 topic: "rfc-gap-04-the-sorensen-photographic-archive--the-sorensen-photographic-arc"
 gap_id: "GAP-04--the-sorensen-photographic-archive"
 status: "draft"
-created_at: "2026-11-11T12:10:02.224Z"
+created_at: "2026-12-23T12:09:08.838Z"
 expansion_method: "heuristic"
 retrieval_mode: "hybrid-rrf"
 ast_grounded_symbols: []
-citations: ["wiki/research/rfc-gap-01-the-sorensen-photographic-archive--the-sorensen-photographic-arc.md","wiki/research/rfc-gap-02-the-sorensen-photographic-archive--the-sorensen-photographic-arc.md","wiki/research/rfc-gap-04-willow-run-videos--willow-run-videos-follow-up-h.md"]
+citations: ["wiki/research/rfc-gap-03-the-sorensen-photographic-archive--the-sorensen-photographic-arc.md","trm-research-gaps.md","wiki/research/rfc-gap-28.md"]
 ---
 
 # RFC: GAP-04--the-sorensen-photographic-archive - **The Sorensen Photographic Archive
 
 ## 1. Problem Statement & Context
-Industrial Giants at Willow Run (dynamic-gap-43d576ad - Outdoor Assembly & Environmental Exposure)**: Consolidated Aircraft assembled B-24 Liberators outdoors on tidal marshlands under the direct California sun [3, 4].
+Industrial Giants at Willow Run (dynamic-gap-43c2c676 - Nacelles and engine installation:)**: Sources address nacelles only from a manufacturing and assembly standpoint—noting that nacelles were a dedicated preassembly section [3, 4], outsourced to Ford's Lincoln plant under the 505 Program [5], where GM-built Pratt & Whitney R-1830 engines were assembled into nacelles before being installed at Station 9 in 15 minutes per engine [6].
 
 ## 2. Evidence Grounding & Cache Findings
 The following related context nodes were retrieved from the local knowledge base via hybrid-rrf search:
 
-- **rfc-gap-01-the-sorensen-photographic-archive--the-sorensen-photographic-arc** (`wiki/research/rfc-gap-01-the-sorensen-photographic-archive--the-sorensen-photographic-arc.md`) [hybrid]:
-  >
-- **rfc-gap-02-the-sorensen-photographic-archive--the-sorensen-photographic-arc** (`wiki/research/rfc-gap-02-the-sorensen-photographic-archive--the-sorensen-photographic-arc.md`) [vector_only]:
-  > --- title: "RFC: GAP-02--the-sorensen-photographic-archive - **The Sorensen Photographic Archive" category: "research" topic: "rfc-gap-02-the-sorensen-photographic-archive--the-sorensen-photographic-arc" gap_id: "GAP-02--the-sorensen-photographic-arc
-- **rfc-gap-04-willow-run-videos--willow-run-videos-follow-up-h** (`wiki/research/rfc-gap-04-willow-run-videos--willow-run-videos-follow-up-h.md`) [lexical_only]:
-  >
+- **rfc-gap-03-the-sorensen-photographic-archive--the-sorensen-photographic-arc** (`wiki/research/rfc-gap-03-the-sorensen-photographic-archive--the-sorensen-photographic-arc.md`) [hybrid]:
+  > 
+- **1b4861a3-931f-4632-8fc1-343a8dd37df8** (`trm-research-gaps.md`) [hybrid]:
+  > 
+- **rfc-gap-28** (`wiki/research/rfc-gap-28.md`) [lexical_only]:
+  > 
 
 ### 3. AST Call-Graph & Blast Radius Analysis
 *No static call-graph symbols detected in target codebase for this item.*

@@ -8,10 +8,10 @@ entityId: kb-sync--scripts-kb-file-answer.mjs--d1783007
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: aaa5e45dc171cd6db869f835c58a85f2312996528721e55574fa624f44ec0215
-sha256: c4c54f5bff6b5c912779d667a280d26d2f3f0dcfa0c1a62fa0a7b48f80c5bdff
-lastCommit: 2026-11-03T19:10:57-05:00
-summary: Metadata inventory for scripts/kb-file-answer.mjs in kb-sync (84 lines). Exports: ANSWERS_SUBDIR, slugify, buildNote, fileAnswer.
+inputHash: 3361708e8f2ed1efec40087e986f4452bccb83a1bdb42ae4de4858a98c652d0c
+sha256: 7194db7ab3331ccb5b033aec63674a4c14a975d3aba9168d4505f78358d5f643
+lastCommit: 2026-12-06T18:10:06-05:00
+summary: Metadata inventory for scripts/kb-file-answer.mjs in kb-sync (83 lines). Exports: ANSWERS_SUBDIR, slugify, buildNote, fileAnswer.
 ---
 
 # kb-file-answer.mjs
@@ -25,9 +25,9 @@ summary: Metadata inventory for scripts/kb-file-answer.mjs in kb-sync (84 lines)
 Metadata inventory for `scripts/kb-file-answer.mjs` in **kb-sync**.
 
 - **File Path:** `scripts/kb-file-answer.mjs`
-- **Lines of Code:** 84
-- **Last Modified:** `2026-11-03T19:10:57-05:00`
-- **SHA-256:** `c4c54f5bff6b5c912779d667a280d26d2f3f0dcfa0c1a62fa0a7b48f80c5bdff`
+- **Lines of Code:** 83
+- **Last Modified:** `2026-12-06T18:10:06-05:00`
+- **SHA-256:** `7194db7ab3331ccb5b033aec63674a4c14a975d3aba9168d4505f78358d5f643`
 
 ## Exported Symbols & API
 - `ANSWERS_SUBDIR`

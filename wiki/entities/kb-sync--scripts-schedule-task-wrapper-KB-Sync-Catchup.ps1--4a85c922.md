@@ -8,10 +8,10 @@ entityId: kb-sync--scripts-schedule-task-wrapper-KB-Sync-Catchup.ps1--4a85c922
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 6186cbabb19f23fb6506594525892cd48de1eae50a9b27658fafd20de211ebbf
-sha256: 9782bccee0f50f85c3e2d487fda40a4db40918d390eda26c12ffb6e9354030e8
-lastCommit: 2026-10-18T09:05:23-04:00
-summary: Metadata inventory for scripts/schedule-task-wrapper-KB-Sync-Catchup.ps1 in kb-sync (62 lines).
+inputHash: 1be0f85b1eee4a1b3eab6817de486d9dfe50ca6e79661d4bcd5afbe26d98316b
+sha256: 96c9a81d0863f7e459e5e6e4ad36ada5082e92fc74fb05e1f09632a24a28c705
+lastCommit: 2026-12-16T20:18:39-05:00
+summary: Metadata inventory for scripts/schedule-task-wrapper-KB-Sync-Catchup.ps1 in kb-sync (66 lines).
 ---
 
 # schedule-task-wrapper-KB-Sync-Catchup.ps1
@@ -25,9 +25,9 @@ summary: Metadata inventory for scripts/schedule-task-wrapper-KB-Sync-Catchup.ps
 Metadata inventory for `scripts/schedule-task-wrapper-KB-Sync-Catchup.ps1` in **kb-sync**.
 
 - **File Path:** `scripts/schedule-task-wrapper-KB-Sync-Catchup.ps1`
-- **Lines of Code:** 62
-- **Last Modified:** `2026-10-18T09:05:23-04:00`
-- **SHA-256:** `9782bccee0f50f85c3e2d487fda40a4db40918d390eda26c12ffb6e9354030e8`
+- **Lines of Code:** 66
+- **Last Modified:** `2026-12-16T20:18:39-05:00`
+- **SHA-256:** `96c9a81d0863f7e459e5e6e4ad36ada5082e92fc74fb05e1f09632a24a28c705`
 
 ## Source Citations
 - Source: `scripts/schedule-task-wrapper-KB-Sync-Catchup.ps1`

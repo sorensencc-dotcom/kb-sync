@@ -8,9 +8,9 @@ entityId: kb-sync--tests-wiki-metadata-root-causes.test.mjs--2893608c
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 3d828664bf9c559daf259b0613481294bd44e9c0559fec65770de29cf320255a
-sha256: 737a700e63892acbc5b711f7522427a7ee99591c8e7e2a6ca4de37e818906606
-lastCommit: 2026-10-15T16:06:03-04:00
+inputHash: fb8a7d62d773df102416b24613821c41a03c64a80b5862d0f5d5a196d61b014d
+sha256: 8a916ddca7d10e8d53780314f3f3d31825c0c8709b811bea943f7ac1c6033bbf
+lastCommit: 2026-11-16T10:36:51-05:00
 summary: Metadata inventory for tests/wiki-metadata-root-causes.test.mjs in kb-sync (76 lines).
 ---
 
@@ -26,8 +26,8 @@ Metadata inventory for `tests/wiki-metadata-root-causes.test.mjs` in **kb-sync**
 
 - **File Path:** `tests/wiki-metadata-root-causes.test.mjs`
 - **Lines of Code:** 76
-- **Last Modified:** `2026-10-15T16:06:03-04:00`
-- **SHA-256:** `737a700e63892acbc5b711f7522427a7ee99591c8e7e2a6ca4de37e818906606`
+- **Last Modified:** `2026-11-16T10:36:51-05:00`
+- **SHA-256:** `8a916ddca7d10e8d53780314f3f3d31825c0c8709b811bea943f7ac1c6033bbf`
 
 ## Source Citations
 - Source: `tests/wiki-metadata-root-causes.test.mjs`

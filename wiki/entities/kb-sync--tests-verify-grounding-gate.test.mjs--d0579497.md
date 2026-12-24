@@ -8,10 +8,10 @@ entityId: kb-sync--tests-verify-grounding-gate.test.mjs--d0579497
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 5672d86e86f04e0bff3090915a857811802ac855245be87795ab666d4cdf50e4
-sha256: 08ff1d67f3391b321c00f7d9092abb145282e6bfd5a9182c84bd969c9ac4e97e
-lastCommit: 2026-11-04T23:17:32-05:00
-summary: Metadata inventory for tests/verify-grounding-gate.test.mjs in kb-sync (43 lines).
+inputHash: a6cfa64c4a1cb90b664ea86eaacdc089fbddb90fe9a7d587646910f16ccfdf80
+sha256: 5c80101e60db89f6b83c313791cfd48d7f989afb10ff057f196daf437f5127a0
+lastCommit: 2026-12-13T16:35:49-05:00
+summary: Metadata inventory for tests/verify-grounding-gate.test.mjs in kb-sync (122 lines).
 ---
 
 # verify-grounding-gate.test.mjs
@@ -25,9 +25,9 @@ summary: Metadata inventory for tests/verify-grounding-gate.test.mjs in kb-sync 
 Metadata inventory for `tests/verify-grounding-gate.test.mjs` in **kb-sync**.
 
 - **File Path:** `tests/verify-grounding-gate.test.mjs`
-- **Lines of Code:** 43
-- **Last Modified:** `2026-11-04T23:17:32-05:00`
-- **SHA-256:** `08ff1d67f3391b321c00f7d9092abb145282e6bfd5a9182c84bd969c9ac4e97e`
+- **Lines of Code:** 122
+- **Last Modified:** `2026-12-13T16:35:49-05:00`
+- **SHA-256:** `5c80101e60db89f6b83c313791cfd48d7f989afb10ff057f196daf437f5127a0`
 
 ## Source Citations
 - Source: `tests/verify-grounding-gate.test.mjs`

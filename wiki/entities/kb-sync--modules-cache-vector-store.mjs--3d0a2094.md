@@ -8,10 +8,10 @@ entityId: kb-sync--modules-cache-vector-store.mjs--3d0a2094
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 4985a2d486885bc392c37829375dc3a834cfce34923a221911d598cf42c3cdf2
-sha256: 9899addcc11d0f5c618f41e17736d97c76dfa741d6014b4c19b4940619885ccc
-lastCommit: 2026-08-27T09:20:46-04:00
-summary: Metadata inventory for modules/cache/vector-store.mjs in kb-sync (376 lines). Exports: DEFAULT_VECTOR_DIMENSIONS, DEFAULT_EMBEDDING_MODEL, serializeVector, deserializeVector, cosineSimilarity, deterministicHeuristicVector, resetEmbeddingCircuitBreaker, generateEmbedding, storeVector, searchDenseVectors, reciprocalRankFusion.
+inputHash: 07b3a0fd4449fd2d3edb106e254cdf49de664ee4a7f4a94b5ec0519797c9f294
+sha256: eb2c09df81393d3b0f36589a5799048f145429d37a0f4053fd68506e2b85a3a1
+lastCommit: 2026-12-18T11:19:45-05:00
+summary: Metadata inventory for modules/cache/vector-store.mjs in kb-sync (377 lines). Exports: DEFAULT_VECTOR_DIMENSIONS, DEFAULT_EMBEDDING_MODEL, HEURISTIC_VECTOR_MODEL, serializeVector, deserializeVector, cosineSimilarity, deterministicHeuristicVector, resetEmbeddingCircuitBreaker, generateEmbedding, storeVector, searchDenseVectors, reciprocalRankFusion.
 ---
 
 # vector-store.mjs
@@ -25,13 +25,14 @@ summary: Metadata inventory for modules/cache/vector-store.mjs in kb-sync (376 l
 Metadata inventory for `modules/cache/vector-store.mjs` in **kb-sync**.
 
 - **File Path:** `modules/cache/vector-store.mjs`
-- **Lines of Code:** 376
-- **Last Modified:** `2026-08-27T09:20:46-04:00`
-- **SHA-256:** `9899addcc11d0f5c618f41e17736d97c76dfa741d6014b4c19b4940619885ccc`
+- **Lines of Code:** 377
+- **Last Modified:** `2026-12-18T11:19:45-05:00`
+- **SHA-256:** `eb2c09df81393d3b0f36589a5799048f145429d37a0f4053fd68506e2b85a3a1`
 
 ## Exported Symbols & API
 - `DEFAULT_VECTOR_DIMENSIONS`
 - `DEFAULT_EMBEDDING_MODEL`
+- `HEURISTIC_VECTOR_MODEL`
 - `serializeVector`
 - `deserializeVector`
 - `cosineSimilarity`

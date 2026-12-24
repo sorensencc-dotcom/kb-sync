@@ -8,9 +8,9 @@ entityId: kb-sync--modules-review-capacity-scripts-extract-ai-telemetry.ps1--fdf
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 1f1a21e6c6e8c58cec7b4d4bd06166022b40252fe56d439b7e032ff3a07a91b8
-sha256: f59aa05e9d86fc501b56df33744f1446108ec82f167c7159b259c1bb3b9b1af4
-lastCommit: 2026-08-22T09:18:56-04:00
+inputHash: 04eb2893713166d1af77d35579f1d9dc7fdb28e0563737e088d4a92b5f399302
+sha256: 21f79d15d64484502020f41d69cd36fecbeb7412011235a3ec12cf3fa409e248
+lastCommit: 2026-12-18T11:19:45-05:00
 summary: Metadata inventory for modules/review-capacity/scripts/extract-ai-telemetry.ps1 in kb-sync (508 lines).
 ---
 
@@ -26,8 +26,8 @@ Metadata inventory for `modules/review-capacity/scripts/extract-ai-telemetry.ps1
 
 - **File Path:** `modules/review-capacity/scripts/extract-ai-telemetry.ps1`
 - **Lines of Code:** 508
-- **Last Modified:** `2026-08-22T09:18:56-04:00`
-- **SHA-256:** `f59aa05e9d86fc501b56df33744f1446108ec82f167c7159b259c1bb3b9b1af4`
+- **Last Modified:** `2026-12-18T11:19:45-05:00`
+- **SHA-256:** `21f79d15d64484502020f41d69cd36fecbeb7412011235a3ec12cf3fa409e248`
 
 ## Source Citations
 - Source: `modules/review-capacity/scripts/extract-ai-telemetry.ps1`
