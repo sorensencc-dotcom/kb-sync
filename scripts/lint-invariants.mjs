@@ -11,12 +11,14 @@
  *   7. no-inline-win-spawn: Banning inline ComSpec wrappers and bare 'bash' spawns outside core/spawn-cli.mjs.
  *   8. no-unreferenced-pack-exports: Flagging named exports of scripts/consolidate-pack.mjs unreferenced in other JS/TS/MJS files.
  *   9. no-tracked-generated-wiki-stubs: Banning committed generated dot-pages and offline-template wiki stubs.
+ * Rules with a per-file baseline live in scripts/lint-ratchet.mjs.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
+import { BASELINE_PATH, applyBaseline, checkUnlockedReadModifyWrite, toRepoKey } from './lint-ratchet.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -469,6 +471,16 @@ function checkRawStateWrite(node, sourceFile, filePath, violations) {
   });
 }
 
+/** Violations of the rules that scripts/lint-baseline.json ratchets, before the baseline is applied. */
+export function lintRatchetedFiles(filePaths) {
+  const violations = [];
+  for (const file of filePaths) {
+    if (/(?:^|[\\/])tests[\\/]|\.test\.[a-z]+$/i.test(file)) continue;
+    violations.push(...checkUnlockedReadModifyWrite(file, fs.readFileSync(file, 'utf8')));
+  }
+  return violations;
+}
+
 export function lintFiles(filePaths) {
   const allViolations = [];
   for (const file of filePaths) {
@@ -751,6 +763,11 @@ if (process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(__fi
     : collectDefaultFiles();
 
   const violations = lintFiles(targetFiles);
+  const baseline = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, BASELINE_PATH), 'utf8'));
+  violations.push(...applyBaseline(lintRatchetedFiles(targetFiles), baseline, {
+    requireTight: args.length === 0,
+    toKey: toRepoKey(REPO_ROOT),
+  }));
   if (args.length === 0) {
     const categoriesPath = path.join(REPO_ROOT, 'core', 'categories.json');
     const manifestPath = path.join(REPO_ROOT, 'state', 'knowledge-plane-notebooks.json');

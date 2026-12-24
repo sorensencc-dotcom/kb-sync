@@ -7,8 +7,11 @@ Run `npm test`, `npm run lint:invariants`, and `npm run test:formal` to verify c
 |---|---|
 | No `shell: true` in child_process calls | `LINT_NO_SHELL_TRUE` |
 | State files change only through `updateJsonLocked` / `core/pid-lock.mjs` | `LINT_NO_UNLOCKED_STATE_RMW` |
+| Code that reads a file and writes it back holds the file's lock: `updateJsonLocked` for JSON, `acquireLock` + `writeFileAtomic` for text | `LINT_NO_UNLOCKED_READ_MODIFY_WRITE` |
 | Atomic file writes go through `writeFileAtomic` in `core/atomic-write.mjs` | `LINT_NO_INLINE_ATOMIC_WRITE` |
 | Retired-notebook checks go through `isRetiredNotebook` / `retiredNotebookIds` in `core/notebook-manifest.mjs` | `LINT_NO_INLINE_RETIRED_CHECK` |
 | Synchronous sleeps use `sleepSync` from `core/sleep.mjs`, never `Atomics.wait` or a `Date.now()` busy loop | `LINT_NO_INLINE_SYNC_SLEEP` |
 | Pid liveness checks use `isPidAlive` from `core/pid-lock.mjs`, never an inline `process.kill(pid, 0)` | `LINT_NO_INLINE_PID_PROBE` |
 | Windows CLI spawns go through `spawnResolvedCli` in `core/spawn-cli.mjs` (bash via `resolveBashExecutable`), never an inline `ComSpec` wrapper or bare `'bash'` | `LINT_NO_INLINE_WIN_SPAWN` |
+
+Rules in `scripts/lint-ratchet.mjs` allow the old cases counted in `scripts/lint-baseline.json`. Fix the new case; never raise a count. When you fix an old one, lower its count.

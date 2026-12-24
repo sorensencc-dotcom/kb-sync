@@ -1,0 +1,26 @@
+{
+  "no-unlocked-read-modify-write": {
+    "modules/compactor/overrides-manager.mjs": 1,
+    "modules/compactor/secret-pii-sanitizer.mjs": 1,
+    "modules/obsidian/synthesize-wiki.ts": 3,
+    "modules/wiki/audit-coverage.ts": 1,
+    "modules/wiki/detect-drift.ts": 1,
+    "modules/wiki/fleet-wiki-reconciler.ts": 1,
+    "modules/wiki/frontmatter.mjs": 1,
+    "modules/wiki/generated-ownership.mjs": 1,
+    "modules/wiki/link-sanitizer.ts": 1,
+    "modules/wiki/sibling-checker.mjs": 4,
+    "modules/wiki/validate-contract.mjs": 1,
+    "modules/wiki/viking-vfs-mount-v4.mjs": 2,
+    "scripts/build-dag.mjs": 3,
+    "scripts/generate-mermaid-maps.mjs": 2,
+    "scripts/pipeline/archive-rolling-docs.mjs": 2,
+    "scripts/pipeline/cluster-sync-runner.mjs": 1,
+    "scripts/run-closed-loop-research.mjs": 1,
+    "scripts/test-frontier-rescue.ts": 1,
+    "scripts/trm-export-gaps.mjs": 1,
+    "scripts/trm-gap-backlog.mjs": 1,
+    "scripts/trm-review-queue.mjs": 1,
+    "scripts/wiki-contract-backfill.mjs": 1
+  }
+}

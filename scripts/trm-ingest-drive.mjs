@@ -9,6 +9,7 @@ import { sweepStaleLocks } from './reconciler/stale-lock-sweeper.mjs';
 import { isAudioFile, ingestAudioDrop } from './trm-audio-drop.mjs';
 import { createLockFile, removeDeadLockFile, removeLockIfUnchanged, ownProcessStartToken } from '../core/pid-lock.mjs';
 import { writeFileAtomic } from '../core/atomic-write.mjs';
+import { acquireLock } from '../modules/trm/storage/transaction-manager.mjs';
 
 export async function withInboxLock(lockPath, fn, options = {}) {
   const timeoutMs = options.timeoutMs ?? 5000;
@@ -240,17 +241,22 @@ export async function fetchGoogleDocContent(docId, options = {}) {
 
 export function updateRegistryRow(registryPath, gapId) {
   if (!fs.existsSync(registryPath)) return;
-  const content = fs.readFileSync(registryPath, 'utf8');
-  const lines = content.split('\n');
-  const updated = lines.map(line => {
-    if (line.includes(`| ${gapId} `) || line.startsWith(`| ${gapId}|`)) {
-      if (!line.includes('needs_review')) {
-        return line.trimEnd() + ' <!-- needs_review: true -->';
+  const lock = acquireLock(`${registryPath}.lock`);
+  try {
+    const content = fs.readFileSync(registryPath, 'utf8');
+    const lines = content.split('\n');
+    const updated = lines.map(line => {
+      if (line.includes(`| ${gapId} `) || line.startsWith(`| ${gapId}|`)) {
+        if (!line.includes('needs_review')) {
+          return line.trimEnd() + ' <!-- needs_review: true -->';
+        }
       }
-    }
-    return line;
-  });
-  fs.writeFileSync(registryPath, updated.join('\n'), 'utf8');
+      return line;
+    });
+    writeFileAtomic(registryPath, updated.join('\n'));
+  } finally {
+    lock.release();
+  }
 }
 
 function isGoogleDrivePath(targetPath) {

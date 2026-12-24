@@ -1,0 +1,113 @@
+/**
+ * Lint rules for patterns that were already common when the rule was added.
+ * scripts/lint-baseline.json records how many times each file breaks each rule.
+ * A file may not go above its count, and the count must drop when the file improves.
+ */
+import path from 'node:path';
+import ts from 'typescript';
+
+export const BASELINE_PATH = 'scripts/lint-baseline.json';
+
+function parse(filePath, content) {
+  const kind = filePath.endsWith('.ts') ? ts.ScriptKind.TS : ts.ScriptKind.JS;
+  return ts.createSourceFile(filePath, content, ts.ScriptTarget.Latest, true, kind);
+}
+
+function calleeName(node) {
+  if (ts.isIdentifier(node)) return node.text;
+  if (ts.isPropertyAccessExpression(node)) return node.name.text;
+  return '';
+}
+
+function violation(rule, code, filePath, sourceFile, node, text) {
+  const { line, character } = sourceFile.getLineAndCharacterOfPosition(node.getStart(sourceFile));
+  return {
+    rule,
+    file: filePath,
+    line: line + 1,
+    col: character + 1,
+    message: `[${code}] ${filePath}:${line + 1}:${character + 1}: ${text}`,
+  };
+}
+
+const LOCK_CALL = /^(?:acquire\w*Lock\w*|update\w*Locked|with\w*Lock)$/;
+const READ_CALL = /^(?:readFileSync|readFile|read\w*Json\w*|load\w+)$/;
+const WRITE_CALL = /^(?:writeFileSync|writeFile|writeFileAtomic|atomicWriteJson|write\w*Json\w*)$/;
+
+/**
+ * Flags a write to a path that the same code also reads, when no lock is taken.
+ * Read and write in one top-level function need a lock in that function. Read and
+ * write in different functions need a lock somewhere in the file.
+ */
+export function checkUnlockedReadModifyWrite(filePath, content) {
+  const sourceFile = parse(filePath, content);
+  const locks = [];
+  const reads = [];
+  const writes = [];
+
+  function walk(node, scope) {
+    const inner = scope ?? (ts.isFunctionLike(node) ? node : null);
+    if (ts.isCallExpression(node)) {
+      const name = calleeName(node.expression);
+      const target = node.arguments[0]?.getText(sourceFile);
+      if (LOCK_CALL.test(name)) locks.push(inner);
+      else if (target && READ_CALL.test(name)) reads.push({ target, scope: inner });
+      else if (target && WRITE_CALL.test(name)) {
+        // flag 'wx' only creates a file, so it cannot overwrite another writer.
+        const createsOnly = node.arguments.slice(1).some((arg) => /flag:\s*['"]wx['"]/.test(arg.getText(sourceFile)));
+        if (!createsOnly) writes.push({ target, scope: inner, node });
+      }
+    }
+    ts.forEachChild(node, (child) => walk(child, inner));
+  }
+  walk(sourceFile, null);
+
+  return writes
+    .filter((write) => {
+      const matching = reads.filter((read) => read.target === write.target);
+      if (matching.length === 0) return false;
+      if (matching.some((read) => read.scope === write.scope)) return !locks.includes(write.scope);
+      return locks.length === 0;
+    })
+    .map((write) => violation('no-unlocked-read-modify-write', 'LINT_NO_UNLOCKED_READ_MODIFY_WRITE', filePath, sourceFile, write.node,
+      `Reads and writes back '${write.target}' without a lock, so a second process loses its update. Use updateJsonLocked for JSON, or acquireLock(\`\${file}.lock\`) around the read and writeFileAtomic for text (both locks are in modules/trm/storage/transaction-manager.mjs).`));
+}
+
+/** Compares violations with the baseline and returns only what the change must fix. */
+export function applyBaseline(violations, baseline, { requireTight = false, toKey = (file) => file } = {}) {
+  const groups = new Map();
+  for (const v of violations) {
+    const id = `${v.rule}\0${toKey(v.file)}`;
+    if (!groups.has(id)) groups.set(id, []);
+    groups.get(id).push(v);
+  }
+
+  const failures = [];
+  for (const [id, found] of groups) {
+    const [rule, file] = id.split('\0');
+    const allowed = baseline[rule]?.[file] ?? 0;
+    if (found.length <= allowed) continue;
+    for (const v of found) {
+      failures.push(allowed === 0 ? v : { ...v, message: `${v.message} (${file} has ${found.length}; its baseline is ${allowed}, so the change added ${found.length - allowed}.)` });
+    }
+  }
+
+  if (requireTight) {
+    for (const [rule, files] of Object.entries(baseline)) {
+      for (const [file, allowed] of Object.entries(files)) {
+        const count = groups.get(`${rule}\0${file}`)?.length ?? 0;
+        if (count >= allowed) continue;
+        failures.push({
+          rule: 'stale-lint-baseline',
+          file: BASELINE_PATH,
+          message: `[LINT_STALE_BASELINE] ${BASELINE_PATH}: '${rule}' allows ${allowed} in ${file}, which now has ${count}. ${count === 0 ? 'Delete the entry' : `Lower it to ${count}`} so the old pattern cannot return.`,
+        });
+      }
+    }
+  }
+  return failures;
+}
+
+export function toRepoKey(repoRoot) {
+  return (file) => path.relative(repoRoot, path.resolve(repoRoot, file)).split(path.sep).join('/');
+}
