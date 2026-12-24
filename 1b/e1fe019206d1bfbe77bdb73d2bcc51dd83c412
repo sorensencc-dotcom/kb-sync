@@ -1,0 +1,31 @@
+scripts/install-git-hooks.mjs
+  s_c23a04915564cd::t_01dc78b0f46a2e 21-22,24,42-46
+tests/wiki-drift-hook-autoheal.test.mjs
+  s_c23a04915564cd::t_9cb23e3d14bec5 10-11,13,34-35,74,96,108-129
+scripts/git-hooks/drift-report.sh
+  s_6465d04ee79642::t_5deb85aef12943 1-53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1be1fe019206d1bfbe77bdb73d2bcc51dd83c412",
+  "prompts": {},
+  "sessions": {
+    "s_6465d04ee79642": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "eb154f62-bbf1-4dfc-9b97-95ef5bee5af8",
+        "model": "unknown"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    },
+    "s_c23a04915564cd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "411705dc-81b5-499e-8e34-14c3276290a8",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
