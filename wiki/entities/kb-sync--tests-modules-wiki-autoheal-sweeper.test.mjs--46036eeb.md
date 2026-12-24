@@ -8,9 +8,9 @@ entityId: kb-sync--tests-modules-wiki-autoheal-sweeper.test.mjs--46036eeb
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: c02bb485f0488299a9fa6405142c831f08ddf25b37cf7f2db6443a9ad3bca877
-sha256: 6e8283966b2b0e9462ead38cffbb1a54760f9a53066e60b2889884e1736306b9
-lastCommit: 2026-09-20T09:52:45-04:00
+inputHash: e919ba8669f928810917b5426b790fd8c5a789ecf85c738a3877dbf55c4ae38b
+sha256: 30e5078de9d8478aa4f2f752204392599490fcc3b3a228c2ccdaf30c9984291d
+lastCommit: 2026-11-16T10:36:51-05:00
 summary: Metadata inventory for tests/modules/wiki/autoheal-sweeper.test.mjs in kb-sync (232 lines).
 ---
 
@@ -26,8 +26,8 @@ Metadata inventory for `tests/modules/wiki/autoheal-sweeper.test.mjs` in **kb-sy
 
 - **File Path:** `tests/modules/wiki/autoheal-sweeper.test.mjs`
 - **Lines of Code:** 232
-- **Last Modified:** `2026-09-20T09:52:45-04:00`
-- **SHA-256:** `6e8283966b2b0e9462ead38cffbb1a54760f9a53066e60b2889884e1736306b9`
+- **Last Modified:** `2026-11-16T10:36:51-05:00`
+- **SHA-256:** `30e5078de9d8478aa4f2f752204392599490fcc3b3a228c2ccdaf30c9984291d`
 
 ## Source Citations
 - Source: `tests/modules/wiki/autoheal-sweeper.test.mjs`

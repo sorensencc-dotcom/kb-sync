@@ -8,10 +8,10 @@ entityId: kb-sync--core-targets.mjs--006eee0f
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 8d7095ba91a507355422fc6a21b21b7a5ae544f78be6cf861a8c2862531a217b
-sha256: 4b8d19926e3568140da2a1c5e8a09cce599f5b4a1b9e35aa42a1b5089581d4c7
-lastCommit: 2026-09-17T08:31:13-04:00
-summary: Metadata inventory for core/targets.mjs in kb-sync (36 lines). Exports: resolveNotebookId, extractFrontmatterCategory.
+inputHash: e56802248a1557d4ac12fa6eb105a98918041dc5db0c292a4ae1307eac70400f
+sha256: 7a9a0a2055d5532e3d709929d01df7a383ffcb90059c0dc98dd7bc7a43ecb639
+lastCommit: 2026-12-18T11:19:45-05:00
+summary: Metadata inventory for core/targets.mjs in kb-sync (28 lines). Exports: extractFrontmatterCategory.
 ---
 
 # targets.mjs
@@ -25,12 +25,11 @@ summary: Metadata inventory for core/targets.mjs in kb-sync (36 lines). Exports:
 Metadata inventory for `core/targets.mjs` in **kb-sync**.
 
 - **File Path:** `core/targets.mjs`
-- **Lines of Code:** 36
-- **Last Modified:** `2026-09-17T08:31:13-04:00`
-- **SHA-256:** `4b8d19926e3568140da2a1c5e8a09cce599f5b4a1b9e35aa42a1b5089581d4c7`
+- **Lines of Code:** 28
+- **Last Modified:** `2026-12-18T11:19:45-05:00`
+- **SHA-256:** `7a9a0a2055d5532e3d709929d01df7a383ffcb90059c0dc98dd7bc7a43ecb639`
 
 ## Exported Symbols & API
-- `resolveNotebookId`
 - `extractFrontmatterCategory`
 
 ## Source Citations

@@ -8,10 +8,10 @@ entityId: kb-sync--tests-trm-drive-mobile-inbox.test.mjs--deabb1b7
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 90a5f16afeb61de69fa1776a3d13ee43a5a540ad1a206e6660760d9a534cb51b
-sha256: d5438aa5f6f5d6eed8cf51f5b9f886498c8935c12c52b76b23f2f18d997356d7
-lastCommit: 2026-09-26T18:20:02-04:00
-summary: Metadata inventory for tests/trm-drive-mobile-inbox.test.mjs in kb-sync (296 lines).
+inputHash: 053731ff4966d9c0bd7bd79eb3ba5b64e2d6b1de8b42059dfbf41ff91d9c3d24
+sha256: 09dc3558bf667997922f2731676614bcff0b336548783070fb980fa3d3132d74
+lastCommit: 2026-12-17T09:00:41-05:00
+summary: Metadata inventory for tests/trm-drive-mobile-inbox.test.mjs in kb-sync (384 lines).
 ---
 
 # trm-drive-mobile-inbox.test.mjs
@@ -25,9 +25,9 @@ summary: Metadata inventory for tests/trm-drive-mobile-inbox.test.mjs in kb-sync
 Metadata inventory for `tests/trm-drive-mobile-inbox.test.mjs` in **kb-sync**.
 
 - **File Path:** `tests/trm-drive-mobile-inbox.test.mjs`
-- **Lines of Code:** 296
-- **Last Modified:** `2026-09-26T18:20:02-04:00`
-- **SHA-256:** `d5438aa5f6f5d6eed8cf51f5b9f886498c8935c12c52b76b23f2f18d997356d7`
+- **Lines of Code:** 384
+- **Last Modified:** `2026-12-17T09:00:41-05:00`
+- **SHA-256:** `09dc3558bf667997922f2731676614bcff0b336548783070fb980fa3d3132d74`
 
 ## Source Citations
 - Source: `tests/trm-drive-mobile-inbox.test.mjs`

@@ -8,10 +8,10 @@ entityId: kb-sync--scripts-wiki-validate-precommit.sh--231a7bd8
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 84c32e7db83e4a9f8d763362279d32e9e2378773fc18c81ca1702cae62b9b8e2
-sha256: b6cc3f03e7265e527dba92465f7c9361b1d1f5d9573d9033ac4f7fee53eef8ce
-lastCommit: 2026-10-25T22:20:08-04:00
-summary: Metadata inventory for scripts/wiki-validate-precommit.sh in kb-sync (92 lines).
+inputHash: 187f515d11d016d26048422492d4348e42ac8983b11aa436509aa6676f249b62
+sha256: 1da646acc3e1a831e1dab5d2447e207581267a375b14359fbd1daa2766ba6d76
+lastCommit: 2026-12-05T04:47:58-05:00
+summary: Metadata inventory for scripts/wiki-validate-precommit.sh in kb-sync (96 lines).
 ---
 
 # wiki-validate-precommit.sh
@@ -25,9 +25,9 @@ summary: Metadata inventory for scripts/wiki-validate-precommit.sh in kb-sync (9
 Metadata inventory for `scripts/wiki-validate-precommit.sh` in **kb-sync**.
 
 - **File Path:** `scripts/wiki-validate-precommit.sh`
-- **Lines of Code:** 92
-- **Last Modified:** `2026-10-25T22:20:08-04:00`
-- **SHA-256:** `b6cc3f03e7265e527dba92465f7c9361b1d1f5d9573d9033ac4f7fee53eef8ce`
+- **Lines of Code:** 96
+- **Last Modified:** `2026-12-05T04:47:58-05:00`
+- **SHA-256:** `1da646acc3e1a831e1dab5d2447e207581267a375b14359fbd1daa2766ba6d76`
 
 ## Source Citations
 - Source: `scripts/wiki-validate-precommit.sh`

@@ -62,3 +62,10 @@ test-vault-perf/
 # Temp files core/atomic-write.mjs leaves behind when a runtime-state write is interrupted
 **/.*.json.tmp-*
 **/drift-triage-report.json.tmp-*
+
+# Local runtime state and locks
+state/rolling-ledgers-state.json
+.nlm-replace-*.lock
+# Local-only notes: third-party correspondence, not for a public repo
+obsidian/vault/wiki/research/rfc-act-1793112899265.md
+obsidian/vault/wiki/research/rfc-act-1793199534166.md

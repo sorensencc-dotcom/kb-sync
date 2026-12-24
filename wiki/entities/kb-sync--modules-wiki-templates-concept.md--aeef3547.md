@@ -8,10 +8,10 @@ entityId: kb-sync--modules-wiki-templates-concept.md--aeef3547
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 2db4317bd9bf1e0ed16cdf8c02a72e8b4e69c8e6f90ca394f6bdd694bc03c1d9
-sha256: 675bfadfc200b1a074b78b12c711f894826018cd298578cabee28962cade7ef5
-lastCommit: 2026-07-11T07:40:52-04:00
-summary: Metadata inventory for modules/wiki/templates/concept.md in kb-sync (141 lines).
+inputHash: 631ce7b9ac6be3956d25231ec690f66e652b713967b2fd7329061f49bd0c1f46
+sha256: d2dc09def789ec5eeb2f74235b4e8ddc7a89be84540c66a94e22defd50125d77
+lastCommit: 2026-11-15T00:22:12-05:00
+summary: Metadata inventory for modules/wiki/templates/concept.md in kb-sync (140 lines).
 ---
 
 # concept.md
@@ -25,9 +25,9 @@ summary: Metadata inventory for modules/wiki/templates/concept.md in kb-sync (14
 Metadata inventory for `modules/wiki/templates/concept.md` in **kb-sync**.
 
 - **File Path:** `modules/wiki/templates/concept.md`
-- **Lines of Code:** 141
-- **Last Modified:** `2026-07-11T07:40:52-04:00`
-- **SHA-256:** `675bfadfc200b1a074b78b12c711f894826018cd298578cabee28962cade7ef5`
+- **Lines of Code:** 140
+- **Last Modified:** `2026-11-15T00:22:12-05:00`
+- **SHA-256:** `d2dc09def789ec5eeb2f74235b4e8ddc7a89be84540c66a94e22defd50125d77`
 
 ## Source Citations
 - Source: `modules/wiki/templates/concept.md`

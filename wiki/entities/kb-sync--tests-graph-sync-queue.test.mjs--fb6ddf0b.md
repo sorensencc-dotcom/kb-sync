@@ -8,10 +8,10 @@ entityId: kb-sync--tests-graph-sync-queue.test.mjs--fb6ddf0b
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 9dad70974220c4040b7a020f571583ac7b1da9078d233a0261790cc2232390f2
-sha256: f673ceb14f41ede298b3446e0f9f048707dda3be92072043801b8fc0fa9f87b6
-lastCommit: 2026-10-25T10:09:59-04:00
-summary: Metadata inventory for tests/graph-sync-queue.test.mjs in kb-sync (132 lines).
+inputHash: 0a3b0321bdeed14b6a345a5ac5d9d90036755b43135a3b59b27f62d8efed8d38
+sha256: 3fb4ad26f91bfdbfcec547ecd77635f51169ead6dc8f89487a46b787069eb48f
+lastCommit: 2026-11-21T18:15:38-05:00
+summary: Metadata inventory for tests/graph-sync-queue.test.mjs in kb-sync (192 lines).
 ---
 
 # graph-sync-queue.test.mjs
@@ -25,9 +25,9 @@ summary: Metadata inventory for tests/graph-sync-queue.test.mjs in kb-sync (132 
 Metadata inventory for `tests/graph-sync-queue.test.mjs` in **kb-sync**.
 
 - **File Path:** `tests/graph-sync-queue.test.mjs`
-- **Lines of Code:** 132
-- **Last Modified:** `2026-10-25T10:09:59-04:00`
-- **SHA-256:** `f673ceb14f41ede298b3446e0f9f048707dda3be92072043801b8fc0fa9f87b6`
+- **Lines of Code:** 192
+- **Last Modified:** `2026-11-21T18:15:38-05:00`
+- **SHA-256:** `3fb4ad26f91bfdbfcec547ecd77635f51169ead6dc8f89487a46b787069eb48f`
 
 ## Source Citations
 - Source: `tests/graph-sync-queue.test.mjs`

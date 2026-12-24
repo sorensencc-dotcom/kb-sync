@@ -8,10 +8,10 @@ entityId: kb-sync--scripts-ensure-dashboard-server.ps1--b7df880b
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: d346662b2afb66891c6c0460c5efd0ff6baebcbd0112c42c0b0f3dcd8bc34b32
-sha256: bc2de35215d606f0f7460ab98a8a59bd19f716d9c5f9d33e04dd7a4f3c8851c8
-lastCommit: 2026-11-01T11:16:53-05:00
-summary: Metadata inventory for scripts/ensure-dashboard-server.ps1 in kb-sync (90 lines).
+inputHash: b7bd4ba784dc223cd6c6b8b3c8d7dfb6806e3d58fa4e2432f656ebafb0f370e3
+sha256: 64bec745e9ec04635616a6b0aedd8b2732a87e64465a3de0a800e9dfc66d85b2
+lastCommit: 2026-12-15T08:40:47-05:00
+summary: Metadata inventory for scripts/ensure-dashboard-server.ps1 in kb-sync (106 lines).
 ---
 
 # ensure-dashboard-server.ps1
@@ -25,9 +25,9 @@ summary: Metadata inventory for scripts/ensure-dashboard-server.ps1 in kb-sync (
 Metadata inventory for `scripts/ensure-dashboard-server.ps1` in **kb-sync**.
 
 - **File Path:** `scripts/ensure-dashboard-server.ps1`
-- **Lines of Code:** 90
-- **Last Modified:** `2026-11-01T11:16:53-05:00`
-- **SHA-256:** `bc2de35215d606f0f7460ab98a8a59bd19f716d9c5f9d33e04dd7a4f3c8851c8`
+- **Lines of Code:** 106
+- **Last Modified:** `2026-12-15T08:40:47-05:00`
+- **SHA-256:** `64bec745e9ec04635616a6b0aedd8b2732a87e64465a3de0a800e9dfc66d85b2`
 
 ## Source Citations
 - Source: `scripts/ensure-dashboard-server.ps1`

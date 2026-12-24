@@ -8,10 +8,10 @@ entityId: kb-sync--scripts-nlm-pack-replace-gate.mjs--fda931d1
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 9976722e8561f8c179327257c71089c8af7c1824b1181a0a7ad1618ff4330c33
-sha256: f9da058bad010eccd0d072eafb890e7ad9ab73eec0c611c4f00284202aec9c00
-lastCommit: 2026-11-10T00:39:06-05:00
-summary: Metadata inventory for scripts/nlm-pack-replace-gate.mjs in kb-sync (980 lines). Exports: PACK_FAMILY_TITLE_RE, HISTORICAL_NOTEBOOK_IDS, SOFTWARE_PACK_PATTERN, isSoftwarePack, assertAllowedPackNotebook, matchesPackFamily, isPackFamilyTitle, filterPackFamilySources, resolveCliInvocation, createSourceDeletionLease, listNotebookSources, deleteNotebookSource.
+inputHash: 3067dd39cd3a76554a16e975a547c6044b9d9e1e4b9a9365aba2445a50e9cfae
+sha256: 3cc61b2e6777208e0f54ff077cbdf79e79cccbd55815524023b21501fd2f0934
+lastCommit: 2026-12-18T11:19:45-05:00
+summary: Metadata inventory for scripts/nlm-pack-replace-gate.mjs in kb-sync (1070 lines). Exports: PACK_FAMILY_TITLE_RE, HISTORICAL_NOTEBOOK_IDS, SOFTWARE_BLOCKED_NOTEBOOK_IDS, SOFTWARE_PACK_PATTERN, isSoftwarePack, assertAllowedPackNotebook, matchesPackFamily, isPackFamilyTitle, filterPackFamilySources, resolveCliInvocation, createSourceDeletionLease, listNotebookSources.
 ---
 
 # nlm-pack-replace-gate.mjs
@@ -25,13 +25,14 @@ summary: Metadata inventory for scripts/nlm-pack-replace-gate.mjs in kb-sync (98
 Metadata inventory for `scripts/nlm-pack-replace-gate.mjs` in **kb-sync**.
 
 - **File Path:** `scripts/nlm-pack-replace-gate.mjs`
-- **Lines of Code:** 980
-- **Last Modified:** `2026-11-10T00:39:06-05:00`
-- **SHA-256:** `f9da058bad010eccd0d072eafb890e7ad9ab73eec0c611c4f00284202aec9c00`
+- **Lines of Code:** 1070
+- **Last Modified:** `2026-12-18T11:19:45-05:00`
+- **SHA-256:** `3cc61b2e6777208e0f54ff077cbdf79e79cccbd55815524023b21501fd2f0934`
 
 ## Exported Symbols & API
 - `PACK_FAMILY_TITLE_RE`
 - `HISTORICAL_NOTEBOOK_IDS`
+- `SOFTWARE_BLOCKED_NOTEBOOK_IDS`
 - `SOFTWARE_PACK_PATTERN`
 - `isSoftwarePack`
 - `assertAllowedPackNotebook`
@@ -49,8 +50,12 @@ Metadata inventory for `scripts/nlm-pack-replace-gate.mjs` in **kb-sync**.
 - `uploadAndReplacePack`
 - `replaceSandboxPack`
 - `pollFamilyUntilActive`
+- `isErrorSourceStatus`
+- `isInFlightSourceStatus`
+- `isActiveSourceStatus`
 - `probeExistingPackSource`
 - `readPackFileCount`
+- `isPackEmpty`
 - `replacePackFamilyAtomic`
 - `findRegistryNotebook`
 - `replaceSinglePack`

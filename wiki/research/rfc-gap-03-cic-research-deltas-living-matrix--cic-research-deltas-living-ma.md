@@ -1,30 +1,30 @@
 ---
-title: "RFC: GAP-03--cic-research-deltas-living-matrix - **CIC - Research Deltas & Living Matrix (dynamic-gap-c76662bc - Contradicting Records"
+title: "RFC: GAP-03--cic-research-deltas-living-matrix - **CIC - Research Deltas & Living Matrix (dynamic-gap-ba5311e6 - Dictation provenance and dual locations)**"
 category: "research"
 topic: "rfc-gap-03-cic-research-deltas-living-matrix--cic-research-deltas-living-ma"
 gap_id: "GAP-03--cic-research-deltas-living-matrix"
 status: "draft"
-created_at: "2026-11-12T11:44:54.283Z"
+created_at: "2026-12-23T11:23:29.350Z"
 expansion_method: "heuristic"
 retrieval_mode: "hybrid-rrf"
 ast_grounded_symbols: []
-citations: ["wiki/research/rfc-gap-43-cic-research-deltas-living-matrix--cic-research-deltas-living-ma.md","wiki/research/rfc-gap-55-cic-research-deltas-living-matrix--cic-research-deltas-living-ma.md","trm-research-gaps.md"]
+citations: ["wiki/research/rfc-gap-03-cic-miami-estate-florida-retirement--cic-miami-estate-florida-reti.md","wiki/research/rfc-gap-04-dodge-brothers-vs-henry-ford-g.md","wiki/research/rfc-gap-02-cic-research-deltas-living-matrix--cic-research-deltas-living-ma.md"]
 ---
 
-# RFC: GAP-03--cic-research-deltas-living-matrix - **CIC - Research Deltas & Living Matrix (dynamic-gap-c76662bc - Contradicting Records
+# RFC: GAP-03--cic-research-deltas-living-matrix - **CIC - Research Deltas & Living Matrix (dynamic-gap-ba5311e6 - Dictation provenance and dual locations)**
 
 ## 1. Problem Statement & Context
-)**: Production manager Logan Miller’s oral history and contemporary technical records indicated that the plant design was the culmination of collaborative, multi-day preliminary engineering assessments conducted with Consolidated Aircraft engineers and Ford production staff [1, 2].
+The **Daily Synthesis Log - 2026-12-22** provenance audit confirms Sorensen dictated nearly 200 Dictaphone belts between **October 1952 and October 1954** at **both** his Detroit residence (8162 E. ) and his Miami Beach estate (5185 North Bay Road), which Ford Motor Company Archives staff under **H. E. Edmunds** (Owen W.
 
 ## 2. Evidence Grounding & Cache Findings
 The following related context nodes were retrieved from the local knowledge base via hybrid-rrf search:
 
-- **rfc-gap-43-cic-research-deltas-living-matrix--cic-research-deltas-living-ma** (`wiki/research/rfc-gap-43-cic-research-deltas-living-matrix--cic-research-deltas-living-ma.md`) [hybrid]:
-  >
-- **rfc-gap-55-cic-research-deltas-living-matrix--cic-research-deltas-living-ma** (`wiki/research/rfc-gap-55-cic-research-deltas-living-matrix--cic-research-deltas-living-ma.md`) [lexical_only]:
-  >
-- **1b4861a3-931f-4632-8fc1-343a8dd37df8** (`trm-research-gaps.md`) [vector_only]:
-  > --- source_title: "Mined Research Gaps and Topics Registry" repository: "CIC Research Protocols - Accession 101, Box 4" document_date: "2026-09-19" verification_status: "verified" category: daily notebook_id: 1b4861a3-931f-4632-8fc1-343a8dd37df8 stat
+- **rfc-gap-03-cic-miami-estate-florida-retirement--cic-miami-estate-florida-reti** (`wiki/research/rfc-gap-03-cic-miami-estate-florida-retirement--cic-miami-estate-florida-reti.md`) [lexical_only]:
+  > 
+- **rfc-gap-04-dodge-brothers-vs-henry-ford-g** (`wiki/research/rfc-gap-04-dodge-brothers-vs-henry-ford-g.md`) [vector_only]:
+  > --- title: "RFC: GAP-04 - Dodge brothers vs Henry Ford governance and profit reinvestment" category: "research" topic: "rfc-gap-04-dodge-brothers-vs-henry-ford-g" gap_id: "GAP-04" status: "draft" created_at: "2026-08-23T01:58:16.715Z" citations: "doc
+- **rfc-gap-02-cic-research-deltas-living-matrix--cic-research-deltas-living-ma** (`wiki/research/rfc-gap-02-cic-research-deltas-living-matrix--cic-research-deltas-living-ma.md`) [lexical_only]:
+  > 
 
 ### 3. AST Call-Graph & Blast Radius Analysis
 *No static call-graph symbols detected in target codebase for this item.*

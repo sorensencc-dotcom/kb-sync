@@ -1,0 +1,12 @@
+{
+  "dryRun": false,
+  "findings": [
+    {
+      "exitCode": 1,
+      "task": "KB-Sync-Master-Pipeline"
+    }
+  ],
+  "replayedCount": 0,
+  "healedCount": 0,
+  "timestamp": "2026-12-22T22:41:32.8232442-05:00"
+}

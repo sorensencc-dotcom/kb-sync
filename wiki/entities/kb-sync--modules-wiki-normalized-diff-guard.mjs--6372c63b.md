@@ -8,10 +8,10 @@ entityId: kb-sync--modules-wiki-normalized-diff-guard.mjs--6372c63b
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: a68a744b324c828d577b649839f6f54504c829e4e38febad0923515a07b94d9b
-sha256: 0c7878375e0cfb341db0d6bad1b699643c61e58deaa943a96060a4ad07c2cd02
-lastCommit: 2026-08-11T00:43:58-04:00
-summary: Metadata inventory for modules/wiki/normalized-diff-guard.mjs in kb-sync (155 lines). Exports: ALLOWED_CATEGORIES, ALLOWED_STATUSES, parseDocument, validateAllowedDiff.
+inputHash: 7ea88200de0b190cd731985fef44de762000f6b22f980eac0bd44501425c5c37
+sha256: cc00c8ba554f7cfefa3f5eb0ae72157b4426043c1fbe1b930bd19193ecb62e90
+lastCommit: 2026-12-18T11:19:45-05:00
+summary: Metadata inventory for modules/wiki/normalized-diff-guard.mjs in kb-sync (138 lines). Exports: parseDocument, validateAllowedDiff.
 ---
 
 # normalized-diff-guard.mjs
@@ -25,13 +25,11 @@ summary: Metadata inventory for modules/wiki/normalized-diff-guard.mjs in kb-syn
 Metadata inventory for `modules/wiki/normalized-diff-guard.mjs` in **kb-sync**.
 
 - **File Path:** `modules/wiki/normalized-diff-guard.mjs`
-- **Lines of Code:** 155
-- **Last Modified:** `2026-08-11T00:43:58-04:00`
-- **SHA-256:** `0c7878375e0cfb341db0d6bad1b699643c61e58deaa943a96060a4ad07c2cd02`
+- **Lines of Code:** 138
+- **Last Modified:** `2026-12-18T11:19:45-05:00`
+- **SHA-256:** `cc00c8ba554f7cfefa3f5eb0ae72157b4426043c1fbe1b930bd19193ecb62e90`
 
 ## Exported Symbols & API
-- `ALLOWED_CATEGORIES`
-- `ALLOWED_STATUSES`
 - `parseDocument`
 - `validateAllowedDiff`
 

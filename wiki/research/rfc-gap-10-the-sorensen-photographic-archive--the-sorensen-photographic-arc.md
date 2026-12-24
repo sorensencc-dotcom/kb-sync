@@ -4,27 +4,27 @@ category: "research"
 topic: "rfc-gap-10-the-sorensen-photographic-archive--the-sorensen-photographic-arc"
 gap_id: "GAP-10--the-sorensen-photographic-archive"
 status: "draft"
-created_at: "2026-10-21T12:30:46.340Z"
+created_at: "2026-12-23T12:09:39.962Z"
 expansion_method: "heuristic"
 retrieval_mode: "hybrid-rrf"
 ast_grounded_symbols: []
-citations: ["wiki/research/rfc-gap-37-castironcharlie-facebook--castironcharlie-facebook-adja.md","docs/kb/notebooklm-sync/operator-rules.md","wiki/research/rfc-gap-62-castironcharlie-facebook--castironcharlie-facebook-adja.md"]
+citations: ["wiki/research/the-henry-ford-sorensen-photographic-accessions.md","trm-research-gaps.md","wiki/research/rfc-gap-01-the-sorensen-photographic-archive--the-sorensen-photographic-arc.md"]
 ---
 
 # RFC: GAP-10--the-sorensen-photographic-archive - **The Sorensen Photographic Archive
 
 ## 1. Problem Statement & Context
-Industrial Giants at Willow Run (under-sourced - Stamping Tooling and Aluminum Forming:)**: **Stamping Tooling and Aluminum Forming:** Rather than using the soft Kirksite dies typical of the contemporary aircraft industry, Ford introduced hard steel dies mounted in heavy
+Industrial Giants at Willow Run (dynamic-gap-123f8713 - Participants:)**: The `Willow Run Archive Memo` records that **76707** depicts Senator Harry S. Truman, Edsel Ford, Charles E. Sorensen, Mead L. Bricker, and accompanying committee senators, noting that the Library of Congress caption for the April 13, 1942 Truman visit already identifies Bricker as plant manager [2].
 
 ## 2. Evidence Grounding & Cache Findings
 The following related context nodes were retrieved from the local knowledge base via hybrid-rrf search:
 
-- **rfc-gap-37-castironcharlie-facebook--castironcharlie-facebook-adja** (`wiki/research/rfc-gap-37-castironcharlie-facebook--castironcharlie-facebook-adja.md`) [lexical_only]:
-  >
-- **operator-rules** (`docs/kb/notebooklm-sync/operator-rules.md`) [vector_only]:
-  > --- title: "operator rules" category: "master-kb" tags: "notebooklm-sync" status: "active" ---  # NotebookLM Sync Pipeline: Operator Rules  This document defines the rules, triggers, and prerequisites for operators managing the NotebookLM synchroniza
-- **rfc-gap-62-castironcharlie-facebook--castironcharlie-facebook-adja** (`wiki/research/rfc-gap-62-castironcharlie-facebook--castironcharlie-facebook-adja.md`) [lexical_only]:
-  >
+- **the-henry-ford-sorensen-photographic-accessions** (`wiki/research/the-henry-ford-sorensen-photographic-accessions.md`) [lexical_only]:
+  > 
+- **1b4861a3-931f-4632-8fc1-343a8dd37df8** (`trm-research-gaps.md`) [vector_only]:
+  > --- source_title: "Mined Research Gaps and Topics Registry" repository: "CIC Research Protocols - Accession 101, Box 4" document_date: "2026-09-19" verification_status: "verified" category: wiki notebook_id: 1b4861a3-931f-4632-8fc1-343a8dd37df8 statu
+- **rfc-gap-01-the-sorensen-photographic-archive--the-sorensen-photographic-arc** (`wiki/research/rfc-gap-01-the-sorensen-photographic-archive--the-sorensen-photographic-arc.md`) [lexical_only]:
+  > 
 
 ### 3. AST Call-Graph & Blast Radius Analysis
 *No static call-graph symbols detected in target codebase for this item.*

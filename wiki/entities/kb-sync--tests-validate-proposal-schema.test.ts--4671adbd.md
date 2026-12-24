@@ -8,10 +8,10 @@ entityId: kb-sync--tests-validate-proposal-schema.test.ts--4671adbd
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: e30112dda09b0b5dc77f8b0ab13d9df10856c86e5855842fb58b4bb74d8f4967
-sha256: 8b4483e7df321817538b0419ff4a149d9e5b6bff26a506dd40c62ba18a878729
-lastCommit: 2026-11-08T13:31:46-05:00
-summary: Metadata inventory for tests/validate-proposal-schema.test.ts in kb-sync (80 lines).
+inputHash: 354b19f74b28c40172ca22caa89850325fb598129b7a2c70aa5d0666759d118b
+sha256: 15378d4a123272424b7b36440ef4a65c79cb23a47c11776b948b0746d88345ce
+lastCommit: 2026-11-22T22:33:05-05:00
+summary: Metadata inventory for tests/validate-proposal-schema.test.ts in kb-sync (88 lines).
 ---
 
 # validate-proposal-schema.test.ts
@@ -25,9 +25,9 @@ summary: Metadata inventory for tests/validate-proposal-schema.test.ts in kb-syn
 Metadata inventory for `tests/validate-proposal-schema.test.ts` in **kb-sync**.
 
 - **File Path:** `tests/validate-proposal-schema.test.ts`
-- **Lines of Code:** 80
-- **Last Modified:** `2026-11-08T13:31:46-05:00`
-- **SHA-256:** `8b4483e7df321817538b0419ff4a149d9e5b6bff26a506dd40c62ba18a878729`
+- **Lines of Code:** 88
+- **Last Modified:** `2026-11-22T22:33:05-05:00`
+- **SHA-256:** `15378d4a123272424b7b36440ef4a65c79cb23a47c11776b948b0746d88345ce`
 
 ## Source Citations
 - Source: `tests/validate-proposal-schema.test.ts`

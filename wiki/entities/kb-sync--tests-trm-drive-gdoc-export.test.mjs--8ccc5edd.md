@@ -8,10 +8,10 @@ entityId: kb-sync--tests-trm-drive-gdoc-export.test.mjs--8ccc5edd
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 5f8b3d84346788b01ddcdfe9eedff39e5d88d218e268178bc1e8ea52cb6444ee
-sha256: 727b9f67a2dd89fbbd5cf8b040708fba552f1b32258360da364e78c1448bd2bd
-lastCommit: 2026-09-22T15:11:38-04:00
-summary: Metadata inventory for tests/trm-drive-gdoc-export.test.mjs in kb-sync (63 lines).
+inputHash: 221706ea75d4998b7eb1c21a1011320d0890849b791a279c7aff1ddebd2521c5
+sha256: 582f9514b47ea5e7c398b1e093c9defb6afe3ae082f47e973caeee0b8b1ecdc1
+lastCommit: 2026-12-13T16:35:49-05:00
+summary: Metadata inventory for tests/trm-drive-gdoc-export.test.mjs in kb-sync (207 lines).
 ---
 
 # trm-drive-gdoc-export.test.mjs
@@ -25,9 +25,9 @@ summary: Metadata inventory for tests/trm-drive-gdoc-export.test.mjs in kb-sync 
 Metadata inventory for `tests/trm-drive-gdoc-export.test.mjs` in **kb-sync**.
 
 - **File Path:** `tests/trm-drive-gdoc-export.test.mjs`
-- **Lines of Code:** 63
-- **Last Modified:** `2026-09-22T15:11:38-04:00`
-- **SHA-256:** `727b9f67a2dd89fbbd5cf8b040708fba552f1b32258360da364e78c1448bd2bd`
+- **Lines of Code:** 207
+- **Last Modified:** `2026-12-13T16:35:49-05:00`
+- **SHA-256:** `582f9514b47ea5e7c398b1e093c9defb6afe3ae082f47e973caeee0b8b1ecdc1`
 
 ## Source Citations
 - Source: `tests/trm-drive-gdoc-export.test.mjs`

@@ -8,10 +8,10 @@ entityId: kb-sync--scripts-heal-frontmatter.mjs--09d01576
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: eb137a7eaab13c711828df74a9d85c3941bebdfdf4ea933b648999e5b0a8b087
-sha256: d26ccd9b004ee8d46b72096739bd19c041a5d9a657859aa285afca214531353c
-lastCommit: 2026-11-04T23:17:32-05:00
-summary: Metadata inventory for scripts/heal-frontmatter.mjs in kb-sync (60 lines).
+inputHash: 67988b7f73970d65e74d5ac0588a0cc093722a90c0614f72d75507bb5502680d
+sha256: 5a6f4a42dc1ee1ca9f26b0e38a4b370b126051ad33c9b6a51e39285ba444afb1
+lastCommit: 2026-12-18T11:19:45-05:00
+summary: Metadata inventory for scripts/heal-frontmatter.mjs in kb-sync (17 lines).
 ---
 
 # heal-frontmatter.mjs
@@ -25,9 +25,9 @@ summary: Metadata inventory for scripts/heal-frontmatter.mjs in kb-sync (60 line
 Metadata inventory for `scripts/heal-frontmatter.mjs` in **kb-sync**.
 
 - **File Path:** `scripts/heal-frontmatter.mjs`
-- **Lines of Code:** 60
-- **Last Modified:** `2026-11-04T23:17:32-05:00`
-- **SHA-256:** `d26ccd9b004ee8d46b72096739bd19c041a5d9a657859aa285afca214531353c`
+- **Lines of Code:** 17
+- **Last Modified:** `2026-12-18T11:19:45-05:00`
+- **SHA-256:** `5a6f4a42dc1ee1ca9f26b0e38a4b370b126051ad33c9b6a51e39285ba444afb1`
 
 ## Source Citations
 - Source: `scripts/heal-frontmatter.mjs`

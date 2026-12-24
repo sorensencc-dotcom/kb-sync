@@ -1,0 +1,3 @@
+# False positives: generic-api-key matches the plain words "regulatory/compliance".
+963a139ad25b043eb03e54e052401cfc429fed3f:obsidian/vault/wiki/conversations/2026-12-22/grok-bot-automation.md:generic-api-key:417
+963a139ad25b043eb03e54e052401cfc429fed3f:obsidian/vault/wiki/conversations/2026-12-23/grok-bot-automation.md:generic-api-key:417

@@ -8,10 +8,10 @@ entityId: kb-sync--scripts-build-dag.mjs--5465d38b
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: ce860691eb88b840dc35f5abcbdaf716c084be03fc78c950be45564197ce7710
-sha256: efed8c4737fc08cad1791d3220ff07f8a0b25f303a1395b0968703cb118266e3
-lastCommit: 2026-09-13T22:14:44-04:00
-summary: Metadata inventory for scripts/build-dag.mjs in kb-sync (350 lines). Exports: getPaths, getDeterministicTimestamp, ensureDirs, validateGeneration, checkHealth, atomicRenameSync, runRecovery, runGC.
+inputHash: f05c55e74a26ff9b64b3c1aa3d60cd66d3df961176e02efec4cb79f54253fa7c
+sha256: 098213c8b95db9b2d0ae2c85bf2ffb8afce8030f5bfb2b8487ce55ebdeba8f4d
+lastCommit: 2026-12-18T09:25:32-05:00
+summary: Metadata inventory for scripts/build-dag.mjs in kb-sync (340 lines). Exports: getPaths, getDeterministicTimestamp, ensureDirs, validateGeneration, checkHealth, runRecovery, runGC.
 ---
 
 # build-dag.mjs
@@ -25,9 +25,9 @@ summary: Metadata inventory for scripts/build-dag.mjs in kb-sync (350 lines). Ex
 Metadata inventory for `scripts/build-dag.mjs` in **kb-sync**.
 
 - **File Path:** `scripts/build-dag.mjs`
-- **Lines of Code:** 350
-- **Last Modified:** `2026-09-13T22:14:44-04:00`
-- **SHA-256:** `efed8c4737fc08cad1791d3220ff07f8a0b25f303a1395b0968703cb118266e3`
+- **Lines of Code:** 340
+- **Last Modified:** `2026-12-18T09:25:32-05:00`
+- **SHA-256:** `098213c8b95db9b2d0ae2c85bf2ffb8afce8030f5bfb2b8487ce55ebdeba8f4d`
 
 ## Exported Symbols & API
 - `getPaths`
@@ -35,7 +35,6 @@ Metadata inventory for `scripts/build-dag.mjs` in **kb-sync**.
 - `ensureDirs`
 - `validateGeneration`
 - `checkHealth`
-- `atomicRenameSync`
 - `runRecovery`
 - `runGC`
 

@@ -8,10 +8,10 @@ entityId: kb-sync--tests-ast-grounding.test.mjs--6ccbda36
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 63b6a48cd2c9591006891336b2c87849e89d1a678ddb9f9ff10dc83bb3508f7e
-sha256: 8c11b39ec3c29870289a3ebd2d80383603a2885b928eca60fc3a9aa69a439c73
-lastCommit: 2026-10-25T22:09:50-04:00
-summary: Metadata inventory for tests/ast-grounding.test.mjs in kb-sync (140 lines).
+inputHash: b7809517c8e287d6db08fab1f07b109f21bdf16d526e7c0aae37840664b1939b
+sha256: aee2a3ce78284f9b721cc704a14cdfe3fbb2b5b5c53fee6d2f2c52e05f75b69f
+lastCommit: 2026-12-18T11:19:45-05:00
+summary: Metadata inventory for tests/ast-grounding.test.mjs in kb-sync (178 lines).
 ---
 
 # ast-grounding.test.mjs
@@ -25,9 +25,9 @@ summary: Metadata inventory for tests/ast-grounding.test.mjs in kb-sync (140 lin
 Metadata inventory for `tests/ast-grounding.test.mjs` in **kb-sync**.
 
 - **File Path:** `tests/ast-grounding.test.mjs`
-- **Lines of Code:** 140
-- **Last Modified:** `2026-10-25T22:09:50-04:00`
-- **SHA-256:** `8c11b39ec3c29870289a3ebd2d80383603a2885b928eca60fc3a9aa69a439c73`
+- **Lines of Code:** 178
+- **Last Modified:** `2026-12-18T11:19:45-05:00`
+- **SHA-256:** `aee2a3ce78284f9b721cc704a14cdfe3fbb2b5b5c53fee6d2f2c52e05f75b69f`
 
 ## Source Citations
 - Source: `tests/ast-grounding.test.mjs`

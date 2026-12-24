@@ -8,9 +8,9 @@ entityId: kb-sync--scripts-fix-wiki-links.mjs--35762777
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: bbf5bd16794d21f2106f8377876aa9e2a7751f451b731f347899363e4f4646e3
-sha256: 024a9bb64d37676e9ce7e38e0ea1bb1f032ae3a8c0cf76157b19d576b404a17c
-lastCommit: 2026-08-29T09:41:26-04:00
+inputHash: 5a10304e332f20dea8b35e84555d8a21d0b4c082dfd268a1255c0ad4ad7955c3
+sha256: 2beaa224f300313d3c3e16e7c6b344a562e19decffa3d3363b9f1ac25618a8cb
+lastCommit: 2026-11-16T10:36:51-05:00
 summary: Metadata inventory for scripts/fix-wiki-links.mjs in kb-sync (16 lines).
 ---
 
@@ -26,8 +26,8 @@ Metadata inventory for `scripts/fix-wiki-links.mjs` in **kb-sync**.
 
 - **File Path:** `scripts/fix-wiki-links.mjs`
 - **Lines of Code:** 16
-- **Last Modified:** `2026-08-29T09:41:26-04:00`
-- **SHA-256:** `024a9bb64d37676e9ce7e38e0ea1bb1f032ae3a8c0cf76157b19d576b404a17c`
+- **Last Modified:** `2026-11-16T10:36:51-05:00`
+- **SHA-256:** `2beaa224f300313d3c3e16e7c6b344a562e19decffa3d3363b9f1ac25618a8cb`
 
 ## Source Citations
 - Source: `scripts/fix-wiki-links.mjs`

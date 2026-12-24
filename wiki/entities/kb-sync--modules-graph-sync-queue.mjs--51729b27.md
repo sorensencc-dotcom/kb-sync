@@ -8,10 +8,10 @@ entityId: kb-sync--modules-graph-sync-queue.mjs--51729b27
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: ad4f2f067b9f27cf4d29e6a861339cd8df66954d26371437bce976efe241c409
-sha256: 4d31ec020dd7d0072059a0854ac934197807c6d1f1a8526ed799e53c2cc17227
-lastCommit: 2026-11-10T00:50:27-05:00
-summary: Metadata inventory for modules/graph-sync/queue.mjs in kb-sync (532 lines). Exports: GRAPH_FORMAT, GraphSyncError, hashSnapshot, canonicalizeSnapshot, createGraphSnapshot, parseGraphSnapshot, compareSnapshots, createPreflightToken, verifyPreflightToken, createMemoryPersistence, createJsonFilePersistence, readBaseSnapshot.
+inputHash: f56dc4e7b632802ee68b7365e669221a2fae4c92035ca981c8beb904df5fc61d
+sha256: c59822bfe3cf30681299909d001af927278a107e8d34070f9d130eade669f679
+lastCommit: 2026-11-21T18:15:38-05:00
+summary: Metadata inventory for modules/graph-sync/queue.mjs in kb-sync (545 lines). Exports: GRAPH_FORMAT, GraphSyncError, hashSnapshot, canonicalizeSnapshot, createGraphSnapshot, parseGraphSnapshot, compareSnapshots, createPreflightToken, verifyPreflightToken, createMemoryPersistence, createJsonFilePersistence, readBaseSnapshot.
 ---
 
 # queue.mjs
@@ -25,9 +25,9 @@ summary: Metadata inventory for modules/graph-sync/queue.mjs in kb-sync (532 lin
 Metadata inventory for `modules/graph-sync/queue.mjs` in **kb-sync**.
 
 - **File Path:** `modules/graph-sync/queue.mjs`
-- **Lines of Code:** 532
-- **Last Modified:** `2026-11-10T00:50:27-05:00`
-- **SHA-256:** `4d31ec020dd7d0072059a0854ac934197807c6d1f1a8526ed799e53c2cc17227`
+- **Lines of Code:** 545
+- **Last Modified:** `2026-11-21T18:15:38-05:00`
+- **SHA-256:** `c59822bfe3cf30681299909d001af927278a107e8d34070f9d130eade669f679`
 
 ## Exported Symbols & API
 - `GRAPH_FORMAT`

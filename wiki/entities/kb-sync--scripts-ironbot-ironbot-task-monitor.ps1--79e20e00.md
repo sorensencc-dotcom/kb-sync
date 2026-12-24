@@ -8,10 +8,10 @@ entityId: kb-sync--scripts-ironbot-ironbot-task-monitor.ps1--79e20e00
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 2e6b9f2cc1d49cc9b4478dbe0f4b4147f3ad76fef68a47cc1b463c3f808d07d7
-sha256: 7a9d786f8e906344a474c528fb3305fcd97c3ba5ea31a33412710dd133ea9508
-lastCommit: 2026-09-23T23:08:40-04:00
-summary: Metadata inventory for scripts/ironbot/ironbot-task-monitor.ps1 in kb-sync (65 lines).
+inputHash: 589c1b88dcfcebd7ee439e0e8a8d058ddc85b0efda7e2b9ddff73304c63f78e6
+sha256: 883173a97625a698a69a8add30e164497959e0eb52569bc4fee14683176b1e1b
+lastCommit: 2026-12-12T10:37:07-05:00
+summary: Metadata inventory for scripts/ironbot/ironbot-task-monitor.ps1 in kb-sync (70 lines).
 ---
 
 # ironbot-task-monitor.ps1
@@ -25,9 +25,9 @@ summary: Metadata inventory for scripts/ironbot/ironbot-task-monitor.ps1 in kb-s
 Metadata inventory for `scripts/ironbot/ironbot-task-monitor.ps1` in **kb-sync**.
 
 - **File Path:** `scripts/ironbot/ironbot-task-monitor.ps1`
-- **Lines of Code:** 65
-- **Last Modified:** `2026-09-23T23:08:40-04:00`
-- **SHA-256:** `7a9d786f8e906344a474c528fb3305fcd97c3ba5ea31a33412710dd133ea9508`
+- **Lines of Code:** 70
+- **Last Modified:** `2026-12-12T10:37:07-05:00`
+- **SHA-256:** `883173a97625a698a69a8add30e164497959e0eb52569bc4fee14683176b1e1b`
 
 ## Source Citations
 - Source: `scripts/ironbot/ironbot-task-monitor.ps1`

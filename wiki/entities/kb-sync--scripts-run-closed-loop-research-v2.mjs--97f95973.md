@@ -8,9 +8,9 @@ entityId: kb-sync--scripts-run-closed-loop-research-v2.mjs--97f95973
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: bc4e0cfbe906efd61fcbf7a79f419ef1b84742575d1939d6c67b265aa39e29e7
-sha256: 3db944da8b171ee171dd029302dc6806b3b88697844d753a59008e76a81d5a0a
-lastCommit: 2026-11-10T00:39:06-05:00
+inputHash: 1abfc085daa7dd04e10f4f2f2a961060648091505328c1507449e43795fd30c4
+sha256: 8879f74ecf04075389870ae940c42f1b24205287aa1068afec7340086ea6548c
+lastCommit: 2026-12-18T11:19:45-05:00
 summary: Metadata inventory for scripts/run-closed-loop-research-v2.mjs in kb-sync (659 lines). Exports: computeManifestHash, evaluateSourceDelta, cascadeSourceDeletion, writeNotebookCadence, getRealSourcesForNotebook, getRealGapForNotebook, runClosedLoopResearch.
 ---
 
@@ -26,8 +26,8 @@ Metadata inventory for `scripts/run-closed-loop-research-v2.mjs` in **kb-sync**.
 
 - **File Path:** `scripts/run-closed-loop-research-v2.mjs`
 - **Lines of Code:** 659
-- **Last Modified:** `2026-11-10T00:39:06-05:00`
-- **SHA-256:** `3db944da8b171ee171dd029302dc6806b3b88697844d753a59008e76a81d5a0a`
+- **Last Modified:** `2026-12-18T11:19:45-05:00`
+- **SHA-256:** `8879f74ecf04075389870ae940c42f1b24205287aa1068afec7340086ea6548c`
 
 ## Exported Symbols & API
 - `computeManifestHash`
