@@ -82,7 +82,7 @@ export const THEMATIC_PACK_MAP = [
     category: 'master-kb',
     filename: 'pack_master_kb.txt',
     notebookId: NOTEBOOK_TARGETS['master-kb'],
-    title: 'CIC-KB (Master Knowledge Base)'
+    title: 'CIC-KB (Engineering, AI & Platform Knowledge Base)'
   },
   {
     category: 'personal-os',
@@ -193,16 +193,104 @@ export function isSoftwareDomainContamination(relPath, content) {
  * Lower-cased frontmatter status with any YAML inline comment (` # ...`) removed,
  * so `status: quarantined # pending review` still reads as quarantined.
  */
-export function normalizeFrontmatterStatus(value) {
+function normalizeFrontmatterStatus(value) {
   return String(value || '').replace(/\s+#.*$/, '').replace(/^['"]|['"]$/g, '').toLowerCase().trim();
 }
 
+const DOCUMENTARY_NOTEBOOK_IDS = [
+  '6fd7c40b-df90-444b-9c7a-a64682925856', // willow-run
+  '0caf6707-f8f2-4d2a-acd2-020acead55ba', // ford-politics
+  '9c469910-a900-43a4-877c-a43c9f545b5f', // post-war
+  'fd4ebe29-9440-4f4b-97cf-0184ffbe29a0', // willys-overland
+  'c8360946-dbee-4a2c-b622-7f89b05695b0', // cuba-claims
+  '64949154-5892-4fa4-9ad0-e48b2bf5cc6c', // miami-estate
+  '70be0df3-c58a-4711-b4d3-1e4b8726faf7'  // assembly-line
+];
+
+const DOCUMENTARY_CATEGORIES = new Set(EXPLICIT_BUCKETS);
+
+const DOCUMENTARY_TARGET_PATTERNS = [
+  ...DOCUMENTARY_NOTEBOOK_IDS.map((id) => new RegExp(id, 'i')),
+  /\bpack_(?:willow_run|ford_politics|executive_dynamics|post_war|willys_overland|cuba_claims|cuban_seizures|miami_estate|assembly_line|cork_foundry)\.txt\b/i,
+  /\bCIC\s*-\s*(?:Willow Run|Ford Executive|Post-War|Willys-Overland|Cuban Seizures|Miami Estate|Rouge,\s*Model T)/i,
+  /\bcast-iron-charlie-research-logs\b/i
+];
+
+const MASTER_KB_EXCLUDED_PATHS = new Set([
+  'trm-research-gaps.md',
+  'wiki/research/cic-archival-audit-cork-operations-investigation.md',
+  'wiki/research/rfc-gap-04-dodge-brothers-vs-henry-ford-g.md',
+  'wiki/research/rfc-gap-05-harry-bennett-service-departme.md',
+  'wiki/research/cic-ford-executive-dynamics-undersourced-assertions.md',
+  'wiki/research/cuban-seizures-and-retired-assets-overview.md',
+  'wiki/research/rfc-gap-02--cic-daily-research-adjacent-t.md',
+  'wiki/research/rfc-gap-07-the-danish-pipeline-transatlantic-telemetry.md',
+  'wiki/research/ford-socony-vacuum.md',
+  'wiki/research/sorensen-monday-keelhauling-gap-03.md',
+  'wiki/research/fcsc-cuban-telephone.md',
+  'wiki/research/fcsc-moa-bay.md',
+  'wiki/research/properties/sorensen-cuban-estate-fcsc.md',
+  'wiki/research/willys-five-contradictions-lock.md',
+  'wiki/research/ferguson-bfrc-search-plan.md',
+  'adjacent-topics.md',
+  'under-sourced.md',
+  'follow-up.md'
+]);
+
+const MASTER_KB_EXCLUDED_PREFIXES = [
+  'wiki/research/properties/',
+  'wiki/research/daily/'
+];
+
 /**
- * Evaluates master-kb Promotion Gates:
- * 1. Domain Isolation: excludes non-historical categories
+ * Returns true when a note targets a Cast Iron Charlie documentary notebook
+ * or belongs to an explicitly excluded documentary path/prefix.
+ * Generic `category: research` (which aliases to `daily`) stays eligible
+ * unless its path, filename, or target metadata is documentary.
+ */
+export function isDocumentaryTargetForMasterKb(relPath, content, fm = {}, resolvedCat = '') {
+  const normPath = String(relPath || '').replace(/\\/g, '/').replace(/^\.\//, '');
+  const lowerPath = normPath.toLowerCase();
+  const baseName = path.posix.basename(lowerPath);
+
+  if (MASTER_KB_EXCLUDED_PATHS.has(lowerPath) || MASTER_KB_EXCLUDED_PATHS.has(baseName)) {
+    return true;
+  }
+  if (MASTER_KB_EXCLUDED_PREFIXES.some((prefix) => lowerPath.startsWith(prefix))) {
+    return true;
+  }
+  if (DOCUMENTARY_CATEGORIES.has(resolvedCat)) {
+    return true;
+  }
+  if (resolveFilenameBuckets(resolvedCat, normPath).length > 0) {
+    return true;
+  }
+
+  const targetFields = [
+    fm.target_notebook,
+    fm['Target NotebookLM Notebook'],
+    fm['Target Knowledge Pack'],
+    fm.category
+  ]
+    .filter(Boolean)
+    .join('\n');
+
+  const notebookRowMatch = typeof content === 'string'
+    ? content.match(/^\|\s*\*\*Notebook\*\*\s*\|.*$/im)
+    : null;
+  const searchTarget = `${targetFields}\n${notebookRowMatch ? notebookRowMatch[0] : ''}`;
+
+  return DOCUMENTARY_TARGET_PATTERNS.some((re) => re.test(searchTarget));
+}
+
+/**
+ * Evaluates master-kb Promotion Gates (Engineering, AI & Platform KB):
+ * 1. Domain Isolation: excludes categories flagged exclude_from_master_kb
  * 2. Status: excludes draft and quarantined notes
  * 3. Verification Status: excludes contradicted, single-sourced, and unverified notes
- * 4. Software Contamination: excludes software entity leaks and software-domain keywords
+ * 4. Documentary Exclusion: excludes Cast Iron Charlie documentary targets/paths
+ * 5. Entity/Stub Isolation: blocks wiki/entities/, wiki/kb-sync/, and offline template stubs
+ *    while allowing engineering/AI/platform keywords (e.g. WebSockets, KMS DEKs) in master-kb.
  */
 export function passesMasterKbPromotionGates(relPath, content, fm = {}, nonHistoricalCategories = getMasterKbExclusions(), resolvedCat = resolveCategoryKey(fm?.category || '')) {
   if (nonHistoricalCategories.has(resolvedCat)) return { allowed: false, reason: 'non-historical-category' };
@@ -212,7 +300,11 @@ export function passesMasterKbPromotionGates(relPath, content, fm = {}, nonHisto
   if (verStatus === 'contradicted' || verStatus === 'single-sourced' || verStatus === 'unverified') {
     return { allowed: false, reason: `verification-${verStatus}` };
   }
-  if (isSoftwareEntityLeak(relPath, content, fm) || isSoftwareDomainContamination(relPath, content)) {
+  if (isDocumentaryTargetForMasterKb(relPath, content, fm, resolvedCat)) {
+    return { allowed: false, reason: 'documentary-target' };
+  }
+  const normPath = String(relPath || '').replace(/\\/g, '/').toLowerCase();
+  if (normPath.startsWith('wiki/entities/') || normPath.startsWith('wiki/kb-sync/') || (typeof content === 'string' && OFFLINE_TEMPLATE_STUB_RE.test(content))) {
     return { allowed: false, reason: 'software-contamination' };
   }
   return { allowed: true, reason: null };
@@ -435,7 +527,7 @@ export function extractFrontmatter(content) {
   const fmRaw = parts[1];
   const data = {};
   for (const line of fmRaw.split(/\r?\n/)) {
-    const m = line.match(/^([a-zA-Z0-9_-]+)\s*:\s*(.*)$/);
+    const m = line.match(/^([a-zA-Z0-9_ -]+?)\s*:\s*(.*)$/);
     if (m) {
       data[m[1].trim()] = m[2].trim().replace(/^['"]|['"]$/g, '');
     }

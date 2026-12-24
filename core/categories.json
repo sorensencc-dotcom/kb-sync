@@ -86,7 +86,7 @@
       "partition": "historical"
     },
     "master-kb": {
-      "title": "CIC-KB (Master Historical Pack Only)",
+      "title": "CIC-KB (Engineering, AI & Platform Knowledge Base)",
       "target": "679b8bab-2d87-42cb-a726-6dc54c83acc2",
       "aliases": [
         "master",

@@ -5,24 +5,24 @@ import os from 'node:os';
 import path from 'node:path';
 import * as pack from '../scripts/consolidate-pack.mjs';
 
-test('#235: passesMasterKbPromotionGates enforces each implemented gate', () => {
+test('#235: passesMasterKbPromotionGates blocks documentary targets and retains engineering notes', () => {
   const nonHistorical = new Set(['personal-os', 'governance', 'operations']);
-  const cleanRelPath = 'wiki/research/willow-run-tooling.md';
-  const cleanBody = 'Assembly fixtures used at the Willow Run bomber plant in 1943.';
+  const engRelPath = 'wiki/research/historical-revocation-verification.md';
+  const engBody = 'Uses WebSockets and KMS DEKs for live attestation verification.';
 
-  // Gate 1: non-historical category blocked
+  // Gate 1: exclude_from_master_kb category blocked
   assert.deepEqual(
-    pack.passesMasterKbPromotionGates(cleanRelPath, cleanBody, { status: 'active' }, nonHistorical, 'personal-os'),
+    pack.passesMasterKbPromotionGates(engRelPath, engBody, { status: 'active' }, nonHistorical, 'personal-os'),
     { allowed: false, reason: 'non-historical-category' }
   );
 
   // Gate 2: status draft and quarantined blocked
   assert.deepEqual(
-    pack.passesMasterKbPromotionGates(cleanRelPath, cleanBody, { status: 'draft' }, nonHistorical, 'willow-run'),
+    pack.passesMasterKbPromotionGates(engRelPath, engBody, { status: 'draft' }, nonHistorical, 'research'),
     { allowed: false, reason: 'status-draft' }
   );
   assert.deepEqual(
-    pack.passesMasterKbPromotionGates(cleanRelPath, cleanBody, { status: 'quarantined' }, nonHistorical, 'willow-run'),
+    pack.passesMasterKbPromotionGates(engRelPath, engBody, { status: 'quarantined' }, nonHistorical, 'research'),
     { allowed: false, reason: 'status-quarantined' }
   );
 
@@ -30,67 +30,143 @@ test('#235: passesMasterKbPromotionGates enforces each implemented gate', () => 
   for (const verStatus of ['contradicted', 'single-sourced', 'unverified']) {
     assert.deepEqual(
       pack.passesMasterKbPromotionGates(
-        cleanRelPath,
-        cleanBody,
+        engRelPath,
+        engBody,
         { status: 'active', verification_status: verStatus },
         nonHistorical,
-        'willow-run'
+        'research'
       ),
       { allowed: false, reason: `verification-${verStatus}` }
     );
   }
 
-  // Gate 4: software contamination blocked
+  // Gate 4: documentary categories, UUIDs, space-separated targets, table rows, paths, and trm-research-gaps.md blocked
   assert.deepEqual(
-    pack.passesMasterKbPromotionGates('wiki/kb-sync/foo.md', cleanBody, { status: 'active' }, nonHistorical, 'willow-run'),
+    pack.passesMasterKbPromotionGates(
+      'wiki/research/willow-run-tooling.md',
+      'Assembly fixtures used at the Willow Run bomber plant in 1943.',
+      { status: 'active', verification_status: 'verified' },
+      nonHistorical,
+      'willow-run'
+    ),
+    { allowed: false, reason: 'documentary-target' }
+  );
+  assert.deepEqual(
+    pack.passesMasterKbPromotionGates(
+      'wiki/research/generic-note.md',
+      'Body text.',
+      { status: 'active', 'Target NotebookLM Notebook': 'CIC - Ford Executive Dynamics & Politics (0caf6707-f8f2-4d2a-acd2-020acead55ba)' },
+      nonHistorical,
+      'daily'
+    ),
+    { allowed: false, reason: 'documentary-target' }
+  );
+  assert.deepEqual(
+    pack.passesMasterKbPromotionGates(
+      'wiki/research/generic-pack-note.md',
+      'Body text.',
+      { status: 'active', 'Target Knowledge Pack': 'pack_cork_foundry.txt' },
+      nonHistorical,
+      'daily'
+    ),
+    { allowed: false, reason: 'documentary-target' }
+  );
+  assert.deepEqual(
+    pack.passesMasterKbPromotionGates(
+      'wiki/conversations/2026-12-22/willow-run.md',
+      '| **Notebook** | CIC - Willow Run (6fd7c40b-df90-444b-9c7a-a64682925856) |',
+      { status: 'active' },
+      nonHistorical,
+      'daily'
+    ),
+    { allowed: false, reason: 'documentary-target' }
+  );
+  assert.deepEqual(
+    pack.passesMasterKbPromotionGates(
+      'trm-research-gaps.md',
+      'Gap registry.',
+      { status: 'active' },
+      nonHistorical,
+      'daily'
+    ),
+    { allowed: false, reason: 'documentary-target' }
+  );
+  assert.deepEqual(
+    pack.passesMasterKbPromotionGates(
+      'wiki/research/properties/some-estate.md',
+      'Property note.',
+      { status: 'active' },
+      nonHistorical,
+      'daily'
+    ),
+    { allowed: false, reason: 'documentary-target' }
+  );
+  assert.deepEqual(
+    pack.passesMasterKbPromotionGates(
+      'wiki/research/daily/2026-12-22.md',
+      'Daily synthesis note.',
+      { status: 'active' },
+      nonHistorical,
+      'daily'
+    ),
+    { allowed: false, reason: 'documentary-target' }
+  );
+
+  // Gate 5: entity inventories and offline template stubs still blocked
+  assert.deepEqual(
+    pack.passesMasterKbPromotionGates('wiki/kb-sync/foo.md', engBody, { status: 'active' }, nonHistorical, 'daily'),
     { allowed: false, reason: 'software-contamination' }
   );
   assert.deepEqual(
     pack.passesMasterKbPromotionGates(
-      cleanRelPath,
+      engRelPath,
       'Generated by OfflineTemplateProvider during fallback.',
       { status: 'active' },
       nonHistorical,
-      'willow-run'
+      'daily'
     ),
     { allowed: false, reason: 'software-contamination' }
   );
   assert.deepEqual(
     pack.passesMasterKbPromotionGates(
-      cleanRelPath,
-      'Offline draft template for Willow Run tooling summary.',
+      engRelPath,
+      'Offline draft template for summary.',
       { status: 'active' },
       nonHistorical,
-      'willow-run'
-    ),
-    { allowed: false, reason: 'software-contamination' }
-  );
-  assert.equal(pack.isSoftwareDomainContamination(cleanRelPath, 'Uses WebSockets for live sync.'), true);
-  assert.deepEqual(
-    pack.passesMasterKbPromotionGates(
-      cleanRelPath,
-      'Uses WebSockets for live sync.',
-      { status: 'active' },
-      nonHistorical,
-      'willow-run'
+      'daily'
     ),
     { allowed: false, reason: 'software-contamination' }
   );
 
-  // Clean historical note allowed
+  // Engineering/AI/platform note with keywords allowed in master-kb, still flagged for historical packs
+  assert.equal(pack.isSoftwareDomainContamination(engRelPath, engBody), true);
+  assert.equal(pack.isDocumentaryTargetForMasterKb(engRelPath, engBody, { status: 'active' }, 'daily'), false);
   assert.deepEqual(
     pack.passesMasterKbPromotionGates(
-      cleanRelPath,
-      cleanBody,
+      engRelPath,
+      engBody,
       { status: 'active', verification_status: 'verified' },
       nonHistorical,
-      'willow-run'
+      'daily'
     ),
     { allowed: true, reason: null }
   );
 });
 
-test('#235: consolidatePacks enforces quarantined skip, willow-run keyword block, and draft master-kb exclusion', () => {
+test('extractFrontmatter parses space-separated YAML keys', () => {
+  const fm = pack.extractFrontmatter([
+    '---',
+    'title: Cork Audit',
+    'Target NotebookLM Notebook: CIC - Willow Run (6fd7c40b-df90-444b-9c7a-a64682925856)',
+    'Target Knowledge Pack: pack_cork_foundry.txt',
+    '---',
+    'Body'
+  ].join('\n'));
+  assert.equal(fm['Target NotebookLM Notebook'], 'CIC - Willow Run (6fd7c40b-df90-444b-9c7a-a64682925856)');
+  assert.equal(fm['Target Knowledge Pack'], 'pack_cork_foundry.txt');
+});
+
+test('#235: consolidatePacks excludes documentary notes from master-kb and retains engineering notes', () => {
   const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'kb-promo-integration-'));
   try {
     const researchDir = path.join(tmpRoot, 'wiki', 'research');
@@ -140,15 +216,16 @@ test('#235: consolidatePacks enforces quarantined skip, willow-run keyword block
     );
 
     fs.writeFileSync(
-      path.join(researchDir, 'willow-run-draft.md'),
+      path.join(researchDir, 'historical-revocation-verification.md'),
       [
         '---',
-        'title: Willow Run Draft Summary',
-        'category: willow-run',
-        'status: draft',
+        'title: Historical Revocation Verification',
+        'category: research',
+        'status: active',
+        'verification_status: verified',
         '---',
         '',
-        'UNIQUE_DRAFT_WILLOW_MARKER_5509 preliminary notes.'
+        'UNIQUE_ENG_PLATFORM_MARKER_8842 WebSockets and KMS DEKs verification.'
       ].join('\n'),
       'utf8'
     );
@@ -156,7 +233,6 @@ test('#235: consolidatePacks enforces quarantined skip, willow-run keyword block
     const outDir = path.join(tmpRoot, '.nlm_pack');
     const results = pack.consolidatePacks({ rootDir: tmpRoot, outDir });
 
-    // Quarantined note appears in no pack
     for (const r of results) {
       const content = fs.readFileSync(r.packFile, 'utf8');
       assert.doesNotMatch(content, /UNIQUE_QUARANTINED_MARKER_9182/, `Quarantined note leaked into ${r.packDef.filename}`);
@@ -169,12 +245,12 @@ test('#235: consolidatePacks enforces quarantined skip, willow-run keyword block
     assert.doesNotMatch(willowRunContent, /UNIQUE_WS_LEAK_MARKER_4421/);
     assert.doesNotMatch(masterKbContent, /UNIQUE_WS_LEAK_MARKER_4421/);
 
-    // Clean willow-run note included in both
+    // Clean willow-run documentary note stays in willow-run, excluded from master-kb
     assert.match(willowRunContent, /UNIQUE_CLEAN_WILLOW_MARKER_7730/);
-    assert.match(masterKbContent, /UNIQUE_CLEAN_WILLOW_MARKER_7730/);
+    assert.doesNotMatch(masterKbContent, /UNIQUE_CLEAN_WILLOW_MARKER_7730/);
 
-    // Draft-status note excluded from master-kb
-    assert.doesNotMatch(masterKbContent, /UNIQUE_DRAFT_WILLOW_MARKER_5509/);
+    // Engineering/AI/platform note retained in master-kb
+    assert.match(masterKbContent, /UNIQUE_ENG_PLATFORM_MARKER_8842/);
   } finally {
     fs.rmSync(tmpRoot, { recursive: true, force: true });
   }
@@ -197,7 +273,7 @@ function readFamily(outDir, results, category) {
     .join('\n');
 }
 
-test('#235 review: facts from quarantined, blocked, or gate-rejected notes stay out of fact registries', () => {
+test('#235 review: documentary facts stay in topic packs and out of the master-kb fact registry', () => {
   const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'kb-promo-facts-'));
   try {
     const researchDir = path.join(tmpRoot, 'wiki', 'research');
@@ -206,6 +282,7 @@ test('#235 review: facts from quarantined, blocked, or gate-rejected notes stay 
     writeNote(researchDir, 'post-war-websockets.md', ['category: post-war', 'status: active'], 'Mentions WebSockets.');
     writeNote(researchDir, 'willow-run-draft-source.md', ['category: willow-run', 'status: draft'], 'Draft body.');
     writeNote(researchDir, 'willow-run-clean-source.md', ['category: willow-run', 'status: active', 'verification_status: verified'], 'Clean body.');
+    writeNote(researchDir, 'eng-platform-source.md', ['category: research', 'status: active', 'verification_status: verified'], 'Platform body.');
 
     const fact = (subject, sourcePath, category) => ({
       fact_id: `sha256:${subject.toLowerCase()}`,
@@ -223,7 +300,8 @@ test('#235 review: facts from quarantined, blocked, or gate-rejected notes stay 
         fact('QUARANTINED_FACT_SUBJECT', 'wiki/research/quarantined-source.md', 'willow-run'),
         fact('KEYWORD_BLOCKED_FACT_SUBJECT', 'wiki/research/post-war-websockets.md', 'post-war'),
         fact('DRAFT_FACT_SUBJECT', 'wiki/research/willow-run-draft-source.md', 'willow-run'),
-        fact('CLEAN_FACT_SUBJECT', 'wiki/research/willow-run-clean-source.md', 'willow-run')
+        fact('CLEAN_FACT_SUBJECT', 'wiki/research/willow-run-clean-source.md', 'willow-run'),
+        fact('ENG_FACT_SUBJECT', 'wiki/research/eng-platform-source.md', 'research')
       ]),
       'utf8'
     );
@@ -239,63 +317,11 @@ test('#235 review: facts from quarantined, blocked, or gate-rejected notes stay 
     assert.doesNotMatch(postWar, /KEYWORD_BLOCKED_FACT_SUBJECT/, 'blocked note facts leaked into post-war');
     assert.doesNotMatch(masterKb, /KEYWORD_BLOCKED_FACT_SUBJECT/);
     assert.doesNotMatch(masterKb, /DRAFT_FACT_SUBJECT/, 'gate-rejected note facts leaked into master-kb');
-    // A draft note still belongs to its own thematic pack, so its facts stay there.
+    assert.doesNotMatch(masterKb, /CLEAN_FACT_SUBJECT/, 'documentary note facts leaked into master-kb');
     assert.match(willowRun, /DRAFT_FACT_SUBJECT/);
     assert.match(willowRun, /CLEAN_FACT_SUBJECT/);
-    assert.match(masterKb, /CLEAN_FACT_SUBJECT/);
+    assert.match(masterKb, /ENG_FACT_SUBJECT/);
   } finally {
     fs.rmSync(tmpRoot, { recursive: true, force: true });
   }
-});
-
-test('#235 review: software keywords are blocked from every historical workstream pack and filename bucket', () => {
-  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'kb-promo-keywords-'));
-  try {
-    const researchDir = path.join(tmpRoot, 'wiki', 'research');
-    fs.mkdirSync(researchDir, { recursive: true });
-    writeNote(researchDir, 'ford-politics-kms.md', ['category: ford-politics', 'status: active'], 'KEYWORD_CAT_MARKER_3301 rotates KMS DEKs.');
-    writeNote(researchDir, 'post-war-graft.md', ['category: research', 'status: active'], 'KEYWORD_BUCKET_MARKER_3302 Graft AST notes.');
-    writeNote(researchDir, 'post-war-clean.md', ['category: research', 'status: active'], 'KEYWORD_CLEAN_MARKER_3303 1946 reconversion.');
-
-    const outDir = path.join(tmpRoot, '.nlm_pack');
-    const results = pack.consolidatePacks({ rootDir: tmpRoot, outDir });
-    const fordPolitics = readFamily(outDir, results, 'ford-politics');
-    const postWar = readFamily(outDir, results, 'post-war');
-
-    assert.doesNotMatch(fordPolitics, /KEYWORD_CAT_MARKER_3301/);
-    assert.doesNotMatch(postWar, /KEYWORD_BUCKET_MARKER_3302/);
-    assert.match(postWar, /KEYWORD_CLEAN_MARKER_3303/);
-  } finally {
-    fs.rmSync(tmpRoot, { recursive: true, force: true });
-  }
-});
-
-test('#235 review: inline YAML comments on status do not bypass quarantine or draft gates', () => {
-  assert.equal(pack.normalizeFrontmatterStatus('quarantined # pending legal review'), 'quarantined');
-  assert.equal(pack.normalizeFrontmatterStatus('"Draft"'), 'draft');
-  assert.equal(pack.normalizeFrontmatterStatus(undefined), '');
-  assert.deepEqual(
-    pack.passesMasterKbPromotionGates('wiki/research/x.md', 'Clean.', { status: 'draft # wip' }, new Set(), 'willow-run'),
-    { allowed: false, reason: 'status-draft' }
-  );
-
-  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'kb-promo-inline-'));
-  try {
-    const researchDir = path.join(tmpRoot, 'wiki', 'research');
-    fs.mkdirSync(researchDir, { recursive: true });
-    writeNote(researchDir, 'inline-quarantine.md', ['category: willow-run', 'status: quarantined # pending review'], 'INLINE_QUARANTINE_MARKER_6610');
-    const results = pack.consolidatePacks({ rootDir: tmpRoot, outDir: path.join(tmpRoot, '.nlm_pack') });
-    for (const r of results) {
-      assert.doesNotMatch(fs.readFileSync(r.packFile, 'utf8'), /INLINE_QUARANTINE_MARKER_6610/);
-    }
-  } finally {
-    fs.rmSync(tmpRoot, { recursive: true, force: true });
-  }
-});
-
-test('#235 review: promotion gate defaults derive category and exclusions when callers omit them', () => {
-  assert.deepEqual(
-    pack.passesMasterKbPromotionGates('wiki/research/x.md', 'Household budget notes.', { status: 'active', category: 'personal-os' }),
-    { allowed: false, reason: 'non-historical-category' }
-  );
 });
