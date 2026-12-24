@@ -1,0 +1,19 @@
+tests/obsidian-sync-verification.ts
+  s_2a480accc7498e::t_cc85afbb88639b 178-179
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "eca9d675dbb8047a14a6c228d9782163fa7cd099",
+  "prompts": {},
+  "sessions": {
+    "s_2a480accc7498e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f64410e8-7ee6-4786-b3ea-432a7a000adb",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
