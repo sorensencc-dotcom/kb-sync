@@ -1,0 +1,1177 @@
+"obsidian/vault/wiki/CIC/Rewrite Labs/Architecture.md"
+  s_9e2890bbe9d45c::t_93a4c706e8b71c 1-69
+"obsidian/vault/wiki/CIC/Rewrite Labs/Content-and-Briefings.md"
+  s_9e2890bbe9d45c::t_99c3f867724d4f 1-57
+"obsidian/vault/wiki/CIC/Rewrite Labs/Deployment-and-Operations.md"
+  s_9e2890bbe9d45c::t_5ab5a9b791a38f 1-48
+"obsidian/vault/wiki/CIC/Rewrite Labs/Development-Workflow.md"
+  s_9e2890bbe9d45c::t_e2ca1a86efb146 1-71
+"obsidian/vault/wiki/CIC/Rewrite Labs/Home.md"
+  s_9e2890bbe9d45c::t_274784854f53f8 1-69
+"obsidian/vault/wiki/CIC/Rewrite Labs/_Sidebar.md"
+  s_9e2890bbe9d45c::t_75e87f81ea01d4 1-23
+obsidian/vault/wiki/Index.md
+  s_9e2890bbe9d45c::t_0cd3c6794566b6 18-19
+obsidian/vault/wiki/Log.md
+  s_9e2890bbe9d45c::t_064e8bb204cb0a 5981-6668
+obsidian/vault/wiki/conversations/2026-12-22/agent-harness.md
+  s_9e2890bbe9d45c::t_8cd6d8ada252af 1-103
+obsidian/vault/wiki/conversations/2026-12-22/agent-harnesses-local-execution.md
+  s_9e2890bbe9d45c::t_ce96242b8c0d05 1-1765
+obsidian/vault/wiki/conversations/2026-12-22/ai-ideas.md
+  s_9e2890bbe9d45c::t_e3494fb551e048 1-651
+obsidian/vault/wiki/conversations/2026-12-22/ai-news-and-tools.md
+  s_9e2890bbe9d45c::t_f8d6193056ecb0 1-1652
+obsidian/vault/wiki/conversations/2026-12-22/ai-news.md
+  s_9e2890bbe9d45c::t_e25dd7aa6e89b2 1-86
+obsidian/vault/wiki/conversations/2026-12-22/assembly-line.md
+  s_9e2890bbe9d45c::t_239b530a6c02a8 1-118
+obsidian/vault/wiki/conversations/2026-12-22/cast-iron-charlie-research-logs.md
+  s_9e2890bbe9d45c::t_f06a58c81b60f5 1-2610
+obsidian/vault/wiki/conversations/2026-12-22/castironcharlie-facebook.md
+  s_9e2890bbe9d45c::t_8dc8a3de7a2444 1-1646
+obsidian/vault/wiki/conversations/2026-12-22/cic-cuban-seizures-retired-assets.md
+  s_9e2890bbe9d45c::t_1766df82df11a2 1-2703
+obsidian/vault/wiki/conversations/2026-12-22/cic-daily-research.md
+  s_9e2890bbe9d45c::t_da4c784da52fa2 1-3917
+obsidian/vault/wiki/conversations/2026-12-22/cic-ford-executive-dynamics-politics.md
+  s_9e2890bbe9d45c::t_3e1534faa08b9f 1-1694
+obsidian/vault/wiki/conversations/2026-12-22/cic-kb.md
+  s_9e2890bbe9d45c::t_4b14683d450a89 1-7490
+obsidian/vault/wiki/conversations/2026-12-22/cic-miami-estate-florida-retirement.md
+  s_9e2890bbe9d45c::t_488eeae697c138 1-768
+obsidian/vault/wiki/conversations/2026-12-22/cic-post-war.md
+  s_9e2890bbe9d45c::t_82dc754a48ee1c 1-1761
+obsidian/vault/wiki/conversations/2026-12-23/cic-daily-research.md
+  s_9e2890bbe9d45c::t_44e87832f1aed2 1-3923
+obsidian/vault/wiki/kb-sync/wiki/Index.md
+  s_9e2890bbe9d45c::t_f38c375482998a 18-19
+obsidian/vault/wiki/conversations/2026-12-22/cic-reddit.md
+  s_9e2890bbe9d45c::t_1b365565b97746 1-1787
+obsidian/vault/wiki/conversations/2026-12-22/cic-research-deltas-living-matrix.md
+  s_9e2890bbe9d45c::t_48da086aef3847 1-731
+obsidian/vault/wiki/conversations/2026-12-22/cic-rouge-model-t-moving-assembly-line.md
+  s_9e2890bbe9d45c::t_e8701a98481b7b 1-748
+obsidian/vault/wiki/conversations/2026-12-22/cic-willow-run-aviation-engineering.md
+  s_9e2890bbe9d45c::t_450d64d62e0043 1-1750
+obsidian/vault/wiki/conversations/2026-12-22/cic-willys-overland.md
+  s_9e2890bbe9d45c::t_47497fbcfad45b 1-858
+obsidian/vault/wiki/conversations/2026-12-22/cuba-claims.md
+  s_9e2890bbe9d45c::t_99124d881eb95f 1-148
+obsidian/vault/wiki/conversations/2026-12-22/daily.md
+  s_9e2890bbe9d45c::t_c90bda30f9f16d 1-104
+obsidian/vault/wiki/conversations/2026-12-22/dev-triage.md
+  s_9e2890bbe9d45c::t_66989c9e100f92 1-55
+obsidian/vault/wiki/conversations/2026-12-22/facebook-archive.md
+  s_9e2890bbe9d45c::t_3e34cfac295aa8 1-87
+obsidian/vault/wiki/conversations/2026-12-22/financial-statement-and-docs.md
+  s_9e2890bbe9d45c::t_fd8a1e3948c4c3 1-412
+obsidian/vault/wiki/conversations/2026-12-22/ford-politics.md
+  s_9e2890bbe9d45c::t_b3875ff91b0ce8 1-233
+obsidian/vault/wiki/conversations/2026-12-22/gemini-agent-capabilities-and-review.md
+  s_9e2890bbe9d45c::t_45ca831515441a 1-35
+obsidian/vault/wiki/conversations/2026-12-22/grok-bot-automation.md
+  s_9e2890bbe9d45c::t_e64de8e214de62 1-1234
+obsidian/vault/wiki/conversations/2026-12-22/grok-bot.md
+  s_9e2890bbe9d45c::t_2acddf224dcf03 1-105
+obsidian/vault/wiki/conversations/2026-12-22/ironledger.md
+  s_9e2890bbe9d45c::t_09bc335bd03764 1-60
+obsidian/vault/wiki/conversations/2026-12-22/kb-governance.md
+  s_9e2890bbe9d45c::t_86d2fc3f7fd60a 1-336
+obsidian/vault/wiki/conversations/2026-12-22/kb-meta.md
+  s_9e2890bbe9d45c::t_64b68294a211ed 1-544
+obsidian/vault/wiki/conversations/2026-12-22/kb-modules.md
+  s_9e2890bbe9d45c::t_5a352483772a2d 1-790
+obsidian/vault/wiki/conversations/2026-12-22/kb-operations.md
+  s_9e2890bbe9d45c::t_daeca5f8ff248b 1-605
+obsidian/vault/wiki/conversations/2026-12-22/kb-skills.md
+  s_9e2890bbe9d45c::t_bf2afeffdcb514 1-680
+obsidian/vault/wiki/conversations/2026-12-22/kb-superpowers.md
+  s_9e2890bbe9d45c::t_1f6ec7b94da671 1-257
+obsidian/vault/wiki/conversations/2026-12-22/kb-targets.md
+  s_9e2890bbe9d45c::t_7abc78e38a0164 1-568
+obsidian/vault/wiki/conversations/2026-12-22/master-kb.md
+  s_9e2890bbe9d45c::t_351e9b893eead7 1-108
+obsidian/vault/wiki/conversations/2026-12-22/miami-estate.md
+  s_9e2890bbe9d45c::t_19ed917dbc23ce 1-121
+obsidian/vault/wiki/conversations/2026-12-22/morning-ingestion-dashboard.md
+  s_9e2890bbe9d45c::t_c4a61b4c60d352 1-67
+obsidian/vault/wiki/conversations/2026-12-22/open-dev-issues.md
+  s_9e2890bbe9d45c::t_0c63b61ec095d6 1-726
+obsidian/vault/wiki/conversations/2026-12-22/operations-briefings-research-logs.md
+  s_9e2890bbe9d45c::t_7d0d10b481f575 1-75
+obsidian/vault/wiki/conversations/2026-12-22/personal-os.md
+  s_9e2890bbe9d45c::t_ccbfe746f91503 1-1151
+obsidian/vault/wiki/conversations/2026-12-22/photo-archive.md
+  s_9e2890bbe9d45c::t_b18c86a37ad206 1-58
+obsidian/vault/wiki/conversations/2026-12-22/post-war.md
+  s_9e2890bbe9d45c::t_2771985b10b4c1 1-143
+obsidian/vault/wiki/conversations/2026-12-22/reddit-archive.md
+  s_9e2890bbe9d45c::t_2a887a19abe296 1-103
+obsidian/vault/wiki/conversations/2026-12-22/research-deltas-matrix.md
+  s_9e2890bbe9d45c::t_ee8dcf0e738c29 1-69
+obsidian/vault/wiki/conversations/2026-12-22/research-logs.md
+  s_9e2890bbe9d45c::t_50b09867b35d13 1-94
+obsidian/vault/wiki/conversations/2026-12-22/rewrite-labs.md
+  s_9e2890bbe9d45c::t_d4deee4e3959a9 1-667
+obsidian/vault/wiki/conversations/2026-12-22/sigil-protocol-federation.md
+  s_9e2890bbe9d45c::t_c60f5f4ee16def 1-915
+obsidian/vault/wiki/conversations/2026-12-22/sigil.md
+  s_9e2890bbe9d45c::t_76a930faf04cae 1-73
+obsidian/vault/wiki/conversations/2026-12-22/the-sorensen-photographic-archive-industrial-giants-at-willow-run.md
+  s_9e2890bbe9d45c::t_913ee0fe5a1a2e 1-1700
+obsidian/vault/wiki/conversations/2026-12-22/toolforge-eco.md
+  s_9e2890bbe9d45c::t_ef6d6a1d86d904 1-68
+obsidian/vault/wiki/conversations/2026-12-22/willow-run-videos.md
+  s_9e2890bbe9d45c::t_63b7a3e43d0c5d 1-2726
+obsidian/vault/wiki/conversations/2026-12-22/willow-run.md
+  s_9e2890bbe9d45c::t_84ae8829a63d0f 1-120
+obsidian/vault/wiki/conversations/2026-12-22/willys-overland.md
+  s_9e2890bbe9d45c::t_2bf93db23bc801 1-119
+obsidian/vault/wiki/conversations/2026-12-23/agent-harness.md
+  s_9e2890bbe9d45c::t_48e9050afe9d0a 1-90
+obsidian/vault/wiki/conversations/2026-12-23/agent-harnesses-local-execution.md
+  s_9e2890bbe9d45c::t_f04bcec9aa99ba 1-1777
+obsidian/vault/wiki/conversations/2026-12-23/ai-news.md
+  s_9e2890bbe9d45c::t_48e1a351a2b6cb 1-93
+obsidian/vault/wiki/conversations/2026-12-23/assembly-line.md
+  s_9e2890bbe9d45c::t_10513aa1018bf5 1-121
+obsidian/vault/wiki/conversations/2026-12-23/cic-ford-executive-dynamics-politics.md
+  s_9e2890bbe9d45c::t_47ab9a8d322599 1-1708
+obsidian/vault/wiki/conversations/2026-12-23/cic-kb.md
+  s_9e2890bbe9d45c::t_93fce5f87354b6 1-7474
+obsidian/vault/wiki/conversations/2026-12-23/cic-post-war.md
+  s_9e2890bbe9d45c::t_e563ba5977e7e8 1-1767
+obsidian/vault/wiki/conversations/2026-12-23/cic-rouge-model-t-moving-assembly-line.md
+  s_9e2890bbe9d45c::t_325cde10d664a2 1-753
+obsidian/vault/wiki/conversations/2026-12-23/cic-willow-run-aviation-engineering.md
+  s_9e2890bbe9d45c::t_e10e9e9c0cd431 1-1754
+obsidian/vault/wiki/conversations/2026-12-23/cic-willys-overland.md
+  s_9e2890bbe9d45c::t_0793cc17971415 1-864
+obsidian/vault/wiki/conversations/2026-12-23/cuba-claims.md
+  s_9e2890bbe9d45c::t_87b6d09158954a 1-150
+obsidian/vault/wiki/conversations/2026-12-23/daily.md
+  s_9e2890bbe9d45c::t_469e3136df3c0b 1-93
+obsidian/vault/wiki/conversations/2026-12-23/dev-triage.md
+  s_9e2890bbe9d45c::t_b65888bc56b858 1-56
+obsidian/vault/wiki/conversations/2026-12-23/facebook-archive.md
+  s_9e2890bbe9d45c::t_e9ca8df9d42e79 1-93
+obsidian/vault/wiki/conversations/2026-12-23/ford-politics.md
+  s_9e2890bbe9d45c::t_f95d701cb07491 1-209
+obsidian/vault/wiki/conversations/2026-12-23/google-antigravity.md
+  s_9e2890bbe9d45c::t_d51f03bb78ecc4 1-532
+obsidian/vault/wiki/conversations/2026-12-23/grok-bot-automation.md
+  s_9e2890bbe9d45c::t_f0934e5845336a 1-1243
+obsidian/vault/wiki/conversations/2026-12-23/grok-bot.md
+  s_9e2890bbe9d45c::t_bb53b716e0a1ce 1-81
+obsidian/vault/wiki/conversations/2026-12-23/ironledger.md
+  s_9e2890bbe9d45c::t_f4b19c44f48ab0 1-65
+obsidian/vault/wiki/conversations/2026-12-23/kb-governance.md
+  s_9e2890bbe9d45c::t_a8f9f3437f342f 1-93
+obsidian/vault/wiki/conversations/2026-12-23/kb-meta.md
+  s_9e2890bbe9d45c::t_3ea26356fa5727 1-565
+obsidian/vault/wiki/conversations/2026-12-23/kb-modules.md
+  s_9e2890bbe9d45c::t_8a94f7efd7f0c9 1-804
+obsidian/vault/wiki/conversations/2026-12-23/kb-operations.md
+  s_9e2890bbe9d45c::t_0d7e1c735f82f6 1-75
+obsidian/vault/wiki/conversations/2026-12-23/kb-skills.md
+  s_9e2890bbe9d45c::t_15c9362d13a3f4 1-76
+obsidian/vault/wiki/conversations/2026-12-23/kb-superpowers.md
+  s_9e2890bbe9d45c::t_066cd27eb8b08c 1-262
+obsidian/vault/wiki/conversations/2026-12-23/kb-targets.md
+  s_9e2890bbe9d45c::t_4fc4cc909ca8f7 1-585
+obsidian/vault/wiki/conversations/2026-12-23/master-kb.md
+  s_9e2890bbe9d45c::t_05e95f71452b8a 1-116
+obsidian/vault/wiki/conversations/2026-12-23/miami-estate.md
+  s_9e2890bbe9d45c::t_f001a7e79eb65e 1-123
+obsidian/vault/wiki/conversations/2026-12-23/personal-os.md
+  s_9e2890bbe9d45c::t_79e78d4cca7c23 1-48
+obsidian/vault/wiki/conversations/2026-12-23/photo-archive.md
+  s_9e2890bbe9d45c::t_e52b112f7ed6b6 1-55
+obsidian/vault/wiki/conversations/2026-12-23/post-war.md
+  s_9e2890bbe9d45c::t_3cf45135b7cce9 1-150
+obsidian/vault/wiki/conversations/2026-12-23/reddit-archive.md
+  s_9e2890bbe9d45c::t_961caaa1f4f6e5 1-94
+obsidian/vault/wiki/conversations/2026-12-23/research-deltas-matrix.md
+  s_9e2890bbe9d45c::t_8e150ac494964e 1-64
+obsidian/vault/wiki/conversations/2026-12-23/research-logs.md
+  s_9e2890bbe9d45c::t_aa19fbf66a99e9 1-127
+obsidian/vault/wiki/conversations/2026-12-23/rewrite-labs.md
+  s_9e2890bbe9d45c::t_091a9ee01857d5 1-752
+obsidian/vault/wiki/conversations/2026-12-23/sigil.md
+  s_9e2890bbe9d45c::t_712f074e863fb9 1-58
+obsidian/vault/wiki/conversations/2026-12-23/toolforge-eco.md
+  s_9e2890bbe9d45c::t_2d3c9949d4ce79 1-93
+obsidian/vault/wiki/conversations/2026-12-23/willow-run-videos.md
+  s_9e2890bbe9d45c::t_bdc3a150097529 1-128
+obsidian/vault/wiki/conversations/2026-12-23/willow-run.md
+  s_9e2890bbe9d45c::t_643d90d9a3e282 1-120
+obsidian/vault/wiki/conversations/2026-12-23/willys-overland.md
+  s_9e2890bbe9d45c::t_93173c39dffdb9 1-109
+obsidian/vault/wiki/kb-sync/wiki/20261221144132.md
+  s_9e2890bbe9d45c::t_038c5170ddff82 1-22
+obsidian/vault/wiki/kb-sync/wiki/20261221184131.md
+  s_9e2890bbe9d45c::t_6cb831317d7366 1-22
+obsidian/vault/wiki/kb-sync/wiki/20261221224131.md
+  s_9e2890bbe9d45c::t_b5edd0bcfe35a4 1-22
+obsidian/vault/wiki/kb-sync/wiki/20261222024136.md
+  s_9e2890bbe9d45c::t_06de860685bb62 1-22
+obsidian/vault/wiki/kb-sync/wiki/20261222064135.md
+  s_9e2890bbe9d45c::t_6aea42fda1608c 1-22
+obsidian/vault/wiki/kb-sync/wiki/20261222104201.md
+  s_9e2890bbe9d45c::t_aecd057dfdce4d 1-22
+obsidian/vault/wiki/kb-sync/wiki/20261222144131.md
+  s_9e2890bbe9d45c::t_5939a81515361a 1-22
+obsidian/vault/wiki/kb-sync/wiki/20261222184132.md
+  s_9e2890bbe9d45c::t_79fbf3f896eaf3 1-22
+obsidian/vault/wiki/kb-sync/wiki/20261222224132.md
+  s_9e2890bbe9d45c::t_1e183c8585b77a 1-22
+obsidian/vault/wiki/kb-sync/wiki/20261223024148.md
+  s_9e2890bbe9d45c::t_04b701a72c2aa9 1-22
+obsidian/vault/wiki/kb-sync/wiki/20261223064220.md
+  s_9e2890bbe9d45c::t_a44631fa12958f 1-22
+obsidian/vault/wiki/kb-sync/wiki/20261223112743.md
+  s_9e2890bbe9d45c::t_d4ba5c3bc55d36 1-22
+obsidian/vault/wiki/kb-sync/wiki/20261223144222.md
+  s_9e2890bbe9d45c::t_44d18a233cecb3 1-22
+obsidian/vault/wiki/kb-sync/wiki/20261223184200.md
+  s_9e2890bbe9d45c::t_adef14261c0ce7 1-22
+obsidian/vault/wiki/kb-sync/wiki/ArchiveRollingDocs.Mjs.md
+  s_9e2890bbe9d45c::t_456a3f9df33854 1-22
+obsidian/vault/wiki/kb-sync/wiki/ArchiveRollingDocs.Test.Mjs.md
+  s_9e2890bbe9d45c::t_2bccdbb908ebaa 1-22
+obsidian/vault/wiki/kb-sync/wiki/ArchiveRollingDocs.Test.md
+  s_9e2890bbe9d45c::t_5d1a648ab78b8c 1-22
+obsidian/vault/wiki/kb-sync/wiki/ArchiveRollingDocs.md
+  s_9e2890bbe9d45c::t_908017f389acb1 1-22
+obsidian/vault/wiki/kb-sync/wiki/AtomicWrite.Mjs.md
+  s_9e2890bbe9d45c::t_0dc91d3bfc8297 1-22
+obsidian/vault/wiki/kb-sync/wiki/AutohealEngine.Mjs.md
+  s_9e2890bbe9d45c::t_4438e42781b67d 1-22
+obsidian/vault/wiki/kb-sync/wiki/AutohealEngine.Test.Mjs.md
+  s_9e2890bbe9d45c::t_654e071fefdd1e 1-22
+obsidian/vault/wiki/kb-sync/wiki/CategoriesConcurrency.Test.Mjs.md
+  s_9e2890bbe9d45c::t_7c293ae2effc7e 1-22
+obsidian/vault/wiki/kb-sync/wiki/ChatInjectionFailLoud.Test.Mjs.md
+  s_9e2890bbe9d45c::t_fdaf5ea69d5e61 1-22
+obsidian/vault/wiki/kb-sync/wiki/ChatInjectionFailLoud.Test.md
+  s_9e2890bbe9d45c::t_673b6ef67e2d29 1-22
+obsidian/vault/wiki/kb-sync/wiki/ClusterSyncQueryRetry.Test.Mjs.md
+  s_9e2890bbe9d45c::t_cc353e7e344d7d 1-22
+obsidian/vault/wiki/kb-sync/wiki/ConsolidatePackPersonalOs.Test.Mjs.md
+  s_9e2890bbe9d45c::t_8e6cd1cb5b6ce3 1-22
+obsidian/vault/wiki/kb-sync/wiki/ConsolidatePackPromotionGates.Test.Mjs.md
+  s_9e2890bbe9d45c::t_7bf69dd1ffbf34 1-22
+obsidian/vault/wiki/kb-sync/wiki/ConsolidatePackPromotionGates.Test.md
+  s_9e2890bbe9d45c::t_147fc4c798abc6 1-22
+obsidian/vault/wiki/kb-sync/wiki/CrossDomainQuarantineGates.Test.md
+  s_9e2890bbe9d45c::t_fb47783e6ae280 1-22
+obsidian/vault/wiki/kb-sync/wiki/GapBacklog.Test.md
+  s_9e2890bbe9d45c::t_e1f5566890ebd1 1-22
+obsidian/vault/wiki/kb-sync/wiki/HistoricalDocketDispositions.md
+  s_9e2890bbe9d45c::t_f31cce51dccbc2 1-22
+obsidian/vault/wiki/kb-sync/wiki/IngestWikiDriftGate.Test.Mjs.md
+  s_9e2890bbe9d45c::t_bb7a90da21238f 1-22
+obsidian/vault/wiki/kb-sync/wiki/IronledgerArchitecture.md
+  s_9e2890bbe9d45c::t_9badb2fffbf28a 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncCoreAtomicWrite.Mjs584081f5.md
+  s_9e2890bbe9d45c::t_e55ad6150f6a5a 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncCoreNotebookManifest.MjsFc63691c.md
+  s_9e2890bbe9d45c::t_69bcf9687f14c0 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncCorePidLock.MjsC6b274e6.md
+  s_9e2890bbe9d45c::t_fc855b0310eb55 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncCoreSleep.Mjs17aa8e45.md
+  s_9e2890bbe9d45c::t_7c3da5fb1a29b5 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncCoreSpawnCli.MjsA4de7a28.md
+  s_9e2890bbe9d45c::t_d006a2d79946a1 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncModulesWikiAutohealEngine.Mjs351fe787.md
+  s_9e2890bbe9d45c::t_0ea06a56db4a42 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncModulesWikiNightlyDag.Ts7c62b9b7.md
+  s_9e2890bbe9d45c::t_f95e8ba7b28953 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncNightlyCliArgs.Test.Mjs.md
+  s_9e2890bbe9d45c::t_0af200e7299def 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncScriptsLintInvariants.MjsAa74ea88.md
+  s_9e2890bbe9d45c::t_d5025a26ee4d12 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncScriptsMiningMiningQuestionManifest.Mjs0ac9f897.md
+  s_9e2890bbe9d45c::t_d884bd76c6d3e7 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncScriptsNotebooklmMiningStatus.Mjs8bb7b3ef.md
+  s_9e2890bbe9d45c::t_5f2f2c23cc83e9 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncScriptsNotebooklmNlmSourceBackend.Mjs2a8d719f.md
+  s_9e2890bbe9d45c::t_ddbb66d4342096 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncScriptsNotebooklmNotebookAuditSummary.MjsD61e5c79.md
+  s_9e2890bbe9d45c::t_a5951c232e8907 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncScriptsNotebooklmPublishImmersiveBriefing.Mjs63693d6c.md
+  s_9e2890bbe9d45c::t_7e219ca98d4396 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncScriptsNotebooklmRegisterSocialCreation.Ps1A03cede1.md
+  s_9e2890bbe9d45c::t_87f879fae9a038 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncScriptsNotebooklmSocialCreation.MjsD72c1679.md
+  s_9e2890bbe9d45c::t_95165378ba177c 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncScriptsNotebooklmSourceDomainPolicy.Mjs234224a9.md
+  s_9e2890bbe9d45c::t_86c6c594ed7bfb 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncScriptsPipelineArchiveRollingDocs.MjsE44718af.md
+  s_9e2890bbe9d45c::t_4d8bd050fc0a23 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncScriptsPipelineSyncRollingLedgers.Mjs883dc84c.md
+  s_9e2890bbe9d45c::t_8bd50420b214ff 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncScriptsTriageDrift.MjsA2506dc9.md
+  s_9e2890bbe9d45c::t_1a9b7c4ce8067e 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncTestsArchiveRollingDocs.Test.Mjs049ced78.md
+  s_9e2890bbe9d45c::t_3942e20fecc04e 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncTestsCategoriesConcurrency.Test.Mjs09145d34.md
+  s_9e2890bbe9d45c::t_0a5efa7dda1dcb 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncTestsChatInjectionFailLoud.Test.Mjs3b3495eb.md
+  s_9e2890bbe9d45c::t_339228c9953271 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncTestsClusterSyncQueryRetry.Test.Mjs78b92107.md
+  s_9e2890bbe9d45c::t_1b4ec3e53141d8 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncTestsConsolidatePackPersonalOs.Test.Mjs10c1f38d.md
+  s_9e2890bbe9d45c::t_4a982ae24a6409 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncTestsConsolidatePackPromotionGates.Test.Mjs503dae96.md
+  s_9e2890bbe9d45c::t_77449fc87cad05 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncTestsIngestWikiDriftGate.Test.Mjs116893a1.md
+  s_9e2890bbe9d45c::t_3707849dcf80b4 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncTestsKbSyncNightlyCliArgs.Test.Mjs8a99f3bd.md
+  s_9e2890bbe9d45c::t_39cb27f94808c2 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncTestsKeyRegistryConcurrency.Test.Mjs4ddc2047.md
+  s_9e2890bbe9d45c::t_99712dae58fd20 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncTestsLintInvariants.Test.MjsCe248bb1.md
+  s_9e2890bbe9d45c::t_60b94bf2c05fe8 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncTestsLintInvariantsRuntimeState.Test.Mjs094727d8.md
+  s_9e2890bbe9d45c::t_da1457f80a7065 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncTestsMcpAuditCompliance.Test.MjsF161a94d.md
+  s_9e2890bbe9d45c::t_309be8a5f35717 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncTestsModulesWikiAutohealEngine.Test.MjsA35ed504.md
+  s_9e2890bbe9d45c::t_5facd3ec2e2473 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncTestsNightlyDag.Test.Ts72b6b89a.md
+  s_9e2890bbe9d45c::t_9c80cef1e3f62b 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncTestsNightlyIngestContract.Test.MjsDc4ef8d9.md
+  s_9e2890bbe9d45c::t_dca264365e6e80 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncTestsNlmPackReplaceGateFuzz.Test.Mjs7273aece.md
+  s_9e2890bbe9d45c::t_3ecd437734c4bd 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncTestsNlmSourceBackend.Test.MjsB16d0386.md
+  s_9e2890bbe9d45c::t_af3e23c0aa185f 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncTestsNotebookAuditSummary.Test.Mjs8b04f708.md
+  s_9e2890bbe9d45c::t_0c96c1a0c3baba 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncTestsNotebookManifest.Test.Mjs4904d87c.md
+  s_9e2890bbe9d45c::t_73a35260031190 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncTestsNotebooklmSocialCreation.Test.Mjs785fc1a8.md
+  s_9e2890bbe9d45c::t_5bfe2e450d1fd3 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncTestsPreSyncCiGate.Test.Mjs770229a8.md
+  s_9e2890bbe9d45c::t_f3f206db0e0426 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncTestsScheduledClusterSyncStaleGuide.Test.MjsDe5bc6b0.md
+  s_9e2890bbe9d45c::t_01900dfd560775 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncTestsSharedLockLiveness.Test.MjsEb9fa97c.md
+  s_9e2890bbe9d45c::t_1fcf85723de992 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncTestsSleep.Test.Mjs99bb1eee.md
+  s_9e2890bbe9d45c::t_68ce78d59715a6 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncTestsSyncRollingLedgers.Test.Mjs8e75cb39.md
+  s_9e2890bbe9d45c::t_9dd8818787b1dd 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncTestsTriageDrift.Test.Mjs4e3fa8e7.md
+  s_9e2890bbe9d45c::t_a2cef23a4650cb 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncTestsTrmActKbsync20261206NlmToolforgeOmissionStaleRegistry.Test.Mjs2f090422.md
+  s_9e2890bbe9d45c::t_91ebe9d0b12788 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncTestsTrmActKbsync20261210NlmStalenessAuditFail.Test.Mjs4fc0021e.md
+  s_9e2890bbe9d45c::t_e728c8aed48e0a 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncTestsTrmActKbsync20261214SyncFailed9pageDriftAndEntropy.Test.MjsF4eb133f.md
+  s_9e2890bbe9d45c::t_f6d57987252b44 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncTestsTrmActKbsyncMainCiFailuresAnd9pageWikiDrift.Test.MjsD2e59fb4.md
+  s_9e2890bbe9d45c::t_cd2f97e6d90f91 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncTestsTrmActKbsyncNlmChatInjectionStalenessEntropyAudit.Test.Mjs1a58dd00.md
+  s_9e2890bbe9d45c::t_debf94a0071982 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncTestsTrmGapsRfcLinks.Test.Mjs91b03395.md
+  s_9e2890bbe9d45c::t_6057ba3192a492 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncTestsValidateStagingDiffSubdir.Test.MjsB61b5f12.md
+  s_9e2890bbe9d45c::t_afa634928f4e58 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncTestsVaultDashboardSchema.Test.MjsE904a9a1.md
+  s_9e2890bbe9d45c::t_7141c557a67cad 1-22
+obsidian/vault/wiki/kb-sync/wiki/KbSyncTestsWikiFrontmatterSanitization.Test.MjsF6d89727.md
+  s_9e2890bbe9d45c::t_398450c6e0158f 1-22
+obsidian/vault/wiki/kb-sync/wiki/KeyRegistryConcurrency.Test.Mjs.md
+  s_9e2890bbe9d45c::t_de3f048423d894 1-22
+obsidian/vault/wiki/kb-sync/wiki/LintInvariants.Mjs.md
+  s_9e2890bbe9d45c::t_fb4bb4109164af 1-22
+obsidian/vault/wiki/kb-sync/wiki/LintInvariants.Test.Mjs.md
+  s_9e2890bbe9d45c::t_919c8ae0ae47de 1-22
+obsidian/vault/wiki/kb-sync/wiki/LintInvariantsRuntimeState.Test.Mjs.md
+  s_9e2890bbe9d45c::t_51ae6079f52f0a 1-22
+obsidian/vault/wiki/kb-sync/wiki/LintInvariantsRuntimeState.Test.md
+  s_9e2890bbe9d45c::t_0b41ffbd735e7f 1-22
+obsidian/vault/wiki/kb-sync/wiki/McpAuditCompliance.Test.Mjs.md
+  s_9e2890bbe9d45c::t_d7620636de7ef7 1-22
+obsidian/vault/wiki/kb-sync/wiki/McpAuditCompliance.Test.md
+  s_9e2890bbe9d45c::t_9dfbfd00afd61c 1-22
+obsidian/vault/wiki/kb-sync/wiki/MiningQuestionManifest.Mjs.md
+  s_9e2890bbe9d45c::t_dcfbd4173f61b7 1-22
+obsidian/vault/wiki/kb-sync/wiki/MiningStatus.Mjs.md
+  s_9e2890bbe9d45c::t_18ac2e89309f37 1-22
+obsidian/vault/wiki/kb-sync/wiki/NightlyDag.Test.Ts.md
+  s_9e2890bbe9d45c::t_2b3e7fb486690c 1-22
+obsidian/vault/wiki/kb-sync/wiki/NightlyDag.Ts.md
+  s_9e2890bbe9d45c::t_24afcd1e35fa44 1-22
+obsidian/vault/wiki/kb-sync/wiki/NightlyIngestContract.Test.Mjs.md
+  s_9e2890bbe9d45c::t_5fb141e5bf29b2 1-22
+obsidian/vault/wiki/kb-sync/wiki/NightlyIngestContract.Test.md
+  s_9e2890bbe9d45c::t_8998ccfe9a934f 1-22
+obsidian/vault/wiki/kb-sync/wiki/NightlyIngestContract.V1.md
+  s_9e2890bbe9d45c::t_cade6bf00186a3 1-22
+obsidian/vault/wiki/kb-sync/wiki/NlmPackReplaceGateFuzz.Test.Mjs.md
+  s_9e2890bbe9d45c::t_1e5fc8b96e5836 1-22
+obsidian/vault/wiki/kb-sync/wiki/NlmSourceBackend.Mjs.md
+  s_9e2890bbe9d45c::t_eca61d8a213b09 1-22
+obsidian/vault/wiki/kb-sync/wiki/NlmSourceBackend.Test.Mjs.md
+  s_9e2890bbe9d45c::t_00ae755fb54c5c 1-22
+obsidian/vault/wiki/kb-sync/wiki/NotebookAuditSummary.Mjs.md
+  s_9e2890bbe9d45c::t_c34ff7e3cee9ca 1-22
+obsidian/vault/wiki/kb-sync/wiki/NotebookAuditSummary.Test.Mjs.md
+  s_9e2890bbe9d45c::t_3a806c056135ef 1-22
+obsidian/vault/wiki/kb-sync/wiki/NotebookAuditSummary.Test.md
+  s_9e2890bbe9d45c::t_a468dcc196477f 1-22
+obsidian/vault/wiki/kb-sync/wiki/NotebookAuditSummary.md
+  s_9e2890bbe9d45c::t_d1a41e702c328f 1-22
+obsidian/vault/wiki/kb-sync/wiki/NotebookManifest.Mjs.md
+  s_9e2890bbe9d45c::t_700a907fc733ef 1-22
+obsidian/vault/wiki/kb-sync/wiki/NotebookManifest.Test.Mjs.md
+  s_9e2890bbe9d45c::t_130fbad1ce06ae 1-22
+obsidian/vault/wiki/kb-sync/wiki/NotebooklmSocialCreation.Test.Mjs.md
+  s_9e2890bbe9d45c::t_8495a53c509498 1-22
+obsidian/vault/wiki/kb-sync/wiki/NotebooklmSocialCreation.Test.md
+  s_9e2890bbe9d45c::t_6f41055611b2e3 1-22
+obsidian/vault/wiki/kb-sync/wiki/PidLock.Mjs.md
+  s_9e2890bbe9d45c::t_f4479dc2e7343e 1-22
+obsidian/vault/wiki/kb-sync/wiki/PreSyncCiGate.Test.Mjs.md
+  s_9e2890bbe9d45c::t_95210347721290 1-22
+obsidian/vault/wiki/kb-sync/wiki/PreSyncCiGate.Test.md
+  s_9e2890bbe9d45c::t_2e86c5fedb2919 1-22
+obsidian/vault/wiki/kb-sync/wiki/PublishImmersiveBriefing.Mjs.md
+  s_9e2890bbe9d45c::t_498e46cf5ef21f 1-22
+obsidian/vault/wiki/kb-sync/wiki/PublishImmersiveBriefing.md
+  s_9e2890bbe9d45c::t_486a6c9333744d 1-22
+obsidian/vault/wiki/kb-sync/wiki/RafMuseumGap0206PrimaryArchiveRecords.md
+  s_9e2890bbe9d45c::t_dd05bc99ddb39d 1-22
+obsidian/vault/wiki/kb-sync/wiki/RawActionCard.Schema.md
+  s_9e2890bbe9d45c::t_9c8fa3a2e1f77c 1-22
+obsidian/vault/wiki/kb-sync/wiki/RegisterSocialCreation.Ps1.md
+  s_9e2890bbe9d45c::t_6407dc23c9c830 1-22
+obsidian/vault/wiki/kb-sync/wiki/RegisterSocialCreation.md
+  s_9e2890bbe9d45c::t_3ebc3c94943d61 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcFilenameCollisions.Test.md
+  s_9e2890bbe9d45c::t_1985783e5ca05a 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap01AgentHarnessesLocalExecutionAgentHarnessesLocalExecuti4cffbd21.md
+  s_9e2890bbe9d45c::t_e0dff55dc91576 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap01AgentHarnessesLocalExecutionAgentHarnessesLocalExecutiBaa1ec31.md
+  s_9e2890bbe9d45c::t_f23d9a631198f4 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap01CastIronCharlieResearchLogsCastIronCharlieResearchLo04c65655.md
+  s_9e2890bbe9d45c::t_06908e8e79a5b7 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap01CastIronCharlieResearchLogsCastIronCharlieResearchLo8b3e6006.md
+  s_9e2890bbe9d45c::t_9d235816976088 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap01CastIronCharlieResearchLogsCastIronCharlieResearchLoD823a64d.md
+  s_9e2890bbe9d45c::t_d36c2af16d0167 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap01CastironcharlieFacebookCastironcharlieFacebookDyn4c819854.md
+  s_9e2890bbe9d45c::t_c95d7f32e12bcb 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap01CicDailyResearchCicDailyResearchFollowUpB66aac6a.md
+  s_9e2890bbe9d45c::t_7f2892aee75bf1 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap01CicFordExecutiveDynamicsPoliticsCicFordExecutiveDynamicsPA402c0a2.md
+  s_9e2890bbe9d45c::t_9d1f0851e3bc1f 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap01CicFordExecutiveDynamicsPoliticsCicFordExecutiveDynamicsPFbb8008a.md
+  s_9e2890bbe9d45c::t_b4e66cb00d9157 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap01CicMiamiEstateFloridaRetirementCicMiamiEstateFloridaRetiCf38bd9a.md
+  s_9e2890bbe9d45c::t_5908a720ba5f82 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap01CicMiamiEstateFloridaRetirementCicMiamiEstateFloridaRetiD27b441c.md
+  s_9e2890bbe9d45c::t_0356516801bfba 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap01CicPostWarCicPostWarDynSrc856527030e6c5346.md
+  s_9e2890bbe9d45c::t_7ed7675a6756b1 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap01CicRedditCicRedditDynSrc30c1804eC919ab022.md
+  s_9e2890bbe9d45c::t_91dbe8b7381b92 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap01CicResearchDeltasLivingMatrixCicResearchDeltasLivingMa7561d4e4.md
+  s_9e2890bbe9d45c::t_31fab8850373f8 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap01CicResearchDeltasLivingMatrixCicResearchDeltasLivingMaA8ca119a.md
+  s_9e2890bbe9d45c::t_fa0ffea0c81da2 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap01CicResearchDeltasLivingMatrixCicResearchDeltasLivingMaBfa7bdd1.md
+  s_9e2890bbe9d45c::t_5573787f0bf988 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap01CicRougeModelTMovingAssemblyLineCicRougeModelTMovingAsseBb07e4fc.md
+  s_9e2890bbe9d45c::t_336a021e86eff3 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap01CicRougeModelTMovingAssemblyLineCicRougeModelTMovingAsseE629ade8.md
+  s_9e2890bbe9d45c::t_87b2d514da7fff 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap01CicWillowRunAviationEngineeringCicWillowRunAviationEngin664286e9.md
+  s_9e2890bbe9d45c::t_9f425cc41a60a4 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap01CicWillowRunAviationEngineeringCicWillowRunAviationEnginBd88edd6.md
+  s_9e2890bbe9d45c::t_e3668ba3df0cc7 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap01CicWillysOverlandCicWillysOverlandDynSrcE84550fc0.md
+  s_9e2890bbe9d45c::t_c9b42010158470 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap01ImperialWarMuseumExhibitsImperialWarMuseumExhibits.md
+  s_9e2890bbe9d45c::t_c09f55e85d5a7d 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap01ImperialWarMuseumExhibitsImperialWarMuseumExhibits118969a6.md
+  s_9e2890bbe9d45c::t_d54039e8c3e286 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap01ImperialWarMuseumExhibitsImperialWarMuseumExhibitsD000f1c4.md
+  s_9e2890bbe9d45c::t_e5c6ab108eb7c4 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap01IronledgerArchitectureIronledgerArchitectureDynSFea254fa.md
+  s_9e2890bbe9d45c::t_eaee743545cdf8 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap01IronledgerArchitectureIronledgerArchitectureFollo939164dd.md
+  s_9e2890bbe9d45c::t_78892c4e804fce 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap01OpenDevIssuesOpenDevIssuesCiCdTriage494891ab.md
+  s_9e2890bbe9d45c::t_b98b4297750806 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap01OpenDevIssuesOpenDevIssuesCiCdTriageD8fd617f.md
+  s_9e2890bbe9d45c::t_217f150268d438 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap01PersonalOsPersonalOsHouseholdUtiliti5ab319bf.md
+  s_9e2890bbe9d45c::t_a8f40875f44eb3 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap01PersonalOsPersonalOsHouseholdUtilitiC6e3d7bc.md
+  s_9e2890bbe9d45c::t_f6f24992a66e09 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap01RewriteLabsSsgRedesignPlatformRewriteLabsSsgRedesignPla2fce8776.md
+  s_9e2890bbe9d45c::t_88507247b884fe 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap01RewriteLabsSsgRedesignPlatformRewriteLabsSsgRedesignPlaA818c81e.md
+  s_9e2890bbe9d45c::t_f8590c7e16deab 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap01RoyalAirForceMuseumExhibitionRoyalAirForceMuseumExhibi.md
+  s_9e2890bbe9d45c::t_c33f7d962fa8f0 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap01RoyalAirForceMuseumExhibitionRoyalAirForceMuseumExhibiC54b7414.md
+  s_9e2890bbe9d45c::t_faf16e24df36fc 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap01RoyalAirForceMuseumExhibitionRoyalAirForceMuseumExhibiEc81f40c.md
+  s_9e2890bbe9d45c::t_364b6572bd65f1 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap01SigilProtocolFederationSigilProtocolFederationDynAa181a42.md
+  s_9e2890bbe9d45c::t_419bf56df05aa7 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap01SigilProtocolFederationSigilProtocolFederationFol3d2fbddf.md
+  s_9e2890bbe9d45c::t_b9cbfb8f6d0461 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap01TheSorensenPhotographicArchiveTheSorensenPhotographicArc0010fb01.md
+  s_9e2890bbe9d45c::t_48d8ffe4078e06 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap01TheSorensenPhotographicArchiveTheSorensenPhotographicArc540629f6.md
+  s_9e2890bbe9d45c::t_ee7309b76d9a22 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap01TheSorensenPhotographicArchiveTheSorensenPhotographicArc8b5fc1d0.md
+  s_9e2890bbe9d45c::t_2d9b26e0d83f23 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap01WillowRunVideosWillowRunVideosDynSrc1faAe5829ca.md
+  s_9e2890bbe9d45c::t_ab226934550a0f 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap01WillowRunVideosWillowRunVideosDynSrc39f.md
+  s_9e2890bbe9d45c::t_61f4ae78496e75 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap01WillowRunVideosWillowRunVideosDynSrc39fC799a411.md
+  s_9e2890bbe9d45c::t_f9bcd560fc3d25 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap01WillowRunVideosWillowRunVideosUnderSourc.md
+  s_9e2890bbe9d45c::t_9e4b49d3e52b68 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap02AgentHarnessesLocalExecutionAgentHarnessesLocalExecuti9da4ecd5.md
+  s_9e2890bbe9d45c::t_8f1a32371004da 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap02CastIronCharlieResearchLogsCastIronCharlieResearchLo3a411150.md
+  s_9e2890bbe9d45c::t_5ccb13b7327ca9 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap02CastIronCharlieResearchLogsCastIronCharlieResearchLo9937fb19.md
+  s_9e2890bbe9d45c::t_461f504cdc2a2e 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap02CastIronCharlieResearchLogsCastIronCharlieResearchLoBbbf20f5.md
+  s_9e2890bbe9d45c::t_6edb638f2a4ca1 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap02CastironcharlieFacebookCastironcharlieFacebookDynCacfa8de.md
+  s_9e2890bbe9d45c::t_a52c136400266e 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap02CicDailyResearchCicDailyResearchDynSrc0893d9bc1f.md
+  s_9e2890bbe9d45c::t_7d5d7a3cbc7b62 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap02CicFordExecutiveDynamicsPoliticsCicFordExecutiveDynamicsP07345db9.md
+  s_9e2890bbe9d45c::t_37dc899eff88cf 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap02CicFordExecutiveDynamicsPoliticsCicFordExecutiveDynamicsPF2bd5c56.md
+  s_9e2890bbe9d45c::t_e8f4a88fc3ece7 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap02CicMiamiEstateFloridaRetirementCicMiamiEstateFloridaReti7908b24d.md
+  s_9e2890bbe9d45c::t_730f4461a64ca4 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap02CicMiamiEstateFloridaRetirementCicMiamiEstateFloridaRetiE74ed239.md
+  s_9e2890bbe9d45c::t_0c0742bdd455f0 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap02CicPostWarCicPostWarDynSrc85652703D625feef.md
+  s_9e2890bbe9d45c::t_bfb534b5126783 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap02CicResearchDeltasLivingMatrixCicResearchDeltasLivingMa55840b4d.md
+  s_9e2890bbe9d45c::t_dcb6cefc6e0d67 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap02CicResearchDeltasLivingMatrixCicResearchDeltasLivingMa82e9c171.md
+  s_9e2890bbe9d45c::t_5d86822b614724 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap02CicResearchDeltasLivingMatrixCicResearchDeltasLivingMa8b0f3f8b.md
+  s_9e2890bbe9d45c::t_05add036451816 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap02CicRougeModelTMovingAssemblyLineCicRougeModelTMovingAsse409791cd.md
+  s_9e2890bbe9d45c::t_9b6aca9ac30071 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap02CicRougeModelTMovingAssemblyLineCicRougeModelTMovingAsseC5ae032e.md
+  s_9e2890bbe9d45c::t_9fbee83417fbae 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap02CicWillowRunAviationEngineeringCicWillowRunAviationEngin8c5c6ad2.md
+  s_9e2890bbe9d45c::t_423d62b9a79b32 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap02CicWillowRunAviationEngineeringCicWillowRunAviationEnginBc364e04.md
+  s_9e2890bbe9d45c::t_e90dcc991e741a 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap02CicWillysOverlandCicWillysOverlandDynSrcEAf66153b.md
+  s_9e2890bbe9d45c::t_dcc5b0f1e200d1 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap02ImperialWarMuseumExhibitsImperialWarMuseumExhibits.md
+  s_9e2890bbe9d45c::t_ee888c2751378a 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap02ImperialWarMuseumExhibitsImperialWarMuseumExhibits0b75a087.md
+  s_9e2890bbe9d45c::t_24b044e5e5f7c5 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap02ImperialWarMuseumExhibitsImperialWarMuseumExhibits0c6d3179.md
+  s_9e2890bbe9d45c::t_9dc0e6a2df95c4 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap02IronledgerArchitectureIronledgerArchitectureAdjac44838d87.md
+  s_9e2890bbe9d45c::t_0d0a232c7fca8e 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap02IronledgerArchitectureIronledgerArchitectureDynS13567ff6.md
+  s_9e2890bbe9d45c::t_02d86385ff72b8 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap02OpenDevIssuesOpenDevIssuesCiCdTriage46f7f9c3.md
+  s_9e2890bbe9d45c::t_4472c92ba7737f 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap02OpenDevIssuesOpenDevIssuesCiCdTriageFc03081c.md
+  s_9e2890bbe9d45c::t_9cff31b4a67074 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap02PersonalOsPersonalOsHouseholdUtiliti39967cbb.md
+  s_9e2890bbe9d45c::t_026077d9ef6f46 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap02PersonalOsPersonalOsHouseholdUtiliti4c14480b.md
+  s_9e2890bbe9d45c::t_3038ddb2362f0e 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap02RewriteLabsSsgRedesignPlatformRewriteLabsSsgRedesignPla01219673.md
+  s_9e2890bbe9d45c::t_d0aa7912d1d665 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap02RewriteLabsSsgRedesignPlatformRewriteLabsSsgRedesignPlaBb1a96e5.md
+  s_9e2890bbe9d45c::t_b8f116e58b8ad1 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap02RoyalAirForceMuseumExhibitionRoyalAirForceMuseumExhibi.md
+  s_9e2890bbe9d45c::t_3c722fefc151c5 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap02RoyalAirForceMuseumExhibitionRoyalAirForceMuseumExhibi50c007b0.md
+  s_9e2890bbe9d45c::t_e8761d5631fc9d 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap02RoyalAirForceMuseumExhibitionRoyalAirForceMuseumExhibi59b28521.md
+  s_9e2890bbe9d45c::t_7bbd04d0a0c388 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap02SigilProtocolFederationSigilProtocolFederationDyn3f43e12b.md
+  s_9e2890bbe9d45c::t_d707559ac717c9 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap02SigilProtocolFederationSigilProtocolFederationFolF870ac44.md
+  s_9e2890bbe9d45c::t_cc338193da4734 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap02TheSorensenPhotographicArchiveTheSorensenPhotographicArc343c3211.md
+  s_9e2890bbe9d45c::t_a2e1716eccc909 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap02TheSorensenPhotographicArchiveTheSorensenPhotographicArc53b0c79c.md
+  s_9e2890bbe9d45c::t_bc971f4687e0ca 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap02TheSorensenPhotographicArchiveTheSorensenPhotographicArcFca61aab.md
+  s_9e2890bbe9d45c::t_763abd389815fb 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap02WillowRunVideosWillowRunVideosDynSrc1faBad7599e.md
+  s_9e2890bbe9d45c::t_407bdfa5163e16 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap02WillowRunVideosWillowRunVideosDynSrc39f.md
+  s_9e2890bbe9d45c::t_1762978203cf00 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap02WillowRunVideosWillowRunVideosDynSrc39f57a23475.md
+  s_9e2890bbe9d45c::t_4d9dad9fe5c726 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap02WillowRunVideosWillowRunVideosUnderSourc.md
+  s_9e2890bbe9d45c::t_dc4afed4c8225e 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap03AgentHarnessesLocalExecutionAgentHarnessesLocalExecuti8775c0f0.md
+  s_9e2890bbe9d45c::t_ad7e32785a4d25 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap03CastIronCharlieResearchLogsCastIronCharlieResearchLo145feceb.md
+  s_9e2890bbe9d45c::t_dfcb290dd9fd57 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap03CastIronCharlieResearchLogsCastIronCharlieResearchLoA6aca5cc.md
+  s_9e2890bbe9d45c::t_084e1507d906ad 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap03CastIronCharlieResearchLogsCastIronCharlieResearchLoCd9f9c44.md
+  s_9e2890bbe9d45c::t_c617b0e1adafc8 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap03CastironcharlieFacebookCastironcharlieFacebookDynF6c281c8.md
+  s_9e2890bbe9d45c::t_a003d1c0c24cf3 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap03CastironcharlieFacebookCastironcharlieFacebookDyna4faeedb9.md
+  s_9e2890bbe9d45c::t_cdc9ff07020928 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap03CicDailyResearchCicDailyResearchDynamicGaA9f17ce1.md
+  s_9e2890bbe9d45c::t_c4adaa4753624f 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap03CicFordExecutiveDynamicsPoliticsCicFordExecutiveDynamicsP27ba921f.md
+  s_9e2890bbe9d45c::t_b0ab1dcc39a9e7 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap03CicFordExecutiveDynamicsPoliticsCicFordExecutiveDynamicsPC1014fbd.md
+  s_9e2890bbe9d45c::t_0a2e9d3ffb0e73 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap03CicMiamiEstateFloridaRetirementCicMiamiEstateFloridaReti7bf1d439.md
+  s_9e2890bbe9d45c::t_42eb930a0932d7 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap03CicMiamiEstateFloridaRetirementCicMiamiEstateFloridaRetiDeff5ef4.md
+  s_9e2890bbe9d45c::t_92dd7f44db3056 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap03CicResearchDeltasLivingMatrixCicResearchDeltasLivingMa307c7739.md
+  s_9e2890bbe9d45c::t_ed32e954bc850f 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap03CicResearchDeltasLivingMatrixCicResearchDeltasLivingMa59535565.md
+  s_9e2890bbe9d45c::t_c6827509c53a11 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap03CicResearchDeltasLivingMatrixCicResearchDeltasLivingMaEcd5b6ac.md
+  s_9e2890bbe9d45c::t_e6131ded4ac259 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap03CicRougeModelTMovingAssemblyLineCicRougeModelTMovingAsse19ba3667.md
+  s_9e2890bbe9d45c::t_3c374d49d14d93 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap03CicRougeModelTMovingAssemblyLineCicRougeModelTMovingAsse59c0edf9.md
+  s_9e2890bbe9d45c::t_7fb85054a3fd6a 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap03CicWillowRunAviationEngineeringCicWillowRunAviationEngin0f8b6d80.md
+  s_9e2890bbe9d45c::t_54cca7b07f7a7f 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap03CicWillowRunAviationEngineeringCicWillowRunAviationEngin9d1a2be0.md
+  s_9e2890bbe9d45c::t_7ca8021ca57fe6 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap03CicWillysOverlandCicWillysOverlandDynamicG9172d147.md
+  s_9e2890bbe9d45c::t_c908a97a05c4eb 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap03ImperialWarMuseumExhibitsImperialWarMuseumExhibits.md
+  s_9e2890bbe9d45c::t_163705acf6c070 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap03ImperialWarMuseumExhibitsImperialWarMuseumExhibits89664ead.md
+  s_9e2890bbe9d45c::t_b20bf04f6ea132 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap03ImperialWarMuseumExhibitsImperialWarMuseumExhibitsF5b0bd13.md
+  s_9e2890bbe9d45c::t_089795eff44420 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap03IronledgerArchitectureIronledgerArchitectureDynamCf6141ab.md
+  s_9e2890bbe9d45c::t_63169f9a1bf79d 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap03IronledgerArchitectureIronledgerArchitectureUnder8d5a5e15.md
+  s_9e2890bbe9d45c::t_56267607d2d241 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap03OpenDevIssuesOpenDevIssuesCiCdTriage77c8ec63.md
+  s_9e2890bbe9d45c::t_673294c781efdf 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap03OpenDevIssuesOpenDevIssuesCiCdTriageB77d5fc1.md
+  s_9e2890bbe9d45c::t_e7325015c541d9 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap03PersonalOsPersonalOsHouseholdUtiliti4e387249.md
+  s_9e2890bbe9d45c::t_c3b2fe4fe53706 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap03PersonalOsPersonalOsHouseholdUtiliti65cef34c.md
+  s_9e2890bbe9d45c::t_cdfaa35d684f1e 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap03RewriteLabsSsgRedesignPlatformRewriteLabsSsgRedesignPla2813b00e.md
+  s_9e2890bbe9d45c::t_22d4dd8ef42366 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap03RewriteLabsSsgRedesignPlatformRewriteLabsSsgRedesignPla59642297.md
+  s_9e2890bbe9d45c::t_fb2c0d68e8bbd0 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap03RoyalAirForceMuseumExhibitionRoyalAirForceMuseumExhibi.md
+  s_9e2890bbe9d45c::t_ced3f54f00e15f 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap03RoyalAirForceMuseumExhibitionRoyalAirForceMuseumExhibi37e6edfd.md
+  s_9e2890bbe9d45c::t_47f88be23d1bc6 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap03RoyalAirForceMuseumExhibitionRoyalAirForceMuseumExhibiA3fc2c53.md
+  s_9e2890bbe9d45c::t_54fcf3432b9e27 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap03SigilProtocolFederationSigilProtocolFederationDyn4cca046c.md
+  s_9e2890bbe9d45c::t_484a9138a355f0 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap03TheSorensenPhotographicArchiveTheSorensenPhotographicArc34d895fb.md
+  s_9e2890bbe9d45c::t_eff5b4a5017f43 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap03TheSorensenPhotographicArchiveTheSorensenPhotographicArc8bd7ae3e.md
+  s_9e2890bbe9d45c::t_9a634ed6d102af 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap03TheSorensenPhotographicArchiveTheSorensenPhotographicArcC1ac582a.md
+  s_9e2890bbe9d45c::t_af645309697537 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap03WillowRunVideosWillowRunVideosDynamicGap1628b56c.md
+  s_9e2890bbe9d45c::t_0e029c8314875e 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap03WillowRunVideosWillowRunVideosDynamicGap1d83fac6.md
+  s_9e2890bbe9d45c::t_879936e757112d 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap04AgentHarnessesLocalExecutionAgentHarnessesLocalExecutiC86717cd.md
+  s_9e2890bbe9d45c::t_3b95f31e67f70a 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap04CastIronCharlieResearchLogsCastIronCharlieResearchLo15720174.md
+  s_9e2890bbe9d45c::t_452bfce6a756cd 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap04CastIronCharlieResearchLogsCastIronCharlieResearchLo7a2f54ae.md
+  s_9e2890bbe9d45c::t_0e00333b3150f5 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap04CastIronCharlieResearchLogsCastIronCharlieResearchLoBd0fdec8.md
+  s_9e2890bbe9d45c::t_c3b43b25704114 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap04CastironcharlieFacebookCastironcharlieFacebookDyna71ffde18.md
+  s_9e2890bbe9d45c::t_fbeed0eec707fe 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap04CicDailyResearchCicDailyResearchUnderSour8e0fa52d.md
+  s_9e2890bbe9d45c::t_3fb43e35c12f26 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap04CicFordExecutiveDynamicsPoliticsCicFordExecutiveDynamicsP26643102.md
+  s_9e2890bbe9d45c::t_fd57988c76d059 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap04CicMiamiEstateFloridaRetirementCicMiamiEstateFloridaRetiDc2033f7.md
+  s_9e2890bbe9d45c::t_1814f2e16116b8 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap04CicMiamiEstateFloridaRetirementCicMiamiEstateFloridaRetiFb6aec2d.md
+  s_9e2890bbe9d45c::t_8570fb57e8ef3b 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap04CicResearchDeltasLivingMatrixCicResearchDeltasLivingMa9588b61c.md
+  s_9e2890bbe9d45c::t_4d7743b9bc9aec 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap04CicResearchDeltasLivingMatrixCicResearchDeltasLivingMaD98eb322.md
+  s_9e2890bbe9d45c::t_2509e2b406ebd2 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap04CicResearchDeltasLivingMatrixCicResearchDeltasLivingMaF205c5de.md
+  s_9e2890bbe9d45c::t_1b46b33834e44d 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap04CicRougeModelTMovingAssemblyLineCicRougeModelTMovingAsse053cf78f.md
+  s_9e2890bbe9d45c::t_a1ce795c8f61d3 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap04CicRougeModelTMovingAssemblyLineCicRougeModelTMovingAsse9dfdef3b.md
+  s_9e2890bbe9d45c::t_f802ce303f2a98 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap04CicWillowRunAviationEngineeringCicWillowRunAviationEngin19c65a33.md
+  s_9e2890bbe9d45c::t_9e30d785f3fe04 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap04CicWillowRunAviationEngineeringCicWillowRunAviationEnginCd923bac.md
+  s_9e2890bbe9d45c::t_f375f9caae5d96 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap04CicWillysOverlandCicWillysOverlandDynamicG97b737d1.md
+  s_9e2890bbe9d45c::t_9fb96e657069ac 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap04ImperialWarMuseumExhibitsImperialWarMuseumExhibits.md
+  s_9e2890bbe9d45c::t_45ddfa2f902646 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap04ImperialWarMuseumExhibitsImperialWarMuseumExhibits35158f48.md
+  s_9e2890bbe9d45c::t_759eef663e807c 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap04ImperialWarMuseumExhibitsImperialWarMuseumExhibits8e110ae8.md
+  s_9e2890bbe9d45c::t_f114cf7d8e6716 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap04IronledgerArchitectureIronledgerArchitectureDynamCe47a2d9.md
+  s_9e2890bbe9d45c::t_1b46b31861f80e 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap04IronledgerArchitectureIronledgerArchitectureOpen48eb4e8b.md
+  s_9e2890bbe9d45c::t_82b67f9e2b7ac2 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap04OpenDevIssuesOpenDevIssuesCiCdTriage4fc1b297.md
+  s_9e2890bbe9d45c::t_54aa2a4dababdb 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap04OpenDevIssuesOpenDevIssuesCiCdTriage59e2472d.md
+  s_9e2890bbe9d45c::t_cbc9b8719d6b8f 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap04PersonalOsPersonalOsHouseholdUtiliti0e9cb29b.md
+  s_9e2890bbe9d45c::t_4f624af466322f 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap04PersonalOsPersonalOsHouseholdUtilitiE53b0a4b.md
+  s_9e2890bbe9d45c::t_01ca25d7134f4e 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap04RewriteLabsSsgRedesignPlatformRewriteLabsSsgRedesignPla00669145.md
+  s_9e2890bbe9d45c::t_a799a88e609828 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap04RewriteLabsSsgRedesignPlatformRewriteLabsSsgRedesignPla2d62e20b.md
+  s_9e2890bbe9d45c::t_74d6604f2b2138 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap04RoyalAirForceMuseumExhibitionRoyalAirForceMuseumExhibi.md
+  s_9e2890bbe9d45c::t_231db988ef0189 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap04RoyalAirForceMuseumExhibitionRoyalAirForceMuseumExhibi4c87cbf6.md
+  s_9e2890bbe9d45c::t_6802dfbe4193ea 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap04RoyalAirForceMuseumExhibitionRoyalAirForceMuseumExhibiC4c0ce21.md
+  s_9e2890bbe9d45c::t_ee71ca7daae205 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap04SigilProtocolFederationSigilProtocolFederationAdjA145f5be.md
+  s_9e2890bbe9d45c::t_63e7f2c0bec3a7 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap04SigilProtocolFederationSigilProtocolFederationDyn49602581.md
+  s_9e2890bbe9d45c::t_c624a8a9fe68ca 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap04TheSorensenPhotographicArchiveTheSorensenPhotographicArc38609392.md
+  s_9e2890bbe9d45c::t_a9fb88caafdf5e 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap04TheSorensenPhotographicArchiveTheSorensenPhotographicArcA64cfae1.md
+  s_9e2890bbe9d45c::t_69e7feda3d2766 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap04TheSorensenPhotographicArchiveTheSorensenPhotographicArcAe2330a8.md
+  s_9e2890bbe9d45c::t_93e70caf7cec90 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap04WillowRunVideosWillowRunVideosDynamicGapAa6033d0.md
+  s_9e2890bbe9d45c::t_2bc94f3248b6e2 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap04WillowRunVideosWillowRunVideosDynamicGapF2447879.md
+  s_9e2890bbe9d45c::t_da84b41a5531f3 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap05AgentHarnessesLocalExecutionAgentHarnessesLocalExecuti19818c83.md
+  s_9e2890bbe9d45c::t_cdaf6501858008 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap05AgentHarnessesLocalExecutionAgentHarnessesLocalExecutiBa494373.md
+  s_9e2890bbe9d45c::t_5e65d413b7de84 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap05CastIronCharlieResearchLogsCastIronCharlieResearchLoB38e4f8c.md
+  s_9e2890bbe9d45c::t_89ae2f8f538120 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap05CastIronCharlieResearchLogsCastIronCharlieResearchLoCfaad2c5.md
+  s_9e2890bbe9d45c::t_ba6ff5b48ebd92 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap05CastIronCharlieResearchLogsCastIronCharlieResearchLoD1b9ef8f.md
+  s_9e2890bbe9d45c::t_95404471d6f273 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap05CastironcharlieFacebookCastironcharlieFacebookDyna9735e68c.md
+  s_9e2890bbe9d45c::t_a969367cdbd8db 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap05CicDailyResearchCicDailyResearchUnderSour6067c319.md
+  s_9e2890bbe9d45c::t_58b368fe48d0e8 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap05CicFordExecutiveDynamicsPoliticsCicFordExecutiveDynamicsPBc495be2.md
+  s_9e2890bbe9d45c::t_b2b56540a19577 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap05CicMiamiEstateFloridaRetirementCicMiamiEstateFloridaReti1fa52cbd.md
+  s_9e2890bbe9d45c::t_3d639bf094b894 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap05CicMiamiEstateFloridaRetirementCicMiamiEstateFloridaReti457a9696.md
+  s_9e2890bbe9d45c::t_29bfe1785d210e 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap05CicResearchDeltasLivingMatrixCicResearchDeltasLivingMa391ac4e2.md
+  s_9e2890bbe9d45c::t_7d32d00bb4b39e 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap05CicResearchDeltasLivingMatrixCicResearchDeltasLivingMa3934d95b.md
+  s_9e2890bbe9d45c::t_72e6cde7b1bbb8 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap05CicResearchDeltasLivingMatrixCicResearchDeltasLivingMa3d7c2699.md
+  s_9e2890bbe9d45c::t_01e77de06283db 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap05CicRougeModelTMovingAssemblyLineCicRougeModelTMovingAsse72fd1512.md
+  s_9e2890bbe9d45c::t_a7e59b71d2ef6a 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap05CicRougeModelTMovingAssemblyLineCicRougeModelTMovingAsseC712e45d.md
+  s_9e2890bbe9d45c::t_10498b4d23f7e5 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap05CicWillowRunAviationEngineeringCicWillowRunAviationEngin3a9e14ef.md
+  s_9e2890bbe9d45c::t_d254cec4a1e171 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap05CicWillowRunAviationEngineeringCicWillowRunAviationEngin8224229a.md
+  s_9e2890bbe9d45c::t_d1be322e5576ea 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap05CicWillysOverlandCicWillysOverlandDynamicGFc3781ca.md
+  s_9e2890bbe9d45c::t_488e8bcbc33928 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap05ImperialWarMuseumExhibitsImperialWarMuseumExhibits.md
+  s_9e2890bbe9d45c::t_cb0d94c8dac208 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap05ImperialWarMuseumExhibitsImperialWarMuseumExhibits9a0d3f8e.md
+  s_9e2890bbe9d45c::t_67b629abd34674 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap05ImperialWarMuseumExhibitsImperialWarMuseumExhibitsBcac1a9c.md
+  s_9e2890bbe9d45c::t_a77dc51326c585 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap05IronledgerArchitectureIronledgerArchitectureDynS6090047f.md
+  s_9e2890bbe9d45c::t_0b1802fa3a2330 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap05IronledgerArchitectureIronledgerArchitectureDynam7050545c.md
+  s_9e2890bbe9d45c::t_5938e8e304253e 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap05OpenDevIssuesOpenDevIssuesCiCdTriage012e5038.md
+  s_9e2890bbe9d45c::t_f82ec768af90b0 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap05OpenDevIssuesOpenDevIssuesCiCdTriage43a5d074.md
+  s_9e2890bbe9d45c::t_63ec9fe75643be 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap05PersonalOsPersonalOsHouseholdUtiliti08844ae2.md
+  s_9e2890bbe9d45c::t_49a88e6ba3a19b 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap05PersonalOsPersonalOsHouseholdUtiliti472872a6.md
+  s_9e2890bbe9d45c::t_c721e8ae18c1de 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap05RewriteLabsSsgRedesignPlatformRewriteLabsSsgRedesignPla4af929be.md
+  s_9e2890bbe9d45c::t_e44746bd61fc99 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap05RewriteLabsSsgRedesignPlatformRewriteLabsSsgRedesignPla8b2fd2a7.md
+  s_9e2890bbe9d45c::t_ec18a74917d247 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap05RoyalAirForceMuseumExhibitionRoyalAirForceMuseumExhibi.md
+  s_9e2890bbe9d45c::t_851a86bc5a84be 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap05RoyalAirForceMuseumExhibitionRoyalAirForceMuseumExhibi75746282.md
+  s_9e2890bbe9d45c::t_8afc1c9e01602c 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap05RoyalAirForceMuseumExhibitionRoyalAirForceMuseumExhibiC41152fc.md
+  s_9e2890bbe9d45c::t_c5991ab1096b3b 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap05SigilProtocolFederationSigilProtocolFederationDynDb258899.md
+  s_9e2890bbe9d45c::t_22599e23d77e46 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap05TheSorensenPhotographicArchiveTheSorensenPhotographicArc0b6f94d7.md
+  s_9e2890bbe9d45c::t_90512985daf604 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap05TheSorensenPhotographicArchiveTheSorensenPhotographicArc3e00d567.md
+  s_9e2890bbe9d45c::t_da862be40fe058 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap05TheSorensenPhotographicArchiveTheSorensenPhotographicArcD5b8c76a.md
+  s_9e2890bbe9d45c::t_cf8e995a80f11a 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap05WillowRunVideosWillowRunVideosDynamicGapA2677437.md
+  s_9e2890bbe9d45c::t_cb671a11c3bdc2 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap05WillowRunVideosWillowRunVideosDynamicGapBd9bab00.md
+  s_9e2890bbe9d45c::t_bf5f19035b5565 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap06CastIronCharlieResearchLogsCastIronCharlieResearchLo27ac522a.md
+  s_9e2890bbe9d45c::t_9558386aff41e6 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap06CastIronCharlieResearchLogsCastIronCharlieResearchLo83e12803.md
+  s_9e2890bbe9d45c::t_66a6a840de2f17 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap06CastIronCharlieResearchLogsCastIronCharlieResearchLoA72f0adc.md
+  s_9e2890bbe9d45c::t_f667203fabd28c 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap06CastironcharlieFacebookCastironcharlieFacebookDyna67582874.md
+  s_9e2890bbe9d45c::t_2ce334ea63d303 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap06CicDailyResearchCicDailyResearchOpenContr5d40c94c.md
+  s_9e2890bbe9d45c::t_6a75962ed1f617 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap06CicFordExecutiveDynamicsPoliticsCicFordExecutiveDynamicsP7acb094b.md
+  s_9e2890bbe9d45c::t_c03e956bed0ab2 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap06CicMiamiEstateFloridaRetirementCicMiamiEstateFloridaReti9418c149.md
+  s_9e2890bbe9d45c::t_d9fe544dbe1ad0 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap06CicMiamiEstateFloridaRetirementCicMiamiEstateFloridaRetiF1e9dec4.md
+  s_9e2890bbe9d45c::t_e867a5c0b492a9 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap06CicResearchDeltasLivingMatrixCicResearchDeltasLivingMa481a8251.md
+  s_9e2890bbe9d45c::t_7c618d4bd97984 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap06CicResearchDeltasLivingMatrixCicResearchDeltasLivingMaBac8b962.md
+  s_9e2890bbe9d45c::t_3eb42707ddeacf 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap06CicRougeModelTMovingAssemblyLineCicRougeModelTMovingAsseC26a1c8a.md
+  s_9e2890bbe9d45c::t_dfbc8a6ee8df65 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap06CicRougeModelTMovingAssemblyLineCicRougeModelTMovingAsseDef3b605.md
+  s_9e2890bbe9d45c::t_78a8ae03894f79 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap06CicWillowRunAviationEngineeringCicWillowRunAviationEngin21fb6dec.md
+  s_9e2890bbe9d45c::t_af7162845ff054 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap06CicWillowRunAviationEngineeringCicWillowRunAviationEnginC6e6539c.md
+  s_9e2890bbe9d45c::t_8036eb36ac90f0 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap06CicWillysOverlandCicWillysOverlandDynamicG2946ab37.md
+  s_9e2890bbe9d45c::t_6ba7d8fe34623f 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap06ImperialWarMuseumExhibitsImperialWarMuseumExhibits.md
+  s_9e2890bbe9d45c::t_2ceb79edbfc7f9 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap06ImperialWarMuseumExhibitsImperialWarMuseumExhibits32dbafb8.md
+  s_9e2890bbe9d45c::t_3667265b1fd8ac 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap06ImperialWarMuseumExhibitsImperialWarMuseumExhibits389e14e1.md
+  s_9e2890bbe9d45c::t_695dd958190bb9 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap06IronledgerArchitectureIronledgerArchitectureDynS2a93118f.md
+  s_9e2890bbe9d45c::t_86f62d85c18ad9 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap06IronledgerArchitectureIronledgerArchitectureDynam2567db75.md
+  s_9e2890bbe9d45c::t_a2aabd7bc8da68 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap06OpenDevIssuesOpenDevIssuesCiCdTriage2dee8e7f.md
+  s_9e2890bbe9d45c::t_e84b0213b1e028 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap06OpenDevIssuesOpenDevIssuesCiCdTriage3aac0ab0.md
+  s_9e2890bbe9d45c::t_9646e575ad23d1 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap06PersonalOsPersonalOsHouseholdUtiliti0d36643a.md
+  s_9e2890bbe9d45c::t_f56a9499b8665d 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap06PersonalOsPersonalOsHouseholdUtiliti176e21bb.md
+  s_9e2890bbe9d45c::t_339dda33b39ca6 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap06RewriteLabsSsgRedesignPlatformRewriteLabsSsgRedesignPla0a83e1a7.md
+  s_9e2890bbe9d45c::t_f03dae1190bbae 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap06RoyalAirForceMuseumExhibitionRoyalAirForceMuseumExhibi.md
+  s_9e2890bbe9d45c::t_44ee3db09ff7e6 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap06RoyalAirForceMuseumExhibitionRoyalAirForceMuseumExhibi4c2e6381.md
+  s_9e2890bbe9d45c::t_ca1864012b8f62 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap06RoyalAirForceMuseumExhibitionRoyalAirForceMuseumExhibi7d26aadd.md
+  s_9e2890bbe9d45c::t_b62d7bc01fecbf 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap06TheSorensenPhotographicArchiveTheSorensenPhotographicArc1d669064.md
+  s_9e2890bbe9d45c::t_07e5fc3e2e3ab2 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap06TheSorensenPhotographicArchiveTheSorensenPhotographicArc538ba484.md
+  s_9e2890bbe9d45c::t_05f215b2cbf9e9 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap06TheSorensenPhotographicArchiveTheSorensenPhotographicArcB6e19dfc.md
+  s_9e2890bbe9d45c::t_b266a6d59cc344 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap06WillowRunVideosWillowRunVideosDynSrc39f.md
+  s_9e2890bbe9d45c::t_d27cc9cc0ee0d9 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap06WillowRunVideosWillowRunVideosDynamicGapA9e29b68.md
+  s_9e2890bbe9d45c::t_31b7b3fbe3c08b 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap06WillowRunVideosWillowRunVideosDynamicGapF898c134.md
+  s_9e2890bbe9d45c::t_c9cb33ab63deab 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap07AgentHarnessesLocalExecutionAgentHarnessesLocalExecuti04c34a05.md
+  s_9e2890bbe9d45c::t_050761a9e1a35f 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap07CastIronCharlieResearchLogsCastIronCharlieResearchLo48d6bf0f.md
+  s_9e2890bbe9d45c::t_601f078848c2ce 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap07CastIronCharlieResearchLogsCastIronCharlieResearchLoB6c239fd.md
+  s_9e2890bbe9d45c::t_6e58f29b524202 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap07CicDailyResearchCicDailyResearchOpenContrAaa54424.md
+  s_9e2890bbe9d45c::t_cc1d18b56dd838 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap07CicMiamiEstateFloridaRetirementCicMiamiEstateFloridaReti56b19e1b.md
+  s_9e2890bbe9d45c::t_9308ea9048bbcf 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap07CicMiamiEstateFloridaRetirementCicMiamiEstateFloridaRetiCfa50e3f.md
+  s_9e2890bbe9d45c::t_61ba66ef957f79 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap07CicResearchDeltasLivingMatrixCicResearchDeltasLivingMa61c9f805.md
+  s_9e2890bbe9d45c::t_92df451563a2ab 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap07CicResearchDeltasLivingMatrixCicResearchDeltasLivingMaAe115669.md
+  s_9e2890bbe9d45c::t_5a2f5ae36418ea 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap07CicRougeModelTMovingAssemblyLineCicRougeModelTMovingAsseDfc91018.md
+  s_9e2890bbe9d45c::t_00c58db099fe1f 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap07CicWillowRunAviationEngineeringCicWillowRunAviationEnginC6b3c058.md
+  s_9e2890bbe9d45c::t_d01f4e54c718e8 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap07CicWillowRunAviationEngineeringCicWillowRunAviationEnginFf1b58cd.md
+  s_9e2890bbe9d45c::t_d80e6f12426b2d 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap07CicWillysOverlandCicWillysOverlandDynamicGE3a50b0f.md
+  s_9e2890bbe9d45c::t_b0e6099ddca7b2 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap07ImperialWarMuseumExhibitsImperialWarMuseumExhibits.md
+  s_9e2890bbe9d45c::t_c192f463f7c2f8 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap07ImperialWarMuseumExhibitsImperialWarMuseumExhibits62e06eff.md
+  s_9e2890bbe9d45c::t_5f82e25538b8ea 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap07IronledgerArchitectureIronledgerArchitectureDynamD233ae77.md
+  s_9e2890bbe9d45c::t_68bec546256ccd 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap07OpenDevIssuesOpenDevIssuesCiCdTriage068b6ed5.md
+  s_9e2890bbe9d45c::t_128a09161d72fb 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap07PersonalOsPersonalOsHouseholdUtiliti071958b8.md
+  s_9e2890bbe9d45c::t_3637d8bdd1e80f 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap07RewriteLabsSsgRedesignPlatformRewriteLabsSsgRedesignPlaCdee6bbb.md
+  s_9e2890bbe9d45c::t_d184f8e4c5d5d6 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap07RoyalAirForceMuseumExhibitionRoyalAirForceMuseumExhibi.md
+  s_9e2890bbe9d45c::t_4aa068c1a474c2 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap07RoyalAirForceMuseumExhibitionRoyalAirForceMuseumExhibi0cc157b8.md
+  s_9e2890bbe9d45c::t_82a00eb99770b4 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap07RoyalAirForceMuseumExhibitionRoyalAirForceMuseumExhibiF06e77e6.md
+  s_9e2890bbe9d45c::t_02250eed9cd2a3 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap07TheSorensenPhotographicArchiveTheSorensenPhotographicArc5a4117be.md
+  s_9e2890bbe9d45c::t_32149795de3b36 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap07TheSorensenPhotographicArchiveTheSorensenPhotographicArc6bc92a8f.md
+  s_9e2890bbe9d45c::t_29fbb3943c15d0 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap07TheSorensenPhotographicArchiveTheSorensenPhotographicArc8034eb46.md
+  s_9e2890bbe9d45c::t_3ab30506aece0d 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap07WillowRunVideosWillowRunVideosDynSrc39f.md
+  s_9e2890bbe9d45c::t_38d5d5456f1965 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap07WillowRunVideosWillowRunVideosDynamicGap078af54a.md
+  s_9e2890bbe9d45c::t_2f19d750e8f088 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap07WillowRunVideosWillowRunVideosDynamicGap76b678a5.md
+  s_9e2890bbe9d45c::t_c9269f8d956c91 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap08AgentHarnessesLocalExecutionAgentHarnessesLocalExecuti3b1ef4de.md
+  s_9e2890bbe9d45c::t_01260fa1532a3b 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap08CastIronCharlieResearchLogsCastIronCharlieResearchLo94f3f3ef.md
+  s_9e2890bbe9d45c::t_f4540e1ea5cbaa 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap08CicMiamiEstateFloridaRetirementCicMiamiEstateFloridaReti27d3273f.md
+  s_9e2890bbe9d45c::t_bf2651d3a74792 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap08CicMiamiEstateFloridaRetirementCicMiamiEstateFloridaReti5d605d3b.md
+  s_9e2890bbe9d45c::t_421b5a0b5e91d0 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap08CicRougeModelTMovingAssemblyLineCicRougeModelTMovingAsse7ebef344.md
+  s_9e2890bbe9d45c::t_ddb131599647d9 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap08CicWillowRunAviationEngineeringCicWillowRunAviationEngin11aafb20.md
+  s_9e2890bbe9d45c::t_e5886a9ff9a1d8 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap08CicWillysOverlandCicWillysOverlandDynamicG88fd6803.md
+  s_9e2890bbe9d45c::t_761b3d428081f9 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap08ImperialWarMuseumExhibitsImperialWarMuseumExhibits.md
+  s_9e2890bbe9d45c::t_6dc45d7e1fed80 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap08ImperialWarMuseumExhibitsImperialWarMuseumExhibits5e487e86.md
+  s_9e2890bbe9d45c::t_e7c7f3a84c2972 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap08IronledgerArchitectureIronledgerArchitectureDynam313a6247.md
+  s_9e2890bbe9d45c::t_6b8ae67af46ae0 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap08OpenDevIssuesOpenDevIssuesCiCdTriageE0f54b63.md
+  s_9e2890bbe9d45c::t_6f5644a0adcd25 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap08TheSorensenPhotographicArchiveTheSorensenPhotographicArc4237d73d.md
+  s_9e2890bbe9d45c::t_fbef149b30a32b 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap08TheSorensenPhotographicArchiveTheSorensenPhotographicArc612879d8.md
+  s_9e2890bbe9d45c::t_97f2c78199d536 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap08TheSorensenPhotographicArchiveTheSorensenPhotographicArcF69a2f11.md
+  s_9e2890bbe9d45c::t_4a7e3e8401237f 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap08WillowRunVideosWillowRunVideosDynSrc39f.md
+  s_9e2890bbe9d45c::t_2ecfc68e3512d9 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap08WillowRunVideosWillowRunVideosDynamicGap32459992.md
+  s_9e2890bbe9d45c::t_e7eae4208f4796 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap08WillowRunVideosWillowRunVideosDynamicGap6c5a9f41.md
+  s_9e2890bbe9d45c::t_9727ffb09ace7f 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap09CicMiamiEstateFloridaRetirementCicMiamiEstateFloridaRetiF4ed19a0.md
+  s_9e2890bbe9d45c::t_80282c16ca24d4 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap09CicWillowRunAviationEngineeringCicWillowRunAviationEngin27b9f5ce.md
+  s_9e2890bbe9d45c::t_3695752cf8554d 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap09ImperialWarMuseumExhibitsImperialWarMuseumExhibits.md
+  s_9e2890bbe9d45c::t_8f589dad5880c8 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap09ImperialWarMuseumExhibitsImperialWarMuseumExhibits97b70a6f.md
+  s_9e2890bbe9d45c::t_01afcb73ce13e4 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap09OpenDevIssuesOpenDevIssuesCiCdTriage842b28b7.md
+  s_9e2890bbe9d45c::t_de03b84d7f901f 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap09TheSorensenPhotographicArchiveTheSorensenPhotographicArcE9440b9b.md
+  s_9e2890bbe9d45c::t_55dbadf2196135 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap09TheSorensenPhotographicArchiveTheSorensenPhotographicArcFcee05bc.md
+  s_9e2890bbe9d45c::t_6b1e810ba3080e 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap09WillowRunVideosWillowRunVideosDynamicGapE70c5b50.md
+  s_9e2890bbe9d45c::t_1b0b394cdb05a3 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap09WillowRunVideosWillowRunVideosDynamicGapEeb56f6e.md
+  s_9e2890bbe9d45c::t_0bb64675260961 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap10CicMiamiEstateFloridaRetirementCicMiamiEstateFloridaRetiC64ce2da.md
+  s_9e2890bbe9d45c::t_95ed77a8de97ed 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap10CicWillowRunAviationEngineeringCicWillowRunAviationEngin5de4c64a.md
+  s_9e2890bbe9d45c::t_6b4386ed3e9871 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap10ImperialWarMuseumExhibitsImperialWarMuseumExhibits.md
+  s_9e2890bbe9d45c::t_8665ded026d0f2 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap10ImperialWarMuseumExhibitsImperialWarMuseumExhibitsA5df9e14.md
+  s_9e2890bbe9d45c::t_77f9ca2e9fdba2 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap10OpenDevIssuesOpenDevIssuesCiCdTriage05d3df52.md
+  s_9e2890bbe9d45c::t_a514777b25784e 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap10TheSorensenPhotographicArchiveTheSorensenPhotographicArcBef24b40.md
+  s_9e2890bbe9d45c::t_841979633d885c 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap10TheSorensenPhotographicArchiveTheSorensenPhotographicArcC3cec98d.md
+  s_9e2890bbe9d45c::t_3a50f9b5bf04b3 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap10WillowRunVideosWillowRunVideosDynamicGap92f68db5.md
+  s_9e2890bbe9d45c::t_e76fc02d0a5137 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap10WillowRunVideosWillowRunVideosDynamicGapD3dbb3b6.md
+  s_9e2890bbe9d45c::t_8144320abef9c1 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap11ImperialWarMuseumExhibitsImperialWarMuseumExhibits.md
+  s_9e2890bbe9d45c::t_083e1580a68be1 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap11ImperialWarMuseumExhibitsImperialWarMuseumExhibits8fee1fe0.md
+  s_9e2890bbe9d45c::t_cb7872c56a644d 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap11TheSorensenPhotographicArchiveTheSorensenPhotographicArcE838e303.md
+  s_9e2890bbe9d45c::t_8fcd63437cf38f 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap11WillowRunVideosWillowRunVideosDynamicGap3badf0c8.md
+  s_9e2890bbe9d45c::t_1df6dd4a343562 1-22
+obsidian/vault/wiki/kb-sync/wiki/RfcGap11WillowRunVideosWillowRunVideosDynamicGapD5cabdfa.md
+  s_9e2890bbe9d45c::t_8706ae8010cfd4 1-22
+obsidian/vault/wiki/kb-sync/wiki/RollingLedgersState.md
+  s_9e2890bbe9d45c::t_8a06c3f6956a3d 1-22
+obsidian/vault/wiki/kb-sync/wiki/ScheduledClusterSyncStaleGuide.Test.Mjs.md
+  s_9e2890bbe9d45c::t_38cca9d96cecce 1-22
+obsidian/vault/wiki/kb-sync/wiki/SharedLockLiveness.Test.Mjs.md
+  s_9e2890bbe9d45c::t_9fc4a897043848 1-22
+obsidian/vault/wiki/kb-sync/wiki/Sleep.Mjs.md
+  s_9e2890bbe9d45c::t_bb86c315172362 1-22
+obsidian/vault/wiki/kb-sync/wiki/Sleep.Test.Mjs.md
+  s_9e2890bbe9d45c::t_e2a42ded024e41 1-22
+obsidian/vault/wiki/kb-sync/wiki/SocialCreation.Mjs.md
+  s_9e2890bbe9d45c::t_8b0a97444a6a14 1-22
+obsidian/vault/wiki/kb-sync/wiki/SocialCreation.md
+  s_9e2890bbe9d45c::t_4afbeb77f57f21 1-22
+obsidian/vault/wiki/kb-sync/wiki/SourceDomainPolicy.Mjs.md
+  s_9e2890bbe9d45c::t_479ead484bb852 1-22
+obsidian/vault/wiki/kb-sync/wiki/SpawnCli.Mjs.md
+  s_9e2890bbe9d45c::t_cba614000706db 1-22
+obsidian/vault/wiki/kb-sync/wiki/SyncRollingLedgers.Mjs.md
+  s_9e2890bbe9d45c::t_935db8b867b56e 1-22
+obsidian/vault/wiki/kb-sync/wiki/SyncRollingLedgers.Test.Mjs.md
+  s_9e2890bbe9d45c::t_6b50bb07063b2d 1-22
+obsidian/vault/wiki/kb-sync/wiki/TriageDrift.Mjs.md
+  s_9e2890bbe9d45c::t_be5929fea19732 1-22
+obsidian/vault/wiki/kb-sync/wiki/TriageDrift.Test.Mjs.md
+  s_9e2890bbe9d45c::t_38ef0249efc72b 1-22
+obsidian/vault/wiki/kb-sync/wiki/TriageDrift.Test.md
+  s_9e2890bbe9d45c::t_d30ab016eb0925 1-22
+obsidian/vault/wiki/kb-sync/wiki/TriageDrift.md
+  s_9e2890bbe9d45c::t_888a5180456cb3 1-22
+obsidian/vault/wiki/kb-sync/wiki/TrmActKbsync20261206NlmToolforgeOmissionStaleRegistry.Test.Mjs.md
+  s_9e2890bbe9d45c::t_b79c6b8daf2951 1-22
+obsidian/vault/wiki/kb-sync/wiki/TrmActKbsync20261210NlmStalenessAuditFail.Test.Mjs.md
+  s_9e2890bbe9d45c::t_fe13c3e493f440 1-22
+obsidian/vault/wiki/kb-sync/wiki/TrmActKbsync20261214SyncFailed9pageDriftAndEntropy.Test.Mjs.md
+  s_9e2890bbe9d45c::t_db1e5cca1b94ee 1-22
+obsidian/vault/wiki/kb-sync/wiki/TrmActKbsyncMainCiFailuresAnd9pageWikiDrift.Test.Mjs.md
+  s_9e2890bbe9d45c::t_c465b72e659d65 1-22
+obsidian/vault/wiki/kb-sync/wiki/TrmActKbsyncNlmChatInjectionStalenessEntropyAudit.Test.Mjs.md
+  s_9e2890bbe9d45c::t_e39cf942612546 1-22
+obsidian/vault/wiki/kb-sync/wiki/TrmDriveSyncWrapper.Test.md
+  s_9e2890bbe9d45c::t_468fc1c2b29894 1-22
+obsidian/vault/wiki/kb-sync/wiki/TrmGapBacklog.md
+  s_9e2890bbe9d45c::t_2e1fcd42cbd059 1-22
+obsidian/vault/wiki/kb-sync/wiki/TrmGapsRfcLinks.Test.Mjs.md
+  s_9e2890bbe9d45c::t_26b8bade9118a4 1-22
+obsidian/vault/wiki/kb-sync/wiki/TrmMigrateRfcFilenames.md
+  s_9e2890bbe9d45c::t_8549a2904d9802 1-22
+obsidian/vault/wiki/kb-sync/wiki/ValidateStagingDiffSubdir.Test.Mjs.md
+  s_9e2890bbe9d45c::t_32a287298ecb6b 1-22
+obsidian/vault/wiki/kb-sync/wiki/VaultAndDashboard.Schema.V1.md
+  s_9e2890bbe9d45c::t_5d5cfa325b2b84 1-22
+obsidian/vault/wiki/kb-sync/wiki/VaultDashboardSchema.Test.Mjs.md
+  s_9e2890bbe9d45c::t_08fe40c2ec0c1f 1-22
+obsidian/vault/wiki/kb-sync/wiki/VaultDashboardSchema.Test.md
+  s_9e2890bbe9d45c::t_d22e24ea77b106 1-22
+obsidian/vault/wiki/kb-sync/wiki/WikiFrontmatterSanitization.Test.Mjs.md
+  s_9e2890bbe9d45c::t_6123617068fc8f 1-22
+obsidian/vault/wiki/research/rfc-act-1792968941730.md
+  s_9e2890bbe9d45c::t_23998b8b9ffedd 1-87
+obsidian/vault/wiki/research/rfc-act-1792969051116.md
+  s_9e2890bbe9d45c::t_d5a9cbfaaa3e99 1-88
+obsidian/vault/wiki/research/rfc-act-1793084154526.md
+  s_9e2890bbe9d45c::t_f938c0ebf1a811 1-115
+obsidian/vault/wiki/research/rfc-act-1793084163918.md
+  s_9e2890bbe9d45c::t_180bcdfa6166d7 1-99
+obsidian/vault/wiki/research/rfc-act-1793084173511.md
+  s_9e2890bbe9d45c::t_77ae0908b7586f 1-118
+obsidian/vault/wiki/research/rfc-act-1793084182574.md
+  s_9e2890bbe9d45c::t_8598a4001eadcf 1-647
+obsidian/vault/wiki/research/rfc-act-1794227599286.md
+  s_9e2890bbe9d45c::t_404aba3db0d956 1-171
+obsidian/vault/wiki/research/rfc-act-1794227630219.md
+  s_9e2890bbe9d45c::t_ce55780f3dc76b 1-93
+obsidian/vault/wiki/research/rfc-act-1797723816234.md
+  s_9e2890bbe9d45c::t_455e1682d101f1 1-303
+obsidian/vault/wiki/research/rfc-act-1797853283971.md
+  s_9e2890bbe9d45c::t_b9ebd5b0118d25 1-91
+obsidian/vault/wiki/research/rfc-act-20261221-sigil-github-apps-oidc-federation.md
+  s_9e2890bbe9d45c::t_8fe2a47a278a3b 1-82
+obsidian/vault/wiki/research/rfc-act-kbsync-20261216-nlm-pipeline-stall-and-inbox-sla-breach.md
+  s_9e2890bbe9d45c::t_fd7999ecae65d9 1-53
+obsidian/vault/wiki/research/rfc-act-kbsync-20261219-zero-nlm-synthesis-and-pr232.md
+  s_9e2890bbe9d45c::t_cd994b6ec626f7 1-59
+obsidian/vault/wiki/research/rfc-act-kbsync-20261220-entropy-ironledger-sources-and-rejects.md
+  s_9e2890bbe9d45c::t_667ab5a7d2d335 1-64
+obsidian/vault/wiki/research/rfc-act-sigil-prs-403-404-memory-and-rooms-review.md
+  s_9e2890bbe9d45c::t_76baa5bc535955 1-87
+obsidian/vault/wiki/research/rfc-act-toolforge-turn-level-routing-eval-and-pr430-governance.md
+  s_9e2890bbe9d45c::t_8ecc4b034ac04a 1-63
+obsidian/vault/wiki/research/rfc-b2a_discovery_and_monthly_agent_pricing.md
+  s_9e2890bbe9d45c::t_8175358f70dd50 1-54
+obsidian/vault/wiki/research/rfc-card-20261209-ai-04.md
+  s_9e2890bbe9d45c::t_3c7bde38d3006c 1-57
+obsidian/vault/wiki/research/rfc-evaluate-wag-oauth-agent-identity.md
+  s_9e2890bbe9d45c::t_52f5f6836b2ced 1-61
+obsidian/vault/wiki/research/rfc-prs-236-237-drift-and-ironledger-models.md
+  s_9e2890bbe9d45c::t_dbdba4da625cf3 1-77
+obsidian/vault/wiki/research/rfc-radar-2026-12-22-ironledger-mcp-sdk-2-4-1.md
+  s_9e2890bbe9d45c::t_5c9b003d0cfcb0 1-55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "963a139ad25b043eb03e54e052401cfc429fed3f",
+  "prompts": {},
+  "sessions": {
+    "s_9e2890bbe9d45c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5944933f-eef1-496e-98bf-eea8ea665742",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
