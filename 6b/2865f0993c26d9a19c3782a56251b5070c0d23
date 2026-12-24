@@ -1,0 +1,1289 @@
+wiki/.generated-manifest.json
+  s_9e2890bbe9d45c::t_0a537c51d07fe3 7-8,95-108,130-136,151-152,155,158-159,162,214-220,228-234,327-333,413-426,989-995,1074-1080,1082,1085-1086,1103,1106-1107,1117,1120-1121,1138,1141-1142,1145,1148-1149,1158-1164,1172-1178,1180,1183-1184,1214-1227,1229,1232-1233,1278,1281-1282,1285,1288-1289,1292,1295-1296,1397,1400-1401,1474,1477-1478,1509,1512-1513,1523,1526-1527,1530,1533-1534,1537,1540-1541,1544,1547-1548,1565,1568-1569,1572,1575-1576,1586,1589-1590,1593,1596-1597,1614,1617-1618,1662-1663,1665-1667,1698,1701-1702,1705,1708-1709,1712,1715-1716,1719,1722-1723,1726,1729-1730,1733,1736-1737,1740,1743-1744,1754,1757-1758,1781-1782,1784-1786,1788-1789,1791-1793,1796,1799-1800,1810,1813-1814,1817,1820-1821,1824,1827-1828,1845,1848-1849,1852,1855-1856,1915,1918-1919,1922,1925-1926,1964,1971,1974-1975,1999,2002-2003,2013,2016-2017,2020,2023-2024,2027,2030-2031,2055,2058-2059,2062,2065-2066,2083,2086-2087,2111,2114-2115,2124-2130,2153,2156-2157,2160,2163-2164,2167,2170-2171,2174,2177-2185,2188,2191-2192,2195,2198-2199,2202,2205-2206,2230,2233-2234,2237,2240-2241,2250-2270,2278-2291,2293,2296-2297,2314,2317-2318,2327-2340,2342,2345-2353,2356,2359-2367,2370,2373-2374,2384,2387-2388,2391,2394-2395,2426,2429-2430,2433,2436-2437,2440,2443-2444,2447,2450-2451,2468,2471-2472,2475,2478-2479,2482,2485-2486,2489,2492-2493,2503,2506-2507,2552,2555-2556,2572-2578,2580,2583-2584,2587,2590-2591,2594,2597-2598,2601,2604-2605,2629,2632-2633,2657,2660-2661,2664,2667-2668,2691-2697,2699,2702-2703,2712-2725,2727,2730-2731,2741,2744-2752,2755,2758-2759,2776,2779-2794,2811,2814-2815,2881,2884-2885,2895,2898-2899,2930,2933-2934,2979,2982-2983,3000,3003-3004,3021,3024-3032,3069-3075,3083-3089,3097-3110,3139-3145,3161,3164-3165,3196,3199-3200,3209-3215,3217,3220-3221,3238,3241-3242,3245,3248-3263,3273,3276-3277,3293-3299,3301,3304-3312,3328-3341,3357,3360-3361,3385,3388-3396,3413,3416-3417,3448,3451-3452,3483,3486-3494,3517-3523,3545-3551,3566-3572,3574,3577-3578,3587-3593,3622-3649,3657-3670,3742,3745-3746,3749,3752-3753,3770,3773-3774,3811-3817,3861,3864-3865,3868,3871-3872,3875,3878-3879,3882,3885-3886,3889,3892-3900,3909-3915,3924,3927-3928,3987,3990-3991,3994,3997-3998,4007-4013,4015,4018-4019,4035-4041,4063-4069,4098-4099,4102-4116,4119-4120,4123,4190-4196,4253-4266,4274-4294,4351-4357,4372-4385,4407-4434,4484-4490,4603-4609,4638-4644,4687-4693,4750-4756,4946-4952,5044-5050,5079-5113,5177-5190,5289-5323,5331-5344,5485-5491,5590-5596,5632-5638,5828-5834
+wiki/Index.md
+  s_9e2890bbe9d45c::t_3caa047d6924e3 5,7-10
+wiki/entities/kb-sync--core-categories.json--639163bf.md
+  s_9e2890bbe9d45c::t_9ad13a65380a93 11-14,28-30
+wiki/entities/kb-sync--core-config.mjs--cc763f02.md
+  s_9e2890bbe9d45c::t_719bada5dc0de0 11-14,28-30,33,37,43-44
+wiki/entities/kb-sync--core-error_taxonomy.json--e642e3ca.md
+  s_9e2890bbe9d45c::t_494f34f6587038 11-13,29-30
+wiki/entities/kb-sync--core-harvest_registry.json--7351b681.md
+  s_9e2890bbe9d45c::t_f8fb19e117898d 11-13,29-30
+wiki/entities/kb-sync--core-migrate-categories-schema.mjs--44bb4109.md
+  s_9e2890bbe9d45c::t_71e42a40265bd7 11-14,28-30
+wiki/entities/kb-sync--core-property_entities.json--82efbf93.md
+  s_9e2890bbe9d45c::t_c0dd504fa98029 11-13,29-30
+wiki/entities/kb-sync--core-targets.mjs--006eee0f.md
+  s_9e2890bbe9d45c::t_b56b9cd858d44c 11-14,28-30
+wiki/entities/kb-sync--modules-cache-sync-cache.mjs--292b1907.md
+  s_9e2890bbe9d45c::t_4766081d957b91 11-13,29-30
+wiki/entities/kb-sync--modules-cache-vector-store.mjs--3d0a2094.md
+  s_9e2890bbe9d45c::t_5faf4ae1628d14 11-14,28-30,35
+wiki/entities/kb-sync--modules-cache-vfs-upsert.mjs--30075143.md
+  s_9e2890bbe9d45c::t_370db9481fb771 11-13,29-30
+wiki/entities/kb-sync--modules-graph-sync-queue.mjs--51729b27.md
+  s_9e2890bbe9d45c::t_a4d3f5637b8622 11-14,28-30
+wiki/entities/kb-sync--modules-obsidian-ingest-wiki.sh--f9ccb6f0.md
+  s_9e2890bbe9d45c::t_77c3c4978bd9b8 11-14,28-30
+wiki/entities/kb-sync--modules-obsidian-synthesize-wiki.ts--90e04332.md
+  s_9e2890bbe9d45c::t_2e48a0052ed403 11-14,28-30
+wiki/entities/kb-sync--modules-review-capacity-scripts-extract-ai-telemetry.ps1--fdf2f780.md
+  s_9e2890bbe9d45c::t_67684307fa7fd8 11-13,29-30
+wiki/entities/kb-sync--modules-review-capacity-scripts-extract-github-prs.ps1--16d26cbf.md
+  s_9e2890bbe9d45c::t_8f1ab5f4640c66 11-14,28-30
+wiki/entities/kb-sync--modules-review-capacity-tests-test-ai-telemetry.ps1--daa7ca8a.md
+  s_9e2890bbe9d45c::t_f8bf099748ec33 11-14,28-30
+wiki/entities/kb-sync--modules-review-capacity-weekly-metrics.md--7105422b.md
+  s_9e2890bbe9d45c::t_33b1fdec381be6 11-14,28-30
+wiki/entities/kb-sync--modules-trm-ast-grounding.mjs--f23d898e.md
+  s_9e2890bbe9d45c::t_375ad4457c7a9a 11-14,28-30,33
+wiki/entities/kb-sync--modules-trm-evaluators-cloud-budget.mjs--7c4350c1.md
+  s_9e2890bbe9d45c::t_e8b897dc864233 11-14,28-30
+wiki/entities/kb-sync--modules-trm-gap-normalizer.mjs--08eba60d.md
+  s_9e2890bbe9d45c::t_83975f5c3ad8cb 11-14,28-30,41
+wiki/entities/kb-sync--modules-trm-gap-triage-engine.mjs--be7e2de1.md
+  s_9e2890bbe9d45c::t_c192634b60a4ad 11-14,28-30
+wiki/entities/kb-sync--modules-trm-storage-transaction-manager.mjs--6b8367ab.md
+  s_9e2890bbe9d45c::t_cbc1be61062dd3 11-14,28-30
+wiki/entities/kb-sync--modules-wiki-daily_status.json--40ba5737.md
+  s_9e2890bbe9d45c::t_df6f05b3710fd5 11-14,28-30
+wiki/entities/kb-sync--modules-wiki-detect-drift.js--ff10e9c4.md
+  s_9e2890bbe9d45c::t_a9a58bb098c0d9 11-14,28-30
+wiki/entities/kb-sync--modules-wiki-detect-drift.ts--5238c655.md
+  s_9e2890bbe9d45c::t_5976619bb665b8 11-14,28-30,45-46
+wiki/entities/kb-sync--modules-wiki-entity-synthesizer.ts--021c75ea.md
+  s_9e2890bbe9d45c::t_cb3245411953e0 11-13,29-30
+wiki/entities/kb-sync--modules-wiki-fleet-wiki-reconciler.ts--128dc843.md
+  s_9e2890bbe9d45c::t_34ab4bd773253a 11-13,29-30
+wiki/entities/kb-sync--modules-wiki-frontmatter.mjs--f21da93e.md
+  s_9e2890bbe9d45c::t_119ed60158de78 11-14,28-30,33-34,37-38
+wiki/entities/kb-sync--modules-wiki-gated-climb-repair.mjs--366e9d5f.md
+  s_9e2890bbe9d45c::t_93892efe7dc90d 11-14,28-30
+wiki/entities/kb-sync--modules-wiki-generated-ownership.mjs--660354f4.md
+  s_9e2890bbe9d45c::t_2abf5bb9c279b6 11-14,28-30
+wiki/entities/kb-sync--modules-wiki-normalized-diff-guard.mjs--6372c63b.md
+  s_9e2890bbe9d45c::t_eeb13f3df13ec4 11-14,28-30
+wiki/entities/kb-sync--modules-wiki-pipeline-runner.ts--16aade8e.md
+  s_9e2890bbe9d45c::t_718fc13fb9f2f7 11-14,28-30,39-41
+wiki/entities/kb-sync--modules-wiki-run-sibling-check.mjs--49273a72.md
+  s_9e2890bbe9d45c::t_e1c37bbc7efa34 11-14,28-30
+wiki/entities/kb-sync--modules-wiki-schedule-task-wrapper-Autoheal.ps1--01dcf9dd.md
+  s_9e2890bbe9d45c::t_e187b6806d1fa9 11-13,29-30
+wiki/entities/kb-sync--modules-wiki-schema.md--dde78ba7.md
+  s_9e2890bbe9d45c::t_ec79e9d3d4a034 11-14,28-30
+wiki/entities/kb-sync--modules-wiki-templates-concept.md--aeef3547.md
+  s_9e2890bbe9d45c::t_06dc9eb00b82e7 11-14,28-30
+wiki/entities/kb-sync--modules-wiki-templates-entity.md--7715d695.md
+  s_9e2890bbe9d45c::t_1c237bbb23abbc 11-14,28-30
+wiki/entities/kb-sync--modules-wiki-validate-contract.mjs--17323309.md
+  s_9e2890bbe9d45c::t_372c435a417f98 11-14,28-30,33-40
+wiki/entities/kb-sync--modules-wiki-validate-staging-docs.mjs--fa12e839.md
+  s_9e2890bbe9d45c::t_9894a3a7e728d4 11-14,28-30
+wiki/entities/kb-sync--scripts-build-architecture-guide.mjs--1a0ab6cc.md
+  s_9e2890bbe9d45c::t_3d9a38cf5d89a6 13,29
+wiki/entities/kb-sync--scripts-build-dag.mjs--5465d38b.md
+  s_9e2890bbe9d45c::t_a635688923f465 11-14,28-30
+wiki/entities/kb-sync--scripts-consolidate-pack.mjs--2d0ade00.md
+  s_9e2890bbe9d45c::t_2ab58fa7b4b220 11-14,28-30,36-39
+wiki/entities/kb-sync--scripts-ensure-dashboard-server.ps1--b7df880b.md
+  s_9e2890bbe9d45c::t_812c831219e346 11-14,28-30
+wiki/entities/kb-sync--scripts-fix-wiki-frontmatter.mjs--56c14522.md
+  s_9e2890bbe9d45c::t_f48be7c0c5f125 11-13,29-30
+wiki/entities/kb-sync--scripts-fix-wiki-links.mjs--35762777.md
+  s_9e2890bbe9d45c::t_80132addb2dbe8 11-13,29-30
+wiki/entities/kb-sync--scripts-heal-frontmatter.mjs--09d01576.md
+  s_9e2890bbe9d45c::t_6dc3d689581c5c 11-14,28-30
+wiki/entities/kb-sync--scripts-install-git-hooks.mjs--ec0784c8.md
+  s_9e2890bbe9d45c::t_9f7c7d05fb4c37 11-14,28-30
+wiki/entities/kb-sync--scripts-ironbot-ironbot-task-monitor.ps1--79e20e00.md
+  s_9e2890bbe9d45c::t_05591fd1cd73c4 11-14,28-30
+wiki/entities/kb-sync--scripts-kb-file-answer.mjs--d1783007.md
+  s_9e2890bbe9d45c::t_56ceb0456f4385 11-14,28-30
+wiki/entities/kb-sync--scripts-mcp-loopback-watchdog.mjs--46a7cca6.md
+  s_9e2890bbe9d45c::t_0e7e317978e166 11-14,28-30
+wiki/entities/kb-sync--scripts-mcp-memory-daemon.mjs--882034a3.md
+  s_9e2890bbe9d45c::t_24f99008d83863 11-14,28-30,37
+wiki/entities/kb-sync--scripts-mcp-memory-server.mjs--37108451.md
+  s_9e2890bbe9d45c::t_aa7a7d938517f6 11-14,28-30,35-42
+wiki/entities/kb-sync--scripts-mining-dynamic-question-battery.mjs--9e6b268e.md
+  s_9e2890bbe9d45c::t_62b68e886b929c 11-14,28-30,40
+wiki/entities/kb-sync--scripts-nlm-pack-count-check.mjs--5932fba4.md
+  s_9e2890bbe9d45c::t_ba8bf7ae0f2181 11-14,28-30
+wiki/entities/kb-sync--scripts-nlm-pack-replace-gate.mjs--fda931d1.md
+  s_9e2890bbe9d45c::t_6a6e7abaca77fe 11-14,28-30,35,53-55,58
+wiki/entities/kb-sync--scripts-notebooklm-chat-injection-runner.mjs--8bad2a6a.md
+  s_9e2890bbe9d45c::t_1bfcd60bff24ac 11-14,28-30,37,43-46,51,53,58-61
+wiki/entities/kb-sync--scripts-notebooklm-ingest-nlm-runner.mjs--65cfcff8.md
+  s_9e2890bbe9d45c::t_134d5a563db0b9 11-14,28-30,34
+wiki/entities/kb-sync--scripts-notebooklm-kb-sync-nightly.ps1--f2b2a9bc.md
+  s_76d4864dbcf4f3::t_dd71f78539946f 11-13,29-30
+wiki/entities/kb-sync--scripts-notebooklm-replace-pack-family-cli.mjs--4a5824de.md
+  s_76d4864dbcf4f3::t_de9f8e2c185919 11-14,28-30
+wiki/entities/kb-sync--scripts-notebooklm-scan-nlm-deletion-policy.mjs--69b1ef1b.md
+  s_76d4864dbcf4f3::t_45aecc0d06c7a3 11-13,29-30
+wiki/entities/kb-sync--scripts-notebooklm-verify-grounding-gate.mjs--732edd1c.md
+  s_76d4864dbcf4f3::t_5ab9b177ea2e35 11-14,28-30,34
+wiki/entities/kb-sync--scripts-pipeline-cluster-sync-runner.mjs--b492b5c3.md
+  s_76d4864dbcf4f3::t_8da52f446a5d2b 11-14,28-30,36-38,56
+wiki/entities/kb-sync--scripts-process-sigil-approvals.mjs--4b1a8799.md
+  s_76d4864dbcf4f3::t_74819404255ea0 11-14,28-30
+wiki/entities/kb-sync--scripts-prune-studio-notes.mjs--eb7c9b36.md
+  s_76d4864dbcf4f3::t_2bc6a5460e2e3a 11-13,29-30
+wiki/entities/kb-sync--scripts-reconciler-stale-lock-sweeper.mjs--89ab2301.md
+  s_76d4864dbcf4f3::t_79a37b2c05fbc4 11-14,28-30
+wiki/entities/kb-sync--scripts-run-closed-loop-research-v2.mjs--97f95973.md
+  s_76d4864dbcf4f3::t_02848723ee7b26 11-13,29-30
+wiki/entities/kb-sync--scripts-run-closed-loop-research.mjs--fe2330ec.md
+  s_76d4864dbcf4f3::t_e49832cc83182d 11-14,28-30
+wiki/entities/kb-sync--scripts-schedule-task-wrapper-KB-Sync-Catchup.ps1--4a85c922.md
+  s_76d4864dbcf4f3::t_b89326ba999c20 11-14,28-30
+wiki/entities/kb-sync--scripts-schedule-task-wrapper-KB-Sync-Master.ps1--f63f9dde.md
+  s_76d4864dbcf4f3::t_b94f035580ddfc 11-14,28-30
+wiki/entities/kb-sync--scripts-schedule-task-wrapper-KB-Sync-Ops-Audit.ps1--f061b351.md
+  s_76d4864dbcf4f3::t_74b8d38d194dfd 11-14,28-30
+wiki/entities/kb-sync--scripts-schedule-task-wrapper-KB-Sync-Ops.ps1--6e5e04d4.md
+  s_76d4864dbcf4f3::t_a17a678829b655 11-14,28-30
+wiki/entities/kb-sync--scripts-schedule-task-wrapper-KB-Sync-Research-Audit.ps1--44709308.md
+  s_76d4864dbcf4f3::t_d83ae5e3ceeb90 11-14,28-30
+wiki/entities/kb-sync--scripts-schedule-task-wrapper-KB-Sync-Research.ps1--00d8ca28.md
+  s_76d4864dbcf4f3::t_e529ae56273fbd 11-14,28-30
+wiki/entities/kb-sync--scripts-schedule-task-wrapper-TRM-Drive-Sync.ps1--813323b1.md
+  s_76d4864dbcf4f3::t_6ad8120cd0776e 11-14,28-30
+wiki/entities/kb-sync--scripts-sync-github-wiki.mjs--dfcb36ad.md
+  s_76d4864dbcf4f3::t_f01c70dbfc6acf 11-14,28-30
+wiki/entities/kb-sync--scripts-trm-audio-drop.mjs--9215b68e.md
+  s_76d4864dbcf4f3::t_e88bc17be2fda2 11-13,29-30
+wiki/entities/kb-sync--scripts-trm-drive-common.mjs--a5d1e8b3.md
+  s_76d4864dbcf4f3::t_958b44ec09b761 11-14,28-30,36-38
+wiki/entities/kb-sync--scripts-trm-export-gaps.mjs--a02302a7.md
+  s_76d4864dbcf4f3::t_f1a28cecaa6f32 11-14,28-30
+wiki/entities/kb-sync--scripts-trm-ingest-drive.mjs--a0084f0c.md
+  s_76d4864dbcf4f3::t_d752cb86b2679c 11-14,28-30,33,39
+wiki/entities/kb-sync--scripts-validate-drive-findings.mjs--967c64d0.md
+  s_76d4864dbcf4f3::t_a9f0b26d5e26a9 11-14,28-30,43-44
+wiki/entities/kb-sync--scripts-wiki-drift-repair.mjs--e9d83513.md
+  s_76d4864dbcf4f3::t_7baf8d938632d4 11-14,28-30
+wiki/entities/kb-sync--scripts-wiki-validate-precommit.sh--231a7bd8.md
+  s_76d4864dbcf4f3::t_41699009812a3f 11-14,28-30
+wiki/entities/kb-sync--tests-ast-grounding.test.mjs--6ccbda36.md
+  s_76d4864dbcf4f3::t_ac6522a84259af 11-14,28-30
+wiki/entities/kb-sync--tests-chat-injection-runner.test.mjs--38b9e85e.md
+  s_76d4864dbcf4f3::t_ab2d70ad8d69e8 11-14,28-30
+wiki/entities/kb-sync--tests-cluster-sync-quarantine-audit.test.mjs--d34d38a7.md
+  s_9e2890bbe9d45c::t_1b8cc249ac2394 11-14,28-30
+wiki/entities/kb-sync--tests-cluster-sync-staging.test.mjs--03f3614a.md
+  s_9e2890bbe9d45c::t_ca171794634de1 11-14,28-30
+wiki/entities/kb-sync--tests-consolidate-pack-filename-buckets.test.mjs--b35c2800.md
+  s_9e2890bbe9d45c::t_01d00d71d54fb5 11-14,28-30
+wiki/entities/kb-sync--tests-core-config.test.mjs--95fe7cf1.md
+  s_9e2890bbe9d45c::t_94b9f38334503d 11-14,28-30
+wiki/entities/kb-sync--tests-drift-classify.test.ts--4dd53441.md
+  s_9e2890bbe9d45c::t_dc399f52da3695 11-14,28-30
+wiki/entities/kb-sync--tests-dynamic-question-battery.test.mjs--87dd8222.md
+  s_9e2890bbe9d45c::t_164a91b1c9eafd 11-14,28-30
+wiki/entities/kb-sync--tests-gap-normalizer.test.mjs--4c620266.md
+  s_9e2890bbe9d45c::t_cd724bcc276a24 11-14,28-30
+wiki/entities/kb-sync--tests-graph-sync-queue.test.mjs--fb6ddf0b.md
+  s_9e2890bbe9d45c::t_62d236aa8b87ae 11-14,28-30
+wiki/entities/kb-sync--tests-implicit-sm-races.test.mjs--506e4b16.md
+  s_9e2890bbe9d45c::t_4c463dcca6f129 11-14,28-30
+wiki/entities/kb-sync--tests-ingest-nlm-runner.test.mjs--d055d60b.md
+  s_9e2890bbe9d45c::t_072d24aa1c0d38 11-14,28-30
+wiki/entities/kb-sync--tests-mcp-memory-daemon-health.test.mjs--dfc9aee3.md
+  s_9e2890bbe9d45c::t_8d0673be9cf906 11-14,28-30
+wiki/entities/kb-sync--tests-modules-obsidian-synthesize-wiki.test.ts--273378c4.md
+  s_9e2890bbe9d45c::t_5d1dfa9ba97d23 11-14,28-30
+wiki/entities/kb-sync--tests-modules-wiki-autoheal-sweeper.test.mjs--46036eeb.md
+  s_9e2890bbe9d45c::t_73bd3d611635bd 11-13,29-30
+wiki/entities/kb-sync--tests-modules-wiki-validation-gate-autoheal.test.mjs--93b2202b.md
+  s_9e2890bbe9d45c::t_30e7c04232051b 11-13,29-30
+wiki/entities/kb-sync--tests-modules-wiki-viking-vfs-mount-v4.test.mjs--437a938f.md
+  s_9e2890bbe9d45c::t_2e1d1ab53741bb 11-13,29-30
+wiki/entities/kb-sync--tests-nlm-pack-count-check.test.mjs--fd9cdb00.md
+  s_9e2890bbe9d45c::t_1b2edb7c7e3f34 11-14,28-30
+wiki/entities/kb-sync--tests-nlm-pack-replace-gate.test.mjs--172da6cd.md
+  s_9e2890bbe9d45c::t_497be1f1a8d237 11-14,28-30
+wiki/entities/kb-sync--tests-notebooklm-multipart.test.mjs--50358e33.md
+  s_76d4864dbcf4f3::t_f3821216e72e68 11-13,29-30
+wiki/entities/kb-sync--tests-notebooklm-shell-json-contract.test.mjs--6e3912d7.md
+  s_76d4864dbcf4f3::t_2276193b44a63b 11-14,28-30
+wiki/entities/kb-sync--tests-notebooklm-telemetry-contract.test.mjs--f4bf4dfa.md
+  s_76d4864dbcf4f3::t_19c86cac1cb095 11-14,28-30
+wiki/entities/kb-sync--tests-pack-registry-coverage.test.mjs--c6ed5d57.md
+  s_76d4864dbcf4f3::t_eb37ad6c38e44f 11-14,28-30
+wiki/entities/kb-sync--tests-pipeline-freshness.test.ts--716166f2.md
+  s_76d4864dbcf4f3::t_60f66084a14d55 11-14,28-30
+wiki/entities/kb-sync--tests-stale-lock-sweeper.test.mjs--e31dbf37.md
+  s_76d4864dbcf4f3::t_73b94225d6e790 11-14,28-30
+wiki/entities/kb-sync--tests-trm-drive-gdoc-export.test.mjs--8ccc5edd.md
+  s_76d4864dbcf4f3::t_52b17570a113ca 11-14,28-30
+wiki/entities/kb-sync--tests-trm-drive-ingest.test.mjs--dc969da5.md
+  s_76d4864dbcf4f3::t_a3b80cd9813528 11-14,28-30
+wiki/entities/kb-sync--tests-trm-drive-mobile-inbox.test.mjs--deabb1b7.md
+  s_76d4864dbcf4f3::t_08319f62258643 11-14,28-30
+wiki/entities/kb-sync--tests-trm-transaction-manager.test.mjs--54726d5e.md
+  s_76d4864dbcf4f3::t_b60ada3cf8db52 11-14,28-30
+wiki/entities/kb-sync--tests-trm-trm-diff-ingestion.test.mjs--61e7c0f7.md
+  s_76d4864dbcf4f3::t_7478bc8815df4f 11-14,28-30
+wiki/entities/kb-sync--tests-validate-contract-json.test.js--6a3d4e43.md
+  s_76d4864dbcf4f3::t_ae9667305c11aa 11-14,28-30
+wiki/entities/kb-sync--tests-validate-drive-findings.test.mjs--c50de3e2.md
+  s_76d4864dbcf4f3::t_779021b30ade65 11-14,28-30
+wiki/entities/kb-sync--tests-validate-proposal-schema.test.ts--4671adbd.md
+  s_76d4864dbcf4f3::t_f223b50bb9f548 11-14,28-30
+wiki/entities/kb-sync--tests-verify-grounding-gate.test.mjs--d0579497.md
+  s_76d4864dbcf4f3::t_da2d6c264dbd20 11-14,28-30
+wiki/entities/kb-sync--tests-wiki-dashboard-cli.test.mjs--e1ed2b44.md
+  s_76d4864dbcf4f3::t_fd0c666b2f7673 11-13,29-30
+wiki/entities/kb-sync--tests-wiki-drift-hook-autoheal.test.mjs--b7e369ae.md
+  s_76d4864dbcf4f3::t_ef39a1aa8ceff7 11-14,28-30
+wiki/entities/kb-sync--tests-wiki-metadata-root-causes.test.mjs--2893608c.md
+  s_76d4864dbcf4f3::t_6f78eab5669fcd 11-13,29-30
+wiki/index-audit.md
+  s_76d4864dbcf4f3::t_5950ab1848d422 6,11,14,16-17,20-26,29-31
+wiki/index-gap.md
+  s_76d4864dbcf4f3::t_9c4a96cd176c94 9-12,14-16,19,21,36-38,42,44,49,51-53,56-57,59-60,69-73,75-84,86-87,93,110-112,116,118,123,126-128,131-132,134-135,142-146,148-157,159-160,167,181-182,184-185,189,191-192,197,200-202,206-208,210-211,221-225,227-237,239,257-258,260,262,264,268,271-273,281-283,285,295-299,301-311,318,321-323,326,328,332,335-337,345-346,349,359-363,365-375,377,384,387-389,392,394,398,402-404,410-411,421-435,437-438,447-448,450,453,455,459,464,468-469,481-485,487-494,496-497,506-507,511,516,525-526,537-545,547-548,556,559,564,572,584-587,590,597,600,605,612,625-628,630,688,715,717,774,927,2230
+wiki/index-research.md
+  s_9e2890bbe9d45c::t_069393f85bfb56 8,10,26,28-29,33-35,39,42-43,45,54,57-58,69-72,93,120-121,127-128,134,138,145,154-158,161,167-169,171,177-179,187-188,194,202-203,205,208,211,216,219-225,229,235,240-246,248,252-254,256,258-259,261-262,270-271,276-278,281-282,286,288-289,292,295-298,302-309,311,313,316,318-320,323,325-330,333,338-341,344-347,349,353,356,359-362,366,370-371,375-376,378-383,386-389,391-392,399,401-402,409,411-413,415,418-420,423,425-427,429-430,432,436-437,440-442,444,450-457,459,461-463,466-467,470,472,474-476,480-482,485,489,492-493,495,500-505,513,515-516,519,522,527-532,534,536-537,546,548,552,556,561-563,565-566,568,577-578,582-583,585-588,590,594-596,601-602,604,609-610,616,620,623,627,632,634,639,642,647,650,660,673,682,687,692-697,705-706,708,723-728,730,747,759,765,772,795,803,805,807-813,815,819,821,823
+wiki/index-source.md
+  s_76d4864dbcf4f3::t_16bdebf5580657 8-11,13-15,17,19
+wiki/research/rfc-gap-01-cast-iron-charlie-research-logs--cast-iron-charlie-research-lo.md
+  s_76d4864dbcf4f3::t_6e0cf70bdc4b31 2,7,11,14,17,22-27
+wiki/research/rfc-gap-01-cic-research-deltas-living-matrix--cic-research-deltas-living-ma.md
+  s_76d4864dbcf4f3::t_ec7ecfb2d17103 2,7,11,14,17,22-23,25-27
+wiki/research/rfc-gap-01-the-sorensen-photographic-archive--the-sorensen-photographic-arc.md
+  s_76d4864dbcf4f3::t_6570919f5084a3 7,11,17,22-27
+wiki/research/rfc-gap-02-cast-iron-charlie-research-logs--cast-iron-charlie-research-lo.md
+  s_76d4864dbcf4f3::t_241eed3e42f71f 2,7,11,14,17,22-27
+wiki/research/rfc-gap-02-cic-research-deltas-living-matrix--cic-research-deltas-living-ma.md
+  s_76d4864dbcf4f3::t_d6e23137e393f3 2,7,11,14,17,22-27
+wiki/research/rfc-gap-02-the-sorensen-photographic-archive--the-sorensen-photographic-arc.md
+  s_76d4864dbcf4f3::t_9527678f6eb082 7,11,17,22-27
+wiki/research/rfc-gap-02-willow-run-videos--willow-run-videos-under-sourc.md
+  s_76d4864dbcf4f3::t_37872b8498b389 21
+wiki/research/rfc-gap-03-cast-iron-charlie-research-logs--cast-iron-charlie-research-lo.md
+  s_76d4864dbcf4f3::t_1ba45671bbf2c2 2,7,11,14,17,22-27
+wiki/research/rfc-gap-03-cic-research-deltas-living-matrix--cic-research-deltas-living-ma.md
+  s_76d4864dbcf4f3::t_4d2d778966a8d7 2,7,11,14,17,22-27
+wiki/research/rfc-gap-03-the-sorensen-photographic-archive--the-sorensen-photographic-arc.md
+  s_76d4864dbcf4f3::t_b178b488bf4836 7,11,17,22-27
+wiki/research/rfc-gap-03-willow-run-videos--willow-run-videos-dynamic-gap.md
+  s_76d4864dbcf4f3::t_58f16d37add012 2,7,11,14,17,22-27
+wiki/research/rfc-gap-03-willow-run-videos--willow-run-videos-under-sourc.md
+  s_76d4864dbcf4f3::t_ca52c57042964e 2-3,41-55
+wiki/research/rfc-gap-04-cast-iron-charlie-research-logs--cast-iron-charlie-research-lo.md
+  s_76d4864dbcf4f3::t_ba8b236169e21a 2,7,11,14,17,22-25,27
+wiki/research/rfc-gap-04-cic-research-deltas-living-matrix--cic-research-deltas-living-ma.md
+  s_76d4864dbcf4f3::t_d2d9e3d3bfb316 2,7,11,14,17,23-27
+wiki/research/rfc-gap-04-the-sorensen-photographic-archive--the-sorensen-photographic-arc.md
+  s_76d4864dbcf4f3::t_e863209f033ef1 7,11,17,22-27
+wiki/research/rfc-gap-04-willow-run-videos--willow-run-videos-dynamic-gap.md
+  s_76d4864dbcf4f3::t_7e416a065550d7 2,7,11,14,17,22-27
+wiki/research/rfc-gap-05-cast-iron-charlie-research-logs--cast-iron-charlie-research-lo.md
+  s_76d4864dbcf4f3::t_e932b68b33e785 2,7,11,14,17,22-27
+wiki/research/rfc-gap-05-cic-research-deltas-living-matrix--cic-research-deltas-living-ma.md
+  s_76d4864dbcf4f3::t_5669c9d26e4843 2,7,11,14,17,22-27
+wiki/research/rfc-gap-05-the-sorensen-photographic-archive--the-sorensen-photographic-arc.md
+  s_76d4864dbcf4f3::t_8a3597876184e9 7,11,17,22-27
+wiki/research/rfc-gap-05-willow-run-videos--willow-run-videos-dynamic-gap.md
+  s_76d4864dbcf4f3::t_27c14f84374975 2,7,11,14,17,22-27
+wiki/research/rfc-gap-06-cast-iron-charlie-research-logs--cast-iron-charlie-research-lo.md
+  s_76d4864dbcf4f3::t_8275517bf3e268 2,7,11,14,17,22-27
+wiki/research/rfc-gap-06-cic-research-deltas-living-matrix--cic-research-deltas-living-ma.md
+  s_76d4864dbcf4f3::t_2a1b4f3de07178 2,7,11,14,17,22-25,27
+wiki/research/rfc-gap-06-the-sorensen-photographic-archive--the-sorensen-photographic-arc.md
+  s_9e2890bbe9d45c::t_0cac80101fd4db 7,11,17,22-27
+wiki/research/rfc-gap-06-willow-run-videos--willow-run-videos-dynamic-gap.md
+  s_9e2890bbe9d45c::t_12e4c91d469fda 2,7,11,14,17,22-27
+wiki/research/rfc-gap-07-cast-iron-charlie-research-logs--cast-iron-charlie-research-lo.md
+  s_9e2890bbe9d45c::t_c8836b8b2ac818 2,7,11,14,17,22-27
+wiki/research/rfc-gap-07-cic-research-deltas-living-matrix--cic-research-deltas-living-ma.md
+  s_9e2890bbe9d45c::t_012ac38f547352 2,7,11,14,17,22-27
+wiki/research/rfc-gap-07-the-sorensen-photographic-archive--the-sorensen-photographic-arc.md
+  s_9e2890bbe9d45c::t_bd80df2fd2a59c 7,11,17,22-27
+wiki/research/rfc-gap-07-willow-run-videos--willow-run-videos-dynamic-gap.md
+  s_9e2890bbe9d45c::t_49299b086d7d23 2,7,11,14,17,22-27
+wiki/research/rfc-gap-08-cast-iron-charlie-research-logs--cast-iron-charlie-research-lo.md
+  s_9e2890bbe9d45c::t_10a27709be0a43 2,7,11,14,17,22-27
+wiki/research/rfc-gap-08-the-sorensen-photographic-archive--the-sorensen-photographic-arc.md
+  s_9e2890bbe9d45c::t_bcee4fabe96baf 7,11,17,22-25,27
+wiki/research/rfc-gap-08-willow-run-videos--willow-run-videos-dynamic-gap.md
+  s_9e2890bbe9d45c::t_74164ac95b192a 2,7,11,14,17,22-27
+wiki/research/rfc-gap-09-the-sorensen-photographic-archive--the-sorensen-photographic-arc.md
+  s_9e2890bbe9d45c::t_d2d3662f0ad4cc 7,11,17,22-27
+wiki/research/rfc-gap-09-willow-run-videos--willow-run-videos-dynamic-gap.md
+  s_9e2890bbe9d45c::t_c9f3ffe712e056 2,7,11,14,17,22-27
+wiki/research/rfc-gap-10-the-sorensen-photographic-archive--the-sorensen-photographic-arc.md
+  s_9e2890bbe9d45c::t_e907851a858cda 7,11,17,22-27
+wiki/research/rfc-gap-10-willow-run-videos--willow-run-videos-dynamic-gap.md
+  s_9e2890bbe9d45c::t_ddee5a7ab3fccb 2,7,11,14,17,22-27
+wiki/research/rfc-gap-11-willow-run-videos--willow-run-videos-dynamic-gap.md
+  s_9e2890bbe9d45c::t_7f738824bf247b 2,7,11,14,17,22-27
+wiki/conversations/2026-12-22/agent-harness.md
+  s_9e2890bbe9d45c::t_331737e8ca3265 1-93
+wiki/conversations/2026-12-22/ai-news.md
+  s_9e2890bbe9d45c::t_22eda9557d2dc6 1-76
+wiki/conversations/2026-12-22/assembly-line.md
+  s_9e2890bbe9d45c::t_ed4132d6c8266e 1-108
+wiki/conversations/2026-12-22/cuba-claims.md
+  s_9e2890bbe9d45c::t_a0c9c9333b4ddd 1-138
+wiki/conversations/2026-12-22/daily.md
+  s_9e2890bbe9d45c::t_1119b5bae0fdc7 1-94
+wiki/conversations/2026-12-22/dev-triage.md
+  s_9e2890bbe9d45c::t_067c637f3f147e 1-45
+wiki/conversations/2026-12-22/facebook-archive.md
+  s_9e2890bbe9d45c::t_d7dd973bacba8d 1-77
+wiki/conversations/2026-12-22/ford-politics.md
+  s_9e2890bbe9d45c::t_2e630ec6256b1f 1-223
+wiki/conversations/2026-12-22/grok-bot.md
+  s_9e2890bbe9d45c::t_2ef6ce2a4f3f4c 1-95
+wiki/conversations/2026-12-22/ironledger.md
+  s_9e2890bbe9d45c::t_8994c411e2152a 1-50
+wiki/conversations/2026-12-22/kb-governance.md
+  s_9e2890bbe9d45c::t_f636d0b606374f 1-74
+wiki/conversations/2026-12-22/kb-meta.md
+  s_9e2890bbe9d45c::t_1855bea8dea9ef 1-39
+wiki/conversations/2026-12-22/kb-modules.md
+  s_9e2890bbe9d45c::t_ca624ac1fdc57b 1-49
+wiki/conversations/2026-12-22/kb-operations.md
+  s_9e2890bbe9d45c::t_e065649bc09a01 1-63
+wiki/conversations/2026-12-22/kb-skills.md
+  s_9e2890bbe9d45c::t_1c1dda6bfb4046 1-89
+wiki/conversations/2026-12-22/kb-superpowers.md
+  s_9e2890bbe9d45c::t_4816f063dbbc2a 1-42
+wiki/conversations/2026-12-22/kb-targets.md
+  s_9e2890bbe9d45c::t_e78eb014b28cf8 1-73
+wiki/conversations/2026-12-22/master-kb.md
+  s_9e2890bbe9d45c::t_093fd523fb1097 1-98
+wiki/conversations/2026-12-22/miami-estate.md
+  s_9e2890bbe9d45c::t_87dc7bf04cdb90 1-111
+wiki/conversations/2026-12-22/personal-os.md
+  s_9e2890bbe9d45c::t_3b3c92ea2c4605 1-39
+wiki/conversations/2026-12-22/photo-archive.md
+  s_9e2890bbe9d45c::t_f6e3c458d305c7 1-48
+wiki/conversations/2026-12-22/post-war.md
+  s_9e2890bbe9d45c::t_dbd6d3052ce5b7 1-133
+wiki/conversations/2026-12-22/reddit-archive.md
+  s_9e2890bbe9d45c::t_cec8912588e81c 1-93
+wiki/conversations/2026-12-22/research-deltas-matrix.md
+  s_9e2890bbe9d45c::t_64f153658d7da3 1-59
+wiki/conversations/2026-12-22/research-logs.md
+  s_9e2890bbe9d45c::t_3c4228da9e58ad 1-84
+wiki/conversations/2026-12-22/rewrite-labs.md
+  s_9e2890bbe9d45c::t_894782811a7e48 1-54
+wiki/conversations/2026-12-22/sigil.md
+  s_9e2890bbe9d45c::t_fd56132f7450fb 1-63
+wiki/conversations/2026-12-22/toolforge-eco.md
+  s_9e2890bbe9d45c::t_504bb8893add11 1-58
+wiki/conversations/2026-12-22/willow-run-videos.md
+  s_9e2890bbe9d45c::t_e5f12839a02a49 1-149
+wiki/conversations/2026-12-22/willow-run.md
+  s_9e2890bbe9d45c::t_31faf0f7942fca 1-110
+wiki/conversations/2026-12-22/willys-overland.md
+  s_9e2890bbe9d45c::t_452d6e542ab776 1-109
+wiki/conversations/2026-12-23/agent-harness.md
+  s_9e2890bbe9d45c::t_e96494c1c047d5 1-80
+wiki/conversations/2026-12-23/ai-news.md
+  s_9e2890bbe9d45c::t_1ad6e55a4cf98c 1-83
+wiki/conversations/2026-12-23/assembly-line.md
+  s_9e2890bbe9d45c::t_15020d0140fc73 1-111
+wiki/conversations/2026-12-23/cuba-claims.md
+  s_9e2890bbe9d45c::t_aaa050d1cd144f 1-140
+wiki/conversations/2026-12-23/daily.md
+  s_9e2890bbe9d45c::t_55dfaad422156c 1-83
+wiki/conversations/2026-12-23/dev-triage.md
+  s_9e2890bbe9d45c::t_32a6bad2af6ad6 1-46
+wiki/conversations/2026-12-23/facebook-archive.md
+  s_9e2890bbe9d45c::t_ba242563bb6b7a 1-83
+wiki/conversations/2026-12-23/ford-politics.md
+  s_9e2890bbe9d45c::t_ad0e89dbec1d9d 1-199
+wiki/conversations/2026-12-23/grok-bot.md
+  s_9e2890bbe9d45c::t_b8305b432df607 1-71
+wiki/conversations/2026-12-23/ironledger.md
+  s_9e2890bbe9d45c::t_16f7e9bb4dd41d 1-55
+wiki/conversations/2026-12-23/kb-governance.md
+  s_9e2890bbe9d45c::t_51446d76f6e2a7 1-83
+wiki/conversations/2026-12-23/kb-meta.md
+  s_9e2890bbe9d45c::t_a6462a095af86d 1-40
+wiki/conversations/2026-12-23/kb-modules.md
+  s_9e2890bbe9d45c::t_20bc4a3e9ac218 1-39
+wiki/conversations/2026-12-23/kb-operations.md
+  s_9e2890bbe9d45c::t_94afa2e6eb9133 1-65
+wiki/conversations/2026-12-23/kb-skills.md
+  s_9e2890bbe9d45c::t_63ea0353aeb545 1-66
+wiki/conversations/2026-12-23/kb-superpowers.md
+  s_9e2890bbe9d45c::t_f87972cd60b840 1-41
+wiki/conversations/2026-12-23/kb-targets.md
+  s_9e2890bbe9d45c::t_ff241fc077c5bc 1-64
+wiki/conversations/2026-12-23/master-kb.md
+  s_9e2890bbe9d45c::t_05c6fb471b9245 1-106
+wiki/conversations/2026-12-23/miami-estate.md
+  s_9e2890bbe9d45c::t_77718193c4ab79 1-113
+wiki/conversations/2026-12-23/personal-os.md
+  s_9e2890bbe9d45c::t_739880bc3187f6 1-38
+wiki/conversations/2026-12-23/photo-archive.md
+  s_9e2890bbe9d45c::t_2f584dd896a2d5 1-45
+wiki/conversations/2026-12-23/post-war.md
+  s_9e2890bbe9d45c::t_b48f4f3d7779b5 1-140
+wiki/conversations/2026-12-23/reddit-archive.md
+  s_9e2890bbe9d45c::t_208f6fee35c317 1-84
+wiki/conversations/2026-12-23/research-deltas-matrix.md
+  s_9e2890bbe9d45c::t_7803f5c3178b58 1-54
+wiki/conversations/2026-12-23/research-logs.md
+  s_9e2890bbe9d45c::t_b3ac0fb8bac2a0 1-117
+wiki/conversations/2026-12-23/rewrite-labs.md
+  s_9e2890bbe9d45c::t_cf6aee9720ae80 1-59
+wiki/conversations/2026-12-23/sigil.md
+  s_9e2890bbe9d45c::t_da3ef84a1bcd34 1-48
+wiki/conversations/2026-12-23/toolforge-eco.md
+  s_9e2890bbe9d45c::t_70d3f7f4226b50 1-83
+wiki/conversations/2026-12-23/willow-run-videos.md
+  s_9e2890bbe9d45c::t_4ce12849862151 1-118
+wiki/conversations/2026-12-23/willow-run.md
+  s_9e2890bbe9d45c::t_07a4410ded4ad1 1-110
+wiki/conversations/2026-12-23/willys-overland.md
+  s_9e2890bbe9d45c::t_b959b3aab914d4 1-99
+wiki/entities/archive-rolling-docs.mjs.md
+  s_9e2890bbe9d45c::t_58a54a3c809f6f 1-19
+wiki/entities/archive-rolling-docs.test.mjs.md
+  s_9e2890bbe9d45c::t_fa9a1055bec775 1-19
+wiki/entities/atomic-write.mjs.md
+  s_9e2890bbe9d45c::t_35dc6a4e9492f9 2,8,11,19
+wiki/entities/autoheal-engine.mjs.md
+  s_9e2890bbe9d45c::t_de39e99713ae6b 2,8,11,19
+wiki/entities/autoheal-engine.test.mjs.md
+  s_9e2890bbe9d45c::t_c1a713f7cd4030 1-19
+wiki/entities/categories-concurrency.test.mjs.md
+  s_9e2890bbe9d45c::t_8b6c78c4ed22ee 1-19
+wiki/entities/chat-injection-fail-loud.test.mjs.md
+  s_9e2890bbe9d45c::t_ca3874c15e0221 1-19
+wiki/entities/cluster-sync-query-retry.test.mjs.md
+  s_9e2890bbe9d45c::t_2dab9ea27480c7 1-19
+wiki/entities/consolidate-pack-personal-os.test.mjs.md
+  s_9e2890bbe9d45c::t_2e307f766533c0 1-19
+wiki/entities/consolidate-pack-promotion-gates.test.mjs.md
+  s_9e2890bbe9d45c::t_8ca84a128cf3f2 1-19
+wiki/entities/ingest-wiki-drift-gate.test.mjs.md
+  s_9e2890bbe9d45c::t_2d1a2ade30f609 1-19
+wiki/entities/kb-sync--core-atomic-write.mjs--584081f5.md
+  s_9e2890bbe9d45c::t_b3c9b56bbd49b2 1-38
+wiki/entities/kb-sync--core-notebook-manifest.mjs--fc63691c.md
+  s_9e2890bbe9d45c::t_ebd77cc519c5e4 1-40
+wiki/entities/kb-sync--core-pid-lock.mjs--c6b274e6.md
+  s_9e2890bbe9d45c::t_8c04a2dfc22ff3 1-43
+wiki/entities/kb-sync--core-sleep.mjs--17aa8e45.md
+  s_9e2890bbe9d45c::t_0b607f49726c07 2-3,6-7,11-14,17,25,27-33,36
+wiki/entities/kb-sync--core-spawn-cli.mjs--a4de7a28.md
+  s_9e2890bbe9d45c::t_22a2855724102a 1-38
+wiki/entities/kb-sync--modules-wiki-autoheal-engine.mjs--351fe787.md
+  s_9e2890bbe9d45c::t_bfa91366341eff 2,6-7,11-14,17,25,27-30,39,43
+wiki/entities/kb-sync--modules-wiki-nightly-dag.ts--7c62b9b7.md
+  s_9e2890bbe9d45c::t_110cd6f97fad57 2-3,6-7,11-14,17,25,27-30,33-42,45
+wiki/entities/kb-sync--scripts-lint-invariants.mjs--aa74ea88.md
+  s_9e2890bbe9d45c::t_62cf4f0b4c4ef7 1-46
+wiki/entities/kb-sync--scripts-mining-mining-question-manifest.mjs--0ac9f897.md
+  s_9e2890bbe9d45c::t_8c1d4075b1fee2 1-41
+wiki/entities/kb-sync--scripts-notebooklm-mining-status.mjs--8bb7b3ef.md
+  s_9e2890bbe9d45c::t_ada106ce4ca3ea 2-3,6-7,11-14,17,25,27-30,33-36,39
+wiki/entities/kb-sync--scripts-notebooklm-nlm-source-backend.mjs--2a8d719f.md
+  s_9e2890bbe9d45c::t_a0f1371d3b39d2 1-49
+wiki/entities/kb-sync--scripts-notebooklm-notebook-audit-summary.mjs--d61e5c79.md
+  s_9e2890bbe9d45c::t_f3ee842da165b7 1-39
+wiki/entities/kb-sync--scripts-notebooklm-publish-immersive-briefing.mjs--63693d6c.md
+  s_9e2890bbe9d45c::t_8552ebf5f5a29e 1-34
+wiki/entities/kb-sync--scripts-notebooklm-register-social-creation.ps1--a03cede1.md
+  s_9e2890bbe9d45c::t_42030c4b06e083 1-34
+wiki/entities/kb-sync--scripts-notebooklm-social-creation.mjs--d72c1679.md
+  s_9e2890bbe9d45c::t_341e8cd62e0511 1-37
+wiki/entities/kb-sync--scripts-notebooklm-source-domain-policy.mjs--234224a9.md
+  s_9e2890bbe9d45c::t_856f1800c83a96 1-37
+wiki/entities/kb-sync--scripts-pipeline-archive-rolling-docs.mjs--e44718af.md
+  s_9e2890bbe9d45c::t_fc08c9e20f1479 1-42
+wiki/entities/kb-sync--scripts-pipeline-sync-rolling-ledgers.mjs--883dc84c.md
+  s_9e2890bbe9d45c::t_4ceb3b900851d7 1-48
+wiki/entities/kb-sync--scripts-triage-drift.mjs--a2506dc9.md
+  s_9e2890bbe9d45c::t_134b25ffd11386 1-40
+wiki/entities/kb-sync--tests-archive-rolling-docs.test.mjs--049ced78.md
+  s_9e2890bbe9d45c::t_d5b0cbb7a9feee 1-34
+wiki/entities/kb-sync--tests-categories-concurrency.test.mjs--09145d34.md
+  s_9e2890bbe9d45c::t_e6b1dc3ec30013 1-34
+wiki/entities/kb-sync--tests-chat-injection-fail-loud.test.mjs--3b3495eb.md
+  s_9e2890bbe9d45c::t_9ed0c735d63e15 1-34
+wiki/entities/kb-sync--tests-cluster-sync-query-retry.test.mjs--78b92107.md
+  s_9e2890bbe9d45c::t_e4c83c80aa42db 1-34
+wiki/entities/kb-sync--tests-consolidate-pack-personal-os.test.mjs--10c1f38d.md
+  s_9e2890bbe9d45c::t_a367235352a3e8 1-34
+wiki/entities/kb-sync--tests-consolidate-pack-promotion-gates.test.mjs--503dae96.md
+  s_9e2890bbe9d45c::t_f371bab2e797e3 1-34
+wiki/entities/kb-sync--tests-ingest-wiki-drift-gate.test.mjs--116893a1.md
+  s_9e2890bbe9d45c::t_e672ee1f8dae22 1-34
+wiki/entities/kb-sync--tests-kb-sync-nightly-cli-args.test.mjs--8a99f3bd.md
+  s_9e2890bbe9d45c::t_ef49b89bc871c9 1-34
+wiki/entities/kb-sync--tests-key-registry-concurrency.test.mjs--4ddc2047.md
+  s_9e2890bbe9d45c::t_f57497e992aa41 1-34
+wiki/entities/kb-sync--tests-lint-invariants-runtime-state.test.mjs--094727d8.md
+  s_9e2890bbe9d45c::t_57acd3b818dcd4 1-34
+wiki/entities/kb-sync--tests-lint-invariants.test.mjs--ce248bb1.md
+  s_9e2890bbe9d45c::t_9ff0ea0a40ee7b 1-40
+wiki/entities/kb-sync--tests-mcp-audit-compliance.test.mjs--f161a94d.md
+  s_9e2890bbe9d45c::t_e324f9b80a7e5e 1-34
+wiki/entities/kb-sync--tests-modules-wiki-autoheal-engine.test.mjs--a35ed504.md
+  s_9e2890bbe9d45c::t_f46923d4995dc2 1-34
+wiki/entities/kb-sync--tests-nightly-dag.test.ts--72b6b89a.md
+  s_9e2890bbe9d45c::t_18cf70ae44f5d6 2-3,6-7,11-14,17,25,27-30,33
+wiki/entities/kb-sync--tests-nightly-ingest-contract.test.mjs--dc4ef8d9.md
+  s_9e2890bbe9d45c::t_dde6f5446d4cbc 1-34
+wiki/entities/kb-sync--tests-nlm-pack-replace-gate-fuzz.test.mjs--7273aece.md
+  s_9e2890bbe9d45c::t_63d0068df12b71 1-34
+wiki/entities/kb-sync--tests-nlm-source-backend.test.mjs--b16d0386.md
+  s_9e2890bbe9d45c::t_37814081bf6069 1-37
+wiki/entities/kb-sync--tests-notebook-audit-summary.test.mjs--8b04f708.md
+  s_9e2890bbe9d45c::t_77d67834d9203a 1-34
+wiki/entities/kb-sync--tests-notebook-manifest.test.mjs--4904d87c.md
+  s_9e2890bbe9d45c::t_cce98aba6ce7a2 1-34
+wiki/entities/kb-sync--tests-notebooklm-social-creation.test.mjs--785fc1a8.md
+  s_9e2890bbe9d45c::t_f5dbfa551d5394 1-37
+wiki/entities/kb-sync--tests-pre-sync-ci-gate.test.mjs--770229a8.md
+  s_9e2890bbe9d45c::t_907c1551f0d681 2-3,6-7,11-14,17,25,27-30,33
+wiki/entities/kb-sync--tests-scheduled-cluster-sync-stale-guide.test.mjs--de5bc6b0.md
+  s_9e2890bbe9d45c::t_6a47b428bba1ef 1-34
+wiki/entities/kb-sync--tests-shared-lock-liveness.test.mjs--eb9fa97c.md
+  s_9e2890bbe9d45c::t_31132e67931e1c 1-34
+wiki/entities/kb-sync--tests-sleep.test.mjs--99bb1eee.md
+  s_9e2890bbe9d45c::t_bfacc7345ee349 2-3,6-7,11-14,17,25,27-30,33
+wiki/entities/kb-sync--tests-sync-rolling-ledgers.test.mjs--8e75cb39.md
+  s_9e2890bbe9d45c::t_026f7c6bd7b64b 1-34
+wiki/entities/kb-sync--tests-triage-drift.test.mjs--4e3fa8e7.md
+  s_9e2890bbe9d45c::t_3339c70c857424 1-34
+wiki/entities/kb-sync--tests-trm-act-kbsync-20261206-nlm-toolforge-omission-stale-registry.test.mjs--2f090422.md
+  s_9e2890bbe9d45c::t_e740eb5f5e9454 1-34
+wiki/entities/kb-sync--tests-trm-act-kbsync-20261210-nlm-staleness-audit-fail.test.mjs--4fc0021e.md
+  s_9e2890bbe9d45c::t_1eef15aa464011 1-34
+wiki/entities/kb-sync--tests-trm-act-kbsync-20261214-sync-failed-9page-drift-and-entropy.test.mjs--f4eb133f.md
+  s_9e2890bbe9d45c::t_393c966c1cbf79 1-34
+wiki/entities/kb-sync--tests-trm-act-kbsync-main-ci-failures-and-9page-wiki-drift.test.mjs--d2e59fb4.md
+  s_9e2890bbe9d45c::t_b788527263d7b0 1-34
+wiki/entities/kb-sync--tests-trm-act-kbsync-nlm-chat-injection-staleness-entropy-audit.test.mjs--1a58dd00.md
+  s_9e2890bbe9d45c::t_f9737090364e39 1-34
+wiki/entities/kb-sync--tests-trm-gaps-rfc-links.test.mjs--91b03395.md
+  s_9e2890bbe9d45c::t_c058571ea8d1f2 2-3,6-7,11-14,17,25,27-30,33
+wiki/entities/kb-sync--tests-validate-staging-diff-subdir.test.mjs--b61b5f12.md
+  s_9e2890bbe9d45c::t_6ab5a476c120f0 1-34
+wiki/entities/kb-sync--tests-vault-dashboard-schema.test.mjs--e904a9a1.md
+  s_9e2890bbe9d45c::t_8773150be0a40a 1-34
+wiki/entities/kb-sync--tests-wiki-frontmatter-sanitization.test.mjs--f6d89727.md
+  s_9e2890bbe9d45c::t_7b07f9a45aaaa3 1-38
+wiki/entities/kb-sync-nightly-cli-args.test.mjs.md
+  s_9e2890bbe9d45c::t_c4ae64fe15684c 1-19
+wiki/entities/key-registry-concurrency.test.mjs.md
+  s_9e2890bbe9d45c::t_0901b63e162e51 1-19
+wiki/entities/lint-invariants-runtime-state.test.mjs.md
+  s_9e2890bbe9d45c::t_e7920c93c28a24 1-19
+wiki/entities/lint-invariants.mjs.md
+  s_9e2890bbe9d45c::t_c6446bf53ab1ba 1-19
+wiki/entities/lint-invariants.test.mjs.md
+  s_9e2890bbe9d45c::t_8cf8f67716b9c1 2,8,11,19
+wiki/entities/mcp-audit-compliance.test.mjs.md
+  s_9e2890bbe9d45c::t_d49c2294ce532c 1-19
+wiki/entities/mining-question-manifest.mjs.md
+  s_9e2890bbe9d45c::t_8151adcbdc35c9 1-19
+wiki/entities/mining-status.mjs.md
+  s_9e2890bbe9d45c::t_94488abfd7ccd5 1-19
+wiki/entities/nightly-dag.test.ts.md
+  s_9e2890bbe9d45c::t_ffe09574ede832 1-19
+wiki/entities/nightly-dag.ts.md
+  s_9e2890bbe9d45c::t_a6f2f4438ae189 1-19
+wiki/entities/nightly-ingest-contract.test.mjs.md
+  s_9e2890bbe9d45c::t_c3e6ab0eae7c8a 1-19
+wiki/entities/nlm-pack-replace-gate-fuzz.test.mjs.md
+  s_9e2890bbe9d45c::t_ab46867c2dd761 1-19
+wiki/entities/nlm-source-backend.mjs.md
+  s_9e2890bbe9d45c::t_e1119b464ebde6 1-19
+wiki/entities/nlm-source-backend.test.mjs.md
+  s_9e2890bbe9d45c::t_f1831ee936465a 2,8,11,19
+wiki/entities/notebook-audit-summary.mjs.md
+  s_9e2890bbe9d45c::t_89f52aa96c1a8f 1-19
+wiki/entities/notebook-audit-summary.test.mjs.md
+  s_9e2890bbe9d45c::t_962b0b29b8a50c 1-19
+wiki/entities/notebook-manifest.mjs.md
+  s_9e2890bbe9d45c::t_a3b79549c14e96 1-19
+wiki/entities/notebook-manifest.test.mjs.md
+  s_9e2890bbe9d45c::t_ab16ccc6771aa5 2,8,11,19
+wiki/entities/notebooklm-social-creation.test.mjs.md
+  s_9e2890bbe9d45c::t_e4d201678d251e 1-19
+wiki/entities/pid-lock.mjs.md
+  s_9e2890bbe9d45c::t_07ab3fe4eb2699 1-19
+wiki/entities/pre-sync-ci-gate.test.mjs.md
+  s_9e2890bbe9d45c::t_1358c9d5d5df4c 1-19
+wiki/entities/publish-immersive-briefing.mjs.md
+  s_9e2890bbe9d45c::t_159404656b6bbd 1-19
+wiki/entities/register-social-creation.ps1.md
+  s_9e2890bbe9d45c::t_f94db9537c6d7e 1-19
+wiki/entities/scheduled-cluster-sync-stale-guide.test.mjs.md
+  s_9e2890bbe9d45c::t_3078b033379548 1-19
+wiki/entities/shared-lock-liveness.test.mjs.md
+  s_9e2890bbe9d45c::t_1586492ade0c80 1-19
+wiki/entities/sleep.mjs.md
+  s_9e2890bbe9d45c::t_1bd9250169b8a9 1-19
+wiki/entities/sleep.test.mjs.md
+  s_9e2890bbe9d45c::t_92b9d6ae0551a5 2,8,11,19
+wiki/entities/social-creation.mjs.md
+  s_9e2890bbe9d45c::t_a38da5e890e113 2,8,11,19
+wiki/entities/source-domain-policy.mjs.md
+  s_9e2890bbe9d45c::t_3d779f49ba6412 1-19
+wiki/entities/spawn-cli.mjs.md
+  s_9e2890bbe9d45c::t_65feb13b1bf255 2,8,11,19
+wiki/entities/sync-rolling-ledgers.mjs.md
+  s_9e2890bbe9d45c::t_4116b967f9e596 1-19
+wiki/entities/sync-rolling-ledgers.test.mjs.md
+  s_9e2890bbe9d45c::t_c23f8c3fc40c6c 1-19
+wiki/entities/triage-drift.mjs.md
+  s_9e2890bbe9d45c::t_144a8cf94036b2 1-19
+wiki/entities/triage-drift.test.mjs.md
+  s_9e2890bbe9d45c::t_5563dcb52254d2 1-19
+wiki/entities/trm-act-kbsync-20261206-nlm-toolforge-omission-stale-registry.test.mjs.md
+  s_9e2890bbe9d45c::t_3671cec7f9b9c0 1-19
+wiki/entities/trm-act-kbsync-20261210-nlm-staleness-audit-fail.test.mjs.md
+  s_9e2890bbe9d45c::t_3972f0477999ef 1-19
+wiki/entities/trm-act-kbsync-20261214-sync-failed-9page-drift-and-entropy.test.mjs.md
+  s_9e2890bbe9d45c::t_e6ed74a9827c48 1-19
+wiki/entities/trm-act-kbsync-main-ci-failures-and-9page-wiki-drift.test.mjs.md
+  s_9e2890bbe9d45c::t_f370d9ec1dc5cf 1-19
+wiki/entities/trm-act-kbsync-nlm-chat-injection-staleness-entropy-audit.test.mjs.md
+  s_9e2890bbe9d45c::t_c203e1edd828a7 1-19
+wiki/entities/trm-gaps-rfc-links.test.mjs.md
+  s_9e2890bbe9d45c::t_2da877780fe6ba 1-19
+wiki/entities/validate-staging-diff-subdir.test.mjs.md
+  s_9e2890bbe9d45c::t_f9477e5e3a4bf4 1-19
+wiki/entities/vault-dashboard-schema.test.mjs.md
+  s_9e2890bbe9d45c::t_8cc478a256fb05 1-19
+wiki/entities/wiki-frontmatter-sanitization.test.mjs.md
+  s_9e2890bbe9d45c::t_40d7d1e093ff97 1-19
+wiki/research/rfc-gap-01-agent-harnesses-local-execution--agent-harnesses-local-executi-4cffbd21.md
+  s_9e2890bbe9d45c::t_2ae7b6cd3526e4 1-38
+wiki/research/rfc-gap-01-agent-harnesses-local-execution--agent-harnesses-local-executi-baa1ec31.md
+  s_9e2890bbe9d45c::t_1f9ea9057550d0 1-38
+wiki/research/rfc-gap-01-cast-iron-charlie-research-logs--cast-iron-charlie-research-lo-04c65655.md
+  s_9e2890bbe9d45c::t_b9ecb14aff61a8 1-38
+wiki/research/rfc-gap-01-cast-iron-charlie-research-logs--cast-iron-charlie-research-lo-8b3e6006.md
+  s_9e2890bbe9d45c::t_efdc9788f39230 1-38
+wiki/research/rfc-gap-01-cast-iron-charlie-research-logs--cast-iron-charlie-research-lo-d823a64d.md
+  s_9e2890bbe9d45c::t_cfc49d9d5a2061 1-38
+wiki/research/rfc-gap-01-castironcharlie-facebook--castironcharlie-facebook-dyn-4c819854.md
+  s_9e2890bbe9d45c::t_1d701fab76638f 1-36
+wiki/research/rfc-gap-01-cic-daily-research--cic-daily-research-follow-up-b66aac6a.md
+  s_9e2890bbe9d45c::t_7eb9ff8540a42f 1-48
+wiki/research/rfc-gap-01-cic-ford-executive-dynamics-politics--cic-ford-executive-dynamics-p-a402c0a2.md
+  s_9e2890bbe9d45c::t_7b32ec76fd7e2a 1-38
+wiki/research/rfc-gap-01-cic-ford-executive-dynamics-politics--cic-ford-executive-dynamics-p-fbb8008a.md
+  s_9e2890bbe9d45c::t_7370ed7f16d531 1-38
+wiki/research/rfc-gap-01-cic-miami-estate-florida-retirement--cic-miami-estate-florida-reti-cf38bd9a.md
+  s_9e2890bbe9d45c::t_146042926151bd 1-38
+wiki/research/rfc-gap-01-cic-miami-estate-florida-retirement--cic-miami-estate-florida-reti-d27b441c.md
+  s_9e2890bbe9d45c::t_62589807723c60 1-38
+wiki/research/rfc-gap-01-cic-post-war--cic-post-war-dyn-src-85652703-0e6c5346.md
+  s_9e2890bbe9d45c::t_402b6c07164e68 1-38
+wiki/research/rfc-gap-01-cic-reddit--cic-reddit-dyn-src-30c1804e-c-919ab022.md
+  s_9e2890bbe9d45c::t_2df1bbeb53b52f 1-38
+wiki/research/rfc-gap-01-cic-research-deltas-living-matrix--cic-research-deltas-living-ma-7561d4e4.md
+  s_9e2890bbe9d45c::t_7b4e2750723c72 1-49
+wiki/research/rfc-gap-01-cic-research-deltas-living-matrix--cic-research-deltas-living-ma-a8ca119a.md
+  s_9e2890bbe9d45c::t_45cd2d0257fbb5 1-38
+wiki/research/rfc-gap-01-cic-research-deltas-living-matrix--cic-research-deltas-living-ma-bfa7bdd1.md
+  s_9e2890bbe9d45c::t_8e551c6a736c97 1-38
+wiki/research/rfc-gap-01-cic-rouge-model-t-moving-assembly-line--cic-rouge-model-t-moving-asse-bb07e4fc.md
+  s_9e2890bbe9d45c::t_44b992735f77c6 1-38
+wiki/research/rfc-gap-01-cic-rouge-model-t-moving-assembly-line--cic-rouge-model-t-moving-asse-e629ade8.md
+  s_9e2890bbe9d45c::t_2bcbefc34bb433 1-38
+wiki/research/rfc-gap-01-cic-willow-run-aviation-engineering--cic-willow-run-aviation-engin-664286e9.md
+  s_9e2890bbe9d45c::t_e2a4533903e7f5 1-38
+wiki/research/rfc-gap-01-cic-willow-run-aviation-engineering--cic-willow-run-aviation-engin-bd88edd6.md
+  s_9e2890bbe9d45c::t_c0c2deb9be863a 1-34
+wiki/research/rfc-gap-01-cic-willys-overland--cic-willys-overland-dyn-src-e-84550fc0.md
+  s_9e2890bbe9d45c::t_5dc3076fbef9e0 1-38
+wiki/research/rfc-gap-01-imperial-war-museum-exhibits--imperial-war-museum-exhibits-118969a6.md
+  s_9e2890bbe9d45c::t_955d994037fe33 1-38
+wiki/research/rfc-gap-01-imperial-war-museum-exhibits--imperial-war-museum-exhibits-d000f1c4.md
+  s_9e2890bbe9d45c::t_fa533446da5d25 1-38
+wiki/research/rfc-gap-01-imperial-war-museum-exhibits--imperial-war-museum-exhibits.md
+  s_9e2890bbe9d45c::t_d7d1eb06f579d0 1-38
+wiki/research/rfc-gap-01-ironledger-architecture--ironledger-architecture-dyn-s-fea254fa.md
+  s_9e2890bbe9d45c::t_70c7cbdf513478 1-38
+wiki/research/rfc-gap-01-ironledger-architecture--ironledger-architecture-follo-939164dd.md
+  s_9e2890bbe9d45c::t_cab231c63008ee 1-38
+wiki/research/rfc-gap-01-open-dev-issues--open-dev-issues-ci-cd-triage-494891ab.md
+  s_9e2890bbe9d45c::t_703e1498c603bf 1-38
+wiki/research/rfc-gap-01-open-dev-issues--open-dev-issues-ci-cd-triage-d8fd617f.md
+  s_9e2890bbe9d45c::t_1b2a5209afab11 1-38
+wiki/research/rfc-gap-01-personal-os--personal-os-household-utiliti-5ab319bf.md
+  s_9e2890bbe9d45c::t_4e9fa77e6a19e3 1-38
+wiki/research/rfc-gap-01-personal-os--personal-os-household-utiliti-c6e3d7bc.md
+  s_9e2890bbe9d45c::t_370595b6abdba2 1-36
+wiki/research/rfc-gap-01-rewrite-labs-ssg-redesign-platform--rewrite-labs-ssg-redesign-pla-2fce8776.md
+  s_9e2890bbe9d45c::t_25e281f180b228 1-38
+wiki/research/rfc-gap-01-rewrite-labs-ssg-redesign-platform--rewrite-labs-ssg-redesign-pla-a818c81e.md
+  s_9e2890bbe9d45c::t_29d8c8b17f5b3a 1-34
+wiki/research/rfc-gap-01-royal-air-force-museum-exhibition--royal-air-force-museum-exhibi-c54b7414.md
+  s_9e2890bbe9d45c::t_b4fc8b14f1d0c6 1-38
+wiki/research/rfc-gap-01-royal-air-force-museum-exhibition--royal-air-force-museum-exhibi-ec81f40c.md
+  s_9e2890bbe9d45c::t_c3d8439f4cbb8b 1-38
+wiki/research/rfc-gap-01-royal-air-force-museum-exhibition--royal-air-force-museum-exhibi.md
+  s_9e2890bbe9d45c::t_b8d5bdb635740c 1-38
+wiki/research/rfc-gap-01-sigil-protocol-federation--sigil-protocol-federation-dyn-aa181a42.md
+  s_9e2890bbe9d45c::t_81ec118e01c41b 1-38
+wiki/research/rfc-gap-01-sigil-protocol-federation--sigil-protocol-federation-fol-3d2fbddf.md
+  s_9e2890bbe9d45c::t_175c9866b4fa16 1-38
+wiki/research/rfc-gap-01-the-sorensen-photographic-archive--the-sorensen-photographic-arc-0010fb01.md
+  s_9e2890bbe9d45c::t_a6d77f9efba937 1-46
+wiki/research/rfc-gap-01-the-sorensen-photographic-archive--the-sorensen-photographic-arc-540629f6.md
+  s_9e2890bbe9d45c::t_31dd600cb42842 1-38
+wiki/research/rfc-gap-01-the-sorensen-photographic-archive--the-sorensen-photographic-arc-8b5fc1d0.md
+  s_9e2890bbe9d45c::t_ac9ca319ded922 1-50
+wiki/research/rfc-gap-01-willow-run-videos--willow-run-videos-dyn-src-1fa-ae5829ca.md
+  s_9e2890bbe9d45c::t_2bd506232c30e1 1-38
+wiki/research/rfc-gap-01-willow-run-videos--willow-run-videos-dyn-src-39f-c799a411.md
+  s_9e2890bbe9d45c::t_e2a77cee8daec2 1-38
+wiki/research/rfc-gap-01-willow-run-videos--willow-run-videos-dyn-src-39f.md
+  s_9e2890bbe9d45c::t_4ecd776a9080c2 1-38
+wiki/research/rfc-gap-01-willow-run-videos--willow-run-videos-under-sourc.md
+  s_9e2890bbe9d45c::t_db33e77bcb0d8f 1-23
+wiki/research/rfc-gap-02-agent-harnesses-local-execution--agent-harnesses-local-executi-9da4ecd5.md
+  s_9e2890bbe9d45c::t_af491ff178ec34 1-38
+wiki/research/rfc-gap-02-cast-iron-charlie-research-logs--cast-iron-charlie-research-lo-3a411150.md
+  s_9e2890bbe9d45c::t_971bc10ced6038 1-38
+wiki/research/rfc-gap-02-cast-iron-charlie-research-logs--cast-iron-charlie-research-lo-9937fb19.md
+  s_9e2890bbe9d45c::t_73631066a9fae7 1-38
+wiki/research/rfc-gap-02-cast-iron-charlie-research-logs--cast-iron-charlie-research-lo-bbbf20f5.md
+  s_9e2890bbe9d45c::t_4050c51e58a32f 1-38
+wiki/research/rfc-gap-02-castironcharlie-facebook--castironcharlie-facebook-dyn-cacfa8de.md
+  s_9e2890bbe9d45c::t_a6c7b353f7cf86 1-34
+wiki/research/rfc-gap-02-cic-daily-research--cic-daily-research-dyn-src-08-93d9bc1f.md
+  s_9e2890bbe9d45c::t_7a5daee7387745 1-52
+wiki/research/rfc-gap-02-cic-ford-executive-dynamics-politics--cic-ford-executive-dynamics-p-07345db9.md
+  s_9e2890bbe9d45c::t_0e1fa39a551074 1-38
+wiki/research/rfc-gap-02-cic-ford-executive-dynamics-politics--cic-ford-executive-dynamics-p-f2bd5c56.md
+  s_9e2890bbe9d45c::t_2988fe3f0e6c52 1-38
+wiki/research/rfc-gap-02-cic-miami-estate-florida-retirement--cic-miami-estate-florida-reti-7908b24d.md
+  s_9e2890bbe9d45c::t_6b8cf143bc1551 1-38
+wiki/research/rfc-gap-02-cic-miami-estate-florida-retirement--cic-miami-estate-florida-reti-e74ed239.md
+  s_9e2890bbe9d45c::t_d32b066776ad82 1-47
+wiki/research/rfc-gap-02-cic-post-war--cic-post-war-dyn-src-85652703-d625feef.md
+  s_9e2890bbe9d45c::t_7e8b590addf9ff 1-38
+wiki/research/rfc-gap-02-cic-research-deltas-living-matrix--cic-research-deltas-living-ma-55840b4d.md
+  s_9e2890bbe9d45c::t_95cfe16a6f83bc 1-38
+wiki/research/rfc-gap-02-cic-research-deltas-living-matrix--cic-research-deltas-living-ma-82e9c171.md
+  s_9e2890bbe9d45c::t_45c61cdf5836e7 1-36
+wiki/research/rfc-gap-02-cic-research-deltas-living-matrix--cic-research-deltas-living-ma-8b0f3f8b.md
+  s_9e2890bbe9d45c::t_6304bc415b66c9 1-38
+wiki/research/rfc-gap-02-cic-rouge-model-t-moving-assembly-line--cic-rouge-model-t-moving-asse-409791cd.md
+  s_9e2890bbe9d45c::t_ed4f6aa604a6d6 1-38
+wiki/research/rfc-gap-02-cic-rouge-model-t-moving-assembly-line--cic-rouge-model-t-moving-asse-c5ae032e.md
+  s_9e2890bbe9d45c::t_0c8645e6cc583b 1-38
+wiki/research/rfc-gap-02-cic-willow-run-aviation-engineering--cic-willow-run-aviation-engin-8c5c6ad2.md
+  s_9e2890bbe9d45c::t_55982097abb306 1-38
+wiki/research/rfc-gap-02-cic-willow-run-aviation-engineering--cic-willow-run-aviation-engin-bc364e04.md
+  s_9e2890bbe9d45c::t_af88bd05dee471 1-38
+wiki/research/rfc-gap-02-cic-willys-overland--cic-willys-overland-dyn-src-e-af66153b.md
+  s_9e2890bbe9d45c::t_54ae53ad2e9090 1-38
+wiki/research/rfc-gap-02-imperial-war-museum-exhibits--imperial-war-museum-exhibits-0b75a087.md
+  s_9e2890bbe9d45c::t_01eadbc04d8718 1-38
+wiki/research/rfc-gap-02-imperial-war-museum-exhibits--imperial-war-museum-exhibits-0c6d3179.md
+  s_9e2890bbe9d45c::t_02e0f3ba34445c 1-38
+wiki/research/rfc-gap-02-imperial-war-museum-exhibits--imperial-war-museum-exhibits.md
+  s_9e2890bbe9d45c::t_4864368304733b 1-38
+wiki/research/rfc-gap-02-ironledger-architecture--ironledger-architecture-adjac-44838d87.md
+  s_9e2890bbe9d45c::t_f564c168f09f00 1-38
+wiki/research/rfc-gap-02-ironledger-architecture--ironledger-architecture-dyn-s-13567ff6.md
+  s_9e2890bbe9d45c::t_ef7f569c32030c 1-38
+wiki/research/rfc-gap-02-open-dev-issues--open-dev-issues-ci-cd-triage-46f7f9c3.md
+  s_9e2890bbe9d45c::t_30179cc2e6ad0d 1-38
+wiki/research/rfc-gap-02-open-dev-issues--open-dev-issues-ci-cd-triage-fc03081c.md
+  s_9e2890bbe9d45c::t_4101acfb3cb09e 1-38
+wiki/research/rfc-gap-02-personal-os--personal-os-household-utiliti-39967cbb.md
+  s_9e2890bbe9d45c::t_d2ee65d87a9e69 1-38
+wiki/research/rfc-gap-02-personal-os--personal-os-household-utiliti-4c14480b.md
+  s_9e2890bbe9d45c::t_30b696a3079e0d 1-38
+wiki/research/rfc-gap-02-rewrite-labs-ssg-redesign-platform--rewrite-labs-ssg-redesign-pla-01219673.md
+  s_9e2890bbe9d45c::t_5fa14f0d7a7b4d 1-34
+wiki/research/rfc-gap-02-rewrite-labs-ssg-redesign-platform--rewrite-labs-ssg-redesign-pla-bb1a96e5.md
+  s_9e2890bbe9d45c::t_53cba7db1fd65e 1-38
+wiki/research/rfc-gap-02-royal-air-force-museum-exhibition--royal-air-force-museum-exhibi-50c007b0.md
+  s_9e2890bbe9d45c::t_d2af43ecaf7efb 1-38
+wiki/research/rfc-gap-02-royal-air-force-museum-exhibition--royal-air-force-museum-exhibi-59b28521.md
+  s_9e2890bbe9d45c::t_82238a12b3025d 1-38
+wiki/research/rfc-gap-02-royal-air-force-museum-exhibition--royal-air-force-museum-exhibi.md
+  s_9e2890bbe9d45c::t_66db8636336ee7 1-38
+wiki/research/rfc-gap-02-sigil-protocol-federation--sigil-protocol-federation-dyn-3f43e12b.md
+  s_9e2890bbe9d45c::t_d96115d47efd37 1-38
+wiki/research/rfc-gap-02-sigil-protocol-federation--sigil-protocol-federation-fol-f870ac44.md
+  s_9e2890bbe9d45c::t_7962e0054c9fbe 1-38
+wiki/research/rfc-gap-02-the-sorensen-photographic-archive--the-sorensen-photographic-arc-343c3211.md
+  s_9e2890bbe9d45c::t_4f4967b13f8cf3 1-38
+wiki/research/rfc-gap-02-the-sorensen-photographic-archive--the-sorensen-photographic-arc-53b0c79c.md
+  s_9e2890bbe9d45c::t_3c09a6b220dd5c 1-49
+wiki/research/rfc-gap-02-the-sorensen-photographic-archive--the-sorensen-photographic-arc-fca61aab.md
+  s_9e2890bbe9d45c::t_7c3459faaf4162 1-52
+wiki/research/rfc-gap-02-willow-run-videos--willow-run-videos-dyn-src-1fa-bad7599e.md
+  s_9e2890bbe9d45c::t_124b1864985748 1-38
+wiki/research/rfc-gap-02-willow-run-videos--willow-run-videos-dyn-src-39f-57a23475.md
+  s_9e2890bbe9d45c::t_eccb9a9cd3f92c 1-38
+wiki/research/rfc-gap-02-willow-run-videos--willow-run-videos-dyn-src-39f.md
+  s_9e2890bbe9d45c::t_ee719008a84e7c 1-38
+wiki/research/rfc-gap-03-agent-harnesses-local-execution--agent-harnesses-local-executi-8775c0f0.md
+  s_9e2890bbe9d45c::t_79f7fbeba789f5 1-38
+wiki/research/rfc-gap-03-cast-iron-charlie-research-logs--cast-iron-charlie-research-lo-145feceb.md
+  s_9e2890bbe9d45c::t_2191904447a465 1-38
+wiki/research/rfc-gap-03-cast-iron-charlie-research-logs--cast-iron-charlie-research-lo-a6aca5cc.md
+  s_9e2890bbe9d45c::t_2ab4c0d7a145a4 1-38
+wiki/research/rfc-gap-03-cast-iron-charlie-research-logs--cast-iron-charlie-research-lo-cd9f9c44.md
+  s_9e2890bbe9d45c::t_8b1f46edb85aed 1-38
+wiki/research/rfc-gap-03-castironcharlie-facebook--castironcharlie-facebook-dyn-f6c281c8.md
+  s_9e2890bbe9d45c::t_2824c697f29b09 1-36
+wiki/research/rfc-gap-03-castironcharlie-facebook--castironcharlie-facebook-dyna-4faeedb9.md
+  s_9e2890bbe9d45c::t_54486c43da8ea1 1-34
+wiki/research/rfc-gap-03-cic-daily-research--cic-daily-research-dynamic-ga-a9f17ce1.md
+  s_9e2890bbe9d45c::t_a8736876aab82d 1-34
+wiki/research/rfc-gap-03-cic-ford-executive-dynamics-politics--cic-ford-executive-dynamics-p-27ba921f.md
+  s_9e2890bbe9d45c::t_41953933a36113 1-38
+wiki/research/rfc-gap-03-cic-ford-executive-dynamics-politics--cic-ford-executive-dynamics-p-c1014fbd.md
+  s_9e2890bbe9d45c::t_2fedec7872274d 1-38
+wiki/research/rfc-gap-03-cic-miami-estate-florida-retirement--cic-miami-estate-florida-reti-7bf1d439.md
+  s_9e2890bbe9d45c::t_d66e320a64f151 1-38
+wiki/research/rfc-gap-03-cic-miami-estate-florida-retirement--cic-miami-estate-florida-reti-deff5ef4.md
+  s_9e2890bbe9d45c::t_0d1e858ca0bf19 1-49
+wiki/research/rfc-gap-03-cic-research-deltas-living-matrix--cic-research-deltas-living-ma-307c7739.md
+  s_9e2890bbe9d45c::t_ecf49f62119b77 1-38
+wiki/research/rfc-gap-03-cic-research-deltas-living-matrix--cic-research-deltas-living-ma-59535565.md
+  s_9e2890bbe9d45c::t_1dbe7b91f2c700 1-38
+wiki/research/rfc-gap-03-cic-research-deltas-living-matrix--cic-research-deltas-living-ma-ecd5b6ac.md
+  s_9e2890bbe9d45c::t_24aaea113f9ed7 1-38
+wiki/research/rfc-gap-03-cic-rouge-model-t-moving-assembly-line--cic-rouge-model-t-moving-asse-19ba3667.md
+  s_9e2890bbe9d45c::t_3100e401d553a0 1-38
+wiki/research/rfc-gap-03-cic-rouge-model-t-moving-assembly-line--cic-rouge-model-t-moving-asse-59c0edf9.md
+  s_9e2890bbe9d45c::t_18deb0b0c01ddc 1-38
+wiki/research/rfc-gap-03-cic-willow-run-aviation-engineering--cic-willow-run-aviation-engin-0f8b6d80.md
+  s_9e2890bbe9d45c::t_6b05578901f7ae 1-38
+wiki/research/rfc-gap-03-cic-willow-run-aviation-engineering--cic-willow-run-aviation-engin-9d1a2be0.md
+  s_9e2890bbe9d45c::t_f98b78e3a95837 1-34
+wiki/research/rfc-gap-03-cic-willys-overland--cic-willys-overland-dynamic-g-9172d147.md
+  s_9e2890bbe9d45c::t_74fe2bbdf689f9 1-38
+wiki/research/rfc-gap-03-imperial-war-museum-exhibits--imperial-war-museum-exhibits-89664ead.md
+  s_9e2890bbe9d45c::t_008e734efce047 1-38
+wiki/research/rfc-gap-03-imperial-war-museum-exhibits--imperial-war-museum-exhibits-f5b0bd13.md
+  s_9e2890bbe9d45c::t_b67657292fe7ac 1-38
+wiki/research/rfc-gap-03-imperial-war-museum-exhibits--imperial-war-museum-exhibits.md
+  s_9e2890bbe9d45c::t_a6386a90f810d9 1-38
+wiki/research/rfc-gap-03-ironledger-architecture--ironledger-architecture-dynam-cf6141ab.md
+  s_9e2890bbe9d45c::t_8094088f2c5bcc 1-38
+wiki/research/rfc-gap-03-ironledger-architecture--ironledger-architecture-under-8d5a5e15.md
+  s_9e2890bbe9d45c::t_48eabe6f86b43d 1-38
+wiki/research/rfc-gap-03-open-dev-issues--open-dev-issues-ci-cd-triage-77c8ec63.md
+  s_9e2890bbe9d45c::t_604bd31eacc0db 1-38
+wiki/research/rfc-gap-03-open-dev-issues--open-dev-issues-ci-cd-triage-b77d5fc1.md
+  s_9e2890bbe9d45c::t_faec1c6cb19ca0 1-38
+wiki/research/rfc-gap-03-personal-os--personal-os-household-utiliti-4e387249.md
+  s_9e2890bbe9d45c::t_ac69631a255723 1-38
+wiki/research/rfc-gap-03-personal-os--personal-os-household-utiliti-65cef34c.md
+  s_9e2890bbe9d45c::t_f7dac94ca2411b 1-34
+wiki/research/rfc-gap-03-rewrite-labs-ssg-redesign-platform--rewrite-labs-ssg-redesign-pla-2813b00e.md
+  s_9e2890bbe9d45c::t_c9eb843044d8ea 1-38
+wiki/research/rfc-gap-03-rewrite-labs-ssg-redesign-platform--rewrite-labs-ssg-redesign-pla-59642297.md
+  s_9e2890bbe9d45c::t_5779ed713166c3 1-34
+wiki/research/rfc-gap-03-royal-air-force-museum-exhibition--royal-air-force-museum-exhibi-37e6edfd.md
+  s_9e2890bbe9d45c::t_d0ca9dbfb9789c 1-38
+wiki/research/rfc-gap-03-royal-air-force-museum-exhibition--royal-air-force-museum-exhibi-a3fc2c53.md
+  s_9e2890bbe9d45c::t_e37986bc63f2d4 1-38
+wiki/research/rfc-gap-03-royal-air-force-museum-exhibition--royal-air-force-museum-exhibi.md
+  s_9e2890bbe9d45c::t_acbccd89d26dfc 1-38
+wiki/research/rfc-gap-03-sigil-protocol-federation--sigil-protocol-federation-dyn-4cca046c.md
+  s_9e2890bbe9d45c::t_d07706b650e8cb 1-38
+wiki/research/rfc-gap-03-the-sorensen-photographic-archive--the-sorensen-photographic-arc-34d895fb.md
+  s_9e2890bbe9d45c::t_256cbdc8afbf4e 1-50
+wiki/research/rfc-gap-03-the-sorensen-photographic-archive--the-sorensen-photographic-arc-8bd7ae3e.md
+  s_9e2890bbe9d45c::t_f2c29b657b3301 1-38
+wiki/research/rfc-gap-03-the-sorensen-photographic-archive--the-sorensen-photographic-arc-c1ac582a.md
+  s_9e2890bbe9d45c::t_edd0cb2f4af3bb 1-38
+wiki/research/rfc-gap-03-willow-run-videos--willow-run-videos-dynamic-gap-1628b56c.md
+  s_9e2890bbe9d45c::t_63ea1f3864408d 1-38
+wiki/research/rfc-gap-03-willow-run-videos--willow-run-videos-dynamic-gap-1d83fac6.md
+  s_9e2890bbe9d45c::t_8ff446b2f691c9 1-38
+wiki/research/rfc-gap-04-agent-harnesses-local-execution--agent-harnesses-local-executi-c86717cd.md
+  s_9e2890bbe9d45c::t_cc18510dcdf313 1-38
+wiki/research/rfc-gap-04-cast-iron-charlie-research-logs--cast-iron-charlie-research-lo-15720174.md
+  s_9e2890bbe9d45c::t_c43c92bdb1c319 1-38
+wiki/research/rfc-gap-04-cast-iron-charlie-research-logs--cast-iron-charlie-research-lo-7a2f54ae.md
+  s_9e2890bbe9d45c::t_52ee39b38da3f1 1-38
+wiki/research/rfc-gap-04-cast-iron-charlie-research-logs--cast-iron-charlie-research-lo-bd0fdec8.md
+  s_9e2890bbe9d45c::t_be5d74f6796b36 1-38
+wiki/research/rfc-gap-04-castironcharlie-facebook--castironcharlie-facebook-dyna-71ffde18.md
+  s_9e2890bbe9d45c::t_37a8c2ebedc7d4 1-38
+wiki/research/rfc-gap-04-cic-daily-research--cic-daily-research-under-sour-8e0fa52d.md
+  s_9e2890bbe9d45c::t_b56e44ca80b9f4 1-47
+wiki/research/rfc-gap-04-cic-ford-executive-dynamics-politics--cic-ford-executive-dynamics-p-26643102.md
+  s_9e2890bbe9d45c::t_9ba4dc1ea6050a 1-38
+wiki/research/rfc-gap-04-cic-miami-estate-florida-retirement--cic-miami-estate-florida-reti-dc2033f7.md
+  s_9e2890bbe9d45c::t_14c825188272b4 1-38
+wiki/research/rfc-gap-04-cic-miami-estate-florida-retirement--cic-miami-estate-florida-reti-fb6aec2d.md
+  s_9e2890bbe9d45c::t_46ee19d5175210 1-49
+wiki/research/rfc-gap-04-cic-research-deltas-living-matrix--cic-research-deltas-living-ma-9588b61c.md
+  s_9e2890bbe9d45c::t_893eb0d425c469 1-38
+wiki/research/rfc-gap-04-cic-research-deltas-living-matrix--cic-research-deltas-living-ma-d98eb322.md
+  s_9e2890bbe9d45c::t_03b0dfe78dedcf 1-38
+wiki/research/rfc-gap-04-cic-research-deltas-living-matrix--cic-research-deltas-living-ma-f205c5de.md
+  s_9e2890bbe9d45c::t_5379c69a1e4c7a 1-38
+wiki/research/rfc-gap-04-cic-rouge-model-t-moving-assembly-line--cic-rouge-model-t-moving-asse-053cf78f.md
+  s_9e2890bbe9d45c::t_1adb690e15e388 1-38
+wiki/research/rfc-gap-04-cic-rouge-model-t-moving-assembly-line--cic-rouge-model-t-moving-asse-9dfdef3b.md
+  s_9e2890bbe9d45c::t_3a3539ec124081 1-38
+wiki/research/rfc-gap-04-cic-willow-run-aviation-engineering--cic-willow-run-aviation-engin-19c65a33.md
+  s_9e2890bbe9d45c::t_6adecf70052902 1-38
+wiki/research/rfc-gap-04-cic-willow-run-aviation-engineering--cic-willow-run-aviation-engin-cd923bac.md
+  s_9e2890bbe9d45c::t_637b05a6a93055 1-38
+wiki/research/rfc-gap-04-cic-willys-overland--cic-willys-overland-dynamic-g-97b737d1.md
+  s_9e2890bbe9d45c::t_926be1cb59f592 1-38
+wiki/research/rfc-gap-04-imperial-war-museum-exhibits--imperial-war-museum-exhibits-35158f48.md
+  s_9e2890bbe9d45c::t_c220d0a698706e 1-38
+wiki/research/rfc-gap-04-imperial-war-museum-exhibits--imperial-war-museum-exhibits-8e110ae8.md
+  s_9e2890bbe9d45c::t_b71089c5873d49 1-38
+wiki/research/rfc-gap-04-imperial-war-museum-exhibits--imperial-war-museum-exhibits.md
+  s_9e2890bbe9d45c::t_7ca901b8cfd65d 1-38
+wiki/research/rfc-gap-04-ironledger-architecture--ironledger-architecture-dynam-ce47a2d9.md
+  s_9e2890bbe9d45c::t_869f7307aacb65 1-38
+wiki/research/rfc-gap-04-ironledger-architecture--ironledger-architecture-open-48eb4e8b.md
+  s_9e2890bbe9d45c::t_e67abcc3b306e8 1-38
+wiki/research/rfc-gap-04-open-dev-issues--open-dev-issues-ci-cd-triage-4fc1b297.md
+  s_9e2890bbe9d45c::t_37808a84eb3b51 1-38
+wiki/research/rfc-gap-04-open-dev-issues--open-dev-issues-ci-cd-triage-59e2472d.md
+  s_9e2890bbe9d45c::t_e0d36c41f746cf 1-38
+wiki/research/rfc-gap-04-personal-os--personal-os-household-utiliti-0e9cb29b.md
+  s_9e2890bbe9d45c::t_1f1243bf323b5b 1-38
+wiki/research/rfc-gap-04-personal-os--personal-os-household-utiliti-e53b0a4b.md
+  s_9e2890bbe9d45c::t_aff055b91cc5eb 1-36
+wiki/research/rfc-gap-04-rewrite-labs-ssg-redesign-platform--rewrite-labs-ssg-redesign-pla-00669145.md
+  s_9e2890bbe9d45c::t_5a8ba20bb549e1 1-36
+wiki/research/rfc-gap-04-rewrite-labs-ssg-redesign-platform--rewrite-labs-ssg-redesign-pla-2d62e20b.md
+  s_9e2890bbe9d45c::t_57628037fe1056 1-38
+wiki/research/rfc-gap-04-royal-air-force-museum-exhibition--royal-air-force-museum-exhibi-4c87cbf6.md
+  s_9e2890bbe9d45c::t_9b13e74506f057 1-38
+wiki/research/rfc-gap-04-royal-air-force-museum-exhibition--royal-air-force-museum-exhibi-c4c0ce21.md
+  s_9e2890bbe9d45c::t_4f0b021fc5f89a 1-38
+wiki/research/rfc-gap-04-royal-air-force-museum-exhibition--royal-air-force-museum-exhibi.md
+  s_9e2890bbe9d45c::t_6c86a4a95a30a4 1-38
+wiki/research/rfc-gap-04-sigil-protocol-federation--sigil-protocol-federation-adj-a145f5be.md
+  s_9e2890bbe9d45c::t_99c51756dda04b 1-38
+wiki/research/rfc-gap-04-sigil-protocol-federation--sigil-protocol-federation-dyn-49602581.md
+  s_9e2890bbe9d45c::t_14fc58ac0897a2 1-38
+wiki/research/rfc-gap-04-the-sorensen-photographic-archive--the-sorensen-photographic-arc-38609392.md
+  s_9e2890bbe9d45c::t_50c04c171f4e41 1-51
+wiki/research/rfc-gap-04-the-sorensen-photographic-archive--the-sorensen-photographic-arc-a64cfae1.md
+  s_9e2890bbe9d45c::t_a32492d54feddb 1-38
+wiki/research/rfc-gap-04-the-sorensen-photographic-archive--the-sorensen-photographic-arc-ae2330a8.md
+  s_9e2890bbe9d45c::t_79582f817b53cb 1-38
+wiki/research/rfc-gap-04-willow-run-videos--willow-run-videos-dynamic-gap-aa6033d0.md
+  s_9e2890bbe9d45c::t_45daf10655265b 1-38
+wiki/research/rfc-gap-04-willow-run-videos--willow-run-videos-dynamic-gap-f2447879.md
+  s_9e2890bbe9d45c::t_5ec40dc9aa8962 1-38
+wiki/research/rfc-gap-04-willow-run-videos--willow-run-videos-open-contra.md
+  s_9e2890bbe9d45c::t_c26d27ab2811d3 1-25
+wiki/research/rfc-gap-05-agent-harnesses-local-execution--agent-harnesses-local-executi-19818c83.md
+  s_9e2890bbe9d45c::t_a6ca7585456227 1-38
+wiki/research/rfc-gap-05-agent-harnesses-local-execution--agent-harnesses-local-executi-ba494373.md
+  s_9e2890bbe9d45c::t_1bf1524fde5dd1 1-38
+wiki/research/rfc-gap-05-cast-iron-charlie-research-logs--cast-iron-charlie-research-lo-b38e4f8c.md
+  s_9e2890bbe9d45c::t_a627572aefe47b 1-38
+wiki/research/rfc-gap-05-cast-iron-charlie-research-logs--cast-iron-charlie-research-lo-cfaad2c5.md
+  s_9e2890bbe9d45c::t_42e314614459e1 1-38
+wiki/research/rfc-gap-05-cast-iron-charlie-research-logs--cast-iron-charlie-research-lo-d1b9ef8f.md
+  s_9e2890bbe9d45c::t_3fdf83fc25af64 1-38
+wiki/research/rfc-gap-05-castironcharlie-facebook--castironcharlie-facebook-dyna-9735e68c.md
+  s_9e2890bbe9d45c::t_0dd5d309bcaf61 1-38
+wiki/research/rfc-gap-05-cic-daily-research--cic-daily-research-under-sour-6067c319.md
+  s_9e2890bbe9d45c::t_6c2e3a54c5eea2 1-48
+wiki/research/rfc-gap-05-cic-ford-executive-dynamics-politics--cic-ford-executive-dynamics-p-bc495be2.md
+  s_9e2890bbe9d45c::t_443fae72c45b33 1-38
+wiki/research/rfc-gap-05-cic-miami-estate-florida-retirement--cic-miami-estate-florida-reti-1fa52cbd.md
+  s_9e2890bbe9d45c::t_7a17dff29170cd 1-38
+wiki/research/rfc-gap-05-cic-miami-estate-florida-retirement--cic-miami-estate-florida-reti-457a9696.md
+  s_9e2890bbe9d45c::t_ae291f1230415c 1-38
+wiki/research/rfc-gap-05-cic-research-deltas-living-matrix--cic-research-deltas-living-ma-391ac4e2.md
+  s_9e2890bbe9d45c::t_e8654c3ea357d6 1-38
+wiki/research/rfc-gap-05-cic-research-deltas-living-matrix--cic-research-deltas-living-ma-3934d95b.md
+  s_9e2890bbe9d45c::t_ece6b4cc391259 1-38
+wiki/research/rfc-gap-05-cic-research-deltas-living-matrix--cic-research-deltas-living-ma-3d7c2699.md
+  s_9e2890bbe9d45c::t_df03bcf16bc6bc 1-38
+wiki/research/rfc-gap-05-cic-rouge-model-t-moving-assembly-line--cic-rouge-model-t-moving-asse-72fd1512.md
+  s_9e2890bbe9d45c::t_70b484a57cc840 1-38
+wiki/research/rfc-gap-05-cic-rouge-model-t-moving-assembly-line--cic-rouge-model-t-moving-asse-c712e45d.md
+  s_9e2890bbe9d45c::t_525941edf28a25 1-38
+wiki/research/rfc-gap-05-cic-willow-run-aviation-engineering--cic-willow-run-aviation-engin-3a9e14ef.md
+  s_9e2890bbe9d45c::t_b6c7d1db82139e 1-36
+wiki/research/rfc-gap-05-cic-willow-run-aviation-engineering--cic-willow-run-aviation-engin-8224229a.md
+  s_9e2890bbe9d45c::t_817995dd326e11 1-38
+wiki/research/rfc-gap-05-cic-willys-overland--cic-willys-overland-dynamic-g-fc3781ca.md
+  s_9e2890bbe9d45c::t_eba4955fd8c775 1-38
+wiki/research/rfc-gap-05-imperial-war-museum-exhibits--imperial-war-museum-exhibits-9a0d3f8e.md
+  s_9e2890bbe9d45c::t_5e1b1c1391fdd0 1-38
+wiki/research/rfc-gap-05-imperial-war-museum-exhibits--imperial-war-museum-exhibits-bcac1a9c.md
+  s_9e2890bbe9d45c::t_98c996739a2cc4 1-38
+wiki/research/rfc-gap-05-imperial-war-museum-exhibits--imperial-war-museum-exhibits.md
+  s_9e2890bbe9d45c::t_6707601f171464 1-38
+wiki/research/rfc-gap-05-ironledger-architecture--ironledger-architecture-dyn-s-6090047f.md
+  s_9e2890bbe9d45c::t_8bbe6d16843710 1-38
+wiki/research/rfc-gap-05-ironledger-architecture--ironledger-architecture-dynam-7050545c.md
+  s_9e2890bbe9d45c::t_e46efe3022b0bf 1-38
+wiki/research/rfc-gap-05-open-dev-issues--open-dev-issues-ci-cd-triage-012e5038.md
+  s_9e2890bbe9d45c::t_846db7d95305f9 1-38
+wiki/research/rfc-gap-05-open-dev-issues--open-dev-issues-ci-cd-triage-43a5d074.md
+  s_9e2890bbe9d45c::t_2d4c7a12655229 1-38
+wiki/research/rfc-gap-05-personal-os--personal-os-household-utiliti-08844ae2.md
+  s_9e2890bbe9d45c::t_0e978ae7e94a36 1-38
+wiki/research/rfc-gap-05-personal-os--personal-os-household-utiliti-472872a6.md
+  s_9e2890bbe9d45c::t_6d831441304dc4 1-38
+wiki/research/rfc-gap-05-rewrite-labs-ssg-redesign-platform--rewrite-labs-ssg-redesign-pla-4af929be.md
+  s_9e2890bbe9d45c::t_aeab637179a5af 1-34
+wiki/research/rfc-gap-05-rewrite-labs-ssg-redesign-platform--rewrite-labs-ssg-redesign-pla-8b2fd2a7.md
+  s_9e2890bbe9d45c::t_b2fbe3ad811572 1-38
+wiki/research/rfc-gap-05-royal-air-force-museum-exhibition--royal-air-force-museum-exhibi-75746282.md
+  s_9e2890bbe9d45c::t_b9a2b34d715485 1-38
+wiki/research/rfc-gap-05-royal-air-force-museum-exhibition--royal-air-force-museum-exhibi-c41152fc.md
+  s_9e2890bbe9d45c::t_d8c071af766644 1-38
+wiki/research/rfc-gap-05-royal-air-force-museum-exhibition--royal-air-force-museum-exhibi.md
+  s_9e2890bbe9d45c::t_8c002ab0ef038a 1-38
+wiki/research/rfc-gap-05-sigil-protocol-federation--sigil-protocol-federation-dyn-db258899.md
+  s_9e2890bbe9d45c::t_d1f387176b5ba3 1-38
+wiki/research/rfc-gap-05-the-sorensen-photographic-archive--the-sorensen-photographic-arc-0b6f94d7.md
+  s_9e2890bbe9d45c::t_e608bcb7f6e44e 1-50
+wiki/research/rfc-gap-05-the-sorensen-photographic-archive--the-sorensen-photographic-arc-3e00d567.md
+  s_9e2890bbe9d45c::t_83221cc55cb503 1-38
+wiki/research/rfc-gap-05-the-sorensen-photographic-archive--the-sorensen-photographic-arc-d5b8c76a.md
+  s_9e2890bbe9d45c::t_60c1498c30ece1 1-34
+wiki/research/rfc-gap-05-willow-run-videos--willow-run-videos-dynamic-gap-a2677437.md
+  s_9e2890bbe9d45c::t_0269763b285420 1-38
+wiki/research/rfc-gap-05-willow-run-videos--willow-run-videos-dynamic-gap-bd9bab00.md
+  s_9e2890bbe9d45c::t_7b796b402594eb 1-38
+wiki/research/rfc-gap-05-willow-run-videos--willow-run-videos-open-contra.md
+  s_9e2890bbe9d45c::t_4cab7c1c1d2f00 1-23
+wiki/research/rfc-gap-06-cast-iron-charlie-research-logs--cast-iron-charlie-research-lo-27ac522a.md
+  s_9e2890bbe9d45c::t_5d0bf284403426 1-38
+wiki/research/rfc-gap-06-cast-iron-charlie-research-logs--cast-iron-charlie-research-lo-83e12803.md
+  s_9e2890bbe9d45c::t_c0b429548d54fc 1-38
+wiki/research/rfc-gap-06-cast-iron-charlie-research-logs--cast-iron-charlie-research-lo-a72f0adc.md
+  s_9e2890bbe9d45c::t_2004517f42ddd3 1-38
+wiki/research/rfc-gap-06-castironcharlie-facebook--castironcharlie-facebook-dyna-67582874.md
+  s_9e2890bbe9d45c::t_1beeb4e9b3c7e3 1-34
+wiki/research/rfc-gap-06-cic-daily-research--cic-daily-research-open-contr-5d40c94c.md
+  s_9e2890bbe9d45c::t_39018483edd1f4 1-47
+wiki/research/rfc-gap-06-cic-ford-executive-dynamics-politics--cic-ford-executive-dynamics-p-7acb094b.md
+  s_9e2890bbe9d45c::t_e685ffef546712 1-38
+wiki/research/rfc-gap-06-cic-miami-estate-florida-retirement--cic-miami-estate-florida-reti-9418c149.md
+  s_9e2890bbe9d45c::t_510b83173a6bc6 1-38
+wiki/research/rfc-gap-06-cic-miami-estate-florida-retirement--cic-miami-estate-florida-reti-f1e9dec4.md
+  s_9e2890bbe9d45c::t_b64127648b758b 1-36
+wiki/research/rfc-gap-06-cic-research-deltas-living-matrix--cic-research-deltas-living-ma-481a8251.md
+  s_9e2890bbe9d45c::t_34f697c3051dd2 1-38
+wiki/research/rfc-gap-06-cic-research-deltas-living-matrix--cic-research-deltas-living-ma-bac8b962.md
+  s_9e2890bbe9d45c::t_a3c84475d39de9 1-38
+wiki/research/rfc-gap-06-cic-rouge-model-t-moving-assembly-line--cic-rouge-model-t-moving-asse-c26a1c8a.md
+  s_9e2890bbe9d45c::t_78419be65744c8 1-38
+wiki/research/rfc-gap-06-cic-rouge-model-t-moving-assembly-line--cic-rouge-model-t-moving-asse-def3b605.md
+  s_9e2890bbe9d45c::t_9a47faca209eb6 1-38
+wiki/research/rfc-gap-06-cic-willow-run-aviation-engineering--cic-willow-run-aviation-engin-21fb6dec.md
+  s_9e2890bbe9d45c::t_4fa6f5abee2fd4 1-38
+wiki/research/rfc-gap-06-cic-willow-run-aviation-engineering--cic-willow-run-aviation-engin-c6e6539c.md
+  s_9e2890bbe9d45c::t_05b247722b618c 1-34
+wiki/research/rfc-gap-06-cic-willys-overland--cic-willys-overland-dynamic-g-2946ab37.md
+  s_9e2890bbe9d45c::t_e8a3da68737922 1-38
+wiki/research/rfc-gap-06-imperial-war-museum-exhibits--imperial-war-museum-exhibits-32dbafb8.md
+  s_9e2890bbe9d45c::t_7bbee758aac461 1-38
+wiki/research/rfc-gap-06-imperial-war-museum-exhibits--imperial-war-museum-exhibits-389e14e1.md
+  s_9e2890bbe9d45c::t_297f1a397a759f 1-38
+wiki/research/rfc-gap-06-imperial-war-museum-exhibits--imperial-war-museum-exhibits.md
+  s_9e2890bbe9d45c::t_e5ae233c5964f4 1-38
+wiki/research/rfc-gap-06-ironledger-architecture--ironledger-architecture-dyn-s-2a93118f.md
+  s_9e2890bbe9d45c::t_e2ad709f510ded 1-38
+wiki/research/rfc-gap-06-ironledger-architecture--ironledger-architecture-dynam-2567db75.md
+  s_9e2890bbe9d45c::t_6b2b4681124a72 1-36
+wiki/research/rfc-gap-06-open-dev-issues--open-dev-issues-ci-cd-triage-2dee8e7f.md
+  s_9e2890bbe9d45c::t_07c177a1586130 1-38
+wiki/research/rfc-gap-06-open-dev-issues--open-dev-issues-ci-cd-triage-3aac0ab0.md
+  s_9e2890bbe9d45c::t_1adb1ea52e0809 1-38
+wiki/research/rfc-gap-06-personal-os--personal-os-household-utiliti-0d36643a.md
+  s_9e2890bbe9d45c::t_bbdce3d6b110e7 1-38
+wiki/research/rfc-gap-06-personal-os--personal-os-household-utiliti-176e21bb.md
+  s_9e2890bbe9d45c::t_6f3166ab19fb8d 1-38
+wiki/research/rfc-gap-06-rewrite-labs-ssg-redesign-platform--rewrite-labs-ssg-redesign-pla-0a83e1a7.md
+  s_9e2890bbe9d45c::t_1c4ad4cb97511a 1-38
+wiki/research/rfc-gap-06-royal-air-force-museum-exhibition--royal-air-force-museum-exhibi-4c2e6381.md
+  s_9e2890bbe9d45c::t_18b9b41000ded4 1-38
+wiki/research/rfc-gap-06-royal-air-force-museum-exhibition--royal-air-force-museum-exhibi-7d26aadd.md
+  s_9e2890bbe9d45c::t_524986d41ea52b 1-38
+wiki/research/rfc-gap-06-royal-air-force-museum-exhibition--royal-air-force-museum-exhibi.md
+  s_9e2890bbe9d45c::t_d503f282d7337d 1-38
+wiki/research/rfc-gap-06-the-sorensen-photographic-archive--the-sorensen-photographic-arc-1d669064.md
+  s_9e2890bbe9d45c::t_fa253d84c92235 1-38
+wiki/research/rfc-gap-06-the-sorensen-photographic-archive--the-sorensen-photographic-arc-538ba484.md
+  s_9e2890bbe9d45c::t_5cd3244ab876b6 1-38
+wiki/research/rfc-gap-06-the-sorensen-photographic-archive--the-sorensen-photographic-arc-b6e19dfc.md
+  s_9e2890bbe9d45c::t_6e4a0da508e754 1-38
+wiki/research/rfc-gap-06-willow-run-videos--willow-run-videos-dyn-src-39f.md
+  s_9e2890bbe9d45c::t_c54b8195ca7c8e 1-22
+wiki/research/rfc-gap-06-willow-run-videos--willow-run-videos-dynamic-gap-a9e29b68.md
+  s_9e2890bbe9d45c::t_043e0f082433fc 1-38
+wiki/research/rfc-gap-06-willow-run-videos--willow-run-videos-dynamic-gap-f898c134.md
+  s_9e2890bbe9d45c::t_36f646ba355222 1-38
+wiki/research/rfc-gap-07-agent-harnesses-local-execution--agent-harnesses-local-executi-04c34a05.md
+  s_9e2890bbe9d45c::t_6f063d9be4f04f 1-38
+wiki/research/rfc-gap-07-cast-iron-charlie-research-logs--cast-iron-charlie-research-lo-48d6bf0f.md
+  s_9e2890bbe9d45c::t_53b1c0301ac68a 1-38
+wiki/research/rfc-gap-07-cast-iron-charlie-research-logs--cast-iron-charlie-research-lo-b6c239fd.md
+  s_9e2890bbe9d45c::t_173dfe81a21fac 1-38
+wiki/research/rfc-gap-07-cic-daily-research--cic-daily-research-open-contr-aaa54424.md
+  s_9e2890bbe9d45c::t_ff8e77c33d0890 1-48
+wiki/research/rfc-gap-07-cic-miami-estate-florida-retirement--cic-miami-estate-florida-reti-56b19e1b.md
+  s_9e2890bbe9d45c::t_42164acaf16178 1-38
+wiki/research/rfc-gap-07-cic-miami-estate-florida-retirement--cic-miami-estate-florida-reti-cfa50e3f.md
+  s_9e2890bbe9d45c::t_61e27507f3face 1-36
+wiki/research/rfc-gap-07-cic-research-deltas-living-matrix--cic-research-deltas-living-ma-61c9f805.md
+  s_9e2890bbe9d45c::t_cb2511f9eac186 1-38
+wiki/research/rfc-gap-07-cic-research-deltas-living-matrix--cic-research-deltas-living-ma-ae115669.md
+  s_9e2890bbe9d45c::t_ce668f852715da 1-38
+wiki/research/rfc-gap-07-cic-rouge-model-t-moving-assembly-line--cic-rouge-model-t-moving-asse-dfc91018.md
+  s_9e2890bbe9d45c::t_2e9276f25df69b 1-38
+wiki/research/rfc-gap-07-cic-willow-run-aviation-engineering--cic-willow-run-aviation-engin-c6b3c058.md
+  s_9e2890bbe9d45c::t_dc848e84257db9 1-38
+wiki/research/rfc-gap-07-cic-willow-run-aviation-engineering--cic-willow-run-aviation-engin-ff1b58cd.md
+  s_9e2890bbe9d45c::t_ebf82a7f760d04 1-38
+wiki/research/rfc-gap-07-cic-willys-overland--cic-willys-overland-dynamic-g-e3a50b0f.md
+  s_9e2890bbe9d45c::t_6822a794fc79a3 1-38
+wiki/research/rfc-gap-07-imperial-war-museum-exhibits--imperial-war-museum-exhibits-62e06eff.md
+  s_9e2890bbe9d45c::t_a6b02b4fe3b2e1 1-38
+wiki/research/rfc-gap-07-imperial-war-museum-exhibits--imperial-war-museum-exhibits.md
+  s_9e2890bbe9d45c::t_188b659a051383 1-38
+wiki/research/rfc-gap-07-ironledger-architecture--ironledger-architecture-dynam-d233ae77.md
+  s_9e2890bbe9d45c::t_3450b686c750a5 1-38
+wiki/research/rfc-gap-07-open-dev-issues--open-dev-issues-ci-cd-triage-068b6ed5.md
+  s_9e2890bbe9d45c::t_f761add5cd86dd 1-38
+wiki/research/rfc-gap-07-personal-os--personal-os-household-utiliti-071958b8.md
+  s_9e2890bbe9d45c::t_1adcb79dc66500 1-38
+wiki/research/rfc-gap-07-rewrite-labs-ssg-redesign-platform--rewrite-labs-ssg-redesign-pla-cdee6bbb.md
+  s_9e2890bbe9d45c::t_b1e0e5639c11ff 1-38
+wiki/research/rfc-gap-07-royal-air-force-museum-exhibition--royal-air-force-museum-exhibi-0cc157b8.md
+  s_9e2890bbe9d45c::t_e67068a79853cf 1-38
+wiki/research/rfc-gap-07-royal-air-force-museum-exhibition--royal-air-force-museum-exhibi-f06e77e6.md
+  s_9e2890bbe9d45c::t_cddc59693a06c8 1-38
+wiki/research/rfc-gap-07-royal-air-force-museum-exhibition--royal-air-force-museum-exhibi.md
+  s_9e2890bbe9d45c::t_0a78f4bbee88f8 1-38
+wiki/research/rfc-gap-07-the-sorensen-photographic-archive--the-sorensen-photographic-arc-5a4117be.md
+  s_9e2890bbe9d45c::t_3e906a81ad858e 1-38
+wiki/research/rfc-gap-07-the-sorensen-photographic-archive--the-sorensen-photographic-arc-6bc92a8f.md
+  s_9e2890bbe9d45c::t_b9f73f944c4edf 1-38
+wiki/research/rfc-gap-07-the-sorensen-photographic-archive--the-sorensen-photographic-arc-8034eb46.md
+  s_9e2890bbe9d45c::t_260629de72dbaa 1-34
+wiki/research/rfc-gap-07-willow-run-videos--willow-run-videos-dynamic-gap-078af54a.md
+  s_9e2890bbe9d45c::t_ee3a4e72ceffd2 1-49
+wiki/research/rfc-gap-07-willow-run-videos--willow-run-videos-dynamic-gap-76b678a5.md
+  s_9e2890bbe9d45c::t_2334d4d2bdd124 1-38
+wiki/research/rfc-gap-08-agent-harnesses-local-execution--agent-harnesses-local-executi-3b1ef4de.md
+  s_9e2890bbe9d45c::t_8e2782fb85c08f 1-38
+wiki/research/rfc-gap-08-cast-iron-charlie-research-logs--cast-iron-charlie-research-lo-94f3f3ef.md
+  s_9e2890bbe9d45c::t_e0c9512480d21f 1-38
+wiki/research/rfc-gap-08-cic-miami-estate-florida-retirement--cic-miami-estate-florida-reti-27d3273f.md
+  s_9e2890bbe9d45c::t_091b82e6dd75c3 1-38
+wiki/research/rfc-gap-08-cic-miami-estate-florida-retirement--cic-miami-estate-florida-reti-5d605d3b.md
+  s_9e2890bbe9d45c::t_c437fbee303d82 1-38
+wiki/research/rfc-gap-08-cic-rouge-model-t-moving-assembly-line--cic-rouge-model-t-moving-asse-7ebef344.md
+  s_9e2890bbe9d45c::t_b11a03c9a2dd9c 1-38
+wiki/research/rfc-gap-08-cic-willow-run-aviation-engineering--cic-willow-run-aviation-engin-11aafb20.md
+  s_9e2890bbe9d45c::t_6995193c152262 1-38
+wiki/research/rfc-gap-08-cic-willys-overland--cic-willys-overland-dynamic-g-88fd6803.md
+  s_9e2890bbe9d45c::t_77dac468b1baf1 1-38
+wiki/research/rfc-gap-08-imperial-war-museum-exhibits--imperial-war-museum-exhibits-5e487e86.md
+  s_9e2890bbe9d45c::t_c0bbac49712248 1-38
+wiki/research/rfc-gap-08-imperial-war-museum-exhibits--imperial-war-museum-exhibits.md
+  s_9e2890bbe9d45c::t_e7f726d7619c0b 1-38
+wiki/research/rfc-gap-08-ironledger-architecture--ironledger-architecture-dynam-313a6247.md
+  s_9e2890bbe9d45c::t_afa6b71bd8a952 1-38
+wiki/research/rfc-gap-08-open-dev-issues--open-dev-issues-ci-cd-triage-e0f54b63.md
+  s_9e2890bbe9d45c::t_aa70a8e9b34cdf 1-38
+wiki/research/rfc-gap-08-the-sorensen-photographic-archive--the-sorensen-photographic-arc-4237d73d.md
+  s_9e2890bbe9d45c::t_b6ea49c583f47e 1-38
+wiki/research/rfc-gap-08-the-sorensen-photographic-archive--the-sorensen-photographic-arc-612879d8.md
+  s_9e2890bbe9d45c::t_df6405229a9d84 1-38
+wiki/research/rfc-gap-08-the-sorensen-photographic-archive--the-sorensen-photographic-arc-f69a2f11.md
+  s_9e2890bbe9d45c::t_9c50e4e47945ea 1-38
+wiki/research/rfc-gap-08-willow-run-videos--willow-run-videos-dynamic-gap-32459992.md
+  s_9e2890bbe9d45c::t_44d2cda4bdf8e7 1-38
+wiki/research/rfc-gap-08-willow-run-videos--willow-run-videos-dynamic-gap-6c5a9f41.md
+  s_9e2890bbe9d45c::t_693a5115f296f9 1-38
+wiki/research/rfc-gap-09-cic-miami-estate-florida-retirement--cic-miami-estate-florida-reti-f4ed19a0.md
+  s_9e2890bbe9d45c::t_0a977109b67ebd 1-38
+wiki/research/rfc-gap-09-cic-willow-run-aviation-engineering--cic-willow-run-aviation-engin-27b9f5ce.md
+  s_9e2890bbe9d45c::t_8a78d8012f2f3f 1-38
+wiki/research/rfc-gap-09-imperial-war-museum-exhibits--imperial-war-museum-exhibits-97b70a6f.md
+  s_9e2890bbe9d45c::t_4b706fff23c29c 1-38
+wiki/research/rfc-gap-09-imperial-war-museum-exhibits--imperial-war-museum-exhibits.md
+  s_9e2890bbe9d45c::t_f886945b18c250 1-38
+wiki/research/rfc-gap-09-open-dev-issues--open-dev-issues-ci-cd-triage-842b28b7.md
+  s_9e2890bbe9d45c::t_302a09124170f3 1-38
+wiki/research/rfc-gap-09-the-sorensen-photographic-archive--the-sorensen-photographic-arc-e9440b9b.md
+  s_9e2890bbe9d45c::t_51c9636fc07078 1-38
+wiki/research/rfc-gap-09-the-sorensen-photographic-archive--the-sorensen-photographic-arc-fcee05bc.md
+  s_9e2890bbe9d45c::t_add2ec42098db7 1-38
+wiki/research/rfc-gap-09-willow-run-videos--willow-run-videos-dynamic-gap-e70c5b50.md
+  s_9e2890bbe9d45c::t_36eb42f0dcb587 1-38
+wiki/research/rfc-gap-09-willow-run-videos--willow-run-videos-dynamic-gap-eeb56f6e.md
+  s_9e2890bbe9d45c::t_99d2941b4aab29 1-48
+wiki/research/rfc-gap-10-cic-miami-estate-florida-retirement--cic-miami-estate-florida-reti-c64ce2da.md
+  s_9e2890bbe9d45c::t_0b6423b1c95efc 1-38
+wiki/research/rfc-gap-10-cic-willow-run-aviation-engineering--cic-willow-run-aviation-engin-5de4c64a.md
+  s_9e2890bbe9d45c::t_17f60860a6946d 1-38
+wiki/research/rfc-gap-10-imperial-war-museum-exhibits--imperial-war-museum-exhibits-a5df9e14.md
+  s_9e2890bbe9d45c::t_beb8bc18cac592 1-38
+wiki/research/rfc-gap-10-imperial-war-museum-exhibits--imperial-war-museum-exhibits.md
+  s_9e2890bbe9d45c::t_e6844ab8d152b5 1-38
+wiki/research/rfc-gap-10-open-dev-issues--open-dev-issues-ci-cd-triage-05d3df52.md
+  s_9e2890bbe9d45c::t_852a8917779574 1-38
+wiki/research/rfc-gap-10-the-sorensen-photographic-archive--the-sorensen-photographic-arc-bef24b40.md
+  s_9e2890bbe9d45c::t_215b693d15569e 1-38
+wiki/research/rfc-gap-10-the-sorensen-photographic-archive--the-sorensen-photographic-arc-c3cec98d.md
+  s_9e2890bbe9d45c::t_f19bc9bfc392e1 1-38
+wiki/research/rfc-gap-10-willow-run-videos--willow-run-videos-dynamic-gap-92f68db5.md
+  s_9e2890bbe9d45c::t_8700fe2147544f 1-38
+wiki/research/rfc-gap-10-willow-run-videos--willow-run-videos-dynamic-gap-d3dbb3b6.md
+  s_9e2890bbe9d45c::t_52291e47c4e6bf 1-50
+wiki/research/rfc-gap-11-imperial-war-museum-exhibits--imperial-war-museum-exhibits-8fee1fe0.md
+  s_9e2890bbe9d45c::t_2b5cafd961ba57 1-38
+wiki/research/rfc-gap-11-imperial-war-museum-exhibits--imperial-war-museum-exhibits.md
+  s_9e2890bbe9d45c::t_7568c44419d13d 1-38
+wiki/research/rfc-gap-11-the-sorensen-photographic-archive--the-sorensen-photographic-arc-e838e303.md
+  s_9e2890bbe9d45c::t_5abc13e9ee1bb4 1-38
+wiki/research/rfc-gap-11-willow-run-videos--willow-run-videos-dynamic-gap-3badf0c8.md
+  s_9e2890bbe9d45c::t_1b18aece39513c 1-48
+wiki/research/rfc-gap-11-willow-run-videos--willow-run-videos-dynamic-gap-d5cabdfa.md
+  s_9e2890bbe9d45c::t_a3552bc42f9cf0 1-38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6b2865f0993c26d9a19c3782a56251b5070c0d23",
+  "prompts": {},
+  "sessions": {
+    "s_76d4864dbcf4f3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "adca92ff-e6f7-4c44-b174-73f75efe637a",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    },
+    "s_9e2890bbe9d45c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5944933f-eef1-496e-98bf-eea8ea665742",
+        "model": "unknown"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
