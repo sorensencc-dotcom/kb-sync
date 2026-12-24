@@ -116,7 +116,6 @@
     "wiki:weekly": "powershell.exe -ExecutionPolicy Bypass -File scripts/schedule-task-wrapper-KB-Sync-Wiki-Automate.ps1",
     "logs:cleanup": "node scripts/cleanup-logs-and-backups.mjs",
     "kb:pre-flight": "npm run test:all && npm run wiki:validate-contract",
-    "wiki:setup-hook": "node -e \"const fs=require('fs');fs.mkdirSync('.git/hooks',{recursive:true});fs.copyFileSync('scripts/wiki-validate-precommit.sh','.git/hooks/pre-commit');try{fs.chmodSync('.git/hooks/pre-commit',0o755)}catch{}console.log('pre-commit hook installed')\"",
     "wiki:sibling-check": "node modules/wiki/run-sibling-check.mjs",
     "wiki:setup-push-hook": "node -e \"const fs=require('fs');fs.mkdirSync('.git/hooks',{recursive:true});fs.copyFileSync('scripts/wiki-validate-prepush.sh','.git/hooks/pre-push');try{fs.chmodSync('.git/hooks/pre-push',0o755)}catch{}console.log('pre-push hook installed')\"",
     "wiki:validate-staging:trm": "node modules/wiki/validate-staging-docs.mjs _kb-sync-staging/trm",
