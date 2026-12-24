@@ -1,0 +1,120 @@
+---
+title: "Willow Run"
+category: "wiki"
+status: "active"
+created_at: "2026-12-22"
+tags:
+  - auto-healed
+  - wiki
+---
+
+# Daily Synthesis Log: CIC - Willow Run & Aviation Engineering — 2026-12-22
+
+| Metadata | Value |
+|---|---|
+| **Notebook** | CIC - Willow Run & Aviation Engineering (`6fd7c40b-df90-444b-9c7a-a64682925856`) |
+| **Slug** | `willow-run` |
+| **Domain Section** | `historical` |
+| **Date** | 2026-12-22 |
+| **Turn Count** | 3 |
+| **Status** | SYNTHESIZED |
+
+## Executive summary
+Executed automated chat injection battery for CIC - Willow Run & Aviation Engineering on 2026-12-22. Injected 3 domain-specific inquiries grounded in active registry requirements and primary entity targets.
+
+## Grounded inquiries and model responses
+
+### Turn 1: source-corroboration-d8305c49-db48-487f-94b5-20c791fae555
+**Question:** In CIC - Willow Run & Aviation Engineering, which claims in the source "CIC - Willow Run & Aviation Engineering Pack (Part 1 of 4)" are corroborated or contradicted by the other sources here? Cite each.
+
+**Response excerpt:**
+**CIC - Willow Run & Aviation Engineering Pack (Part 1 of 4)** compiles synthesis logs, source-corroboration audits, and research-gap entries covering the Willow Run B-24 program [1, 2]. Comparing its claims against the other selected sources in the notebook shows broad agreement on core production milestones and engineering innovations, alongside sharp contradictions on specific dates, output figures, and personal timelines [2].
+
+---
+
+### Corroborated Claims
+
+* **Total B-24 Output & Production Milestones:** Part 1 reports **8,685 total B-24 Liberators** (6,792 complete aircraft and 1,893 knock-down kits), the **1,000th B-24 on November 3, 1943**, the **8,000th aircraft on March 15, 1945**, and production ending on **June 28, 1945** [3, 4]. These exact figures and dates are corroborated by the museum exhibit displays (**IMG_2020.HEIC** and **IMG_2027.HEIC**) [5, 6], while *Freedom's Forge* and Charles Sorensen's diary notes confirm the shipment of knock-down units to Tulsa and Fort Worth [7, 8].
+* **Peak Production Rate (~1 Bomber per Hour / 63 Minutes):** Part 1's claim that Willow Run reached a peak rate of **one bomber every 63 minutes** in 1944 [3, 9] is directly corroborated by *Ford Once Made A Mile-Long Factory...* [10], and aligns closely with *Assembly Then & Now*'s description of **one B-24 bomber every hour** [11].
+* **Factory Layout, Footprint, & 42-Operation Ingersoll Mill:** Part 1 describes a **3.5 million sq ft** L-shaped plant (3,200 ft by ~1,280 ft) using sub-assembly decomposition and a specialized machine performing **42 precision machining operations** on the center wing [4, 12]. *Freedom's Forge* corroborates the 3,200-by-1,279-ft L-shaped design, 3.5 million sq ft initial footprint, and the **Ingersoll mill** executing 42 separate operations in 35 minutes [13, 14], while *Ford Once Made A Mile-Long Factory...* also confirms the 3.5 million sq ft size and L-shaped layout [15, 16].
+* **January 1941 Coronado Hotel Sketch & February 25, 1941 Contract:** Part 1's account of Sorensen visiting Consolidated Aircraft in San Diego in **January 1941**, sketching the production layout overnight at the **Coronado Hotel**, and securing a **\$200 million** commitment approved on **February 25, 1941** [4, 17] is corroborated by Sorensen's diary notes [18, 19], *Freedom's Forge* [20, 21], and (for the San Diego visit and overnight sketch) *Ford Once Made A Mile-Long Factory...* [22].
+* **1941–1942 Construction & September 1942 Rollout:** Part 1's timeline—groundbreaking on **April 18, 1941**, first limited parts production on **November 15, 1941**, and the first completed B-24 rollout in **September 1942** (specifically September 10, reaching 18 by month's end and 56 by year's end) [3, 4, 23]—is corroborated by Sorensen's diary notes [18] and *Freedom's Forge* [13, 24, 25].
+* **Women Workers on the Assembly Line:** Part 1's emphasis on women powering Willow Run's riveting and final assembly [3, 9] is visually corroborated by **IMG_2020.HEIC** (depicting female workers completing B-24 Ship #1000 on November 3, 1943) [5] and noted in *Ford Once Made A Mile-Long Factory...* [26].
+* **Sorensen's Career, Handover to Mead Bricker, & March 1944 Departure:** Part 1's account of Sorensen joining Ford in **1905**, Roscoe Smith's replacement by **M. L. (Mead) Bricker**, and Sorensen's retirement in **March 1944** after **39 years** of service [3, 4] is corroborated by Sorensen's diary notes and resignation statement [27-29], *Assembly Then & Now* (confirming his 1905 hiring) [30], and *Freedom's Forge* (noting he was forced out around March 3, 1944) [31, 32].
+* **NACA B-24 Ditching Tests:** Part 1's summary of NACA scale-model and full-size B-24D ditching tests recording **hull pressures exceeding 50 psi** and deceleration loads [4, 33] is corroborated by **19930092642.pdf** (full-scale James River test showing bottom pressures over 50 lb/sq in and 2.7g longitudinal deceleration) [34, 35] and **19930093659.pdf** (1/16-scale model tests recording 3g–5g decelerations) [36, 37].
+
+---
+
+### Contradicted or Disputed Claims
+
+* **B-17 Production at Willow Run:** An outlier claim recorded in Part 1 asserting that Willow Run built **6,791 B-17 Flying Fortresses and 1,894 B-24s** [38] is directly contradicted by **IMG_2027.HEIC**, which confirms **8,685 B-24s exclusively** [6], as well as *Ford Once Made A Mile-Long Factory...* [10] and Part 3 [39].
+* **Sorensen's Presence in Mid-1944 and 1945:** Claims cited in Part 1 placing Sorensen on the Willow Run floor on **May 3, 1944**, **July 4, 1944**, and **June 28, 1945** [38, 40, 41] are contradicted by Sorensen's own diary notes, which record him leaving for Miami on **January 15, 1944** and submitting his resignation in **March 1944** [28, 29], as well as *Freedom's Forge* [32].
+* **Sorensen's Tenure (39 vs. 40 Years) & Reason for Leaving:** Part 1's **39 years** of service [3] is contradicted by *Assembly Then & Now*, which states Sorensen served as Ford's production chief for **40 years** [11]. Additionally, a claim noted in Part 1 that Sorensen retired *"as he'd planned with Henry Ford since 1941"* [42, 43] is contradicted by Sorensen's diary notes [29] and *Freedom's Forge* [32], which show he left amid conflict with Henry Ford and Harry Bennett's circle.
+* **Where & How Sorensen Designed the Line:** Outlier claims documented in Part 1 that Sorensen drew the full-scale plan **in chalk on an empty plant floor** [38, 40], at the **U.S. Grant Hotel**, or on a **dinner napkin** [38, 42] are contradicted by Sorensen's diary notes [19] and *Freedom's Forge* [21], which place him at the **Coronado Hotel** sketching on a pad of blank paper.
+* **Plant Cost (\$200M vs. \$47M) & When Willow Run Became Operational:** Part 1's **\$200 million** contract figure and **November 15, 1941** start of limited parts production (with outlier claims of October 1941 parts production or May/December 1942 rollouts) [17, 38, 42] conflict with *Ford Once Made A Mile-Long Factory...*, which states Willow Run was **"operational"** by **late 1941** after **\$47 million** in spending [16]. *Freedom's Forge* also contradicts "late 1941" operational status, noting no part of the factory was finished by December 1941 [14].
+* **Peak Monthly & 1942 Annual Output:** Part 1 records conflicting monthly peak claims (**428, 432, 453, 462, and 650** bombers) [38, 41, 42]; *Ford Once Made A Mile-Long Factory...* reports **428 bombers** in a single month [10], whereas *Freedom's Forge* states output hit **500 bombers/month** as 1944 dawned [31].
+* **Edsel Ford's Death & Architect's Name:** Part 1 notes that *Freedom's Forge* places Edsel Ford's death in **March 1943** and names the architect **"Alfred Kahn"** [32, 38, 44], whereas Sorensen's diary notes confirm Edsel died on **May 26, 1943** [45, 46] and other records identify the architect as **Albert Kahn** [38, 44].
+* **"Rosie the Riveter" Identity:** Part 1's discussion of **Rose Will Monroe** vs. **Naomi Parker Fraley** [38, 41] contrasts with *Ford Once Made A Mile-Long Factory...* (which credits Monroe while noting *"some sources dispute this"*) [26] and Part 3's finding that Fraley was photographed at Alameda Naval Air Station rather than Willow Run [47].
+* **Factory Acreage (67 vs. 80 Acres) & L-Shape Rationale:** Part 1 notes a split between **67 acres** and **80 acres** [42, 48]; *Freedom's Forge* specifies **80 acres** [13]. Furthermore, while Part 1 and Part 3 frame the 90-degree L-turn as a dispute between Wayne County tax/union avoidance and airfield clearance [47, 49], *Ford Once Made A Mile-Long Factory...* states the turn solved **both** problems simultaneously [15].
+
+🔍 Would you like me to build a side-by-side verification table of these conflicting Willow Run dates and production numbers across Parts 1–4 and the primary sources?
+
+### Turn 2: source-corroboration-00e7edd1-c9c9-42c4-b11f-9c65f738cd31
+**Question:** In CIC - Willow Run & Aviation Engineering, which claims in the source "CIC - Willow Run & Aviation Engineering Pack (Part 2 of 4)" are corroborated or contradicted by the other sources here? Cite each.
+
+**Response excerpt:**
+**CIC - Willow Run & Aviation Engineering Pack (Part 2 of 4)** functions as a research-gap and audit registry cataloging historical claims, open contradictions, and under-sourced assertions across the Willow Run collection [1]. Cross-checking its documented claims against the other selected sources in the notebook shows strong corroboration on key biographical, technical, and executive events, alongside sharp contradictions on production figures, factory lore, and attribution.
+
+---
+
+### Corroborated Claims
+
+* **Roscoe Smith’s Removal & Harry Bennett’s Physical Clash (August 1942):** Part 2’s entry on the Smith-to-Bricker handover states that plant manager Roscoe Smith’s removal followed an August 1942 altercation in which security chief Harry Bennett punched him [2, 3]. This is directly corroborated by Sorensen’s diary notes in *64-167-65_SorensenCharlesE.pdf* (dated August 21, 1942, describing Bennett storming into a meeting over a soft-drink concession and slugging Smith) [4, 5] and by *Freedom’s Forge* (which recounts Bennett knocking Smith down twice in his office, after which Smith never returned to Willow Run and Mead Bricker took over) [6, 7].
+* **A. M. Wibel’s Dismissal & Bennett’s "Secret Codicil":** Part 2 catalogs discrepancies between Sorensen’s and Bennett’s memoirs regarding purchasing agent A. M. Wibel’s April 1943 firing and Bennett’s claim of a secret codicil to Henry Ford’s will [8-10]. Sorensen’s diary notes (*64-167-65_SorensenCharlesE.pdf*) corroborate Wibel’s clash with Bennett and Henry Ford’s April 16, 1943 directive that *"Wibel is through"* [9, 11]. They also corroborate that I. A. Capizzi denied ever seeing the alleged codicil, that no codicil appeared in Probate Court, and that Bennett burned the signature off the paper when asked to submit it to a handwriting expert [9].
+* **Aluminum Stamping & Material Memory:** Part 2 notes that early automotive-style stamping warped aircraft aluminum panels because aircraft alloys were less malleable than automotive steel [12, 13]. This is corroborated by Part 1 [9] and *Freedom’s Forge*, which details the clash between traditional aircraft builders’ soft-metal/rubber dies and Ford’s insistence on rigid steel dies [7, 9].
+* **Sorensen’s 1908 Piquette Avenue Experiment:** Part 2 tracks Sorensen’s memoir claim that he led the July 1908 rope-and-chassis experiment at the Piquette Avenue plant [9, 14]. *Assembly Then & Now* directly corroborates this account, quoting Sorensen’s description of laying out parts with Charles Lewis on the third floor of Piquette Avenue in July 1908 and pulling a chassis by towrope [9, 15, 16] *(though shop-floor accounts dispute his sole credit, as noted below)*.
+* **Clara Ford’s Role in the 1941 UAW Strike:** Part 2 catalogs the claim that Clara Ford issued a high-stakes union ultimatum to Henry Ford during the April 1941 River Rouge strike [9, 17, 18]. Sorensen’s memoirs (*64-167-65_SorensenCharlesE.pdf*) corroborate this narrative, crediting *"The power of a woman, Mrs. Henry Ford"* for Henry Ford’s June 1941 acceptance of the union contract [9], though Part 1 notes that no independent Clara Ford diaries or UAW strike records are locally available to verify the private conversation [9, 19].
+* **Exclusive B-24 Production (8,685 Total):** Part 2’s audit consensus that Willow Run built the Consolidated B-24 Liberator exclusively—totaling **8,685** aircraft—is directly corroborated by **IMG_2027.HEIC** (8,685 total: 6,792 assembled by Ford and 1,893 knock-down kits, with production ending June 28, 1945) [20], **IMG_2020.HEIC** (documenting B-24 Ship #1000 on November 3, 1943) [21], and *Freedom’s Forge* [11].
+
+---
+
+### Contradicted or Disputed Claims
+
+* **B-17 Flying Fortress Production at Willow Run:** Part 2 flags an open contradiction between exclusive B-24 production and a single-sourced claim of **6,791 B-17s and 1,894 B-24s** [22]. The B-17 claim is directly contradicted by **IMG_2027.HEIC** [20], *Ford Once Made A Mile-Long Factory...* [23], *Freedom’s Forge* [11], and Parts 1, 3, and 4 [11, 24, 25].
+* **Sorensen as Sole Architect of the Moving Assembly Line:** Part 2 flags the contradiction between Sorensen’s memoir claim to the July 1908 Piquette Avenue prototype and competing accounts [14]. While *Assembly Then & Now* echoes Sorensen’s memoir [15, 16], Part 3 notes that shop-floor contemporaries William "Pa" Klann and Clarence Avery stated Sorensen was confined to foundry core work [26, 27], and *Freedom’s Forge* credits a broader team including Walter Flanders and Peter E. Martin [26].
+* **Setting & Medium of Sorensen’s January 1941 Hotel Sketch:** Part 2 documents conflicting claims between the **Hotel del Coronado** (using stationery or a dinner napkin) and the **U.S. Grant Hotel** in San Diego [28-30]. The U.S. Grant claim (as well as a "chalk on a factory floor" variant cited in Part 1 [24]) is contradicted by Sorensen’s own diary notes (*64-167-65_SorensenCharlesE.pdf*), which place him at the **Coronado Hotel** on January 9, 1941 [11, 31], and by *Freedom’s Forge*, which specifies the **Coronado Hotel** using *"a pad of blank paper"* [24, 32].
+* **First B-24 Rollout Date & "1,847 Defects":** Part 2 tracks the under-sourced claim of a **May 17, 1942** rollout rejected for 1,847 defects [33, 34]. This is contradicted by *Freedom’s Forge*, which dates the first completed Ford B-24 rollout to **September 10, 1942** (followed by 18 planes by month’s end and 56 by the end of 1942) [24, 35], as well as Part 1’s accounts citing September 1942, October 1, 1942 (*Spirit of Ypsilanti*), or December 1942 [24, 36].
+* **Identity & Location of "Rosie the Riveter":** Part 2 tracks the dispute between **Naomi Parker Fraley** (allegedly photographed at Willow Run) and **Rose Will Monroe** [37, 38]. The claim placing Fraley at Willow Run is contradicted by Part 3, which notes photo archives place Fraley’s lathe photograph at **Alameda Naval Air Station in California** [39]. Meanwhile, *Ford Once Made A Mile-Long Factory...* credits **Rose Will Monroe** (while noting some sources dispute it) [40], and *Freedom’s Forge* traces "Rosie" to Lockheed Vega’s Vera Lowe, Norman Rockwell’s model May Doyle, and J. Howard Miller’s model Geraldine Huff [41, 42].
+* **Sorensen’s Years of Service (40 vs. 39 Years):** Alongside Part 2’s cataloging of Sorensen vs. Bennett memoir discrepancies [8, 10], secondary sources like *Assembly Then & Now* state Sorensen served Ford for **40 years** [26, 43], which is contradicted by Sorensen’s own diary notes and March 3, 1944 resignation statement in *64-167-65_SorensenCharlesE.pdf* specifying **39 years** of continuous service [41, 44, 45].
+
+🔍 Would you like me to map out the specific archival collections flagged in Part 2—such as the Benson Ford Research Center accessions and NARA record groups—needed to resolve the remaining open contradictions?
+
+### Turn 3: source-corroboration-c28abdf6-4fcc-4446-b42d-d8a4610b09d9
+**Question:** In CIC - Willow Run & Aviation Engineering, which claims in the source "CIC - Willow Run & Aviation Engineering Pack (Part 3 of 4)" are corroborated or contradicted by the other sources here? Cite each.
+
+**Response excerpt:**
+**"CIC - Willow Run & Aviation Engineering Pack (Part 3 of 4)"** compiles research gap and Request for Comment (RFC) logs that catalog historical claims, open contradictions, and under-sourced assertions about Willow Run and Ford Motor Company [1]. Cross-checking its entries against the other sources in the notebook shows strong corroboration on core production totals and executive conflicts, alongside sharp contradictions on engineering metrics, dates, and cultural attribution.
+
+### Corroborated Claims
+
+*   **Exclusive B-24 Liberator Production (8,685 Total):** Part 3’s historical record confirming that Willow Run built the B-24 Liberator exclusively—and not B-17s [2, 3]—is directly corroborated by **IMG_2027.HEIC**, which documents **8,685 total B-24s** manufactured at Willow Run (6,792 assembled by Ford and 1,893 "knock-down" kits shipped to Consolidated and Douglas) [4]. *Freedom’s Forge* likewise confirms that Ford partnered on Consolidated’s B-24 while Briggs, Fisher Body, and Murray made parts for the B-17 Flying Fortress [5], and Parts 1, 2, and 4 of the Pack report the same 8,685 B-24 total [6, 7].
+*   **Sorensen’s January 1941 Hotel del Coronado Sketch:** Part 3’s verification that Charles Sorensen stayed at the **Hotel del Coronado** in San Diego and sketched the B-24 production layout [8] is corroborated by *Freedom’s Forge*, which places Sorensen in his Coronado Hotel room working until 4:00 a.m. on a pad of blank paper to map out the subassemblies and floor plan [9, 10], as well as *Ford Once Made A Mile-Long Factory...* [11] and Part 1 [6, 12].
+*   **Roscoe Smith’s Removal & Mead Bricker’s Takeover:** Part 3 notes that Willow Run’s first plant manager, Roscoe Smith, was removed following a clash with security chief Harry Bennett, after which Mead Bricker took over [13]. *Freedom’s Forge* corroborates that Bennett physically slugged Smith, who never set foot in Willow Run again, and that Bricker assumed leadership of the plant [14].
+*   **Laurence Sheldrick’s Ousting (September 1943) & A. M. Wibel’s Firing (April 1943):** Part 3 references the abrupt dismissals of engineer Laurence Sheldrick in September 1943 and purchasing agent A. M. Wibel in April 1943 [6]. Sorensen’s diary notes in **64-167-65_SorensenCharlesE.pdf** corroborate that Sheldrick resigned on **September 13, 1943**, after Henry Ford began harassing him (*"positively brutal to hit him the way Henry Ford did"*), before Sheldrick moved to General Motors [15, 16]. Sorensen’s diary also corroborates that Edsel Ford and Wibel had a *"hot session with Bennett over some supplier who was patronizing Bennett,"* followed by Henry Ford’s April 22, 1943 directive instructing Sorensen to obtain Wibel’s resignation [17-19].
+*   **Henry Ford’s Treatment of Edsel Ford:** Part 3’s characterization of Henry Ford’s destructive treatment of Edsel [20] is corroborated by Sorensen’s diary notes, which record Edsel wanting to quit in April 1943 amid clashes with his father and Bennett [21-23], and by Part 1’s summary of Sorensen’s diaries describing Edsel being *"knocked about by Henry Ford, using his Gestapo; Bennett, Campsall, Capizzi"* [6].
+*   **Sorensen’s Early 1944 Departure:** Part 3’s account of Sorensen’s departure from Ford in early 1944 [6] is corroborated by Sorensen’s own diary notes recording Henry Ford’s March 2, 1944 message asking him to resign and Sorensen’s subsequent March 1944 resignation statement after 39 years of service [24-26], as well as *Freedom’s Forge*, which notes Sorensen was forced out just as Charlie Wilson sent his March 3, 1944 congratulatory telegram [27, 28].
+*   **Production Milestones:** Milestones tracked across the Pack—such as the **1,000th B-24 on November 3, 1943** and the **final rollout on June 28, 1945** [12, 29]—are directly corroborated by **IMG_2020.HEIC** [30] and **IMG_2027.HEIC** [4].
+
+---
+
+### Contradicted or Disputed Claims
+
+*   **B-17 Production at Willow Run:** The single-sourced video-script claim cataloged in Part 3—that Boeing’s B-17 Flying Fortress was the primary bomber built at Willow Run (or 6,791 B-17s and 1,894 B-24s) [2, 3]—is directly contradicted by **IMG_2027.HEIC** [4], *Freedom’s Forge* [5], and Parts 1, 2, and 4 of the Pack [6, 7].
+*   **First B-24 Rollout Date & Outcome:** Part 3 catalogs conflicting rollout claims, including **October 1, 1942** and **December 1942** [31] (alongside a May 17, 1942 rollout rejected for 1,847 defects [32]). *Freedom’s Forge* contradicts all three dates, placing the first completed Ford B-24 rollout on **September 10, 1942**, followed by 18 planes by the end of September and 56 by the end of 1942 [33].
+*   **B-24 Part and Rivet Counts:** Part 3 documents wildly fluctuating figures across transcripts—including **30,000 to 1.5 million parts** and **360,000 to 1.25 million rivets** [31]. These conflict with Sorensen’s diary notes (**64-167-65_SorensenCharlesE.pdf**), which cite **301,000 rivets** per plane alongside 30,000 standard parts and 78,300 general standard parts [34], and with *Freedom’s Forge*, which cites **300,000 rivets** and **488,193 separate parts** broken down into **30,000 components** [35, 36].
+*   **"Rosie the Riveter" Identity:** Part 3 flags the dispute over whether Willow Run riveter **Rose Will Monroe** or lathe operator **Naomi Parker Fraley** inspired "Rosie the Riveter" [31]. Part 3 itself notes Fraley was photographed at Alameda Naval Air Station rather than Willow Run [31], while *Ford Once Made A Mile-Long Factory...* credits Monroe (while noting *"some sources dispute this"*) [37]. *Freedom’s Forge* contradicts both by tracing "Rosie" to Lockheed Vega’s **Vera Lowe**, Norman Rockwell’s *Saturday Evening Post* cover, and J. Howard Miller’s *"We Can Do It!"* poster modeled on **Geraldine Huff** [38].
+*   **Cause of the 90-Degree L-Bend at Frame 141:** Part 3 frames the factory’s 90-degree turn as a contradiction between local folklore (evading Wayne County taxes and union voters) and Albert Kahn’s airfield runway clearance [39]. However, *Ford Once Made A Mile-Long Factory...* states the turn solved both problems simultaneously—avoiding a planned airport while keeping the plant inside one county to save on taxes [31].
+*   **Credit for the Moving Assembly Line:** Part 3 flags an open contradiction over Sorensen’s sole credit for inventing the moving assembly line, noting oral histories from shop-floor contemporaries **William "Pa" Klann** and **Clarence Avery** who stated Sorensen was confined to foundry core work [40]. *Assembly Then & Now* and Sorensen’s own memoirs credit Sorensen (with Charles Lewis in 1908 and Avery in 1913) [41-43], whereas *Freedom’s Forge* credits **Walter Flanders** with teaching Ford, **Peter Martin**, **Carl Emde**, and Sorensen interchangeable-parts sequencing, and credits Martin and Sorensen together with breaking Model T assembly into 84 stages [44, 45].
+*   **Peak Monthly Output & Cycle Time:** Part 3’s Pack audits record conflicting peak monthly outputs (432, 453, 462, or 650 aircraft) [31, 46]. By contrast, *Ford Once Made A Mile-Long Factory...* cites a peak of **428 bombers** in a single month and **one bomber every 63 minutes** [47], *Freedom’s Forge* reports **500 bombers a month** as 1944 dawned [27], *Assembly Then & Now* cites **one bomber every hour** [48], and Sorensen’s diary notes calculate a theoretical capacity exceeding **650 planes per month** [49].
+
+📊 Would you like me to organize these corroborated and contradicted claims from Part 3 into a structured verification matrix with the exact source citations for each entry?

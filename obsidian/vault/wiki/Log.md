@@ -5978,3 +5978,691 @@ New staging includes 3 additional files compared to previous snapshot (85 files 
   - `wiki/kb-sync/wiki/.WikiSyncReceipt.md`
   - `wiki/kb-sync/wiki/SourceDomainPolicy.md`
   - `wiki/Index.md`
+
+## [2026-12-21 19:05] auto-synthesize
+
+- Provider: `offline-template` (`offline-scaffold-v1`)
+- Session Hash: `b63b4a4e4b3cd762`
+- Staging Path: `c:/dev/kb-sync/obsidian/vault/_kb-sync-staging/kb-sync/20261221-140519`
+- Proposals Accepted: 31 (0 rejected)
+- Created/Updated Files:
+  - `wiki/kb-sync/wiki/.CoverageReport.md`
+  - `wiki/kb-sync/wiki/.CrossRepoDriftReport.md`
+  - `wiki/kb-sync/wiki/.FleetWikiSyncReport.md`
+  - `wiki/kb-sync/wiki/.Gitattributes.md`
+  - `wiki/kb-sync/wiki/.Gitguardian.md`
+  - `wiki/kb-sync/wiki/.Gitignore.md`
+  - `wiki/kb-sync/wiki/.NlmQuarantine.md`
+  - `wiki/kb-sync/wiki/.PerformanceBaselines.md`
+  - `wiki/kb-sync/wiki/NightlyIngestContract.V1.md`
+  - `wiki/kb-sync/wiki/RawActionCard.Schema.md`
+  - `wiki/kb-sync/wiki/VaultAndDashboard.Schema.V1.md`
+  - `wiki/kb-sync/wiki/NotebookAuditSummary.md`
+  - `wiki/kb-sync/wiki/ArchiveRollingDocs.md`
+  - `wiki/kb-sync/wiki/TriageDrift.md`
+  - `wiki/kb-sync/wiki/ArchiveRollingDocs.Test.md`
+  - `wiki/kb-sync/wiki/ChatInjectionFailLoud.Test.md`
+  - `wiki/kb-sync/wiki/ConsolidatePackPromotionGates.Test.md`
+  - `wiki/kb-sync/wiki/LintInvariantsRuntimeState.Test.md`
+  - `wiki/kb-sync/wiki/McpAuditCompliance.Test.md`
+  - `wiki/kb-sync/wiki/NightlyIngestContract.Test.md`
+  - `wiki/kb-sync/wiki/NotebookAuditSummary.Test.md`
+  - `wiki/kb-sync/wiki/PreSyncCiGate.Test.md`
+  - `wiki/kb-sync/wiki/TriageDrift.Test.md`
+  - `wiki/kb-sync/wiki/VaultDashboardSchema.Test.md`
+  - `wiki/kb-sync/wiki/.GeneratedManifest.md`
+  - `wiki/kb-sync/wiki/HistoricalDocketDispositions.md`
+  - `wiki/kb-sync/wiki/IronledgerArchitecture.md`
+  - `wiki/kb-sync/wiki/RafMuseumGap0206PrimaryArchiveRecords.md`
+  - `wiki/kb-sync/wiki/RfcGap02WillowRunVideosWillowRunVideosUnderSourc.md`
+  - `wiki/kb-sync/wiki/RfcGap07WillowRunVideosWillowRunVideosDynSrc39f.md`
+  - `wiki/kb-sync/wiki/RfcGap08WillowRunVideosWillowRunVideosDynSrc39f.md`
+  - `wiki/Index.md`
+
+## [2026-12-21 19:47] auto-synthesize
+
+- Provider: `offline-template` (`offline-scaffold-v1`)
+- Session Hash: `b1d360072ddb20e8`
+- Staging Path: `c:/dev/kb-sync/obsidian/vault/_kb-sync-staging/kb-sync/20261221-144727`
+- Proposals Accepted: 15 (0 rejected)
+- Created/Updated Files:
+  - `wiki/kb-sync/wiki/.CoverageReport.md`
+  - `wiki/kb-sync/wiki/.CrossRepoDriftReport.md`
+  - `wiki/kb-sync/wiki/.FleetWikiSyncReport.md`
+  - `wiki/kb-sync/wiki/.Gitattributes.md`
+  - `wiki/kb-sync/wiki/.Gitguardian.md`
+  - `wiki/kb-sync/wiki/.Gitignore.md`
+  - `wiki/kb-sync/wiki/.NlmQuarantine.md`
+  - `wiki/kb-sync/wiki/.PerformanceBaselines.md`
+  - `wiki/kb-sync/wiki/20261221144132.md`
+  - `wiki/kb-sync/wiki/PublishImmersiveBriefing.md`
+  - `wiki/kb-sync/wiki/RegisterSocialCreation.md`
+  - `wiki/kb-sync/wiki/SocialCreation.md`
+  - `wiki/kb-sync/wiki/CrossDomainQuarantineGates.Test.md`
+  - `wiki/kb-sync/wiki/NotebooklmSocialCreation.Test.md`
+  - `wiki/kb-sync/wiki/.GeneratedManifest.md`
+  - `wiki/Index.md`
+
+## [2026-12-21 19:48] auto-synthesize
+
+- Provider: `offline-template` (`offline-scaffold-v1`)
+- Session Hash: `3cc0725174f3da8d`
+- Staging Path: `c:/dev/kb-sync/obsidian/vault/_kb-sync-staging/kb-sync/20261221-144802`
+- Proposals Accepted: 9 (0 rejected)
+- Created/Updated Files:
+  - `wiki/kb-sync/wiki/.CoverageReport.md`
+  - `wiki/kb-sync/wiki/.CrossRepoDriftReport.md`
+  - `wiki/kb-sync/wiki/.FleetWikiSyncReport.md`
+  - `wiki/kb-sync/wiki/.Gitattributes.md`
+  - `wiki/kb-sync/wiki/.Gitguardian.md`
+  - `wiki/kb-sync/wiki/.Gitignore.md`
+  - `wiki/kb-sync/wiki/.NlmQuarantine.md`
+  - `wiki/kb-sync/wiki/.PerformanceBaselines.md`
+  - `wiki/kb-sync/wiki/.GeneratedManifest.md`
+  - `wiki/Index.md`
+
+## [2026-12-21 21:11] auto-synthesize
+
+- Provider: `offline-template` (`offline-scaffold-v1`)
+- Session Hash: `101908dfa8830636`
+- Staging Path: `c:/dev/kb-sync/obsidian/vault/_kb-sync-staging/kb-sync/20261221-161055`
+- Proposals Accepted: 9 (0 rejected)
+- Created/Updated Files:
+  - `wiki/kb-sync/wiki/.CoverageReport.md`
+  - `wiki/kb-sync/wiki/.CrossRepoDriftReport.md`
+  - `wiki/kb-sync/wiki/.FleetWikiSyncReport.md`
+  - `wiki/kb-sync/wiki/.Gitattributes.md`
+  - `wiki/kb-sync/wiki/.Gitguardian.md`
+  - `wiki/kb-sync/wiki/.Gitignore.md`
+  - `wiki/kb-sync/wiki/.NlmQuarantine.md`
+  - `wiki/kb-sync/wiki/.PerformanceBaselines.md`
+  - `wiki/kb-sync/wiki/.GeneratedManifest.md`
+  - `wiki/Index.md`
+
+## [2026-12-22 05:52] auto-synthesize
+
+- Provider: `offline-template` (`offline-scaffold-v1`)
+- Session Hash: `c472421834643b73`
+- Staging Path: `c:/dev/kb-sync/obsidian/vault/_kb-sync-staging/kb-sync/20261222-005214`
+- Proposals Accepted: 120 (0 rejected)
+- Created/Updated Files:
+  - `wiki/kb-sync/wiki/.CoverageReport.md`
+  - `wiki/kb-sync/wiki/.CrossRepoDriftReport.md`
+  - `wiki/kb-sync/wiki/.FleetWikiSyncReport.md`
+  - `wiki/kb-sync/wiki/.Gitattributes.md`
+  - `wiki/kb-sync/wiki/.Gitguardian.md`
+  - `wiki/kb-sync/wiki/.Gitignore.md`
+  - `wiki/kb-sync/wiki/.NlmQuarantine.md`
+  - `wiki/kb-sync/wiki/.PerformanceBaselines.md`
+  - `wiki/kb-sync/wiki/20261221184131.md`
+  - `wiki/kb-sync/wiki/20261221224131.md`
+  - `wiki/kb-sync/wiki/RollingLedgersState.md`
+  - `wiki/kb-sync/wiki/.GeneratedManifest.md`
+  - `wiki/kb-sync/wiki/ArchiveRollingDocs.Mjs.md`
+  - `wiki/kb-sync/wiki/ArchiveRollingDocs.Test.Mjs.md`
+  - `wiki/kb-sync/wiki/AtomicWrite.Mjs.md`
+  - `wiki/kb-sync/wiki/AutohealEngine.Mjs.md`
+  - `wiki/kb-sync/wiki/AutohealEngine.Test.Mjs.md`
+  - `wiki/kb-sync/wiki/CategoriesConcurrency.Test.Mjs.md`
+  - `wiki/kb-sync/wiki/ChatInjectionFailLoud.Test.Mjs.md`
+  - `wiki/kb-sync/wiki/ClusterSyncQueryRetry.Test.Mjs.md`
+  - `wiki/kb-sync/wiki/ConsolidatePackPersonalOs.Test.Mjs.md`
+  - `wiki/kb-sync/wiki/ConsolidatePackPromotionGates.Test.Mjs.md`
+  - `wiki/kb-sync/wiki/IngestWikiDriftGate.Test.Mjs.md`
+  - `wiki/kb-sync/wiki/KbSyncCoreAtomicWrite.Mjs584081f5.md`
+  - `wiki/kb-sync/wiki/KbSyncCoreNotebookManifest.MjsFc63691c.md`
+  - `wiki/kb-sync/wiki/KbSyncCorePidLock.MjsC6b274e6.md`
+  - `wiki/kb-sync/wiki/KbSyncCoreSleep.Mjs17aa8e45.md`
+  - `wiki/kb-sync/wiki/KbSyncCoreSpawnCli.MjsA4de7a28.md`
+  - `wiki/kb-sync/wiki/KbSyncModulesWikiAutohealEngine.Mjs351fe787.md`
+  - `wiki/kb-sync/wiki/KbSyncModulesWikiNightlyDag.Ts7c62b9b7.md`
+  - `wiki/kb-sync/wiki/KbSyncScriptsLintInvariants.MjsAa74ea88.md`
+  - `wiki/kb-sync/wiki/KbSyncScriptsMiningMiningQuestionManifest.Mjs0ac9f897.md`
+  - `wiki/kb-sync/wiki/KbSyncScriptsNotebooklmMiningStatus.Mjs8bb7b3ef.md`
+  - `wiki/kb-sync/wiki/KbSyncScriptsNotebooklmNlmSourceBackend.Mjs2a8d719f.md`
+  - `wiki/kb-sync/wiki/KbSyncScriptsNotebooklmNotebookAuditSummary.MjsD61e5c79.md`
+  - `wiki/kb-sync/wiki/KbSyncScriptsNotebooklmPublishImmersiveBriefing.Mjs63693d6c.md`
+  - `wiki/kb-sync/wiki/KbSyncScriptsNotebooklmRegisterSocialCreation.Ps1A03cede1.md`
+  - `wiki/kb-sync/wiki/KbSyncScriptsNotebooklmSocialCreation.MjsD72c1679.md`
+  - `wiki/kb-sync/wiki/KbSyncScriptsNotebooklmSourceDomainPolicy.Mjs234224a9.md`
+  - `wiki/kb-sync/wiki/KbSyncScriptsPipelineArchiveRollingDocs.MjsE44718af.md`
+  - `wiki/kb-sync/wiki/KbSyncScriptsPipelineSyncRollingLedgers.Mjs883dc84c.md`
+  - `wiki/kb-sync/wiki/KbSyncScriptsTriageDrift.MjsA2506dc9.md`
+  - `wiki/kb-sync/wiki/KbSyncTestsArchiveRollingDocs.Test.Mjs049ced78.md`
+  - `wiki/kb-sync/wiki/KbSyncTestsCategoriesConcurrency.Test.Mjs09145d34.md`
+  - `wiki/kb-sync/wiki/KbSyncTestsChatInjectionFailLoud.Test.Mjs3b3495eb.md`
+  - `wiki/kb-sync/wiki/KbSyncTestsClusterSyncQueryRetry.Test.Mjs78b92107.md`
+  - `wiki/kb-sync/wiki/KbSyncTestsConsolidatePackPersonalOs.Test.Mjs10c1f38d.md`
+  - `wiki/kb-sync/wiki/KbSyncTestsConsolidatePackPromotionGates.Test.Mjs503dae96.md`
+  - `wiki/kb-sync/wiki/KbSyncTestsIngestWikiDriftGate.Test.Mjs116893a1.md`
+  - `wiki/kb-sync/wiki/KbSyncTestsKbSyncNightlyCliArgs.Test.Mjs8a99f3bd.md`
+  - `wiki/kb-sync/wiki/KbSyncTestsKeyRegistryConcurrency.Test.Mjs4ddc2047.md`
+  - `wiki/kb-sync/wiki/KbSyncTestsLintInvariantsRuntimeState.Test.Mjs094727d8.md`
+  - `wiki/kb-sync/wiki/KbSyncTestsLintInvariants.Test.MjsCe248bb1.md`
+  - `wiki/kb-sync/wiki/KbSyncTestsMcpAuditCompliance.Test.MjsF161a94d.md`
+  - `wiki/kb-sync/wiki/KbSyncTestsModulesWikiAutohealEngine.Test.MjsA35ed504.md`
+  - `wiki/kb-sync/wiki/KbSyncTestsNightlyDag.Test.Ts72b6b89a.md`
+  - `wiki/kb-sync/wiki/KbSyncTestsNightlyIngestContract.Test.MjsDc4ef8d9.md`
+  - `wiki/kb-sync/wiki/KbSyncTestsNlmPackReplaceGateFuzz.Test.Mjs7273aece.md`
+  - `wiki/kb-sync/wiki/KbSyncTestsNlmSourceBackend.Test.MjsB16d0386.md`
+  - `wiki/kb-sync/wiki/KbSyncTestsNotebookAuditSummary.Test.Mjs8b04f708.md`
+  - `wiki/kb-sync/wiki/KbSyncTestsNotebookManifest.Test.Mjs4904d87c.md`
+  - `wiki/kb-sync/wiki/KbSyncTestsNotebooklmSocialCreation.Test.Mjs785fc1a8.md`
+  - `wiki/kb-sync/wiki/KbSyncTestsPreSyncCiGate.Test.Mjs770229a8.md`
+  - `wiki/kb-sync/wiki/KbSyncTestsScheduledClusterSyncStaleGuide.Test.MjsDe5bc6b0.md`
+  - `wiki/kb-sync/wiki/KbSyncTestsSharedLockLiveness.Test.MjsEb9fa97c.md`
+  - `wiki/kb-sync/wiki/KbSyncTestsSleep.Test.Mjs99bb1eee.md`
+  - `wiki/kb-sync/wiki/KbSyncTestsSyncRollingLedgers.Test.Mjs8e75cb39.md`
+  - `wiki/kb-sync/wiki/KbSyncTestsTriageDrift.Test.Mjs4e3fa8e7.md`
+  - `wiki/kb-sync/wiki/KbSyncTestsTrmActKbsync20261206NlmToolforgeOmissionStaleRegistry.Test.Mjs2f090422.md`
+  - `wiki/kb-sync/wiki/KbSyncTestsTrmActKbsync20261210NlmStalenessAuditFail.Test.Mjs4fc0021e.md`
+  - `wiki/kb-sync/wiki/KbSyncTestsTrmActKbsync20261214SyncFailed9pageDriftAndEntropy.Test.MjsF4eb133f.md`
+  - `wiki/kb-sync/wiki/KbSyncTestsTrmActKbsyncMainCiFailuresAnd9pageWikiDrift.Test.MjsD2e59fb4.md`
+  - `wiki/kb-sync/wiki/KbSyncTestsTrmActKbsyncNlmChatInjectionStalenessEntropyAudit.Test.Mjs1a58dd00.md`
+  - `wiki/kb-sync/wiki/KbSyncTestsTrmGapsRfcLinks.Test.Mjs91b03395.md`
+  - `wiki/kb-sync/wiki/KbSyncTestsValidateStagingDiffSubdir.Test.MjsB61b5f12.md`
+  - `wiki/kb-sync/wiki/KbSyncTestsVaultDashboardSchema.Test.MjsE904a9a1.md`
+  - `wiki/kb-sync/wiki/KbSyncTestsWikiFrontmatterSanitization.Test.MjsF6d89727.md`
+  - `wiki/kb-sync/wiki/KbSyncNightlyCliArgs.Test.Mjs.md`
+  - `wiki/kb-sync/wiki/KeyRegistryConcurrency.Test.Mjs.md`
+  - `wiki/kb-sync/wiki/LintInvariantsRuntimeState.Test.Mjs.md`
+  - `wiki/kb-sync/wiki/LintInvariants.Mjs.md`
+  - `wiki/kb-sync/wiki/LintInvariants.Test.Mjs.md`
+  - `wiki/kb-sync/wiki/McpAuditCompliance.Test.Mjs.md`
+  - `wiki/kb-sync/wiki/MiningQuestionManifest.Mjs.md`
+  - `wiki/kb-sync/wiki/MiningStatus.Mjs.md`
+  - `wiki/kb-sync/wiki/NightlyDag.Test.Ts.md`
+  - `wiki/kb-sync/wiki/NightlyDag.Ts.md`
+  - `wiki/kb-sync/wiki/NightlyIngestContract.Test.Mjs.md`
+  - `wiki/kb-sync/wiki/NlmPackReplaceGateFuzz.Test.Mjs.md`
+  - `wiki/kb-sync/wiki/NlmSourceBackend.Mjs.md`
+  - `wiki/kb-sync/wiki/NlmSourceBackend.Test.Mjs.md`
+  - `wiki/kb-sync/wiki/NotebookAuditSummary.Mjs.md`
+  - `wiki/kb-sync/wiki/NotebookAuditSummary.Test.Mjs.md`
+  - `wiki/kb-sync/wiki/NotebookManifest.Mjs.md`
+  - `wiki/kb-sync/wiki/NotebookManifest.Test.Mjs.md`
+  - `wiki/kb-sync/wiki/NotebooklmSocialCreation.Test.Mjs.md`
+  - `wiki/kb-sync/wiki/PidLock.Mjs.md`
+  - `wiki/kb-sync/wiki/PreSyncCiGate.Test.Mjs.md`
+  - `wiki/kb-sync/wiki/PublishImmersiveBriefing.Mjs.md`
+  - `wiki/kb-sync/wiki/RegisterSocialCreation.Ps1.md`
+  - `wiki/kb-sync/wiki/ScheduledClusterSyncStaleGuide.Test.Mjs.md`
+  - `wiki/kb-sync/wiki/SharedLockLiveness.Test.Mjs.md`
+  - `wiki/kb-sync/wiki/Sleep.Mjs.md`
+  - `wiki/kb-sync/wiki/Sleep.Test.Mjs.md`
+  - `wiki/kb-sync/wiki/SocialCreation.Mjs.md`
+  - `wiki/kb-sync/wiki/SourceDomainPolicy.Mjs.md`
+  - `wiki/kb-sync/wiki/SpawnCli.Mjs.md`
+  - `wiki/kb-sync/wiki/SyncRollingLedgers.Mjs.md`
+  - `wiki/kb-sync/wiki/SyncRollingLedgers.Test.Mjs.md`
+  - `wiki/kb-sync/wiki/TriageDrift.Mjs.md`
+  - `wiki/kb-sync/wiki/TriageDrift.Test.Mjs.md`
+  - `wiki/kb-sync/wiki/TrmActKbsync20261206NlmToolforgeOmissionStaleRegistry.Test.Mjs.md`
+  - `wiki/kb-sync/wiki/TrmActKbsync20261210NlmStalenessAuditFail.Test.Mjs.md`
+  - `wiki/kb-sync/wiki/TrmActKbsync20261214SyncFailed9pageDriftAndEntropy.Test.Mjs.md`
+  - `wiki/kb-sync/wiki/TrmActKbsyncMainCiFailuresAnd9pageWikiDrift.Test.Mjs.md`
+  - `wiki/kb-sync/wiki/TrmActKbsyncNlmChatInjectionStalenessEntropyAudit.Test.Mjs.md`
+  - `wiki/kb-sync/wiki/TrmGapsRfcLinks.Test.Mjs.md`
+  - `wiki/kb-sync/wiki/ValidateStagingDiffSubdir.Test.Mjs.md`
+  - `wiki/kb-sync/wiki/VaultDashboardSchema.Test.Mjs.md`
+  - `wiki/kb-sync/wiki/WikiFrontmatterSanitization.Test.Mjs.md`
+  - `wiki/Index.md`
+
+## [2026-12-22 05:55] auto-synthesize
+
+- Provider: `offline-template` (`offline-scaffold-v1`)
+- Session Hash: `7e807056de15784c`
+- Staging Path: `c:/dev/kb-sync/obsidian/vault/_kb-sync-staging/kb-sync/20261222-005451`
+- Proposals Accepted: 9 (0 rejected)
+- Created/Updated Files:
+  - `wiki/kb-sync/wiki/.CoverageReport.md`
+  - `wiki/kb-sync/wiki/.CrossRepoDriftReport.md`
+  - `wiki/kb-sync/wiki/.FleetWikiSyncReport.md`
+  - `wiki/kb-sync/wiki/.Gitattributes.md`
+  - `wiki/kb-sync/wiki/.Gitguardian.md`
+  - `wiki/kb-sync/wiki/.Gitignore.md`
+  - `wiki/kb-sync/wiki/.NlmQuarantine.md`
+  - `wiki/kb-sync/wiki/.PerformanceBaselines.md`
+  - `wiki/kb-sync/wiki/.GeneratedManifest.md`
+  - `wiki/Index.md`
+
+## [2026-12-22 13:22] auto-synthesize
+
+- Provider: `offline-template` (`offline-scaffold-v1`)
+- Session Hash: `c2a38765a11ec5ad`
+- Staging Path: `c:/dev/kb-sync/obsidian/vault/_kb-sync-staging/kb-sync/20261222-082130`
+- Proposals Accepted: 33 (0 rejected)
+- Created/Updated Files:
+  - `wiki/kb-sync/wiki/.CoverageReport.md`
+  - `wiki/kb-sync/wiki/.CrossRepoDriftReport.md`
+  - `wiki/kb-sync/wiki/.FleetWikiSyncReport.md`
+  - `wiki/kb-sync/wiki/.Gitattributes.md`
+  - `wiki/kb-sync/wiki/.Gitguardian.md`
+  - `wiki/kb-sync/wiki/.Gitignore.md`
+  - `wiki/kb-sync/wiki/.NlmQuarantine.md`
+  - `wiki/kb-sync/wiki/.PerformanceBaselines.md`
+  - `wiki/kb-sync/wiki/20261222024136.md`
+  - `wiki/kb-sync/wiki/20261222064135.md`
+  - `wiki/kb-sync/wiki/.GeneratedManifest.md`
+  - `wiki/kb-sync/wiki/RfcGap01ImperialWarMuseumExhibitsImperialWarMuseumExhibits.md`
+  - `wiki/kb-sync/wiki/RfcGap01RoyalAirForceMuseumExhibitionRoyalAirForceMuseumExhibi.md`
+  - `wiki/kb-sync/wiki/RfcGap01WillowRunVideosWillowRunVideosDynSrc39f.md`
+  - `wiki/kb-sync/wiki/RfcGap01WillowRunVideosWillowRunVideosUnderSourc.md`
+  - `wiki/kb-sync/wiki/RfcGap02ImperialWarMuseumExhibitsImperialWarMuseumExhibits.md`
+  - `wiki/kb-sync/wiki/RfcGap02RoyalAirForceMuseumExhibitionRoyalAirForceMuseumExhibi.md`
+  - `wiki/kb-sync/wiki/RfcGap02WillowRunVideosWillowRunVideosDynSrc39f.md`
+  - `wiki/kb-sync/wiki/RfcGap03ImperialWarMuseumExhibitsImperialWarMuseumExhibits.md`
+  - `wiki/kb-sync/wiki/RfcGap03RoyalAirForceMuseumExhibitionRoyalAirForceMuseumExhibi.md`
+  - `wiki/kb-sync/wiki/RfcGap04ImperialWarMuseumExhibitsImperialWarMuseumExhibits.md`
+  - `wiki/kb-sync/wiki/RfcGap04RoyalAirForceMuseumExhibitionRoyalAirForceMuseumExhibi.md`
+  - `wiki/kb-sync/wiki/RfcGap05ImperialWarMuseumExhibitsImperialWarMuseumExhibits.md`
+  - `wiki/kb-sync/wiki/RfcGap05RoyalAirForceMuseumExhibitionRoyalAirForceMuseumExhibi.md`
+  - `wiki/kb-sync/wiki/RfcGap06ImperialWarMuseumExhibitsImperialWarMuseumExhibits.md`
+  - `wiki/kb-sync/wiki/RfcGap06RoyalAirForceMuseumExhibitionRoyalAirForceMuseumExhibi.md`
+  - `wiki/kb-sync/wiki/RfcGap06WillowRunVideosWillowRunVideosDynSrc39f.md`
+  - `wiki/kb-sync/wiki/RfcGap07ImperialWarMuseumExhibitsImperialWarMuseumExhibits.md`
+  - `wiki/kb-sync/wiki/RfcGap07RoyalAirForceMuseumExhibitionRoyalAirForceMuseumExhibi.md`
+  - `wiki/kb-sync/wiki/RfcGap08ImperialWarMuseumExhibitsImperialWarMuseumExhibits.md`
+  - `wiki/kb-sync/wiki/RfcGap09ImperialWarMuseumExhibitsImperialWarMuseumExhibits.md`
+  - `wiki/kb-sync/wiki/RfcGap10ImperialWarMuseumExhibitsImperialWarMuseumExhibits.md`
+  - `wiki/kb-sync/wiki/RfcGap11ImperialWarMuseumExhibitsImperialWarMuseumExhibits.md`
+  - `wiki/Index.md`
+
+## [2026-12-22 13:22] auto-synthesize
+
+- Provider: `offline-template` (`offline-scaffold-v1`)
+- Session Hash: `90241da013f4b372`
+- Staging Path: `c:/dev/kb-sync/obsidian/vault/_kb-sync-staging/kb-sync/20261222-082212`
+- Proposals Accepted: 9 (0 rejected)
+- Created/Updated Files:
+  - `wiki/kb-sync/wiki/.CoverageReport.md`
+  - `wiki/kb-sync/wiki/.CrossRepoDriftReport.md`
+  - `wiki/kb-sync/wiki/.FleetWikiSyncReport.md`
+  - `wiki/kb-sync/wiki/.Gitattributes.md`
+  - `wiki/kb-sync/wiki/.Gitguardian.md`
+  - `wiki/kb-sync/wiki/.Gitignore.md`
+  - `wiki/kb-sync/wiki/.NlmQuarantine.md`
+  - `wiki/kb-sync/wiki/.PerformanceBaselines.md`
+  - `wiki/kb-sync/wiki/.GeneratedManifest.md`
+  - `wiki/Index.md`
+
+## [2026-12-22 20:19] auto-synthesize
+
+- Provider: `offline-template` (`offline-scaffold-v1`)
+- Session Hash: `385e1c1dfad3667e`
+- Staging Path: `c:/dev/kb-sync/obsidian/vault/_kb-sync-staging/kb-sync/20261222-151859`
+- Proposals Accepted: 11 (0 rejected)
+- Created/Updated Files:
+  - `wiki/kb-sync/wiki/.CoverageReport.md`
+  - `wiki/kb-sync/wiki/.CrossRepoDriftReport.md`
+  - `wiki/kb-sync/wiki/.FleetWikiSyncReport.md`
+  - `wiki/kb-sync/wiki/.Gitattributes.md`
+  - `wiki/kb-sync/wiki/.Gitguardian.md`
+  - `wiki/kb-sync/wiki/.Gitignore.md`
+  - `wiki/kb-sync/wiki/.NlmQuarantine.md`
+  - `wiki/kb-sync/wiki/.PerformanceBaselines.md`
+  - `wiki/kb-sync/wiki/20261222104201.md`
+  - `wiki/kb-sync/wiki/20261222144131.md`
+  - `wiki/kb-sync/wiki/.GeneratedManifest.md`
+  - `wiki/Index.md`
+
+## [2026-12-22 23:14] auto-synthesize
+
+- Provider: `offline-template` (`offline-scaffold-v1`)
+- Session Hash: `0e52150f4434eb22`
+- Staging Path: `c:/dev/kb-sync/obsidian/vault/_kb-sync-staging/kb-sync/20261222-181325`
+- Proposals Accepted: 9 (0 rejected)
+- Created/Updated Files:
+  - `wiki/kb-sync/wiki/.CoverageReport.md`
+  - `wiki/kb-sync/wiki/.CrossRepoDriftReport.md`
+  - `wiki/kb-sync/wiki/.FleetWikiSyncReport.md`
+  - `wiki/kb-sync/wiki/.Gitattributes.md`
+  - `wiki/kb-sync/wiki/.Gitguardian.md`
+  - `wiki/kb-sync/wiki/.Gitignore.md`
+  - `wiki/kb-sync/wiki/.NlmQuarantine.md`
+  - `wiki/kb-sync/wiki/.PerformanceBaselines.md`
+  - `wiki/kb-sync/wiki/.GeneratedManifest.md`
+  - `wiki/Index.md`
+
+## [2026-12-23 19:14] auto-synthesize
+
+- Provider: `offline-template` (`offline-scaffold-v1`)
+- Session Hash: `db090108e3a35217`
+- Staging Path: `c:/dev/kb-sync/obsidian/vault/_kb-sync-staging/kb-sync/20261223-140800`
+- Proposals Accepted: 16 (0 rejected)
+- Created/Updated Files:
+  - `wiki/kb-sync/wiki/.CoverageReport.md`
+  - `wiki/kb-sync/wiki/.CrossRepoDriftReport.md`
+  - `wiki/kb-sync/wiki/.FleetWikiSyncReport.md`
+  - `wiki/kb-sync/wiki/.Gitattributes.md`
+  - `wiki/kb-sync/wiki/.Gitguardian.md`
+  - `wiki/kb-sync/wiki/.Gitignore.md`
+  - `wiki/kb-sync/wiki/.NlmQuarantine.md`
+  - `wiki/kb-sync/wiki/.PerformanceBaselines.md`
+  - `wiki/kb-sync/wiki/20261222184132.md`
+  - `wiki/kb-sync/wiki/20261222224132.md`
+  - `wiki/kb-sync/wiki/20261223024148.md`
+  - `wiki/kb-sync/wiki/20261223064220.md`
+  - `wiki/kb-sync/wiki/20261223112743.md`
+  - `wiki/kb-sync/wiki/TrmMigrateRfcFilenames.md`
+  - `wiki/kb-sync/wiki/RfcFilenameCollisions.Test.md`
+  - `wiki/kb-sync/wiki/.GeneratedManifest.md`
+  - `wiki/Index.md`
+
+## [2026-12-23 21:30] auto-synthesize
+
+- Provider: `offline-template` (`offline-scaffold-v1`)
+- Session Hash: `12fc8aad43f3adc9`
+- Staging Path: `c:/dev/kb-sync/obsidian/vault/_kb-sync-staging/kb-sync/20261223-162544`
+- Proposals Accepted: 289 (0 rejected)
+- Created/Updated Files:
+  - `wiki/kb-sync/wiki/.CoverageReport.md`
+  - `wiki/kb-sync/wiki/.CrossRepoDriftReport.md`
+  - `wiki/kb-sync/wiki/.FleetWikiSyncReport.md`
+  - `wiki/kb-sync/wiki/.Gitattributes.md`
+  - `wiki/kb-sync/wiki/.Gitguardian.md`
+  - `wiki/kb-sync/wiki/.Gitignore.md`
+  - `wiki/kb-sync/wiki/.NlmQuarantine.md`
+  - `wiki/kb-sync/wiki/.PerformanceBaselines.md`
+  - `wiki/kb-sync/wiki/20261223144222.md`
+  - `wiki/kb-sync/wiki/TrmGapBacklog.md`
+  - `wiki/kb-sync/wiki/GapBacklog.Test.md`
+  - `wiki/kb-sync/wiki/.GeneratedManifest.md`
+  - `wiki/kb-sync/wiki/RfcGap01AgentHarnessesLocalExecutionAgentHarnessesLocalExecuti4cffbd21.md`
+  - `wiki/kb-sync/wiki/RfcGap01AgentHarnessesLocalExecutionAgentHarnessesLocalExecutiBaa1ec31.md`
+  - `wiki/kb-sync/wiki/RfcGap01CastIronCharlieResearchLogsCastIronCharlieResearchLo04c65655.md`
+  - `wiki/kb-sync/wiki/RfcGap01CastIronCharlieResearchLogsCastIronCharlieResearchLo8b3e6006.md`
+  - `wiki/kb-sync/wiki/RfcGap01CastIronCharlieResearchLogsCastIronCharlieResearchLoD823a64d.md`
+  - `wiki/kb-sync/wiki/RfcGap01CastironcharlieFacebookCastironcharlieFacebookDyn4c819854.md`
+  - `wiki/kb-sync/wiki/RfcGap01CicDailyResearchCicDailyResearchFollowUpB66aac6a.md`
+  - `wiki/kb-sync/wiki/RfcGap01CicFordExecutiveDynamicsPoliticsCicFordExecutiveDynamicsPA402c0a2.md`
+  - `wiki/kb-sync/wiki/RfcGap01CicFordExecutiveDynamicsPoliticsCicFordExecutiveDynamicsPFbb8008a.md`
+  - `wiki/kb-sync/wiki/RfcGap01CicMiamiEstateFloridaRetirementCicMiamiEstateFloridaRetiCf38bd9a.md`
+  - `wiki/kb-sync/wiki/RfcGap01CicMiamiEstateFloridaRetirementCicMiamiEstateFloridaRetiD27b441c.md`
+  - `wiki/kb-sync/wiki/RfcGap01CicPostWarCicPostWarDynSrc856527030e6c5346.md`
+  - `wiki/kb-sync/wiki/RfcGap01CicRedditCicRedditDynSrc30c1804eC919ab022.md`
+  - `wiki/kb-sync/wiki/RfcGap01CicResearchDeltasLivingMatrixCicResearchDeltasLivingMa7561d4e4.md`
+  - `wiki/kb-sync/wiki/RfcGap01CicResearchDeltasLivingMatrixCicResearchDeltasLivingMaA8ca119a.md`
+  - `wiki/kb-sync/wiki/RfcGap01CicResearchDeltasLivingMatrixCicResearchDeltasLivingMaBfa7bdd1.md`
+  - `wiki/kb-sync/wiki/RfcGap01CicRougeModelTMovingAssemblyLineCicRougeModelTMovingAsseBb07e4fc.md`
+  - `wiki/kb-sync/wiki/RfcGap01CicRougeModelTMovingAssemblyLineCicRougeModelTMovingAsseE629ade8.md`
+  - `wiki/kb-sync/wiki/RfcGap01CicWillowRunAviationEngineeringCicWillowRunAviationEngin664286e9.md`
+  - `wiki/kb-sync/wiki/RfcGap01CicWillowRunAviationEngineeringCicWillowRunAviationEnginBd88edd6.md`
+  - `wiki/kb-sync/wiki/RfcGap01CicWillysOverlandCicWillysOverlandDynSrcE84550fc0.md`
+  - `wiki/kb-sync/wiki/RfcGap01ImperialWarMuseumExhibitsImperialWarMuseumExhibits118969a6.md`
+  - `wiki/kb-sync/wiki/RfcGap01ImperialWarMuseumExhibitsImperialWarMuseumExhibitsD000f1c4.md`
+  - `wiki/kb-sync/wiki/RfcGap01IronledgerArchitectureIronledgerArchitectureDynSFea254fa.md`
+  - `wiki/kb-sync/wiki/RfcGap01IronledgerArchitectureIronledgerArchitectureFollo939164dd.md`
+  - `wiki/kb-sync/wiki/RfcGap01OpenDevIssuesOpenDevIssuesCiCdTriage494891ab.md`
+  - `wiki/kb-sync/wiki/RfcGap01OpenDevIssuesOpenDevIssuesCiCdTriageD8fd617f.md`
+  - `wiki/kb-sync/wiki/RfcGap01PersonalOsPersonalOsHouseholdUtiliti5ab319bf.md`
+  - `wiki/kb-sync/wiki/RfcGap01PersonalOsPersonalOsHouseholdUtilitiC6e3d7bc.md`
+  - `wiki/kb-sync/wiki/RfcGap01RewriteLabsSsgRedesignPlatformRewriteLabsSsgRedesignPla2fce8776.md`
+  - `wiki/kb-sync/wiki/RfcGap01RewriteLabsSsgRedesignPlatformRewriteLabsSsgRedesignPlaA818c81e.md`
+  - `wiki/kb-sync/wiki/RfcGap01RoyalAirForceMuseumExhibitionRoyalAirForceMuseumExhibiC54b7414.md`
+  - `wiki/kb-sync/wiki/RfcGap01RoyalAirForceMuseumExhibitionRoyalAirForceMuseumExhibiEc81f40c.md`
+  - `wiki/kb-sync/wiki/RfcGap01SigilProtocolFederationSigilProtocolFederationDynAa181a42.md`
+  - `wiki/kb-sync/wiki/RfcGap01SigilProtocolFederationSigilProtocolFederationFol3d2fbddf.md`
+  - `wiki/kb-sync/wiki/RfcGap01TheSorensenPhotographicArchiveTheSorensenPhotographicArc0010fb01.md`
+  - `wiki/kb-sync/wiki/RfcGap01TheSorensenPhotographicArchiveTheSorensenPhotographicArc540629f6.md`
+  - `wiki/kb-sync/wiki/RfcGap01TheSorensenPhotographicArchiveTheSorensenPhotographicArc8b5fc1d0.md`
+  - `wiki/kb-sync/wiki/RfcGap01WillowRunVideosWillowRunVideosDynSrc1faAe5829ca.md`
+  - `wiki/kb-sync/wiki/RfcGap01WillowRunVideosWillowRunVideosDynSrc39fC799a411.md`
+  - `wiki/kb-sync/wiki/RfcGap02AgentHarnessesLocalExecutionAgentHarnessesLocalExecuti9da4ecd5.md`
+  - `wiki/kb-sync/wiki/RfcGap02CastIronCharlieResearchLogsCastIronCharlieResearchLo3a411150.md`
+  - `wiki/kb-sync/wiki/RfcGap02CastIronCharlieResearchLogsCastIronCharlieResearchLo9937fb19.md`
+  - `wiki/kb-sync/wiki/RfcGap02CastIronCharlieResearchLogsCastIronCharlieResearchLoBbbf20f5.md`
+  - `wiki/kb-sync/wiki/RfcGap02CastironcharlieFacebookCastironcharlieFacebookDynCacfa8de.md`
+  - `wiki/kb-sync/wiki/RfcGap02CicDailyResearchCicDailyResearchDynSrc0893d9bc1f.md`
+  - `wiki/kb-sync/wiki/RfcGap02CicFordExecutiveDynamicsPoliticsCicFordExecutiveDynamicsP07345db9.md`
+  - `wiki/kb-sync/wiki/RfcGap02CicFordExecutiveDynamicsPoliticsCicFordExecutiveDynamicsPF2bd5c56.md`
+  - `wiki/kb-sync/wiki/RfcGap02CicMiamiEstateFloridaRetirementCicMiamiEstateFloridaReti7908b24d.md`
+  - `wiki/kb-sync/wiki/RfcGap02CicMiamiEstateFloridaRetirementCicMiamiEstateFloridaRetiE74ed239.md`
+  - `wiki/kb-sync/wiki/RfcGap02CicPostWarCicPostWarDynSrc85652703D625feef.md`
+  - `wiki/kb-sync/wiki/RfcGap02CicResearchDeltasLivingMatrixCicResearchDeltasLivingMa55840b4d.md`
+  - `wiki/kb-sync/wiki/RfcGap02CicResearchDeltasLivingMatrixCicResearchDeltasLivingMa82e9c171.md`
+  - `wiki/kb-sync/wiki/RfcGap02CicResearchDeltasLivingMatrixCicResearchDeltasLivingMa8b0f3f8b.md`
+  - `wiki/kb-sync/wiki/RfcGap02CicRougeModelTMovingAssemblyLineCicRougeModelTMovingAsse409791cd.md`
+  - `wiki/kb-sync/wiki/RfcGap02CicRougeModelTMovingAssemblyLineCicRougeModelTMovingAsseC5ae032e.md`
+  - `wiki/kb-sync/wiki/RfcGap02CicWillowRunAviationEngineeringCicWillowRunAviationEngin8c5c6ad2.md`
+  - `wiki/kb-sync/wiki/RfcGap02CicWillowRunAviationEngineeringCicWillowRunAviationEnginBc364e04.md`
+  - `wiki/kb-sync/wiki/RfcGap02CicWillysOverlandCicWillysOverlandDynSrcEAf66153b.md`
+  - `wiki/kb-sync/wiki/RfcGap02ImperialWarMuseumExhibitsImperialWarMuseumExhibits0b75a087.md`
+  - `wiki/kb-sync/wiki/RfcGap02ImperialWarMuseumExhibitsImperialWarMuseumExhibits0c6d3179.md`
+  - `wiki/kb-sync/wiki/RfcGap02IronledgerArchitectureIronledgerArchitectureAdjac44838d87.md`
+  - `wiki/kb-sync/wiki/RfcGap02IronledgerArchitectureIronledgerArchitectureDynS13567ff6.md`
+  - `wiki/kb-sync/wiki/RfcGap02OpenDevIssuesOpenDevIssuesCiCdTriage46f7f9c3.md`
+  - `wiki/kb-sync/wiki/RfcGap02OpenDevIssuesOpenDevIssuesCiCdTriageFc03081c.md`
+  - `wiki/kb-sync/wiki/RfcGap02PersonalOsPersonalOsHouseholdUtiliti39967cbb.md`
+  - `wiki/kb-sync/wiki/RfcGap02PersonalOsPersonalOsHouseholdUtiliti4c14480b.md`
+  - `wiki/kb-sync/wiki/RfcGap02RewriteLabsSsgRedesignPlatformRewriteLabsSsgRedesignPla01219673.md`
+  - `wiki/kb-sync/wiki/RfcGap02RewriteLabsSsgRedesignPlatformRewriteLabsSsgRedesignPlaBb1a96e5.md`
+  - `wiki/kb-sync/wiki/RfcGap02RoyalAirForceMuseumExhibitionRoyalAirForceMuseumExhibi50c007b0.md`
+  - `wiki/kb-sync/wiki/RfcGap02RoyalAirForceMuseumExhibitionRoyalAirForceMuseumExhibi59b28521.md`
+  - `wiki/kb-sync/wiki/RfcGap02SigilProtocolFederationSigilProtocolFederationDyn3f43e12b.md`
+  - `wiki/kb-sync/wiki/RfcGap02SigilProtocolFederationSigilProtocolFederationFolF870ac44.md`
+  - `wiki/kb-sync/wiki/RfcGap02TheSorensenPhotographicArchiveTheSorensenPhotographicArc343c3211.md`
+  - `wiki/kb-sync/wiki/RfcGap02TheSorensenPhotographicArchiveTheSorensenPhotographicArc53b0c79c.md`
+  - `wiki/kb-sync/wiki/RfcGap02TheSorensenPhotographicArchiveTheSorensenPhotographicArcFca61aab.md`
+  - `wiki/kb-sync/wiki/RfcGap02WillowRunVideosWillowRunVideosDynSrc1faBad7599e.md`
+  - `wiki/kb-sync/wiki/RfcGap02WillowRunVideosWillowRunVideosDynSrc39f57a23475.md`
+  - `wiki/kb-sync/wiki/RfcGap03AgentHarnessesLocalExecutionAgentHarnessesLocalExecuti8775c0f0.md`
+  - `wiki/kb-sync/wiki/RfcGap03CastIronCharlieResearchLogsCastIronCharlieResearchLo145feceb.md`
+  - `wiki/kb-sync/wiki/RfcGap03CastIronCharlieResearchLogsCastIronCharlieResearchLoA6aca5cc.md`
+  - `wiki/kb-sync/wiki/RfcGap03CastIronCharlieResearchLogsCastIronCharlieResearchLoCd9f9c44.md`
+  - `wiki/kb-sync/wiki/RfcGap03CastironcharlieFacebookCastironcharlieFacebookDynF6c281c8.md`
+  - `wiki/kb-sync/wiki/RfcGap03CastironcharlieFacebookCastironcharlieFacebookDyna4faeedb9.md`
+  - `wiki/kb-sync/wiki/RfcGap03CicDailyResearchCicDailyResearchDynamicGaA9f17ce1.md`
+  - `wiki/kb-sync/wiki/RfcGap03CicFordExecutiveDynamicsPoliticsCicFordExecutiveDynamicsP27ba921f.md`
+  - `wiki/kb-sync/wiki/RfcGap03CicFordExecutiveDynamicsPoliticsCicFordExecutiveDynamicsPC1014fbd.md`
+  - `wiki/kb-sync/wiki/RfcGap03CicMiamiEstateFloridaRetirementCicMiamiEstateFloridaReti7bf1d439.md`
+  - `wiki/kb-sync/wiki/RfcGap03CicMiamiEstateFloridaRetirementCicMiamiEstateFloridaRetiDeff5ef4.md`
+  - `wiki/kb-sync/wiki/RfcGap03CicResearchDeltasLivingMatrixCicResearchDeltasLivingMa307c7739.md`
+  - `wiki/kb-sync/wiki/RfcGap03CicResearchDeltasLivingMatrixCicResearchDeltasLivingMa59535565.md`
+  - `wiki/kb-sync/wiki/RfcGap03CicResearchDeltasLivingMatrixCicResearchDeltasLivingMaEcd5b6ac.md`
+  - `wiki/kb-sync/wiki/RfcGap03CicRougeModelTMovingAssemblyLineCicRougeModelTMovingAsse19ba3667.md`
+  - `wiki/kb-sync/wiki/RfcGap03CicRougeModelTMovingAssemblyLineCicRougeModelTMovingAsse59c0edf9.md`
+  - `wiki/kb-sync/wiki/RfcGap03CicWillowRunAviationEngineeringCicWillowRunAviationEngin0f8b6d80.md`
+  - `wiki/kb-sync/wiki/RfcGap03CicWillowRunAviationEngineeringCicWillowRunAviationEngin9d1a2be0.md`
+  - `wiki/kb-sync/wiki/RfcGap03CicWillysOverlandCicWillysOverlandDynamicG9172d147.md`
+  - `wiki/kb-sync/wiki/RfcGap03ImperialWarMuseumExhibitsImperialWarMuseumExhibits89664ead.md`
+  - `wiki/kb-sync/wiki/RfcGap03ImperialWarMuseumExhibitsImperialWarMuseumExhibitsF5b0bd13.md`
+  - `wiki/kb-sync/wiki/RfcGap03IronledgerArchitectureIronledgerArchitectureDynamCf6141ab.md`
+  - `wiki/kb-sync/wiki/RfcGap03IronledgerArchitectureIronledgerArchitectureUnder8d5a5e15.md`
+  - `wiki/kb-sync/wiki/RfcGap03OpenDevIssuesOpenDevIssuesCiCdTriage77c8ec63.md`
+  - `wiki/kb-sync/wiki/RfcGap03OpenDevIssuesOpenDevIssuesCiCdTriageB77d5fc1.md`
+  - `wiki/kb-sync/wiki/RfcGap03PersonalOsPersonalOsHouseholdUtiliti4e387249.md`
+  - `wiki/kb-sync/wiki/RfcGap03PersonalOsPersonalOsHouseholdUtiliti65cef34c.md`
+  - `wiki/kb-sync/wiki/RfcGap03RewriteLabsSsgRedesignPlatformRewriteLabsSsgRedesignPla2813b00e.md`
+  - `wiki/kb-sync/wiki/RfcGap03RewriteLabsSsgRedesignPlatformRewriteLabsSsgRedesignPla59642297.md`
+  - `wiki/kb-sync/wiki/RfcGap03RoyalAirForceMuseumExhibitionRoyalAirForceMuseumExhibi37e6edfd.md`
+  - `wiki/kb-sync/wiki/RfcGap03RoyalAirForceMuseumExhibitionRoyalAirForceMuseumExhibiA3fc2c53.md`
+  - `wiki/kb-sync/wiki/RfcGap03SigilProtocolFederationSigilProtocolFederationDyn4cca046c.md`
+  - `wiki/kb-sync/wiki/RfcGap03TheSorensenPhotographicArchiveTheSorensenPhotographicArc34d895fb.md`
+  - `wiki/kb-sync/wiki/RfcGap03TheSorensenPhotographicArchiveTheSorensenPhotographicArc8bd7ae3e.md`
+  - `wiki/kb-sync/wiki/RfcGap03TheSorensenPhotographicArchiveTheSorensenPhotographicArcC1ac582a.md`
+  - `wiki/kb-sync/wiki/RfcGap03WillowRunVideosWillowRunVideosDynamicGap1628b56c.md`
+  - `wiki/kb-sync/wiki/RfcGap03WillowRunVideosWillowRunVideosDynamicGap1d83fac6.md`
+  - `wiki/kb-sync/wiki/RfcGap04AgentHarnessesLocalExecutionAgentHarnessesLocalExecutiC86717cd.md`
+  - `wiki/kb-sync/wiki/RfcGap04CastIronCharlieResearchLogsCastIronCharlieResearchLo15720174.md`
+  - `wiki/kb-sync/wiki/RfcGap04CastIronCharlieResearchLogsCastIronCharlieResearchLo7a2f54ae.md`
+  - `wiki/kb-sync/wiki/RfcGap04CastIronCharlieResearchLogsCastIronCharlieResearchLoBd0fdec8.md`
+  - `wiki/kb-sync/wiki/RfcGap04CastironcharlieFacebookCastironcharlieFacebookDyna71ffde18.md`
+  - `wiki/kb-sync/wiki/RfcGap04CicDailyResearchCicDailyResearchUnderSour8e0fa52d.md`
+  - `wiki/kb-sync/wiki/RfcGap04CicFordExecutiveDynamicsPoliticsCicFordExecutiveDynamicsP26643102.md`
+  - `wiki/kb-sync/wiki/RfcGap04CicMiamiEstateFloridaRetirementCicMiamiEstateFloridaRetiDc2033f7.md`
+  - `wiki/kb-sync/wiki/RfcGap04CicMiamiEstateFloridaRetirementCicMiamiEstateFloridaRetiFb6aec2d.md`
+  - `wiki/kb-sync/wiki/RfcGap04CicResearchDeltasLivingMatrixCicResearchDeltasLivingMa9588b61c.md`
+  - `wiki/kb-sync/wiki/RfcGap04CicResearchDeltasLivingMatrixCicResearchDeltasLivingMaD98eb322.md`
+  - `wiki/kb-sync/wiki/RfcGap04CicResearchDeltasLivingMatrixCicResearchDeltasLivingMaF205c5de.md`
+  - `wiki/kb-sync/wiki/RfcGap04CicRougeModelTMovingAssemblyLineCicRougeModelTMovingAsse053cf78f.md`
+  - `wiki/kb-sync/wiki/RfcGap04CicRougeModelTMovingAssemblyLineCicRougeModelTMovingAsse9dfdef3b.md`
+  - `wiki/kb-sync/wiki/RfcGap04CicWillowRunAviationEngineeringCicWillowRunAviationEngin19c65a33.md`
+  - `wiki/kb-sync/wiki/RfcGap04CicWillowRunAviationEngineeringCicWillowRunAviationEnginCd923bac.md`
+  - `wiki/kb-sync/wiki/RfcGap04CicWillysOverlandCicWillysOverlandDynamicG97b737d1.md`
+  - `wiki/kb-sync/wiki/RfcGap04ImperialWarMuseumExhibitsImperialWarMuseumExhibits35158f48.md`
+  - `wiki/kb-sync/wiki/RfcGap04ImperialWarMuseumExhibitsImperialWarMuseumExhibits8e110ae8.md`
+  - `wiki/kb-sync/wiki/RfcGap04IronledgerArchitectureIronledgerArchitectureDynamCe47a2d9.md`
+  - `wiki/kb-sync/wiki/RfcGap04IronledgerArchitectureIronledgerArchitectureOpen48eb4e8b.md`
+  - `wiki/kb-sync/wiki/RfcGap04OpenDevIssuesOpenDevIssuesCiCdTriage4fc1b297.md`
+  - `wiki/kb-sync/wiki/RfcGap04OpenDevIssuesOpenDevIssuesCiCdTriage59e2472d.md`
+  - `wiki/kb-sync/wiki/RfcGap04PersonalOsPersonalOsHouseholdUtiliti0e9cb29b.md`
+  - `wiki/kb-sync/wiki/RfcGap04PersonalOsPersonalOsHouseholdUtilitiE53b0a4b.md`
+  - `wiki/kb-sync/wiki/RfcGap04RewriteLabsSsgRedesignPlatformRewriteLabsSsgRedesignPla00669145.md`
+  - `wiki/kb-sync/wiki/RfcGap04RewriteLabsSsgRedesignPlatformRewriteLabsSsgRedesignPla2d62e20b.md`
+  - `wiki/kb-sync/wiki/RfcGap04RoyalAirForceMuseumExhibitionRoyalAirForceMuseumExhibi4c87cbf6.md`
+  - `wiki/kb-sync/wiki/RfcGap04RoyalAirForceMuseumExhibitionRoyalAirForceMuseumExhibiC4c0ce21.md`
+  - `wiki/kb-sync/wiki/RfcGap04SigilProtocolFederationSigilProtocolFederationAdjA145f5be.md`
+  - `wiki/kb-sync/wiki/RfcGap04SigilProtocolFederationSigilProtocolFederationDyn49602581.md`
+  - `wiki/kb-sync/wiki/RfcGap04TheSorensenPhotographicArchiveTheSorensenPhotographicArc38609392.md`
+  - `wiki/kb-sync/wiki/RfcGap04TheSorensenPhotographicArchiveTheSorensenPhotographicArcA64cfae1.md`
+  - `wiki/kb-sync/wiki/RfcGap04TheSorensenPhotographicArchiveTheSorensenPhotographicArcAe2330a8.md`
+  - `wiki/kb-sync/wiki/RfcGap04WillowRunVideosWillowRunVideosDynamicGapAa6033d0.md`
+  - `wiki/kb-sync/wiki/RfcGap04WillowRunVideosWillowRunVideosDynamicGapF2447879.md`
+  - `wiki/kb-sync/wiki/RfcGap05AgentHarnessesLocalExecutionAgentHarnessesLocalExecuti19818c83.md`
+  - `wiki/kb-sync/wiki/RfcGap05AgentHarnessesLocalExecutionAgentHarnessesLocalExecutiBa494373.md`
+  - `wiki/kb-sync/wiki/RfcGap05CastIronCharlieResearchLogsCastIronCharlieResearchLoB38e4f8c.md`
+  - `wiki/kb-sync/wiki/RfcGap05CastIronCharlieResearchLogsCastIronCharlieResearchLoCfaad2c5.md`
+  - `wiki/kb-sync/wiki/RfcGap05CastIronCharlieResearchLogsCastIronCharlieResearchLoD1b9ef8f.md`
+  - `wiki/kb-sync/wiki/RfcGap05CastironcharlieFacebookCastironcharlieFacebookDyna9735e68c.md`
+  - `wiki/kb-sync/wiki/RfcGap05CicDailyResearchCicDailyResearchUnderSour6067c319.md`
+  - `wiki/kb-sync/wiki/RfcGap05CicFordExecutiveDynamicsPoliticsCicFordExecutiveDynamicsPBc495be2.md`
+  - `wiki/kb-sync/wiki/RfcGap05CicMiamiEstateFloridaRetirementCicMiamiEstateFloridaReti1fa52cbd.md`
+  - `wiki/kb-sync/wiki/RfcGap05CicMiamiEstateFloridaRetirementCicMiamiEstateFloridaReti457a9696.md`
+  - `wiki/kb-sync/wiki/RfcGap05CicResearchDeltasLivingMatrixCicResearchDeltasLivingMa391ac4e2.md`
+  - `wiki/kb-sync/wiki/RfcGap05CicResearchDeltasLivingMatrixCicResearchDeltasLivingMa3934d95b.md`
+  - `wiki/kb-sync/wiki/RfcGap05CicResearchDeltasLivingMatrixCicResearchDeltasLivingMa3d7c2699.md`
+  - `wiki/kb-sync/wiki/RfcGap05CicRougeModelTMovingAssemblyLineCicRougeModelTMovingAsse72fd1512.md`
+  - `wiki/kb-sync/wiki/RfcGap05CicRougeModelTMovingAssemblyLineCicRougeModelTMovingAsseC712e45d.md`
+  - `wiki/kb-sync/wiki/RfcGap05CicWillowRunAviationEngineeringCicWillowRunAviationEngin3a9e14ef.md`
+  - `wiki/kb-sync/wiki/RfcGap05CicWillowRunAviationEngineeringCicWillowRunAviationEngin8224229a.md`
+  - `wiki/kb-sync/wiki/RfcGap05CicWillysOverlandCicWillysOverlandDynamicGFc3781ca.md`
+  - `wiki/kb-sync/wiki/RfcGap05ImperialWarMuseumExhibitsImperialWarMuseumExhibits9a0d3f8e.md`
+  - `wiki/kb-sync/wiki/RfcGap05ImperialWarMuseumExhibitsImperialWarMuseumExhibitsBcac1a9c.md`
+  - `wiki/kb-sync/wiki/RfcGap05IronledgerArchitectureIronledgerArchitectureDynS6090047f.md`
+  - `wiki/kb-sync/wiki/RfcGap05IronledgerArchitectureIronledgerArchitectureDynam7050545c.md`
+  - `wiki/kb-sync/wiki/RfcGap05OpenDevIssuesOpenDevIssuesCiCdTriage012e5038.md`
+  - `wiki/kb-sync/wiki/RfcGap05OpenDevIssuesOpenDevIssuesCiCdTriage43a5d074.md`
+  - `wiki/kb-sync/wiki/RfcGap05PersonalOsPersonalOsHouseholdUtiliti08844ae2.md`
+  - `wiki/kb-sync/wiki/RfcGap05PersonalOsPersonalOsHouseholdUtiliti472872a6.md`
+  - `wiki/kb-sync/wiki/RfcGap05RewriteLabsSsgRedesignPlatformRewriteLabsSsgRedesignPla4af929be.md`
+  - `wiki/kb-sync/wiki/RfcGap05RewriteLabsSsgRedesignPlatformRewriteLabsSsgRedesignPla8b2fd2a7.md`
+  - `wiki/kb-sync/wiki/RfcGap05RoyalAirForceMuseumExhibitionRoyalAirForceMuseumExhibi75746282.md`
+  - `wiki/kb-sync/wiki/RfcGap05RoyalAirForceMuseumExhibitionRoyalAirForceMuseumExhibiC41152fc.md`
+  - `wiki/kb-sync/wiki/RfcGap05SigilProtocolFederationSigilProtocolFederationDynDb258899.md`
+  - `wiki/kb-sync/wiki/RfcGap05TheSorensenPhotographicArchiveTheSorensenPhotographicArc0b6f94d7.md`
+  - `wiki/kb-sync/wiki/RfcGap05TheSorensenPhotographicArchiveTheSorensenPhotographicArc3e00d567.md`
+  - `wiki/kb-sync/wiki/RfcGap05TheSorensenPhotographicArchiveTheSorensenPhotographicArcD5b8c76a.md`
+  - `wiki/kb-sync/wiki/RfcGap05WillowRunVideosWillowRunVideosDynamicGapA2677437.md`
+  - `wiki/kb-sync/wiki/RfcGap05WillowRunVideosWillowRunVideosDynamicGapBd9bab00.md`
+  - `wiki/kb-sync/wiki/RfcGap06CastIronCharlieResearchLogsCastIronCharlieResearchLo27ac522a.md`
+  - `wiki/kb-sync/wiki/RfcGap06CastIronCharlieResearchLogsCastIronCharlieResearchLo83e12803.md`
+  - `wiki/kb-sync/wiki/RfcGap06CastIronCharlieResearchLogsCastIronCharlieResearchLoA72f0adc.md`
+  - `wiki/kb-sync/wiki/RfcGap06CastironcharlieFacebookCastironcharlieFacebookDyna67582874.md`
+  - `wiki/kb-sync/wiki/RfcGap06CicDailyResearchCicDailyResearchOpenContr5d40c94c.md`
+  - `wiki/kb-sync/wiki/RfcGap06CicFordExecutiveDynamicsPoliticsCicFordExecutiveDynamicsP7acb094b.md`
+  - `wiki/kb-sync/wiki/RfcGap06CicMiamiEstateFloridaRetirementCicMiamiEstateFloridaReti9418c149.md`
+  - `wiki/kb-sync/wiki/RfcGap06CicMiamiEstateFloridaRetirementCicMiamiEstateFloridaRetiF1e9dec4.md`
+  - `wiki/kb-sync/wiki/RfcGap06CicResearchDeltasLivingMatrixCicResearchDeltasLivingMa481a8251.md`
+  - `wiki/kb-sync/wiki/RfcGap06CicResearchDeltasLivingMatrixCicResearchDeltasLivingMaBac8b962.md`
+  - `wiki/kb-sync/wiki/RfcGap06CicRougeModelTMovingAssemblyLineCicRougeModelTMovingAsseC26a1c8a.md`
+  - `wiki/kb-sync/wiki/RfcGap06CicRougeModelTMovingAssemblyLineCicRougeModelTMovingAsseDef3b605.md`
+  - `wiki/kb-sync/wiki/RfcGap06CicWillowRunAviationEngineeringCicWillowRunAviationEngin21fb6dec.md`
+  - `wiki/kb-sync/wiki/RfcGap06CicWillowRunAviationEngineeringCicWillowRunAviationEnginC6e6539c.md`
+  - `wiki/kb-sync/wiki/RfcGap06CicWillysOverlandCicWillysOverlandDynamicG2946ab37.md`
+  - `wiki/kb-sync/wiki/RfcGap06ImperialWarMuseumExhibitsImperialWarMuseumExhibits32dbafb8.md`
+  - `wiki/kb-sync/wiki/RfcGap06ImperialWarMuseumExhibitsImperialWarMuseumExhibits389e14e1.md`
+  - `wiki/kb-sync/wiki/RfcGap06IronledgerArchitectureIronledgerArchitectureDynS2a93118f.md`
+  - `wiki/kb-sync/wiki/RfcGap06IronledgerArchitectureIronledgerArchitectureDynam2567db75.md`
+  - `wiki/kb-sync/wiki/RfcGap06OpenDevIssuesOpenDevIssuesCiCdTriage2dee8e7f.md`
+  - `wiki/kb-sync/wiki/RfcGap06OpenDevIssuesOpenDevIssuesCiCdTriage3aac0ab0.md`
+  - `wiki/kb-sync/wiki/RfcGap06PersonalOsPersonalOsHouseholdUtiliti0d36643a.md`
+  - `wiki/kb-sync/wiki/RfcGap06PersonalOsPersonalOsHouseholdUtiliti176e21bb.md`
+  - `wiki/kb-sync/wiki/RfcGap06RewriteLabsSsgRedesignPlatformRewriteLabsSsgRedesignPla0a83e1a7.md`
+  - `wiki/kb-sync/wiki/RfcGap06RoyalAirForceMuseumExhibitionRoyalAirForceMuseumExhibi4c2e6381.md`
+  - `wiki/kb-sync/wiki/RfcGap06RoyalAirForceMuseumExhibitionRoyalAirForceMuseumExhibi7d26aadd.md`
+  - `wiki/kb-sync/wiki/RfcGap06TheSorensenPhotographicArchiveTheSorensenPhotographicArc1d669064.md`
+  - `wiki/kb-sync/wiki/RfcGap06TheSorensenPhotographicArchiveTheSorensenPhotographicArc538ba484.md`
+  - `wiki/kb-sync/wiki/RfcGap06TheSorensenPhotographicArchiveTheSorensenPhotographicArcB6e19dfc.md`
+  - `wiki/kb-sync/wiki/RfcGap06WillowRunVideosWillowRunVideosDynamicGapA9e29b68.md`
+  - `wiki/kb-sync/wiki/RfcGap06WillowRunVideosWillowRunVideosDynamicGapF898c134.md`
+  - `wiki/kb-sync/wiki/RfcGap07AgentHarnessesLocalExecutionAgentHarnessesLocalExecuti04c34a05.md`
+  - `wiki/kb-sync/wiki/RfcGap07CastIronCharlieResearchLogsCastIronCharlieResearchLo48d6bf0f.md`
+  - `wiki/kb-sync/wiki/RfcGap07CastIronCharlieResearchLogsCastIronCharlieResearchLoB6c239fd.md`
+  - `wiki/kb-sync/wiki/RfcGap07CicDailyResearchCicDailyResearchOpenContrAaa54424.md`
+  - `wiki/kb-sync/wiki/RfcGap07CicMiamiEstateFloridaRetirementCicMiamiEstateFloridaReti56b19e1b.md`
+  - `wiki/kb-sync/wiki/RfcGap07CicMiamiEstateFloridaRetirementCicMiamiEstateFloridaRetiCfa50e3f.md`
+  - `wiki/kb-sync/wiki/RfcGap07CicResearchDeltasLivingMatrixCicResearchDeltasLivingMa61c9f805.md`
+  - `wiki/kb-sync/wiki/RfcGap07CicResearchDeltasLivingMatrixCicResearchDeltasLivingMaAe115669.md`
+  - `wiki/kb-sync/wiki/RfcGap07CicRougeModelTMovingAssemblyLineCicRougeModelTMovingAsseDfc91018.md`
+  - `wiki/kb-sync/wiki/RfcGap07CicWillowRunAviationEngineeringCicWillowRunAviationEnginC6b3c058.md`
+  - `wiki/kb-sync/wiki/RfcGap07CicWillowRunAviationEngineeringCicWillowRunAviationEnginFf1b58cd.md`
+  - `wiki/kb-sync/wiki/RfcGap07CicWillysOverlandCicWillysOverlandDynamicGE3a50b0f.md`
+  - `wiki/kb-sync/wiki/RfcGap07ImperialWarMuseumExhibitsImperialWarMuseumExhibits62e06eff.md`
+  - `wiki/kb-sync/wiki/RfcGap07IronledgerArchitectureIronledgerArchitectureDynamD233ae77.md`
+  - `wiki/kb-sync/wiki/RfcGap07OpenDevIssuesOpenDevIssuesCiCdTriage068b6ed5.md`
+  - `wiki/kb-sync/wiki/RfcGap07PersonalOsPersonalOsHouseholdUtiliti071958b8.md`
+  - `wiki/kb-sync/wiki/RfcGap07RewriteLabsSsgRedesignPlatformRewriteLabsSsgRedesignPlaCdee6bbb.md`
+  - `wiki/kb-sync/wiki/RfcGap07RoyalAirForceMuseumExhibitionRoyalAirForceMuseumExhibi0cc157b8.md`
+  - `wiki/kb-sync/wiki/RfcGap07RoyalAirForceMuseumExhibitionRoyalAirForceMuseumExhibiF06e77e6.md`
+  - `wiki/kb-sync/wiki/RfcGap07TheSorensenPhotographicArchiveTheSorensenPhotographicArc5a4117be.md`
+  - `wiki/kb-sync/wiki/RfcGap07TheSorensenPhotographicArchiveTheSorensenPhotographicArc6bc92a8f.md`
+  - `wiki/kb-sync/wiki/RfcGap07TheSorensenPhotographicArchiveTheSorensenPhotographicArc8034eb46.md`
+  - `wiki/kb-sync/wiki/RfcGap07WillowRunVideosWillowRunVideosDynamicGap078af54a.md`
+  - `wiki/kb-sync/wiki/RfcGap07WillowRunVideosWillowRunVideosDynamicGap76b678a5.md`
+  - `wiki/kb-sync/wiki/RfcGap08AgentHarnessesLocalExecutionAgentHarnessesLocalExecuti3b1ef4de.md`
+  - `wiki/kb-sync/wiki/RfcGap08CastIronCharlieResearchLogsCastIronCharlieResearchLo94f3f3ef.md`
+  - `wiki/kb-sync/wiki/RfcGap08CicMiamiEstateFloridaRetirementCicMiamiEstateFloridaReti27d3273f.md`
+  - `wiki/kb-sync/wiki/RfcGap08CicMiamiEstateFloridaRetirementCicMiamiEstateFloridaReti5d605d3b.md`
+  - `wiki/kb-sync/wiki/RfcGap08CicRougeModelTMovingAssemblyLineCicRougeModelTMovingAsse7ebef344.md`
+  - `wiki/kb-sync/wiki/RfcGap08CicWillowRunAviationEngineeringCicWillowRunAviationEngin11aafb20.md`
+  - `wiki/kb-sync/wiki/RfcGap08CicWillysOverlandCicWillysOverlandDynamicG88fd6803.md`
+  - `wiki/kb-sync/wiki/RfcGap08ImperialWarMuseumExhibitsImperialWarMuseumExhibits5e487e86.md`
+  - `wiki/kb-sync/wiki/RfcGap08IronledgerArchitectureIronledgerArchitectureDynam313a6247.md`
+  - `wiki/kb-sync/wiki/RfcGap08OpenDevIssuesOpenDevIssuesCiCdTriageE0f54b63.md`
+  - `wiki/kb-sync/wiki/RfcGap08TheSorensenPhotographicArchiveTheSorensenPhotographicArc4237d73d.md`
+  - `wiki/kb-sync/wiki/RfcGap08TheSorensenPhotographicArchiveTheSorensenPhotographicArc612879d8.md`
+  - `wiki/kb-sync/wiki/RfcGap08TheSorensenPhotographicArchiveTheSorensenPhotographicArcF69a2f11.md`
+  - `wiki/kb-sync/wiki/RfcGap08WillowRunVideosWillowRunVideosDynamicGap32459992.md`
+  - `wiki/kb-sync/wiki/RfcGap08WillowRunVideosWillowRunVideosDynamicGap6c5a9f41.md`
+  - `wiki/kb-sync/wiki/RfcGap09CicMiamiEstateFloridaRetirementCicMiamiEstateFloridaRetiF4ed19a0.md`
+  - `wiki/kb-sync/wiki/RfcGap09CicWillowRunAviationEngineeringCicWillowRunAviationEngin27b9f5ce.md`
+  - `wiki/kb-sync/wiki/RfcGap09ImperialWarMuseumExhibitsImperialWarMuseumExhibits97b70a6f.md`
+  - `wiki/kb-sync/wiki/RfcGap09OpenDevIssuesOpenDevIssuesCiCdTriage842b28b7.md`
+  - `wiki/kb-sync/wiki/RfcGap09TheSorensenPhotographicArchiveTheSorensenPhotographicArcE9440b9b.md`
+  - `wiki/kb-sync/wiki/RfcGap09TheSorensenPhotographicArchiveTheSorensenPhotographicArcFcee05bc.md`
+  - `wiki/kb-sync/wiki/RfcGap09WillowRunVideosWillowRunVideosDynamicGapE70c5b50.md`
+  - `wiki/kb-sync/wiki/RfcGap09WillowRunVideosWillowRunVideosDynamicGapEeb56f6e.md`
+  - `wiki/kb-sync/wiki/RfcGap10CicMiamiEstateFloridaRetirementCicMiamiEstateFloridaRetiC64ce2da.md`
+  - `wiki/kb-sync/wiki/RfcGap10CicWillowRunAviationEngineeringCicWillowRunAviationEngin5de4c64a.md`
+  - `wiki/kb-sync/wiki/RfcGap10ImperialWarMuseumExhibitsImperialWarMuseumExhibitsA5df9e14.md`
+  - `wiki/kb-sync/wiki/RfcGap10OpenDevIssuesOpenDevIssuesCiCdTriage05d3df52.md`
+  - `wiki/kb-sync/wiki/RfcGap10TheSorensenPhotographicArchiveTheSorensenPhotographicArcBef24b40.md`
+  - `wiki/kb-sync/wiki/RfcGap10TheSorensenPhotographicArchiveTheSorensenPhotographicArcC3cec98d.md`
+  - `wiki/kb-sync/wiki/RfcGap10WillowRunVideosWillowRunVideosDynamicGap92f68db5.md`
+  - `wiki/kb-sync/wiki/RfcGap10WillowRunVideosWillowRunVideosDynamicGapD3dbb3b6.md`
+  - `wiki/kb-sync/wiki/RfcGap11ImperialWarMuseumExhibitsImperialWarMuseumExhibits8fee1fe0.md`
+  - `wiki/kb-sync/wiki/RfcGap11TheSorensenPhotographicArchiveTheSorensenPhotographicArcE838e303.md`
+  - `wiki/kb-sync/wiki/RfcGap11WillowRunVideosWillowRunVideosDynamicGap3badf0c8.md`
+  - `wiki/kb-sync/wiki/RfcGap11WillowRunVideosWillowRunVideosDynamicGapD5cabdfa.md`
+  - `wiki/Index.md`
+
+## [2026-12-23 23:59] auto-synthesize
+
+- Provider: `offline-template` (`offline-scaffold-v1`)
+- Session Hash: `05b0a3d4005de2ba`
+- Staging Path: `c:/dev/kb-sync/obsidian/vault/_kb-sync-staging/kb-sync/20261223-185317`
+- Proposals Accepted: 11 (0 rejected)
+- Created/Updated Files:
+  - `wiki/kb-sync/wiki/.CoverageReport.md`
+  - `wiki/kb-sync/wiki/.CrossRepoDriftReport.md`
+  - `wiki/kb-sync/wiki/.FleetWikiSyncReport.md`
+  - `wiki/kb-sync/wiki/.Gitattributes.md`
+  - `wiki/kb-sync/wiki/.Gitguardian.md`
+  - `wiki/kb-sync/wiki/.Gitignore.md`
+  - `wiki/kb-sync/wiki/.NlmQuarantine.md`
+  - `wiki/kb-sync/wiki/.PerformanceBaselines.md`
+  - `wiki/kb-sync/wiki/20261223184200.md`
+  - `wiki/kb-sync/wiki/TrmDriveSyncWrapper.Test.md`
+  - `wiki/kb-sync/wiki/.GeneratedManifest.md`
+  - `wiki/Index.md`
