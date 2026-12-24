@@ -11,6 +11,7 @@
  *   7. no-inline-win-spawn: Banning inline ComSpec wrappers and bare 'bash' spawns outside core/spawn-cli.mjs.
  *   8. no-unreferenced-pack-exports: Flagging named exports of scripts/consolidate-pack.mjs unreferenced in other JS/TS/MJS files.
  *   9. no-tracked-generated-wiki-stubs: Banning committed generated dot-pages and offline-template wiki stubs.
+ *  10. no-inline-wiki-vocabulary: Banning copies of the wiki category and status lists outside modules/wiki/frontmatter.mjs.
  * Rules with a per-file baseline live in scripts/lint-ratchet.mjs.
  */
 import fs from 'node:fs';
@@ -19,6 +20,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 import { BASELINE_PATH, applyBaseline, checkUnlockedReadModifyWrite, checkUnreachedTests, toRepoKey } from './lint-ratchet.mjs';
+import { ALLOWED_CATEGORIES, ALLOWED_STATUSES } from '../modules/wiki/frontmatter.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -45,6 +47,7 @@ const RETIRED_SWEEP_STATUS = 'EXCLUDED_' + 'RETIRED';
 const SLEEP_MODULE = 'core/sleep.mjs';
 const PID_LOCK_MODULE = 'core/pid-lock.mjs';
 const SPAWN_CLI_MODULE = 'core/spawn-cli.mjs';
+const WIKI_VOCABULARY_MODULE = 'modules/wiki/frontmatter.mjs';
 const PACK_CONSOLIDATOR_MODULE = 'scripts/consolidate-pack.mjs';
 
 function toRepoPath(filePath) {
@@ -81,6 +84,7 @@ export function lintSourceFile(filePath, content) {
   if (!isTest) checkInlineSyncSleep(sourceFile, filePath, violations);
   if (!isTest) checkInlinePidProbe(sourceFile, filePath, violations);
   if (!isTest) checkInlineWinSpawn(sourceFile, filePath, violations);
+  if (!isTest) checkInlineWikiVocabulary(sourceFile, filePath, violations);
   return violations;
 }
 
@@ -97,6 +101,37 @@ function checkInlineRetiredCheck(sourceFile, filePath, violations) {
         line: line + 1,
         col: character + 1,
         message: `[LINT_NO_INLINE_RETIRED_CHECK] ${filePath}:${line + 1}:${character + 1}: Inline retired-notebook check. Use isRetiredNotebook / retiredNotebookIds from ${NOTEBOOK_MANIFEST_MODULE}.`,
+      });
+    }
+    ts.forEachChild(node, visit);
+  }
+
+  visit(sourceFile);
+}
+
+function checkInlineWikiVocabulary(sourceFile, filePath, violations) {
+  if (toRepoPath(filePath) === WIKI_VOCABULARY_MODULE) return;
+
+  const copiesVocabulary = (values) => values.length >= 3 &&
+    [ALLOWED_CATEGORIES, ALLOWED_STATUSES].some((vocabulary) => values.every((value) => vocabulary.has(value)));
+
+  function visit(node) {
+    let copied = false;
+    if (ts.isArrayLiteralExpression(node)) {
+      copied = node.elements.every((element) => ts.isStringLiteral(element)) && copiesVocabulary(node.elements.map((element) => element.text));
+    } else if (ts.isStringLiteralLike(node) || ts.isTemplateHead(node) || ts.isTemplateMiddle(node) || ts.isTemplateTail(node)) {
+      // A prompt that spells the list out as "a" | "b" | "c".
+      copied = (node.text.match(/"[\w-]+"(?:\s*\|\s*"[\w-]+")+/g) ?? [])
+        .some((union) => copiesVocabulary(union.split('|').map((value) => value.trim().slice(1, -1))));
+    }
+    if (copied) {
+      const { line, character } = sourceFile.getLineAndCharacterOfPosition(node.getStart(sourceFile));
+      violations.push({
+        rule: 'no-inline-wiki-vocabulary',
+        file: filePath,
+        line: line + 1,
+        col: character + 1,
+        message: `[LINT_NO_INLINE_WIKI_VOCABULARY] ${filePath}:${line + 1}:${character + 1}: Copy of the wiki category or status list. Import ALLOWED_CATEGORIES, ALLOWED_STATUSES, SYNTHESIS_CATEGORIES or SYNTHESIS_STATUSES from ${WIKI_VOCABULARY_MODULE} (promptUnion renders them for a prompt); copies miss new values.`,
       });
     }
     ts.forEachChild(node, visit);

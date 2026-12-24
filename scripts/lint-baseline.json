@@ -88,7 +88,6 @@
     "tests/notebooklm-ps1-verification.test.ps1": 1,
     "tests/notebooklm-session-health-check.test.mjs": 1,
     "tests/notebooklm-social-creation.test.mjs": 1,
-    "tests/obsidian/providers/localProvider.test.ts": 1,
     "tests/offline-template-provider.test.ts": 1,
     "tests/pipeline-fallback.test.mjs": 1,
     "tests/process-unenriched-lessons.test.ts": 1,

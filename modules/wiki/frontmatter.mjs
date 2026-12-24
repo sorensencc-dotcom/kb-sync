@@ -11,6 +11,14 @@ export const ALLOWED_STATUSES = new Set([
   'resolved', 'closed_noise', 'quarantined'
 ]);
 
+// What a synthesis model may propose. The other values are set by people or by the
+// gap and lesson pipelines, and a category also picks the page's vault folder.
+export const SYNTHESIS_CATEGORIES = [...ALLOWED_CATEGORIES].filter((value) => !['research', 'lessons'].includes(value));
+export const SYNTHESIS_STATUSES = ['active', 'beta', 'archived'];
+
+/** Renders values as a union for a prompt's JSON schema: "a" | "b". */
+export const promptUnion = (values) => values.map((value) => JSON.stringify(value)).join(' | ');
+
 function invalid(message) {
   const error = new Error(`Invalid wiki frontmatter: ${message}`);
   error.code = 'WIKI_METADATA_INVALID';

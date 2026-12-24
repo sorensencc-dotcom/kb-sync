@@ -1,4 +1,5 @@
 import { SynthesisProvider, SynthesisInput, ProviderOutput, SynthesisProposal, ProviderError } from "./index.js";
+import { SYNTHESIS_CATEGORIES, SYNTHESIS_STATUSES, promptUnion } from "../../wiki/frontmatter.mjs";
 
 /**
  * AnthropicProvider
@@ -42,8 +43,8 @@ You MUST respond with a single valid JSON object matching this schema:
   "proposals": [
     {
       "title": "<PageTitle>",
-      "category": "wiki" | "daemons" | "utilities" | "sync-tools" | "adapters" | "mcp-servers" | "scaffolds" | "prototypes",
-      "status": "active" | "beta" | "archived",
+      "category": ${promptUnion(SYNTHESIS_CATEGORIES)},
+      "status": ${promptUnion(SYNTHESIS_STATUSES)},
       "summary": "<1-2 sentence summary>",
       "citations": ["<staged_relative_path>", ...],
       "body": "<Full markdown body of page with vault-absolute [[kb-sync/category/filename]] links>",

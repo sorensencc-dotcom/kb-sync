@@ -490,3 +490,15 @@ test('checkRepoUnreferencedPackExports: excludes scripts/lint-invariants.mjs and
     fs.rmSync(tmpRoot, { recursive: true, force: true });
   }
 });
+
+test('wiki vocabulary: flags copied category and status lists, in code and in prompts', () => {
+  const rules = (source, file = 'modules/obsidian/sample.ts') =>
+    lintSourceFile(file, source).filter((v) => v.rule === 'no-inline-wiki-vocabulary');
+  assert.equal(rules('const VALID = ["active", "beta", "archived"];').length, 1);
+  assert.equal(rules('const VALID = new Set(["wiki", "daemons", "adapters"]);').length, 1);
+  assert.equal(rules('const prompt = `{ "x": ${y}, "status": "active" | "beta" | "archived" }`;').length, 1);
+  assert.match(rules('const VALID = ["active", "beta", "archived"];')[0].message, /modules\/wiki\/frontmatter\.mjs/);
+
+  assert.equal(rules('const VALID = ["active", "beta", "archived"];', 'modules/wiki/frontmatter.mjs').length, 0);
+  assert.equal(rules('const other = ["active", "beta", "paused"]; const two = ["draft", "active"];').length, 0);
+});

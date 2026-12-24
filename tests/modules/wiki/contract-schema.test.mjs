@@ -36,13 +36,10 @@ describe('toolforge-kbsync-contract schema', () => {
     }
   });
 
-  it('maintains parity with validate-contract.mjs exports', async () => {
-    const { ALLOWED_CATEGORIES, ALLOWED_STATUSES } = await import(
-      '../../../modules/wiki/validate-contract.mjs'
-    );
-    expect(ALLOWED_CATEGORIES.has('research')).toBe(true);
-    expect(ALLOWED_CATEGORIES.has('wiki')).toBe(true);
-    expect(ALLOWED_STATUSES.has('proposed')).toBe(true);
-    expect(ALLOWED_STATUSES.has('draft')).toBe(true);
+  it('accepts only statuses the wiki accepts', async () => {
+    const { ALLOWED_STATUSES } = await import('../../../modules/wiki/validate-contract.mjs');
+    const statusEnum =
+      schema.properties.payload.properties.stagingNotes.items.properties.frontmatter.properties.status.enum;
+    expect(statusEnum.filter((status) => !ALLOWED_STATUSES.has(status))).toEqual([]);
   });
 });

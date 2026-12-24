@@ -1,4 +1,5 @@
 import { SynthesisProvider, SynthesisInput, ProviderOutput, SynthesisProposal, ProviderError } from "./index.js";
+import { SYNTHESIS_CATEGORIES, SYNTHESIS_STATUSES, promptUnion } from "../../wiki/frontmatter.mjs";
 import { URL } from "url";
 import path from "path";
 
@@ -136,8 +137,8 @@ Respond ONLY with a valid JSON object matching this exact schema:
   "proposals": [
     {
       "title": "<PageTitle>",
-      "category": "wiki" | "daemons" | "utilities" | "sync-tools" | "adapters" | "mcp-servers" | "scaffolds" | "prototypes",
-      "status": "active" | "beta" | "archived",
+      "category": ${promptUnion(SYNTHESIS_CATEGORIES)},
+      "status": ${promptUnion(SYNTHESIS_STATUSES)},
       "summary": "<1-2 sentence summary>",
       "citations": ["<staged_relative_path>", ...],
       "body": "<Full markdown body of page with vault-absolute [[kb-sync/category/filename]] links>",
@@ -293,16 +294,13 @@ Rules:
             .replace(/\b\w/g, (c: string) => c.toUpperCase())
             .replace(/\s+/g, "");
 
-          const VALID_STATUSES = ["active", "beta", "archived"];
-          const VALID_CATEGORIES = ["daemons", "utilities", "sync-tools", "adapters", "mcp-servers", "scaffolds", "prototypes", "wiki"];
-
           let rawStatus = String(p.status || "active").toLowerCase();
-          if (!VALID_STATUSES.includes(rawStatus)) {
+          if (!SYNTHESIS_STATUSES.includes(rawStatus)) {
             rawStatus = "active";
           }
 
           let rawCat = String(p.category || p.Type || "wiki").toLowerCase();
-          if (!VALID_CATEGORIES.includes(rawCat)) {
+          if (!SYNTHESIS_CATEGORIES.includes(rawCat)) {
             rawCat = "wiki";
           }
 
