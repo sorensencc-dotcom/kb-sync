@@ -7,7 +7,7 @@ import {
   spawnResolvedCli,
   sourceDeleteCommands,
 } from '../nlm-pack-replace-gate.mjs';
-import { uploadWithReconcile } from './upload-with-reconcile.mjs';
+import { uploadWithTimeoutRetry } from './upload-with-timeout-retry.mjs';
 
 const args = process.argv.slice(2);
 const value = flag => {
@@ -51,14 +51,6 @@ const runCli = (commandArgs, commandTimeoutMs = 120000) => {
   return result.stdout;
 };
 
-const listSources = id => {
-  const output = runCli(dialect === 'nlm'
-    ? ['source', 'list', id, '--json']
-    : ['source', 'list', '--notebook', id, '--json']);
-  const parsed = JSON.parse(output);
-  return Array.isArray(parsed) ? parsed : parsed.sources;
-};
-
 const uploadSource = (id, file) => {
   const output = runCli(dialect === 'nlm'
     ? ['source', 'add', id, '--file', path.resolve(file), '--json']
@@ -78,10 +70,15 @@ try {
     expectedPartCount: Number.isFinite(expectedPartCount) && expectedPartCount > 0 ? expectedPartCount : null,
     timeoutMs,
     waitMs,
-    runList: listSources,
-    runUpload: (id, file) => uploadWithReconcile({
+    runList: id => {
+      const output = runCli(dialect === 'nlm'
+        ? ['source', 'list', id, '--json']
+        : ['source', 'list', '--notebook', id, '--json']);
+      const parsed = JSON.parse(output);
+      return Array.isArray(parsed) ? parsed : parsed.sources;
+    },
+    runUpload: (id, file) => uploadWithTimeoutRetry({
       upload: uploadSource,
-      list: listSources,
       notebookId: id,
       file,
       logWarn: message => console.error(message),
