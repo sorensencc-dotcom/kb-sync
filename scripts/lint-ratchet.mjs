@@ -73,6 +73,34 @@ export function checkUnlockedReadModifyWrite(filePath, content) {
       `Reads and writes back '${write.target}' without a lock, so a second process loses its update. Use updateJsonLocked for JSON, or acquireLock(\`\${file}.lock\`) around the read and writeFileAtomic for text (both locks are in modules/trm/storage/transaction-manager.mjs).`));
 }
 
+const TEST_FILE = /\.test\.(?:mjs|cjs|js|ts|sh|ps1)$/;
+
+/** The commands CI runs: every workflow, plus each npm script a workflow reaches. */
+function ciCommands(workflowSources, scripts) {
+  const seen = new Set();
+  const commands = [...workflowSources];
+  for (let i = 0; i < commands.length; i++) {
+    for (const [, name] of commands[i].matchAll(/npm (?:run )?(?:-s |--silent )?([\w:-]+)/g)) {
+      if (seen.has(name) || !scripts[name]) continue;
+      seen.add(name);
+      commands.push(scripts[name]);
+    }
+  }
+  return commands.join('\n');
+}
+
+/** Flags test files that no CI command names. A test CI never runs protects nothing. */
+export function checkUnreachedTests(testPaths, workflowSources, scripts) {
+  const commands = ciCommands(workflowSources, scripts);
+  return testPaths
+    .filter((file) => TEST_FILE.test(file) && !commands.includes(file))
+    .map((file) => ({
+      rule: 'no-unreached-tests',
+      file,
+      message: `[LINT_NO_UNREACHED_TEST] ${file}: CI never runs this test. Add it to a package.json script that test:all runs: test:invariants for node:test files, test:vitest for vitest files.`,
+    }));
+}
+
 /** Compares violations with the baseline and returns only what the change must fix. */
 export function applyBaseline(violations, baseline, { requireTight = false, toKey = (file) => file } = {}) {
   const groups = new Map();

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { applyBaseline, checkUnlockedReadModifyWrite } from '../scripts/lint-ratchet.mjs';
+import { applyBaseline, checkUnlockedReadModifyWrite, checkUnreachedTests } from '../scripts/lint-ratchet.mjs';
 
 const lint = (source) => checkUnlockedReadModifyWrite('scripts/sample.mjs', source);
 
@@ -56,4 +56,17 @@ test('baseline: a full run fails when a count is higher than what is left', () =
   assert.match(applyBaseline(hits(1), baseline, { requireTight: true })[0].message, /LINT_STALE_BASELINE.*Lower it to 1/);
   assert.match(applyBaseline([], baseline, { requireTight: true })[0].message, /Delete the entry/);
   assert.deepEqual(applyBaseline([], baseline), []);
+});
+
+test('unreached tests: follows npm scripts from the workflow and flags what none of them names', () => {
+  const workflow = 'run: npm run test:all\n';
+  const scripts = {
+    'test:all': 'npm run test:core && npm run -s test:more',
+    'test:core': 'node --test tests/a.test.mjs',
+    'test:more': 'vitest run tests/b.test.ts',
+    'test:manual': 'node --test tests/c.test.mjs',
+  };
+  const found = checkUnreachedTests(['tests/a.test.mjs', 'tests/b.test.ts', 'tests/c.test.mjs', 'tests/helper.mjs'], [workflow], scripts);
+  assert.deepEqual(found.map((v) => v.file), ['tests/c.test.mjs']);
+  assert.match(found[0].message, /LINT_NO_UNREACHED_TEST.*test:invariants.*test:vitest/);
 });

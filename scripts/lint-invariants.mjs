@@ -18,7 +18,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
-import { BASELINE_PATH, applyBaseline, checkUnlockedReadModifyWrite, toRepoKey } from './lint-ratchet.mjs';
+import { BASELINE_PATH, applyBaseline, checkUnlockedReadModifyWrite, checkUnreachedTests, toRepoKey } from './lint-ratchet.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -481,6 +481,20 @@ export function lintRatchetedFiles(filePaths) {
   return violations;
 }
 
+/** Every ratcheted violation in the repo: per-file rules plus the ones that need the whole tree. */
+export function collectRatchetedViolations(repoRoot = REPO_ROOT, files = collectDefaultFiles(repoRoot)) {
+  const testPaths = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard', 'tests', 'modules', 'scripts'], {
+    cwd: repoRoot,
+    encoding: 'utf8',
+    windowsHide: true,
+    maxBuffer: 64 * 1024 * 1024,
+  }).split('\0').filter((file) => file && fs.existsSync(path.join(repoRoot, file)));
+  const workflowsDir = path.join(repoRoot, '.github', 'workflows');
+  const workflows = fs.readdirSync(workflowsDir).map((name) => fs.readFileSync(path.join(workflowsDir, name), 'utf8'));
+  const { scripts } = JSON.parse(fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf8'));
+  return [...lintRatchetedFiles(files), ...checkUnreachedTests(testPaths, workflows, scripts)];
+}
+
 export function lintFiles(filePaths) {
   const allViolations = [];
   for (const file of filePaths) {
@@ -764,7 +778,7 @@ if (process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(__fi
 
   const violations = lintFiles(targetFiles);
   const baseline = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, BASELINE_PATH), 'utf8'));
-  violations.push(...applyBaseline(lintRatchetedFiles(targetFiles), baseline, {
+  violations.push(...applyBaseline(args.length === 0 ? collectRatchetedViolations(REPO_ROOT, targetFiles) : lintRatchetedFiles(targetFiles), baseline, {
     requireTight: args.length === 0,
     toKey: toRepoKey(REPO_ROOT),
   }));
