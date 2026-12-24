@@ -1,0 +1,29 @@
+package.json
+  s_c23a04915564cd::t_b89c1b4035f5ce 100,178-179
+tests/implicit-sm-races.test.mjs
+  s_c5d6f07e7a3067::t_0348dbb25b6713 42-44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "69426b3e085efe6dbdca92efcc69e55cddc3a906",
+  "prompts": {},
+  "sessions": {
+    "s_c23a04915564cd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "411705dc-81b5-499e-8e34-14c3276290a8",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    },
+    "s_c5d6f07e7a3067": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bee5b15b-c50e-4020-a1e1-dde16908179f",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
