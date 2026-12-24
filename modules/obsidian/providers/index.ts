@@ -12,8 +12,8 @@ export class ProviderError extends Error {
 
 export interface SynthesisProposal {
   title: string;
-  category: string;       // daemons, utilities, sync-tools, adapters, mcp-servers, scaffolds, prototypes, wiki
-  status: string;         // active, beta, archived
+  category: string;       // One of SYNTHESIS_CATEGORIES in modules/wiki/frontmatter.mjs
+  status: string;         // One of SYNTHESIS_STATUSES in modules/wiki/frontmatter.mjs
   draft?: boolean;
   summary: string;
   citations: string[];    // Staged relative file paths (e.g. ["modules/obsidian/ingest-wiki.sh"])

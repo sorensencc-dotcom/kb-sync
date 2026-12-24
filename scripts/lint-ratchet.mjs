@@ -1,0 +1,193 @@
+/**
+ * Lint rules for patterns that were already common when the rule was added.
+ * scripts/lint-baseline.json records how many times each file breaks each rule.
+ * A file may not go above its count, and the count must drop when the file improves.
+ */
+import path from 'node:path';
+import ts from 'typescript';
+
+export const BASELINE_PATH = 'scripts/lint-baseline.json';
+
+function parse(filePath, content) {
+  const kind = filePath.endsWith('.ts') ? ts.ScriptKind.TS : ts.ScriptKind.JS;
+  return ts.createSourceFile(filePath, content, ts.ScriptTarget.Latest, true, kind);
+}
+
+function calleeName(node) {
+  if (ts.isIdentifier(node)) return node.text;
+  if (ts.isPropertyAccessExpression(node)) return node.name.text;
+  return '';
+}
+
+function violation(rule, code, filePath, sourceFile, node, text) {
+  const { line, character } = sourceFile.getLineAndCharacterOfPosition(node.getStart(sourceFile));
+  return {
+    rule,
+    file: filePath,
+    line: line + 1,
+    col: character + 1,
+    message: `[${code}] ${filePath}:${line + 1}:${character + 1}: ${text}`,
+  };
+}
+
+const LOCK_CALL = /^(?:acquire\w*Lock\w*|update\w*Locked|with\w*Lock)$/;
+const READ_CALL = /^(?:readFileSync|readFile|read\w*Json\w*|load\w+)$/;
+const WRITE_CALL = /^(?:writeFileSync|writeFile|writeFileAtomic|atomicWriteJson|write\w*Json\w*)$/;
+
+/**
+ * Flags a write to a path that the same code also reads, when no lock is taken.
+ * Read and write in one top-level function need a lock in that function. Read and
+ * write in different functions need a lock somewhere in the file.
+ */
+export function checkUnlockedReadModifyWrite(filePath, content) {
+  const sourceFile = parse(filePath, content);
+  const locks = [];
+  const reads = [];
+  const writes = [];
+
+  function walk(node, scope) {
+    const inner = scope ?? (ts.isFunctionLike(node) ? node : null);
+    if (ts.isCallExpression(node)) {
+      const name = calleeName(node.expression);
+      const target = node.arguments[0]?.getText(sourceFile);
+      if (LOCK_CALL.test(name)) locks.push(inner);
+      else if (target && READ_CALL.test(name)) reads.push({ target, scope: inner });
+      else if (target && WRITE_CALL.test(name)) {
+        // flag 'wx' only creates a file, so it cannot overwrite another writer.
+        const createsOnly = node.arguments.slice(1).some((arg) => /flag:\s*['"]wx['"]/.test(arg.getText(sourceFile)));
+        if (!createsOnly) writes.push({ target, scope: inner, node });
+      }
+    }
+    ts.forEachChild(node, (child) => walk(child, inner));
+  }
+  walk(sourceFile, null);
+
+  return writes
+    .filter((write) => {
+      const matching = reads.filter((read) => read.target === write.target);
+      if (matching.length === 0) return false;
+      if (matching.some((read) => read.scope === write.scope)) return !locks.includes(write.scope);
+      return locks.length === 0;
+    })
+    .map((write) => violation('no-unlocked-read-modify-write', 'LINT_NO_UNLOCKED_READ_MODIFY_WRITE', filePath, sourceFile, write.node,
+      `Reads and writes back '${write.target}' without a lock, so a second process loses its update. Use updateJsonLocked for JSON, or acquireLock(\`\${file}.lock\`) around the read and writeFileAtomic for text (both locks are in modules/trm/storage/transaction-manager.mjs).`));
+}
+
+const CAPTURE_CALL = /^(?:execSync|execFileSync|spawnSync|exec|execFile|execAsync|execFileAsync)$/;
+
+/** Flags child-process calls that capture output with Node's 1 MiB default buffer. */
+export function checkMissingMaxBuffer(filePath, content) {
+  const sourceFile = parse(filePath, content);
+  const violations = [];
+
+  function capturesWithDefaultBuffer(node) {
+    const callee = node.expression;
+    // A bare name or child_process.x; `pattern.exec(text)` is a regular expression.
+    const isChildProcess = ts.isIdentifier(callee)
+      || (ts.isPropertyAccessExpression(callee) && /^(?:cp|childProcess|child_process)$/.test(callee.expression.getText(sourceFile)));
+    if (!isChildProcess || !CAPTURE_CALL.test(calleeName(callee))) return false;
+
+    const options = node.arguments.slice(1).find((arg) => ts.isObjectLiteralExpression(arg));
+    if (!options) {
+      // An options variable in the last position is out of sight for this rule.
+      const optionsIndex = /^exec(?:Sync|Async)?$/.test(calleeName(callee)) ? 1 : 2;
+      const candidate = node.arguments[optionsIndex];
+      return !candidate || ts.isArrowFunction(candidate) || ts.isFunctionExpression(candidate);
+    }
+    return !options.properties.some((prop) => {
+      if (ts.isSpreadAssignment(prop)) return true;
+      const name = prop.name?.getText(sourceFile);
+      if (name === 'maxBuffer') return true;
+      return name === 'stdio' && ts.isPropertyAssignment(prop) && /^['"](?:inherit|ignore)['"]$/.test(prop.initializer.getText(sourceFile));
+    });
+  }
+
+  function walk(node) {
+    if (ts.isCallExpression(node) && capturesWithDefaultBuffer(node)) {
+      violations.push(violation('no-default-max-buffer', 'LINT_NO_DEFAULT_MAX_BUFFER', filePath, sourceFile, node,
+        `Output past Node's 1 MiB default kills the child with ENOBUFS, or reaches spawnSync callers truncated. Pass maxBuffer: CLI_MAX_BUFFER from core/spawn-cli.mjs, or use spawnResolvedCli, which sets it.`));
+    }
+    ts.forEachChild(node, walk);
+  }
+  walk(sourceFile);
+  return violations;
+}
+
+const TEST_FILE = /\.test\.(?:mjs|cjs|js|ts|sh|ps1)$/;
+
+/** The commands CI runs: every workflow, plus each npm script a workflow reaches. */
+function ciCommands(workflowSources, scripts) {
+  const seen = new Set();
+  const commands = [...workflowSources];
+  for (let i = 0; i < commands.length; i++) {
+    for (const [, name] of commands[i].matchAll(/npm (?:run )?(?:-s |--silent )?([\w:-]+)/g)) {
+      if (seen.has(name) || !scripts[name]) continue;
+      seen.add(name);
+      commands.push(scripts[name]);
+    }
+  }
+  return commands.join('\n');
+}
+
+/** Flags test files that no CI command names. A test CI never runs protects nothing. */
+export function checkUnreachedTests(testPaths, workflowSources, scripts) {
+  const commands = ciCommands(workflowSources, scripts);
+  return testPaths
+    .filter((file) => TEST_FILE.test(file) && !commands.includes(file))
+    .map((file) => ({
+      rule: 'no-unreached-tests',
+      file,
+      message: `[LINT_NO_UNREACHED_TEST] ${file}: CI never runs this test. Add it to a package.json script that test:all runs: test:invariants for node:test files, test:vitest for vitest files.`,
+    }));
+}
+
+/** Flags a lint code the rule table does not list, and a listed code no rule reports. */
+export function checkRuleTable(tablePath, tableText, ruleSources) {
+  const codes = (text) => new Set(text.match(/\bLINT_[A-Z_]+\b/g) ?? []);
+  const listed = codes(tableText);
+  const reported = codes(ruleSources.join('\n'));
+  const report = (code, text) => ({ rule: 'rule-table-mismatch', file: tablePath, message: `[LINT_RULE_TABLE_MISMATCH] ${tablePath}: ${code} ${text}` });
+  return [
+    ...[...reported].filter((code) => !listed.has(code)).map((code) => report(code, 'is enforced but not listed. Add a row that says what to do instead.')),
+    ...[...listed].filter((code) => !reported.has(code)).map((code) => report(code, 'is listed but no rule reports it. Delete the row or restore the rule.')),
+  ];
+}
+
+/** Compares violations with the baseline and returns only what the change must fix. */
+export function applyBaseline(violations, baseline, { requireTight = false, toKey = (file) => file } = {}) {
+  const groups = new Map();
+  for (const v of violations) {
+    const id = `${v.rule}\0${toKey(v.file)}`;
+    if (!groups.has(id)) groups.set(id, []);
+    groups.get(id).push(v);
+  }
+
+  const failures = [];
+  for (const [id, found] of groups) {
+    const [rule, file] = id.split('\0');
+    const allowed = baseline[rule]?.[file] ?? 0;
+    if (found.length <= allowed) continue;
+    for (const v of found) {
+      failures.push(allowed === 0 ? v : { ...v, message: `${v.message} (${file} has ${found.length}; its baseline is ${allowed}, so the change added ${found.length - allowed}.)` });
+    }
+  }
+
+  if (requireTight) {
+    for (const [rule, files] of Object.entries(baseline)) {
+      for (const [file, allowed] of Object.entries(files)) {
+        const count = groups.get(`${rule}\0${file}`)?.length ?? 0;
+        if (count >= allowed) continue;
+        failures.push({
+          rule: 'stale-lint-baseline',
+          file: BASELINE_PATH,
+          message: `[LINT_STALE_BASELINE] ${BASELINE_PATH}: '${rule}' allows ${allowed} in ${file}, which now has ${count}. ${count === 0 ? 'Delete the entry' : `Lower it to ${count}`} so the old pattern cannot return.`,
+        });
+      }
+    }
+  }
+  return failures;
+}
+
+export function toRepoKey(repoRoot) {
+  return (file) => path.relative(repoRoot, path.resolve(repoRoot, file)).split(path.sep).join('/');
+}

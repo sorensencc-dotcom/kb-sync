@@ -587,8 +587,7 @@ export async function reconcileResolvedGaps(gapsFilePath, options = {}) {
   }
 
   const vaultRoot = options.vaultRoot || 'C:\\Users\\soren\\trm-vault';
-  const resolvedGaps = [];
-  let updatedContent = rawContent;
+  let resolvedGaps = [];
 
   const topicsDir = path.join(vaultRoot, 'topics');
   const factTexts = [];
@@ -639,18 +638,28 @@ export async function reconcileResolvedGaps(gapsFilePath, options = {}) {
       const regexes = keywords.map((kw) => new RegExp(`\\b${kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i'));
       const match = factTexts.some((text) => regexes.every((re) => re.test(text)));
       if (match) {
-        const resolvedLine = gap.raw.replace(/-\s*\[\s*\/\]/, '- [x]');
-        updatedContent = updatedContent.replace(gap.raw, resolvedLine);
-        resolvedGaps.push(gap.id);
+        resolvedGaps.push(gap);
       }
     }
   }
 
   if (resolvedGaps.length > 0 && !options.dryRun) {
-    await fs.promises.writeFile(gapsPath, updatedContent, 'utf8');
+    // The vault scan takes a while, so apply the result to the registry as it is now.
+    const lock = acquireLock(`${gapsPath}.lock`);
+    try {
+      let latestContent = fs.readFileSync(gapsPath, 'utf8');
+      resolvedGaps = resolvedGaps.filter((gap) => {
+        const next = replaceLine(latestContent, gap.raw, gap.raw.replace(/-\s*\[\s*\/\]/, '- [x]'));
+        latestContent = next ?? latestContent;
+        return next !== null;
+      });
+      writeFileAtomic(gapsPath, latestContent);
+    } finally {
+      lock.release();
+    }
   }
 
-  return { resolvedCount: resolvedGaps.length, resolvedGaps };
+  return { resolvedCount: resolvedGaps.length, resolvedGaps: resolvedGaps.map((gap) => gap.id) };
 }
 
 /**

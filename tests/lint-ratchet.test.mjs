@@ -1,0 +1,94 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { applyBaseline, checkMissingMaxBuffer, checkRuleTable, checkUnlockedReadModifyWrite, checkUnreachedTests } from '../scripts/lint-ratchet.mjs';
+
+const lint = (source) => checkUnlockedReadModifyWrite('scripts/sample.mjs', source);
+
+test('read-modify-write: flags a read and write of one path without a lock', () => {
+  const [found, ...rest] = lint(`
+    function add(row) {
+      const lines = fs.readFileSync(file, 'utf8');
+      writeFileAtomic(file, lines + row);
+    }`);
+  assert.equal(rest.length, 0);
+  assert.equal(found.line, 4);
+  assert.match(found.message, /^\[LINT_NO_UNLOCKED_READ_MODIFY_WRITE\] scripts\/sample\.mjs:4:7: .*updateJsonLocked.*acquireLock/);
+});
+
+test('read-modify-write: flags a read and write split across functions (the #205 shape)', () => {
+  assert.equal(lint(`
+    function load() { return JSON.parse(fs.readFileSync(CATEGORIES_PATH, 'utf8')); }
+    function save(data) { writeFileAtomic(CATEGORIES_PATH, JSON.stringify(data)); }`).length, 1);
+});
+
+test('read-modify-write: a lock elsewhere in the file does not cover an unlocked function', () => {
+  assert.equal(lint(`
+    function safe() { const lock = acquireLock(file + '.lock'); lock.release(); }
+    async function unsafe() {
+      const text = await fs.promises.readFile(file, 'utf8');
+      await fs.promises.writeFile(file, text + 'x');
+    }`).length, 1);
+});
+
+test('read-modify-write: allows locked updates, plain writes, and exclusive creates', () => {
+  assert.deepEqual(lint(`
+    function locked() {
+      const lock = acquireLock(file + '.lock');
+      try { fs.writeFileSync(file, fs.readFileSync(file, 'utf8') + 'x'); } finally { lock.release(); }
+    }
+    function report() { fs.writeFileSync(reportPath, fs.readFileSync(inputPath, 'utf8')); }
+    function create() { fs.readFileSync(target); fs.writeFileSync(target, body, { flag: 'wx' }); }`), []);
+});
+
+const hits = (count) => Array.from({ length: count }, () => ({ rule: 'r', file: 'a.mjs', message: 'm' }));
+
+test('baseline: allows old cases, fails when a change adds one', () => {
+  const baseline = { r: { 'a.mjs': 2 } };
+  assert.deepEqual(applyBaseline(hits(2), baseline), []);
+  const failures = applyBaseline(hits(3), baseline);
+  assert.equal(failures.length, 3);
+  assert.match(failures[0].message, /baseline is 2, so the change added 1/);
+  assert.equal(applyBaseline(hits(1), {}).length, 1);
+});
+
+test('baseline: a full run fails when a count is higher than what is left', () => {
+  const baseline = { r: { 'a.mjs': 2 } };
+  assert.match(applyBaseline(hits(1), baseline, { requireTight: true })[0].message, /LINT_STALE_BASELINE.*Lower it to 1/);
+  assert.match(applyBaseline([], baseline, { requireTight: true })[0].message, /Delete the entry/);
+  assert.deepEqual(applyBaseline([], baseline), []);
+});
+
+test('unreached tests: follows npm scripts from the workflow and flags what none of them names', () => {
+  const workflow = 'run: npm run test:all\n';
+  const scripts = {
+    'test:all': 'npm run test:core && npm run -s test:more',
+    'test:core': 'node --test tests/a.test.mjs',
+    'test:more': 'vitest run tests/b.test.ts',
+    'test:manual': 'node --test tests/c.test.mjs',
+  };
+  const found = checkUnreachedTests(['tests/a.test.mjs', 'tests/b.test.ts', 'tests/c.test.mjs', 'tests/helper.mjs'], [workflow], scripts);
+  assert.deepEqual(found.map((v) => v.file), ['tests/c.test.mjs']);
+  assert.match(found[0].message, /LINT_NO_UNREACHED_TEST.*test:invariants.*test:vitest/);
+});
+
+test('max buffer: flags captures that keep the 1 MiB default', () => {
+  const lines = (source) => checkMissingMaxBuffer('scripts/sample.mjs', source).map((v) => v.line);
+  assert.deepEqual(lines(`spawnSync('nlm', args, { encoding: 'utf8' });
+execSync('git ls-files');
+execFile('nlm', args, (error, stdout) => {});
+cp.execFileSync('git', args, { stdio: ['ignore', 'pipe', 'pipe'] });`), [1, 2, 3, 4]);
+  assert.deepEqual(lines(`spawnSync('nlm', args, { maxBuffer: CLI_MAX_BUFFER });
+execFileSync('git', args, { stdio: 'inherit' });
+execFileSync('git', args, { ...options });
+spawnSync('git', args, options);
+/x/.exec(text);
+pattern.exec(text);`), []);
+});
+
+test('rule table: flags an unlisted rule and a listed code nothing reports', () => {
+  const messages = checkRuleTable('CLAUDE.md', '| a | `LINT_KEPT` |\n| b | `LINT_GONE` |', ["'[LINT_KEPT] x'", "'[LINT_NEW] x'"])
+    .map((violation) => violation.message);
+  assert.equal(messages.length, 2);
+  assert.match(messages[0], /LINT_NEW is enforced but not listed/);
+  assert.match(messages[1], /LINT_GONE is listed but no rule reports it/);
+});

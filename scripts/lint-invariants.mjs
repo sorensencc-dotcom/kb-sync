@@ -11,12 +11,17 @@
  *   7. no-inline-win-spawn: Banning inline ComSpec wrappers and bare 'bash' spawns outside core/spawn-cli.mjs.
  *   8. no-unreferenced-pack-exports: Flagging named exports of scripts/consolidate-pack.mjs unreferenced in other JS/TS/MJS files.
  *   9. no-tracked-generated-wiki-stubs: Banning committed generated dot-pages and offline-template wiki stubs.
+ *  10. no-inline-wiki-vocabulary: Banning copies of the wiki category and status lists outside modules/wiki/frontmatter.mjs.
+ * Rules with a per-file baseline live in scripts/lint-ratchet.mjs.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
+import { BASELINE_PATH, applyBaseline, checkUnlockedReadModifyWrite, checkMissingMaxBuffer, checkRuleTable, checkUnreachedTests, toRepoKey } from './lint-ratchet.mjs';
+import { CLI_MAX_BUFFER } from '../core/spawn-cli.mjs';
+import { ALLOWED_CATEGORIES, ALLOWED_STATUSES } from '../modules/wiki/frontmatter.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -43,6 +48,7 @@ const RETIRED_SWEEP_STATUS = 'EXCLUDED_' + 'RETIRED';
 const SLEEP_MODULE = 'core/sleep.mjs';
 const PID_LOCK_MODULE = 'core/pid-lock.mjs';
 const SPAWN_CLI_MODULE = 'core/spawn-cli.mjs';
+const WIKI_VOCABULARY_MODULE = 'modules/wiki/frontmatter.mjs';
 const PACK_CONSOLIDATOR_MODULE = 'scripts/consolidate-pack.mjs';
 
 function toRepoPath(filePath) {
@@ -79,6 +85,7 @@ export function lintSourceFile(filePath, content) {
   if (!isTest) checkInlineSyncSleep(sourceFile, filePath, violations);
   if (!isTest) checkInlinePidProbe(sourceFile, filePath, violations);
   if (!isTest) checkInlineWinSpawn(sourceFile, filePath, violations);
+  if (!isTest) checkInlineWikiVocabulary(sourceFile, filePath, violations);
   return violations;
 }
 
@@ -95,6 +102,37 @@ function checkInlineRetiredCheck(sourceFile, filePath, violations) {
         line: line + 1,
         col: character + 1,
         message: `[LINT_NO_INLINE_RETIRED_CHECK] ${filePath}:${line + 1}:${character + 1}: Inline retired-notebook check. Use isRetiredNotebook / retiredNotebookIds from ${NOTEBOOK_MANIFEST_MODULE}.`,
+      });
+    }
+    ts.forEachChild(node, visit);
+  }
+
+  visit(sourceFile);
+}
+
+function checkInlineWikiVocabulary(sourceFile, filePath, violations) {
+  if (toRepoPath(filePath) === WIKI_VOCABULARY_MODULE) return;
+
+  const copiesVocabulary = (values) => values.length >= 3 &&
+    [ALLOWED_CATEGORIES, ALLOWED_STATUSES].some((vocabulary) => values.every((value) => vocabulary.has(value)));
+
+  function visit(node) {
+    let copied = false;
+    if (ts.isArrayLiteralExpression(node)) {
+      copied = node.elements.every((element) => ts.isStringLiteral(element)) && copiesVocabulary(node.elements.map((element) => element.text));
+    } else if (ts.isStringLiteralLike(node) || ts.isTemplateHead(node) || ts.isTemplateMiddle(node) || ts.isTemplateTail(node)) {
+      // A prompt that spells the list out as "a" | "b" | "c".
+      copied = (node.text.match(/"[\w-]+"(?:\s*\|\s*"[\w-]+")+/g) ?? [])
+        .some((union) => copiesVocabulary(union.split('|').map((value) => value.trim().slice(1, -1))));
+    }
+    if (copied) {
+      const { line, character } = sourceFile.getLineAndCharacterOfPosition(node.getStart(sourceFile));
+      violations.push({
+        rule: 'no-inline-wiki-vocabulary',
+        file: filePath,
+        line: line + 1,
+        col: character + 1,
+        message: `[LINT_NO_INLINE_WIKI_VOCABULARY] ${filePath}:${line + 1}:${character + 1}: Copy of the wiki category or status list. Import ALLOWED_CATEGORIES, ALLOWED_STATUSES, SYNTHESIS_CATEGORIES or SYNTHESIS_STATUSES from ${WIKI_VOCABULARY_MODULE} (promptUnion renders them for a prompt); copies miss new values.`,
       });
     }
     ts.forEachChild(node, visit);
@@ -469,6 +507,34 @@ function checkRawStateWrite(node, sourceFile, filePath, violations) {
   });
 }
 
+/** Violations of the rules that scripts/lint-baseline.json ratchets, before the baseline is applied. */
+export function lintRatchetedFiles(filePaths) {
+  const violations = [];
+  for (const file of filePaths) {
+    const content = fs.readFileSync(file, 'utf8');
+    violations.push(...checkMissingMaxBuffer(file, content));
+    if (/(?:^|[\\/])tests[\\/]|\.test\.[a-z]+$/i.test(file)) continue;
+    violations.push(...checkUnlockedReadModifyWrite(file, content));
+  }
+  return violations;
+}
+
+/** Every ratcheted violation in the repo: per-file rules plus the ones that need the whole tree. */
+export function collectRatchetedViolations(repoRoot = REPO_ROOT, files = collectDefaultFiles(repoRoot)) {
+  const testPaths = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard', 'tests', 'modules', 'scripts'], {
+    cwd: repoRoot,
+    encoding: 'utf8',
+    windowsHide: true,
+    maxBuffer: 64 * 1024 * 1024,
+  }).split('\0').filter((file) => file && fs.existsSync(path.join(repoRoot, file)));
+  const workflowsDir = path.join(repoRoot, '.github', 'workflows');
+  const workflows = fs.readdirSync(workflowsDir).map((name) => fs.readFileSync(path.join(workflowsDir, name), 'utf8'));
+  const { scripts } = JSON.parse(fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf8'));
+  const testFiles = [];
+  collectRecursive(path.join(repoRoot, 'tests'), testFiles);
+  return [...lintRatchetedFiles([...files, ...testFiles]), ...checkUnreachedTests(testPaths, workflows, scripts)];
+}
+
 export function lintFiles(filePaths) {
   const allViolations = [];
   for (const file of filePaths) {
@@ -730,6 +796,7 @@ if (process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(__fi
   const args = process.argv.slice(2);
   if (args.includes('--check-staging')) {
     const diffOut = execFileSync('git', ['diff', '--cached', '--name-status'], {
+      maxBuffer: CLI_MAX_BUFFER,
       cwd: REPO_ROOT,
       encoding: 'utf8',
       windowsHide: true,
@@ -751,6 +818,11 @@ if (process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(__fi
     : collectDefaultFiles();
 
   const violations = lintFiles(targetFiles);
+  const baseline = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, BASELINE_PATH), 'utf8'));
+  violations.push(...applyBaseline(args.length === 0 ? collectRatchetedViolations(REPO_ROOT, targetFiles) : lintRatchetedFiles(targetFiles), baseline, {
+    requireTight: args.length === 0,
+    toKey: toRepoKey(REPO_ROOT),
+  }));
   if (args.length === 0) {
     const categoriesPath = path.join(REPO_ROOT, 'core', 'categories.json');
     const manifestPath = path.join(REPO_ROOT, 'state', 'knowledge-plane-notebooks.json');
@@ -759,6 +831,8 @@ if (process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(__fi
     violations.push(...checkDuplicateNotebookTargets(categoriesData, manifestData));
     violations.push(...checkRepoTrackedGeneratedWikiStubs(REPO_ROOT));
     violations.push(...checkRepoUnreferencedPackExports(REPO_ROOT));
+    const ruleSources = ['lint-invariants.mjs', 'lint-ratchet.mjs'].map((name) => fs.readFileSync(path.join(__dirname, name), 'utf8'));
+    violations.push(...checkRuleTable('CLAUDE.md', fs.readFileSync(path.join(REPO_ROOT, 'CLAUDE.md'), 'utf8'), ruleSources));
   }
   if (violations.length > 0) {
     console.error(`\n=== INVARIANT LINT FAILURES (${violations.length}) ===`);

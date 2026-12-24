@@ -5,7 +5,7 @@ import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { runChatInjection, getNotebookSources, synthesizeDynamicQuestions } from '../../scripts/notebooklm/chat-injection-runner.mjs';
+import { runChatInjection, listNotebookSources as listChatSources, synthesizeDynamicQuestions } from '../../scripts/notebooklm/chat-injection-runner.mjs';
 import { KB_TESTING_SANDBOX_UUID as notebookId, KB_TESTING_FIXTURE_SOURCE_ID as fixtureId, assertLiveSandbox } from '../../scripts/notebooklm/sandbox-contract.mjs';
 import { resolveCitations, hasPackGrounding } from '../../modules/notebooklm/lib/grounding-citations.mjs';
 import { resolveBashExecutable } from '../../modules/notebooklm/lib/bash-resolver.mjs';
@@ -43,7 +43,7 @@ function cleanupOwned(ownedIds, before) {
 
 test('LIVE sandbox: three pinned answers, structured citations, and remote transcript readback', { skip: !enabled, timeout: 600000 }, async () => {
   assertLiveSandbox(process.env.TEST_NOTEBOOK_ID || notebookId);
-  const sources = getNotebookSources(notebookId);
+  const sources = listChatSources(notebookId);
   assert.ok(sources.some(s => s.id === fixtureId), 'Pinned fixture must exist before queries');
   const injection = await runChatInjection({ targetSlugOrUuid: notebookId, evidenceDir });
   save('chat-injection.json', injection);

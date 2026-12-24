@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { evaluateClaim, parseNumericRange, slugifyTopicKey } from '../../modules/trm/gap-triage-engine.mjs';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { evaluateClaim, parseNumericRange, reconcileResolvedGaps, slugifyTopicKey } from '../../modules/trm/gap-triage-engine.mjs';
 
 test('parseNumericRange handles single values, ranges, and approximations', () => {
   assert.deepEqual(parseNumericRange('6,792 aircraft'), { min: 6792, max: 6792, unit: 'aircraft' });
@@ -26,80 +29,50 @@ test('evaluateClaim flags contradiction when claim falls outside settled toleran
   assert.ok(res.conflictDraftFilename.length <= 64);
 });
 
-import fs from 'node:fs';
-import path from 'node:path';
-import { reconcileResolvedGaps } from '../../modules/trm/gap-triage-engine.mjs';
+// Runs reconcileResolvedGaps on a real registry and vault in a temp folder.
+async function reconcile(t, registry, factText, options = {}) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'reconcile-gaps-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const gapsPath = path.join(dir, 'gaps.md');
+  const topic = path.join(dir, 'topics', 'topic1');
+  fs.mkdirSync(topic, { recursive: true });
+  fs.writeFileSync(gapsPath, registry);
+  fs.writeFileSync(path.join(topic, 'extracted-facts.json'), JSON.stringify([{ text: factText }]));
+  const result = await reconcileResolvedGaps(gapsPath, { vaultRoot: dir, ...options });
+  return { result, saved: fs.readFileSync(gapsPath, 'utf8') };
+}
 
-test('reconcileResolvedGaps returns empty if gaps file is missing', async (t) => {
-  t.mock.method(fs, 'existsSync', (p) => false);
-  const result = await reconcileResolvedGaps('missing.md');
+const DRAFTED = '- [/] [GAP-01] Elephant Giraffe Zebra\n';
+const MATCHING_FACT = 'An elephant and a giraffe and a zebra walked into a bar.';
+
+test('reconcileResolvedGaps returns empty if gaps file is missing', async () => {
+  const result = await reconcileResolvedGaps(path.join(os.tmpdir(), 'reconcile-gaps-missing', 'gaps.md'));
   assert.deepEqual(result, { resolvedCount: 0, resolvedGaps: [] });
 });
 
-test('reconcileResolvedGaps returns empty if no in-progress gaps exist', async (t) => {
-  t.mock.method(fs, 'existsSync', (p) => true);
-  t.mock.method(fs.promises, 'readFile', async (p) => '- [ ] [GAP-01] Pending gap\n- [x] [GAP-02] Resolved gap\n');
-  const result = await reconcileResolvedGaps('gaps.md');
+test('reconcileResolvedGaps leaves open and resolved gaps alone', async (t) => {
+  const registry = '- [ ] [GAP-01] Elephant Giraffe Zebra\n- [x] [GAP-02] Resolved gap\n';
+  const { result, saved } = await reconcile(t, registry, MATCHING_FACT);
   assert.deepEqual(result, { resolvedCount: 0, resolvedGaps: [] });
+  assert.equal(saved, registry);
 });
 
-test('reconcileResolvedGaps returns empty if facts do not match keywords', async (t) => {
-  t.mock.method(fs, 'existsSync', (p) => true);
-  t.mock.method(fs.promises, 'readFile', async (p) => {
-    if (p.endsWith('gaps.md')) {
-      return '- [/] [GAP-01] Alpha Beta Gamma\n';
-    }
-    if (p.endsWith('extracted-facts.json')) {
-      return JSON.stringify([{ text: 'Delta Epsilon' }]);
-    }
-    return '';
-  });
-  t.mock.method(fs.promises, 'readdir', async (p) => ['topic1']);
-  const writeSpy = t.mock.method(fs.promises, 'writeFile', async () => {});
-
-  const result = await reconcileResolvedGaps('gaps.md', { vaultRoot: 'vault' });
+test('reconcileResolvedGaps leaves the file alone if facts do not match keywords', async (t) => {
+  const { result, saved } = await reconcile(t, DRAFTED, 'Delta Epsilon');
   assert.deepEqual(result, { resolvedCount: 0, resolvedGaps: [] });
-  assert.equal(writeSpy.mock.callCount(), 0);
+  assert.equal(saved, DRAFTED);
 });
 
 test('reconcileResolvedGaps updates file if facts match keywords', async (t) => {
-  t.mock.method(fs, 'existsSync', (p) => true);
-  t.mock.method(fs.promises, 'readFile', async (p) => {
-    if (p.endsWith('gaps.md')) {
-      return '- [/] [GAP-01] Elephant Giraffe Zebra\n';
-    }
-    if (p.endsWith('extracted-facts.json')) {
-      return JSON.stringify([{ text: 'An elephant and a giraffe and a zebra walked into a bar.' }]);
-    }
-    return '';
-  });
-  t.mock.method(fs.promises, 'readdir', async (p) => ['topic1']);
-  const writeSpy = t.mock.method(fs.promises, 'writeFile', async () => {});
-
-  const result = await reconcileResolvedGaps('gaps.md', { vaultRoot: 'vault' });
+  const { result, saved } = await reconcile(t, DRAFTED, MATCHING_FACT);
   assert.deepEqual(result, { resolvedCount: 1, resolvedGaps: ['GAP-01--elephant-giraffe-zebra'] });
-  assert.equal(writeSpy.mock.callCount(), 1);
-  const updatedContent = writeSpy.mock.calls[0].arguments[1];
-  assert.ok(updatedContent.includes('- [x] [GAP-01] Elephant Giraffe Zebra'));
+  assert.equal(saved, '- [x] [GAP-01] Elephant Giraffe Zebra\n');
 });
 
 test('reconcileResolvedGaps matches but skips writing if dryRun is true', async (t) => {
-  t.mock.method(fs, 'existsSync', (p) => true);
-  t.mock.method(fs.promises, 'readFile', async (p) => {
-    if (p.endsWith('gaps.md')) {
-      return '- [/] [GAP-01] Elephant Giraffe Zebra\n';
-    }
-    if (p.endsWith('extracted-facts.json')) {
-      return JSON.stringify([{ text: 'An elephant and a giraffe and a zebra walked into a bar.' }]);
-    }
-    return '';
-  });
-  t.mock.method(fs.promises, 'readdir', async (p) => ['topic1']);
-  const writeSpy = t.mock.method(fs.promises, 'writeFile', async () => {});
-
-  const result = await reconcileResolvedGaps('gaps.md', { vaultRoot: 'vault', dryRun: true });
+  const { result, saved } = await reconcile(t, DRAFTED, MATCHING_FACT, { dryRun: true });
   assert.deepEqual(result, { resolvedCount: 1, resolvedGaps: ['GAP-01--elephant-giraffe-zebra'] });
-  assert.equal(writeSpy.mock.callCount(), 0);
+  assert.equal(saved, DRAFTED);
 });
 
 test('slugifyTopicKey creates stable slug fragments from titles', () => {

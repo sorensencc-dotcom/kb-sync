@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import { CLI_MAX_BUFFER } from '../core/spawn-cli.mjs';
 
 const PATTERNS = [
   { name: 'connection-string-credential', re: /:\/\/[^\s'"/]+:[^\s'"/@]+@[^\s'"/]+/g },
@@ -13,18 +14,15 @@ const ALLOWLIST = [
 ];
 
 function stagedFiles() {
-  return execFileSync('git', ['diff', '--cached', '--name-only', '--diff-filter=ACM'], { encoding: 'utf8' })
-    .split('\n')
+  return execFileSync('git', ['diff', '--cached', '--name-only', '--diff-filter=ACM', '--ignore-submodules=all', '-z'], { encoding: 'utf8', maxBuffer: CLI_MAX_BUFFER })
+    .split('\0')
     .filter(Boolean)
     .filter((f) => !/\.(png|jpg|jpeg|gif|ico|lock)$/i.test(f));
 }
 
 function stagedContent(file) {
-  try {
-    return execFileSync('git', ['show', `:${file}`], { encoding: 'utf8' });
-  } catch {
-    return '';
-  }
+  // A file that cannot be read fails the scan. Skipping it would let its secrets through.
+  return execFileSync('git', ['show', `:${file}`], { encoding: 'utf8', maxBuffer: CLI_MAX_BUFFER });
 }
 
 let hits = [];

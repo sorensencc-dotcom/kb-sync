@@ -12,6 +12,7 @@ import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { readConfigValue } from './config-loader.mjs';
+import { CLI_MAX_BUFFER } from './spawn-cli.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -90,6 +91,7 @@ export function generateManifest({ repoRoot, globalConfigFile, includeExtensions
       cwd: root,
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'ignore'],
+      maxBuffer: CLI_MAX_BUFFER,
     });
   } catch (_) {}
 
@@ -98,6 +100,7 @@ export function generateManifest({ repoRoot, globalConfigFile, includeExtensions
       cwd: root,
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'ignore'],
+      maxBuffer: CLI_MAX_BUFFER,
     });
   } catch (_) {}
 
@@ -106,6 +109,7 @@ export function generateManifest({ repoRoot, globalConfigFile, includeExtensions
       cwd: root,
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'ignore'],
+      maxBuffer: CLI_MAX_BUFFER,
     });
   } catch (_) {}
 

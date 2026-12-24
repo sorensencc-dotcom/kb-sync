@@ -7,8 +7,21 @@ Run `npm test`, `npm run lint:invariants`, and `npm run test:formal` to verify c
 |---|---|
 | No `shell: true` in child_process calls | `LINT_NO_SHELL_TRUE` |
 | State files change only through `updateJsonLocked` / `core/pid-lock.mjs` | `LINT_NO_UNLOCKED_STATE_RMW` |
+| Code that reads a file and writes it back holds the file's lock: `updateJsonLocked` for JSON, `acquireLock` + `writeFileAtomic` for text | `LINT_NO_UNLOCKED_READ_MODIFY_WRITE` |
 | Atomic file writes go through `writeFileAtomic` in `core/atomic-write.mjs` | `LINT_NO_INLINE_ATOMIC_WRITE` |
 | Retired-notebook checks go through `isRetiredNotebook` / `retiredNotebookIds` in `core/notebook-manifest.mjs` | `LINT_NO_INLINE_RETIRED_CHECK` |
 | Synchronous sleeps use `sleepSync` from `core/sleep.mjs`, never `Atomics.wait` or a `Date.now()` busy loop | `LINT_NO_INLINE_SYNC_SLEEP` |
 | Pid liveness checks use `isPidAlive` from `core/pid-lock.mjs`, never an inline `process.kill(pid, 0)` | `LINT_NO_INLINE_PID_PROBE` |
 | Windows CLI spawns go through `spawnResolvedCli` in `core/spawn-cli.mjs` (bash via `resolveBashExecutable`), never an inline `ComSpec` wrapper or bare `'bash'` | `LINT_NO_INLINE_WIN_SPAWN` |
+| Wiki category and status lists come from `modules/wiki/frontmatter.mjs`, in code and in prompts | `LINT_NO_INLINE_WIKI_VOCABULARY` |
+| Child-process calls that capture output pass `maxBuffer: CLI_MAX_BUFFER` or use `spawnResolvedCli`, both from `core/spawn-cli.mjs` | `LINT_NO_DEFAULT_MAX_BUFFER` |
+| Every test file is named by a `package.json` script that `test:all` runs | `LINT_NO_UNREACHED_TEST` |
+| Files in `_kb-sync-staging/` are append-only: add a new one, never edit or delete a committed one | `LINT_IMMUTABLE_STAGING` |
+| Runtime state stays out of git: write it to `.kb_cache/` or gitignore it | `LINT_NO_STAGED_RUNTIME_STATE` |
+| Generated offline wiki stubs stay out of git; the pipeline rebuilds them | `LINT_NO_TRACKED_GENERATED_WIKI_STUB` |
+| Each notebook UUID belongs to one category and one knowledge-plane entry | `LINT_DUPLICATE_NOTEBOOK_TARGET` |
+| Every export of the pack consolidator is used by another file; wire it in or delete it | `LINT_NO_UNREFERENCED_PACK_EXPORT` |
+| Counts in `scripts/lint-baseline.json` match the code: lower a count when you fix a case | `LINT_STALE_BASELINE` |
+| Every lint code has a row in this table, and every row has a rule | `LINT_RULE_TABLE_MISMATCH` |
+
+Rules in `scripts/lint-ratchet.mjs` allow the old cases counted in `scripts/lint-baseline.json`. Fix the new case; never raise a count. When you fix an old one, lower its count.

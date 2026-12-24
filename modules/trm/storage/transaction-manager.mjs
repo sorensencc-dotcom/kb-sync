@@ -154,14 +154,6 @@ export function updateJsonLocked(filePath, mutator, options = {}) {
   }
 }
 
-function readJsonObject(filePath) {
-  try {
-    return JSON.parse(fs.readFileSync(filePath, 'utf8'));
-  } catch {
-    return {};
-  }
-}
-
 function normalizeMutationKey(mutation) {
   if (!mutation || typeof mutation !== 'object') return null;
   return mutation.id || mutation.fact_id || mutation.key || mutation.gap_id || null;
@@ -195,11 +187,11 @@ export function createTransaction(runId, notebookId, sourceGeneration, options =
 
       for (const [table, mutations] of Object.entries(stagedMutations)) {
         const destPath = path.join(baseDir, `${table}.json`);
-        const currentData = readJsonObject(destPath);
-        for (const mutation of mutations) {
-          if (mutation?.id) currentData[mutation.id] = mutation;
-        }
-        atomicWriteJson(destPath, currentData);
+        updateJsonLocked(destPath, (currentData) => {
+          for (const mutation of mutations) {
+            if (mutation?.id) currentData[mutation.id] = mutation;
+          }
+        }, { throwOnReadError: fs.existsSync(destPath) });
       }
 
       this.rollback();

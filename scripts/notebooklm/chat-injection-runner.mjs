@@ -594,14 +594,6 @@ export function listNotebookSources(notebookUuid) {
   return Array.isArray(parsed) ? parsed : (parsed.sources || []);
 }
 
-export function getNotebookSources(notebookUuid) {
-  try {
-    return listNotebookSources(notebookUuid);
-  } catch {
-    return [];
-  }
-}
-
 // -----------------------------------------------------------------------------
 // 4b. Question Selection (source anchoring, domain routing, dedup)
 // -----------------------------------------------------------------------------

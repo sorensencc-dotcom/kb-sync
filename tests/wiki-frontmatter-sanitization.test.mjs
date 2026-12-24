@@ -95,3 +95,11 @@ test('collectEntitySources skips leading-dot filenames and directories', (t) => 
   const sources = collectEntitySources(tmp);
   assert.deepEqual(sources, ['scripts/real-script.ts']);
 });
+
+test('a synthesis model may only propose values the wiki accepts', async () => {
+  const { SYNTHESIS_CATEGORIES, SYNTHESIS_STATUSES, promptUnion } = await import('../modules/wiki/frontmatter.mjs');
+  assert.deepEqual(SYNTHESIS_CATEGORIES.filter((value) => !ALLOWED_CATEGORIES.has(value)), []);
+  assert.deepEqual(SYNTHESIS_STATUSES.filter((value) => !ALLOWED_STATUSES.has(value)), []);
+  assert.equal(SYNTHESIS_CATEGORIES.includes('research'), false);
+  assert.equal(promptUnion(SYNTHESIS_STATUSES), '"active" | "beta" | "archived"');
+});

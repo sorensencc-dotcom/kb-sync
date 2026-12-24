@@ -7,32 +7,13 @@ import { spawnSync } from "node:child_process";
 
 const repoRoot = path.resolve(import.meta.dirname, "..");
 const installerPath = path.join(repoRoot, "scripts", "install-git-hooks.mjs");
-const installerSource = fs.readFileSync(installerPath, "utf8");
+const driftHookPath = path.join(repoRoot, "scripts", "git-hooks", "drift-report.sh");
+const bash = process.platform === "win32" ? "C:/Program Files/Git/bin/bash.exe" : "bash";
 
-test("git hook installer wires documentation drift hooks for checkout and merge", () => {
-  assert.match(installerSource, /post-checkout/);
-  assert.match(installerSource, /post-merge/);
-  assert.match(installerSource, /LOCAL DOCUMENTATION DRIFT DETECTED/);
-});
-
-test("documentation drift hook is report-only and points to wiki:autoheal", () => {
-  assert.doesNotMatch(installerSource, /npm run wiki:ingest:obsidian/);
-  assert.doesNotMatch(installerSource, /wiki:ingest:obsidian:auto/);
-  assert.doesNotMatch(installerSource, /--provider anthropic/);
-  assert.doesNotMatch(installerSource, /modules\/obsidian\/ingest-wiki\.sh/);
-  assert.doesNotMatch(installerSource, /modules\/obsidian\/ingest-obsidian\.sh/);
-  assert.doesNotMatch(installerSource, /kb-sync-hook-logs/);
-  assert.match(installerSource, /npm run wiki:autoheal/);
-  assert.match(installerSource, /KB_SYNC_DRIFT_REPORT_ONLY=1/);
-
+test("wiki:autoheal, the command the hook points to, refreshes staging and then the wiki", () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(repoRoot, "package.json"), "utf8"));
   assert.match(pkg.scripts["wiki:autoheal"], /ingest-obsidian\.sh --incremental/);
   assert.match(pkg.scripts["wiki:autoheal"], /ingest-wiki\.sh --provider offline-template/);
-});
-
-
-test("shell stale-count interpolation is escaped for installer runtime", () => {
-  assert.match(installerSource, /Found \\[$][{]STALE_COUNT[}]/);
 });
 
 test("obsidian ingest accepts git worktrees (.git file, not directory)", () => {
@@ -50,7 +31,8 @@ test("drift hooks never modify tracked files", (t) => {
 
   fs.mkdirSync(path.join(scratch, "obsidian/vault/wiki"), { recursive: true });
   fs.mkdirSync(path.join(scratch, "modules/wiki"), { recursive: true });
-  fs.mkdirSync(path.join(scratch, "scripts"), { recursive: true });
+  fs.mkdirSync(path.join(scratch, "scripts/git-hooks"), { recursive: true });
+  fs.copyFileSync(driftHookPath, path.join(scratch, "scripts/git-hooks/drift-report.sh"));
 
   fs.writeFileSync(path.join(scratch, "obsidian/vault/wiki/Page.md"), "original\n");
   fs.writeFileSync(path.join(scratch, "TODOS.md"), "## Open\n");
@@ -72,7 +54,6 @@ test("drift hooks never modify tracked files", (t) => {
     assert.equal(result.status, 0, result.stderr);
   }
 
-  const bash = process.platform === "win32" ? "C:/Program Files/Git/bin/bash.exe" : "bash";
   for (const hookName of ["post-commit", "post-merge", "post-checkout"]) {
     const result = spawnSync(
       bash,
@@ -90,7 +71,7 @@ test("drift hooks never modify tracked files", (t) => {
       { cwd: scratch, encoding: "utf8", timeout: 10000 }
     );
     assert.equal(result.status, 0, result.error?.message || result.stderr);
-    assert.match(`${result.stdout}${result.stderr}`, /npm run wiki:autoheal/);
+    assert.match(`${result.stdout}${result.stderr}`, /Found 3 stale wiki page\(s\)[\s\S]*npm run wiki:autoheal/);
 
     const status = spawnSync("git", ["status", "--porcelain"], { cwd: scratch, encoding: "utf8", timeout: 10000 });
     assert.equal(status.status, 0, status.stderr);
@@ -112,7 +93,7 @@ test("installer updates effective shared hooks when invoked from linked worktree
   fs.copyFileSync(installerPath, path.join(linked, "scripts/install-git-hooks.mjs"));
   const result = spawnSync(process.execPath, ["scripts/install-git-hooks.mjs"], { cwd: linked, encoding: "utf8", timeout: 10000 });
   assert.equal(result.status, 0, result.stderr);
-  assert.match(fs.readFileSync(path.join(main, ".git/hooks/post-commit"), "utf8"), /npm run wiki:autoheal/);
+  assert.match(fs.readFileSync(path.join(main, ".git/hooks/post-commit"), "utf8"), /scripts\/git-hooks\/drift-report\.sh/);
   assert.equal(fs.existsSync(path.join(main, ".git/worktrees/linked/hooks")), false);
 });
 
@@ -123,4 +104,26 @@ test("pre-commit sibling check does not write TODOS.md", () => {
   );
   assert.doesNotMatch(source, /appendDriftTodo/);
   assert.doesNotMatch(source, /writeFileSync/);
+});
+
+test("a change to the tracked drift script takes effect without reinstalling hooks", (t) => {
+  const scratch = fs.mkdtempSync(path.join(os.tmpdir(), "hook-staleness-test-"));
+  t.after(() => fs.rmSync(scratch, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(scratch, "scripts/git-hooks"), { recursive: true });
+  fs.copyFileSync(installerPath, path.join(scratch, "scripts/install-git-hooks.mjs"));
+  const run = (exe, args) => {
+    const result = spawnSync(exe, args, { cwd: scratch, encoding: "utf8", timeout: 10000 });
+    assert.equal(result.status, 0, result.stderr);
+    return result.stdout;
+  };
+  const tracked = path.join(scratch, "scripts/git-hooks/drift-report.sh");
+  run("git", ["init", "--quiet"]);
+  run(process.execPath, ["scripts/install-git-hooks.mjs"]);
+
+  fs.writeFileSync(tracked, "echo before\n");
+  assert.equal(run(bash, [".git/hooks/post-checkout"]), "before\n");
+  fs.writeFileSync(tracked, "echo after\n");
+  assert.equal(run(bash, [".git/hooks/post-checkout"]), "after\n");
+  fs.rmSync(tracked);
+  assert.equal(run(bash, [".git/hooks/post-checkout"]), "");
 });
