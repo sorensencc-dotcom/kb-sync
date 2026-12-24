@@ -15,6 +15,4 @@ status: "active"
 - [[kb-sync/wiki/.Gitignore]]
 - [[kb-sync/wiki/.NlmQuarantine]]
 - [[kb-sync/wiki/.PerformanceBaselines]]
-- [[kb-sync/wiki/20261223184200]]
-- [[kb-sync/wiki/TrmDriveSyncWrapper.Test]]
 - [[kb-sync/wiki/.GeneratedManifest]]
