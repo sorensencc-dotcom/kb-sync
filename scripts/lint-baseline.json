@@ -17,7 +17,6 @@
     "modules/wiki/run-sibling-check.mjs": 1,
     "modules/wiki/sibling-checker.mjs": 1,
     "modules/wiki/validate-staging-docs.mjs": 2,
-    "scripts/build-dag.mjs": 1,
     "scripts/cross-audit.mjs": 1,
     "scripts/install-git-hooks.mjs": 1,
     "scripts/ironbot/ironbot-playbooks.mjs": 2,
