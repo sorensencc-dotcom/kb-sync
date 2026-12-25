@@ -232,26 +232,6 @@ Link to [[invalid-root/untracked-folder/note]]
   }
 }
 
-async function test6_ProposalSchemaRejection() {
-  const invalidProposal = {
-    title: "Bad Proposal",
-    category: "invalid_category",
-    status: "active",
-    summary: "Test summary",
-    citations: [],
-    body: "# Bad",
-    vaultPath: "kb-sync/wiki/Bad.md",
-  };
-
-  const stagedSet = new Set<string>();
-  const isCategoryValid = ["wiki", "daemons", "utilities"].includes(invalidProposal.category);
-  if (isCategoryValid) {
-    throw new Error("Category 'invalid_category' should have failed validation");
-  }
-
-  console.log(`  Proposal schema validation correctly rejected non-canonical category.`);
-}
-
 async function test7_UnmanifestedCitationRejection() {
   const tempVault = path.join(REPO_ROOT, ".test_worker_unmanifested_vault");
   const stagingDir = path.join(tempVault, "_kb-sync-staging", "20260805-140000");
@@ -283,16 +263,6 @@ async function test7_UnmanifestedCitationRejection() {
   } finally {
     if (fs.existsSync(tempVault)) fs.rmSync(tempVault, { recursive: true, force: true });
   }
-}
-
-async function test8_PathTraversalProtection() {
-  const invalidPath = "kb-sync/wiki/../../outside.md";
-  const hasTraversal = invalidPath.includes("..");
-  if (!hasTraversal) {
-    throw new Error("Path traversal test helper failed");
-  }
-
-  console.log(`  Path traversal guard correctly identified '..' escape.`);
 }
 
 async function test9_StartupRecoveryInterruption() {
@@ -369,14 +339,12 @@ async function runAsyncTests() {
   await runTest("AnthropicProvider fails closed when ANTHROPIC_API_KEY is missing", test3_AnthropicProviderFailClosed);
   await runTest("Fixture vault synthesis, Index.md/Log.md frontmatter, and journaled promotion", test4_FixtureVaultSynthesis);
   await runTest("Contract validator failure rejection (Phase 5 aborts & Log.md NOT appended)", test5_ContractValidatorFailureRejection);
-  await runTest("Proposal schema rejection (invalid category rejected with non-transient error)", test6_ProposalSchemaRejection);
   await runTest("Unmanifested citation rejection (rejects proposals referencing unmanifested files)", test7_UnmanifestedCitationRejection);
-  await runTest("Path traversal protection (rejects proposals escaping vault root)", test8_PathTraversalProtection);
   await runTest("Startup recovery: restores valid COMMITTING_PROMOTION and quarantines unmarked backups", test9_StartupRecoveryInterruption);
 
   console.log("================================================================================");
   if (allTestsPassed) {
-    console.log("SUCCESS: All 9 Headless Wiki Synthesis Worker tests passed!");
+    console.log("SUCCESS: All 7 Headless Wiki Synthesis Worker tests passed!");
     console.log("================================================================================");
   } else {
     console.log("FAILURE: One or more worker verification tests failed.");
@@ -395,9 +363,7 @@ if (typeof process.env.VITEST !== "undefined") {
     it("AnthropicProvider fails closed when ANTHROPIC_API_KEY is missing", test3_AnthropicProviderFailClosed);
     it("Fixture vault synthesis, Index.md/Log.md frontmatter, and journaled promotion", test4_FixtureVaultSynthesis);
     it("Contract validator failure rejection (Phase 5 aborts & Log.md NOT appended)", test5_ContractValidatorFailureRejection);
-    it("Proposal schema rejection (invalid category rejected with non-transient error)", test6_ProposalSchemaRejection);
     it("Unmanifested citation rejection (rejects proposals referencing unmanifested files)", test7_UnmanifestedCitationRejection);
-    it("Path traversal protection (rejects proposals escaping vault root)", test8_PathTraversalProtection);
     it("Startup recovery: restores valid COMMITTING_PROMOTION and quarantines unmarked backups", test9_StartupRecoveryInterruption);
   });
 } else {
