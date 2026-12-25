@@ -22,6 +22,23 @@ export const DEFAULT_VECTOR_DIMENSIONS = 384;
 export const DEFAULT_EMBEDDING_MODEL = 'nomic-embed-text';
 export const HEURISTIC_VECTOR_MODEL = 'heuristic-md5-384';
 
+const MAX_MD5_CACHE = 4096;
+// ponytail: clear-on-cap avoids LRU bookkeeping; raise or switch to LRU if hit rate drops on huge vocabularies.
+const md5DigestCache = new Map();
+
+function cachedMd5Digest(key) {
+  let digest = md5DigestCache.get(key);
+  if (digest !== undefined) {
+    return digest;
+  }
+  if (md5DigestCache.size >= MAX_MD5_CACHE) {
+    md5DigestCache.clear();
+  }
+  digest = crypto.createHash('md5').update(key).digest();
+  md5DigestCache.set(key, digest);
+  return digest;
+}
+
 /**
  * Serializes a Float32Array into a Node.js Buffer for SQLite BLOB storage.
  * @param {Float32Array|number[]} vector
@@ -107,7 +124,7 @@ export function deterministicHeuristicVector(text, dimensions = DEFAULT_VECTOR_D
   for (const token of tokens) {
     // Generate multiple hash projections per token for dense representation
     for (let seed = 0; seed < 3; seed++) {
-      const hash = crypto.createHash('md5').update(`${token}:${seed}`).digest();
+      const hash = cachedMd5Digest(`${token}:${seed}`);
       const index = hash.readUInt16BE(0) % dimensions;
       const sign = (hash.readUInt8(2) % 2 === 0) ? 1.0 : -1.0;
       const weight = 1.0 + (hash.readUInt8(3) / 255.0);
@@ -118,7 +135,7 @@ export function deterministicHeuristicVector(text, dimensions = DEFAULT_VECTOR_D
   // Also encode character 3-grams for substring / typo resilience
   for (let i = 0; i < cleanText.length - 2; i++) {
     const trigram = cleanText.substring(i, i + 3);
-    const hash = crypto.createHash('md5').update(`tri:${trigram}`).digest();
+    const hash = cachedMd5Digest(`tri:${trigram}`);
     const index = hash.readUInt16BE(0) % dimensions;
     const sign = (hash.readUInt8(2) % 2 === 0) ? 0.5 : -0.5;
     vector[index] += sign;
