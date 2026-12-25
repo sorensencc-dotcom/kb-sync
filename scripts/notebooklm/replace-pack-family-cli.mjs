@@ -38,7 +38,7 @@ const runCli = (commandArgs, commandTimeoutMs = 120000) => {
   const result = spawnResolvedCli(spawnSync, invocation, {
     encoding: 'utf8',
     windowsHide: true,
-    timeout: commandTimeoutMs,
+    timeout: Math.max(120000, commandTimeoutMs),
   });
   if (result.stderr) process.stderr.write(result.stderr);
   if (result.error?.code === 'ETIMEDOUT') {

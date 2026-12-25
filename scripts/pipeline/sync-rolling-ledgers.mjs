@@ -367,8 +367,11 @@ export async function replaceRollingLedgerSource({
 
   const safeTitle = sourceTitle.replace(/[^a-zA-Z0-9_\-\u2014\s]/g, '').trim();
   let tmpFile = null;
+  let tmpDir = null;
   const writeTemp = () => {
-    tmpFile = path.join(os.tmpdir(), `${safeTitle}.txt`);
+    tmpDir = path.join(os.tmpdir(), `rolling-ledger-${process.pid}-${crypto.randomUUID()}`);
+    fs.mkdirSync(tmpDir, { recursive: true });
+    tmpFile = path.join(tmpDir, `${safeTitle}.txt`);
     fs.writeFileSync(tmpFile, content, 'utf8');
     return tmpFile;
   };
@@ -505,6 +508,7 @@ export async function replaceRollingLedgerSource({
   } finally {
     try {
       if (tmpFile && fs.existsSync(tmpFile)) fs.unlinkSync(tmpFile);
+      if (tmpDir && fs.existsSync(tmpDir)) fs.rmdirSync(tmpDir);
     } catch {}
   }
 }

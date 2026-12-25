@@ -145,7 +145,7 @@ test('consolidatePacks blocks kb-sync script and entity leaks from pack_daily an
 
   assert.match(masterPack, /1908 Piquette Moving Line Trials/);
   assert.match(masterPack, /Ford executive archival note/);
-  assert.match(masterPack, /Willow Run bomber plant stamp only/);
+  assert.doesNotMatch(masterPack, /Willow Run bomber plant stamp only/);
   assert.doesNotMatch(masterPack, /run-closed-loop-research-v2\.mjs/);
   assert.doesNotMatch(masterPack, /targets\.mjs\.md/);
 

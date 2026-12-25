@@ -15,9 +15,8 @@
     "modules/wiki/gated-climb-repair.mjs": 2,
     "modules/wiki/pipeline-runner.ts": 1,
     "modules/wiki/run-sibling-check.mjs": 1,
-    "modules/wiki/sibling-checker.mjs": 2,
+    "modules/wiki/sibling-checker.mjs": 1,
     "modules/wiki/validate-staging-docs.mjs": 2,
-    "scripts/build-dag.mjs": 1,
     "scripts/cross-audit.mjs": 1,
     "scripts/install-git-hooks.mjs": 1,
     "scripts/ironbot/ironbot-playbooks.mjs": 2,
@@ -89,8 +88,7 @@
     "scripts/test-frontier-rescue.ts": 1,
     "scripts/trm-export-gaps.mjs": 1,
     "scripts/trm-gap-backlog.mjs": 1,
-    "scripts/trm-review-queue.mjs": 1,
-    "scripts/wiki-contract-backfill.mjs": 1
+    "scripts/trm-review-queue.mjs": 1
   },
   "no-unreached-tests": {
     "modules/healing/repair-audit-gate.test.ts": 1,

@@ -968,9 +968,12 @@ async function main() {
     const isSlack = webhookUrl.includes('hooks.slack.com');
     const webhookPayload = isSlack ? formatSlackMessage(payload.summary, batchResults, duration) : payload;
 
-    sendWebhook(webhookUrl, webhookPayload)
-      .then(() => logInfo(`Webhook sent to ${isSlack ? 'Slack' : 'endpoint'}`))
-      .catch(err => logError(`Webhook failed: ${err.message}`));
+    try {
+      await sendWebhook(webhookUrl, webhookPayload);
+      logInfo(`Webhook sent to ${isSlack ? 'Slack' : 'endpoint'}`);
+    } catch (err) {
+      logError(`Webhook failed: ${err.message}`);
+    }
   }
 
   process.exit(totalErrors > 0 ? 1 : 0);

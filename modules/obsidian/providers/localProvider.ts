@@ -205,14 +205,7 @@ Rules:
 
         if (!response || !response.ok) {
           const detail = response ? await response.text().catch(() => "") : (lastError?.message || "fetch failed");
-          console.warn(`[LOCAL-PROVIDER] [WARN] Batch ${bIndex + 1}/${batches.length} LLM request failed (${detail}). Fallback to file citation proposals.`);
-          allProposals.push(...this.generateFallbackProposals(batchFiles, existingTitleToPathMap));
-          continue;
-        }
-
-        if (!response.ok) {
-          const errText = await response.text().catch(() => "");
-          if (response.status === 404 && (errText.includes("not found") || errText.includes("model"))) {
+          if (response?.status === 404 && (detail.includes("not found") || detail.includes("model"))) {
             const availableModels = await this.discoverAvailableModels();
             if (availableModels.length > 0 && !availableModels.includes(currentModel)) {
               const fallback = availableModels[0];
@@ -227,7 +220,7 @@ Rules:
               continue;
             }
           }
-          console.warn(`[LOCAL-PROVIDER] [WARN] Batch ${bIndex + 1}/${batches.length} HTTP ${response.status} error. Fallback to file citation proposals.`);
+          console.warn(`[LOCAL-PROVIDER] [WARN] Batch ${bIndex + 1}/${batches.length} LLM request failed (${detail}). Fallback to file citation proposals.`);
           allProposals.push(...this.generateFallbackProposals(batchFiles, existingTitleToPathMap));
           continue;
         }

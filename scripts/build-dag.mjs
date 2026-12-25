@@ -28,20 +28,47 @@ export function getDeterministicTimestamp(rootDir, fileList) {
     if (!Number.isNaN(epoch)) return new Date(epoch * 1000).toISOString();
   }
 
-  let latest = null;
-  for (const f of fileList) {
-    try {
-      const gitBin = process.platform === 'win32' ? 'git.exe' : 'git';
-      const out = execFileSync(gitBin, ['log', '-1', '--format=%cI', '--', f], {
-        cwd: rootDir,
-        encoding: 'utf8'
-      }).trim();
-      if (out) {
-        const d = new Date(out);
-        if (!latest || d > latest) latest = d;
+  if (!fileList || fileList.length === 0) {
+    return new Date(0).toISOString();
+  }
+
+  const wanted = new Set(
+    fileList.map((f) => {
+      const rel = path.isAbsolute(f) ? path.relative(rootDir, f) : f;
+      return rel.replace(/\\/g, '/').replace(/^\.\//, '');
+    })
+  );
+
+  const fileTimes = new Map();
+  try {
+    const gitBin = process.platform === 'win32' ? 'git.exe' : 'git';
+    const out = execFileSync(gitBin, ['log', '--format=@%ct', '--name-only', '--relative'], {
+      cwd: rootDir,
+      encoding: 'utf8',
+      maxBuffer: 256 * 1024 * 1024,
+      windowsHide: true,
+    });
+    let currentEpoch = null;
+    for (const rawLine of out.split(/\r?\n/)) {
+      const line = rawLine.trim();
+      if (!line) continue;
+      if (line.startsWith('@')) {
+        const parsed = Number(line.slice(1));
+        currentEpoch = Number.isNaN(parsed) ? null : parsed;
+      } else if (currentEpoch !== null && !fileTimes.has(line)) {
+        fileTimes.set(line, new Date(currentEpoch * 1000).toISOString());
       }
-    } catch {
-      // File untracked or git unavailable; skip.
+    }
+  } catch {
+    // Git unavailable or not a git repo; skip.
+  }
+
+  let latest = null;
+  for (const key of wanted) {
+    const iso = fileTimes.get(key);
+    if (iso) {
+      const d = new Date(iso);
+      if (!latest || d > latest) latest = d;
     }
   }
 
@@ -57,12 +84,21 @@ export function ensureDirs(rootDir = defaultRootDir) {
 
 
 export function validateGeneration(rootDir, genDirName) {
+  const dagSchemaPath = path.join(rootDir, 'schemas', 'dag.schema.v2.json');
+  const adjSchemaPath = path.join(rootDir, 'schemas', 'adjacency.schema.v2.json');
+  if (!fs.existsSync(dagSchemaPath)) {
+    throw new Error(`Missing required DAG schema: ${dagSchemaPath}`);
+  }
+  if (!fs.existsSync(adjSchemaPath)) {
+    throw new Error(`Missing required adjacency schema: ${adjSchemaPath}`);
+  }
+  const dagSchema = JSON.parse(fs.readFileSync(dagSchemaPath, 'utf8'));
+  const adjSchema = JSON.parse(fs.readFileSync(adjSchemaPath, 'utf8'));
+  delete dagSchema.$schema;
+  delete adjSchema.$schema;
+
   try {
     const ajv = new Ajv();
-    const dagSchema = JSON.parse(fs.readFileSync(path.join(rootDir, 'kb-sync/schemas/dag.schema.v2.json'), 'utf8'));
-    const adjSchema = JSON.parse(fs.readFileSync(path.join(rootDir, 'kb-sync/schemas/adjacency.schema.v2.json'), 'utf8'));
-    delete dagSchema.$schema;
-    delete adjSchema.$schema;
     const validateDag = ajv.compile(dagSchema);
     const validateAdj = ajv.compile(adjSchema);
 

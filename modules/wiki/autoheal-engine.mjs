@@ -22,14 +22,6 @@ export const SEMANTIC_RULES = new Set([
   'added_missing_fields'
 ]);
 
-export function validateTimestamp(timestamp, maxSkewMs = 60000) {
-  if (!timestamp || typeof timestamp !== 'string') return false;
-  const parsed = Date.parse(timestamp);
-  if (Number.isNaN(parsed)) return false;
-  if (parsed > Date.now() + maxSkewMs) return false;
-  return true;
-}
-
 export function checkWorktreeCleanliness(repoRoot) {
   try {
     const status = execSync('git status --porcelain', {

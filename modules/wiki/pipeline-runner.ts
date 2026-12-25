@@ -290,7 +290,7 @@ export async function runPipeline(options: PipelineOptions = {}): Promise<Pipeli
   const runSemantic = options.runSemantic || defaultRunSemantic;
   const semantic = options.semanticProvider || null;
 
-  if (!options.skipLock) acquireFileLock(o.lockPath, { now: o.now, label: 'PIPELINE_LOCKED' });
+  const lock = options.skipLock ? null : acquireFileLock(o.lockPath, { now: o.now, label: 'PIPELINE_LOCKED' });
   try {
     const prev = readJson<PipelineState>(o.statePath);
     const state: PipelineState = {
@@ -486,7 +486,7 @@ export async function runPipeline(options: PipelineOptions = {}): Promise<Pipeli
     save();
     return state;
   } finally {
-    if (!options.skipLock) fs.rmSync(o.lockPath, { force: true });
+    if (lock) lock.release();
   }
 }
 
