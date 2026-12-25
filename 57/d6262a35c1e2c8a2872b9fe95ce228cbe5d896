@@ -1,0 +1,93 @@
+core/flatten-manifest.mjs
+  s_dd5f9dc474e454::t_b04bf88653621f 95,105,115
+core/pid-lock.mjs
+  s_dd5f9dc474e454::t_c81b43972260dd 73
+modules/artifact-generator/generate-report.mjs
+  s_dd5f9dc474e454::t_4f9153acbc88a6 44
+modules/cache/db-schema.mjs
+  s_e0a13823ef1d15::t_7f10156ce33be4 17-18,125-126,129-134
+modules/cache/sync-cache.mjs
+  s_dd5f9dc474e454::t_1b868f6b5573fb 151-155,158-196,198-221,223-239,244,246-257,260-270,273-276,279-283
+modules/compactor/git-inspector.mjs
+  s_dd5f9dc474e454::t_6649471a6282fd 31-32,81-82
+modules/obsidian/synthesize-wiki.ts
+  s_dd5f9dc474e454::t_cd82cdfa079b01 635
+modules/trm/gap-triage-engine.mjs
+  s_dd5f9dc474e454::t_b90eb41ed64847 772-773
+modules/trm/web-search-fallback.mjs
+  s_e0a13823ef1d15::t_d932b01a6fc137 81,114
+modules/wiki/cross-repo-drift-scanner.ts
+  s_e0a13823ef1d15::t_60e7641e027474 240,269,286,311
+modules/wiki/detect-drift.ts
+  s_dd5f9dc474e454::t_2f7c5298ea6ff5 122-123,585,587,642-644,696,876
+modules/wiki/entity-synthesizer.ts
+  s_e0a13823ef1d15::t_51cd07cc05bbed 97
+modules/wiki/fleet-wiki-reconciler.ts
+  s_e0a13823ef1d15::t_1575a89f04a574 103,444,465,539-540,552-553,561,566,569
+modules/wiki/gated-climb-repair.mjs
+  s_e0a13823ef1d15::t_f3172c2ff20513 251-252,627
+modules/wiki/pipeline-runner.ts
+  s_e0a13823ef1d15::t_401c7b967956c2 128,187
+modules/wiki/run-sibling-check.mjs
+  s_e0a13823ef1d15::t_cffff86d4ed49e 24-25
+modules/wiki/sibling-checker.mjs
+  s_e0a13823ef1d15::t_f8e8ad62c39d0e 347
+modules/wiki/validate-staging-docs.mjs
+  s_dd5f9dc474e454::t_1325a34de86e44 41,60,621-622
+scripts/cross-audit.mjs
+  s_dd5f9dc474e454::t_ef625d21c1cd7e 24
+scripts/install-git-hooks.mjs
+  s_dd5f9dc474e454::t_5bb71bd8fa5eb1 11
+scripts/ironbot/ironbot-playbooks.mjs
+  s_dd5f9dc474e454::t_42311a233ec5ab 58-59
+scripts/kb-content-lint.mjs
+  s_dd5f9dc474e454::t_a8168c14f1058e 46
+scripts/mcp/loopback-watchdog.mjs
+  s_dd5f9dc474e454::t_ec8466dd3be873 143
+scripts/notebooklm/chat-injection-runner.mjs
+  s_dd5f9dc474e454::t_62670d5d1c6430 188
+scripts/notebooklm/nlm-source-backend.mjs
+  s_dd5f9dc474e454::t_d32634b933569a 251
+scripts/notebooklm/scan-nlm-deletion-policy.mjs
+  s_dd5f9dc474e454::t_f2aa42bc3a6f77 16
+scripts/notebooklm/verify-grounding-gate.mjs
+  s_e0a13823ef1d15::t_9f9eeaec9776bf 161
+scripts/secret-scan.mjs
+  s_e0a13823ef1d15::t_83ec5ef552b413 17,25
+scripts/sync-github-wiki.mjs
+  s_e0a13823ef1d15::t_019ea937f586c9 40,326,374,380-381,386,388-389,393,396,407,413-414
+scripts/trm-ingest-drive.mjs
+  s_e0a13823ef1d15::t_56f77bb5ace80f 590-591
+specs/pack-replace-gate/run-tlc.mjs
+  s_e0a13823ef1d15::t_c12d2ee0e46cce 45
+specs/run-formal-verification.mjs
+  s_e0a13823ef1d15::t_b3c17c20c42fd4 30
+specs/trm-ingest-drive/run-tlc.mjs
+  s_e0a13823ef1d15::t_4626fdf649486d 40
+specs/wiki-log/run-tlc.mjs
+  s_e0a13823ef1d15::t_d71a3fa2bdf375 42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "57d6262a35c1e2c8a2872b9fe95ce228cbe5d896",
+  "prompts": {},
+  "sessions": {
+    "s_dd5f9dc474e454": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "db0399cf-153f-45a0-81f8-b83b2a3a49e2",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    },
+    "s_e0a13823ef1d15": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bc4b8700-a346-4203-83d6-940a2bed7bf2",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
