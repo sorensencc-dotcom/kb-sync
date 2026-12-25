@@ -620,14 +620,23 @@ export function handleFetchTopicNote(dbInstance, { topic }, options = {}) {
   }
 
   const cleanTopic = topic.trim().toLowerCase();
-  const stmt = dbInstance.prepare(`
-    SELECT id, category, topic, file_path, content, sha256, last_updated 
-    FROM kb_documents 
-    WHERE LOWER(topic) = ? OR id = ? OR file_path LIKE ?
+  // Fast indexed exact lookup first (id PK or exact topic index).
+  let result = dbInstance.prepare(`
+    SELECT id, category, topic, file_path, content, sha256, last_updated
+    FROM kb_documents
+    WHERE id = ? OR topic = ? OR topic = ?
     LIMIT 1
-  `);
+  `).get(topic, topic, cleanTopic);
 
-  const result = stmt.get(cleanTopic, topic, `%${cleanTopic}%`);
+  // Fallback to case-insensitive / substring match only if exact lookup missed.
+  if (!result) {
+    result = dbInstance.prepare(`
+      SELECT id, category, topic, file_path, content, sha256, last_updated
+      FROM kb_documents
+      WHERE LOWER(topic) = ? OR file_path LIKE ?
+      LIMIT 1
+    `).get(cleanTopic, `%${cleanTopic}%`);
+  }
 
   if (!result) {
     return {

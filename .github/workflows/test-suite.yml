@@ -7,15 +7,95 @@ on:
     branches: [main]
 
 jobs:
-  test:
-    name: test:all (ubuntu-latest + Bash coverage required)
+  lint-and-invariants:
+    name: Lint, Invariants & Policy
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
         with:
-          fetch-depth: 0
+          fetch-depth: 1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint invariants
+        run: npm run lint:invariants
+
+      - name: Run invariant tests
+        run: npm run test:invariants
+
+      - name: Enforce NotebookLM deletion policy
+        run: npm run test:nlm-deletion-policy
+
+      - name: Run wiki contract validation
+        run: npm run wiki:validate-contract
+
+      - name: Run wiki contract & lint tests
+        run: |
+          npm run test:contract-cleanup
+          npm run test:validate-contract
+          npm run test:wiki-index
+          npm run test:kb-file-back-lint
+
+  unit-and-contract-tests:
+    name: Unit & Contract Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run pre-sync CI gate
+        run: npm run test:pre-sync-gate
+
+      - name: Run vitest suite
+        run: npm run test:vitest
+
+      - name: Run unit & contract suites
+        run: |
+          npm run test:deps-sync
+          npm run test:replace-gate
+          npm run test:pack-chunking
+          npm run test:atomic-pack-guardrail
+          npm run test:mcp-health
+          npm run test:mcp-watchdog
+          npm run test:dynamic-battery
+          npm run test:chat-injection
+          npm run test:manifest
+          npm run test:worker
+          npm run test:harness
+          npm run test:v12-features
+          npm run test:path
+          npm run test:perf
+          npm run test:pipeline-freshness
+
+  races-and-shell-tests:
+    name: Races & Shell Tests (Bash coverage required)
+    runs-on: ubuntu-latest
+    env:
+      REQUIRE_BASH_COVERAGE: "true"
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
@@ -34,19 +114,30 @@ jobs:
           fi
           echo "Bash: $(bash --version | head -1)"
 
-      - name: Run pre-sync CI gate
-        run: npm run test:pre-sync-gate
+      - name: Run race condition tests (serial concurrency=1)
+        run: npm run test:races
 
-      - name: Run full test suite (Bash coverage required)
-        env:
-          REQUIRE_BASH_COVERAGE: "true"
-        run: npm run test:all
+      - name: Run shell-backed verification suites
+        run: |
+          npm run test:core
+          npm run test:obsidian
+          npm run test:incremental
+          npm run test:notebooklm
 
-      - name: Run wiki contract validation
-        run: npm run wiki:validate-contract
+  formal-verification:
+    name: Formal Verification (TLA+/TLC)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
 
-      - name: Enforce NotebookLM deletion policy
-        run: npm run test:nlm-deletion-policy
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: "npm"
 
       - name: Setup TLA+ Tools
         run: |

@@ -266,6 +266,7 @@ export async function runGatedClimbRepair(options = {}) {
   let passed = false;
   let destinationPath = null;
   let finalQuarantinePath = null;
+  let lessonError = null;
 
   try {
     while (attempts <= maxRetries) {
@@ -407,7 +408,7 @@ export async function runGatedClimbRepair(options = {}) {
         fs.rmdirSync(path.join(baseDir, '.tmp-quarantine'));
       } catch {}
 
-      let lessonError = null;
+      lessonError = null;
       try {
         const errorSummary = finalErrors.length > 0
           ? finalErrors.map(e => e.message || e.rule || JSON.stringify(e)).join('; ')

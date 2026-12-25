@@ -5,7 +5,6 @@ import http from "node:http";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { DatabaseSync } from "node:sqlite";
 import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
 import { DEFAULT_DB_PATH, walCheckpoint } from "../modules/cache/db-schema.mjs";
@@ -96,31 +95,6 @@ export function createHealthResponse(started, port) {
   }
 
   return jsonResponse({ status: "ok", port, db_mode: dbMode });
-}
-
-
-function sqlString(filePath) {
-  return path.resolve(filePath).replaceAll("'", "''");
-}
-
-export function copyCacheDatabase(source, dest) {
-  const resolvedSource = path.resolve(source);
-  const resolvedDest = path.resolve(dest);
-  if (!fs.existsSync(resolvedSource)) {
-    throw new Error(`kb-sync cache source is missing: ${resolvedSource}`);
-  }
-  fs.mkdirSync(path.dirname(resolvedDest), { recursive: true });
-  for (const suffix of ["", "-wal", "-shm"]) {
-    const stale = resolvedDest + suffix;
-    if (fs.existsSync(stale)) fs.rmSync(stale);
-  }
-  const sourceDb = new DatabaseSync(resolvedSource, { readOnly: true });
-  try {
-    sourceDb.exec(`VACUUM INTO '${sqlString(resolvedDest)}'`);
-  } finally {
-    sourceDb.close();
-  }
-  return { source: resolvedSource, dest: resolvedDest };
 }
 
 function prepareDatabaseEnv() {

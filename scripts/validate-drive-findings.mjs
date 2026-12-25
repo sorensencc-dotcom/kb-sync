@@ -375,7 +375,7 @@ export function validateMobileInboxDrop(rawContent, filename = '') {
   // Determine slug
   const slug = deriveDropSlug(fm, filename, 'mobile-research-drop');
 
-  const content_sha256 = crypto.createHash('sha256').update(rawContent, 'utf8').digest('hex');
+  const content_sha256 = crypto.createHash('sha256').update(contentStr, 'utf8').digest('hex');
   const body_sha256 = crypto.createHash('sha256').update(body, 'utf8').digest('hex');
 
   return {

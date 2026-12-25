@@ -74,6 +74,18 @@ CREATE TABLE IF NOT EXISTS nlm_grounded_cache (
 
 CREATE INDEX IF NOT EXISTS idx_nlm_cache_pack
   ON nlm_grounded_cache (pack_generation_sha);
+
+CREATE INDEX IF NOT EXISTS idx_kb_documents_topic
+  ON kb_documents (topic);
+
+CREATE INDEX IF NOT EXISTS idx_kb_documents_category
+  ON kb_documents (category);
+
+CREATE INDEX IF NOT EXISTS idx_kb_documents_file_path
+  ON kb_documents (file_path);
+
+CREATE INDEX IF NOT EXISTS idx_kb_vectors_topic
+  ON kb_vectors (topic);
 `;
 
 /**
