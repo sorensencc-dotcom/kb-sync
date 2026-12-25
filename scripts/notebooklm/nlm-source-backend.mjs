@@ -185,11 +185,35 @@ export async function waitSourceActive(notebookId, sourceIds, {
 } = {}) {
   const ids = Array.isArray(sourceIds) ? sourceIds : [sourceIds];
   const deadline = Date.now() + timeoutMs;
-  const opts = { cli, env, client };
   for (;;) {
     let pending = false;
+    let listedSources;
+    let fellBackToCli = false;
+    const getListed = async () => {
+      if (listedSources === undefined) {
+        listedSources = await listSourcesBackend(notebookId, { cli, env });
+      }
+      return listedSources;
+    };
+    const mod = await officialClient(env, client);
     for (const id of ids) {
-      const source = await getSourceBackend(notebookId, id, opts);
+      let source;
+      if (!mod || fellBackToCli) {
+        const sources = await getListed();
+        source = sources.find((s) => sourceIdOf(s) === id) ?? null;
+      } else {
+        try {
+          source = await mod.getSource(notebookId, id);
+        } catch (err) {
+          if (shouldFallbackToCli(err, env, client)) {
+            fellBackToCli = true;
+            const sources = await getListed();
+            source = sources.find((s) => sourceIdOf(s) === id) ?? null;
+          } else {
+            throw err;
+          }
+        }
+      }
       const failed = isFailed(source);
       if (failed) throw new Error(`SOURCE_FAILED: ${id} ${failed}`);
       if (!isActive(source)) pending = true;

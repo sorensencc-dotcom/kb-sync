@@ -276,20 +276,16 @@ export function searchDenseVectors(db, queryEmbedding, options = {}) {
     return [];
   }
 
-  let sql = `
-    SELECT v.id, v.topic, v.embedding, v.dimensions, d.file_path, d.content
-    FROM kb_vectors v
-    JOIN kb_documents d ON v.id = d.id
-  `;
+  // Phase 1: score kb_vectors alone so large d.content blobs are not loaded into V8 heap.
+  let sql = 'SELECT id, topic, embedding FROM kb_vectors';
   const params = [];
 
   if (options.topic) {
-    sql += ' WHERE v.topic = ?';
+    sql += ' WHERE topic = ?';
     params.push(options.topic);
   }
 
-  const stmt = db.prepare(sql);
-  const rows = stmt.all(...params);
+  const rows = db.prepare(sql).all(...params);
   const scored = [];
 
   for (const row of rows) {
@@ -301,15 +297,37 @@ export function searchDenseVectors(db, queryEmbedding, options = {}) {
           id: row.id,
           topic: row.topic,
           score: sim,
-          file_path: row.file_path,
-          content: row.content,
         });
       }
     }
   }
 
   scored.sort((a, b) => b.score - a.score);
-  return scored.slice(0, limit);
+  const top = scored.slice(0, limit);
+  if (top.length === 0) {
+    return [];
+  }
+
+  // Phase 2: fetch document payloads only for the top-limit IDs.
+  const placeholders = top.map(() => '?').join(', ');
+  const docs = db
+    .prepare(`SELECT id, file_path, content FROM kb_documents WHERE id IN (${placeholders})`)
+    .all(...top.map((item) => item.id));
+  const docMap = new Map(docs.map((doc) => [doc.id, doc]));
+
+  const results = [];
+  for (const item of top) {
+    const doc = docMap.get(item.id);
+    if (!doc) continue;
+    results.push({
+      id: item.id,
+      topic: item.topic,
+      score: item.score,
+      file_path: doc.file_path,
+      content: doc.content,
+    });
+  }
+  return results;
 }
 
 /**
