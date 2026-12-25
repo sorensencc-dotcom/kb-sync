@@ -7,6 +7,7 @@ import {
   spawnResolvedCli,
   sourceDeleteCommands,
 } from '../nlm-pack-replace-gate.mjs';
+import { uploadWithTimeoutRetry } from './upload-with-timeout-retry.mjs';
 
 const args = process.argv.slice(2);
 const value = flag => {
@@ -23,6 +24,8 @@ const dialect = value('--dialect') || 'nlm';
 const notebookId = value('--notebook-id');
 const expectedPartCount = Number(value('--expected-part-count'));
 const timeoutMs = Number(value('--timeout-ms')) || 300000;
+// ingest-notebooklm.sh passes 90000, which large pack uploads exceed.
+const uploadTimeoutMs = Math.max(timeoutMs, 300000);
 const waitMs = Number(value('--wait-ms')) || 3500;
 
 if (!notebookId || files.some(file => typeof file !== 'string' || !file)) {
@@ -30,18 +33,29 @@ if (!notebookId || files.some(file => typeof file !== 'string' || !file)) {
   process.exit(2);
 }
 
-const runCli = commandArgs => {
+const runCli = (commandArgs, commandTimeoutMs = 120000) => {
   const invocation = resolveCliInvocation(cli, commandArgs);
   const result = spawnResolvedCli(spawnSync, invocation, {
     encoding: 'utf8',
     windowsHide: true,
-    timeout: Math.max(120000, timeoutMs),
+    timeout: Math.max(120000, commandTimeoutMs),
   });
   if (result.stderr) process.stderr.write(result.stderr);
+  if (result.error?.code === 'ETIMEDOUT') {
+    const detail = result.stderr ? `: ${result.stderr}` : '';
+    throw Object.assign(new Error(`${result.error.message}${detail}`), { code: 'ETIMEDOUT' });
+  }
   if (result.status !== 0) {
     throw new Error(result.stderr || result.stdout || result.error?.message || 'NotebookLM CLI failed');
   }
   return result.stdout;
+};
+
+const uploadSource = (id, file) => {
+  const output = runCli(dialect === 'nlm'
+    ? ['source', 'add', id, '--file', path.resolve(file), '--json']
+    : ['source', 'add', '--notebook', id, path.resolve(file), '--json'], uploadTimeoutMs);
+  return JSON.parse(output);
 };
 
 try {
@@ -63,12 +77,12 @@ try {
       const parsed = JSON.parse(output);
       return Array.isArray(parsed) ? parsed : parsed.sources;
     },
-    runUpload: (id, file) => {
-      const output = runCli(dialect === 'nlm'
-        ? ['source', 'add', id, '--file', path.resolve(file), '--json']
-        : ['source', 'add', '--notebook', id, path.resolve(file), '--json']);
-      return JSON.parse(output);
-    },
+    runUpload: (id, file) => uploadWithTimeoutRetry({
+      upload: uploadSource,
+      notebookId: id,
+      file,
+      logWarn: message => console.error(message),
+    }),
     runDelete: (sourceId, lease, nbId) => {
       if (!sourceId || !lease?.sourceIds?.includes(sourceId)) {
         throw new Error('NotebookLM source deletion lease did not authorize the requested source ID.');
