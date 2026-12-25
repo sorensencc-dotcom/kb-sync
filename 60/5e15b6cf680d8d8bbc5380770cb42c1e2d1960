@@ -1,0 +1,21 @@
+modules/cache/vector-store.mjs
+  s_e0a13823ef1d15::t_f0a46c8ac4bec3 25-41,127,138
+scripts/trm-ingest-drive.mjs
+  s_e0a13823ef1d15::t_ac466079826d4f 137-164,176,178-197,349-357,365-371,373,375-378,380-381,488-490,492-493,495-497,499,501-503,505-522,527-544,546,548,552-555,557-561,566-598,600,602-603,605-607,609-621
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "605e15b6cf680d8d8bbc5380770cb42c1e2d1960",
+  "prompts": {},
+  "sessions": {
+    "s_e0a13823ef1d15": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bc4b8700-a346-4203-83d6-940a2bed7bf2",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
