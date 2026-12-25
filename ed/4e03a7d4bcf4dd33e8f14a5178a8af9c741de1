@@ -1,0 +1,59 @@
+.github/workflows/test-suite.yml
+  s_13b58fdabe268a::t_9a2b77fae44afe 10-11,13-87,89-93,98,117-118,120-125,127-134,136-140
+.github/workflows/validate-staging.yml
+  s_13b58fdabe268a::t_3d73ba9dbade79 29
+.github/workflows/weekly-review-capacity.yml
+  s_13b58fdabe268a::t_b4f74a69038657 27
+modules/cache/db-schema.mjs
+  s_13b58fdabe268a::t_bea53b64cf007b 77-88
+modules/cache/vector-store.mjs
+  s_13b58fdabe268a::t_f0bbff0df947cc 279-280,284,288,306-330
+modules/obsidian/providers/localProvider.ts
+  s_13b58fdabe268a::t_804cf3ae402f5c 208,223
+modules/obsidian/synthesize-wiki.ts
+  s_13b58fdabe268a::t_140e0dc540ab6a 313-317,582-583
+"modules/wiki/Iron Command Forge - DS Compliant.dc.html"
+  s_13b58fdabe268a::t_2ab36abc1f431a 442
+modules/wiki/dashboard.html
+  s_13b58fdabe268a::t_76e81a4c983de5 1149
+modules/wiki/gated-climb-repair.mjs
+  s_13b58fdabe268a::t_991289c9088604 269,411
+modules/wiki/pipeline-runner.ts
+  s_13b58fdabe268a::t_efdf6ee032bde8 293,489
+modules/wiki/validate-staging-docs.mjs
+  s_13b58fdabe268a::t_732529315764e1 971-976
+package.json
+  s_13b58fdabe268a::t_95323bad424bb1 86-88,90-91,93,95,99
+scripts/build-dag.mjs
+  s_13b58fdabe268a::t_d7e3d244a45a13 31-59,61-71,87-99
+scripts/lint-baseline.json
+  s_13b58fdabe268a::t_495fd45bcbdb3c 18,90
+scripts/mcp-memory-server.mjs
+  s_13b58fdabe268a::t_5716590249e7ef 623-627,629,631-639
+scripts/nlm-pack-replace-gate.mjs
+  s_13b58fdabe268a::t_8258f0b91d1f44 363-365,367
+scripts/notebooklm/nlm-source-backend.mjs
+  s_13b58fdabe268a::t_88928e60431171 190-198,200-216
+scripts/pipeline/sync-rolling-ledgers.mjs
+  s_13b58fdabe268a::t_a64aeca55c6e1f 370,372-374,511
+scripts/schedule-task-wrapper-KB-Sync-Wiki-Automate.ps1
+  s_13b58fdabe268a::t_e0ba50ea1c0d4f 23,25-26,30,33-34,38-43
+scripts/validate-drive-findings.mjs
+  s_13b58fdabe268a::t_0a4c72469dc76e 378
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ed4e03a7d4bcf4dd33e8f14a5178a8af9c741de1",
+  "prompts": {},
+  "sessions": {
+    "s_13b58fdabe268a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7d760baf-6b6f-4258-bece-25469b6318e0",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
