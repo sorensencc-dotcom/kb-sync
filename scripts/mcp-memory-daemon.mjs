@@ -170,11 +170,8 @@ async function loadDaemonOnce() {
     cached = createMcpHandler(() => {
       const server = new McpServer(
         { name: "local-context-cache", version: "1.0.0" },
-        { instructions },
+        { instructions, ...(skillsCatalog ? { extensions: [skillsCatalog] } : {}) },
       );
-      if (skillsCatalog) {
-        skillsCatalog.attach(server);
-      }
       const database = memory.daemonDatabase();
       for (const def of enabledTools) {
         const inputSchema = toolSchemas[def.name];
