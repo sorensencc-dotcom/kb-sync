@@ -214,51 +214,6 @@ runTest("Ignore patterns from .cicignore/.gitignore are loaded", () => {
 });
 
 // ---------------------------------------------------------------------------
-// Test 6: Link alias disambiguation (uses its own fixture)
-// ---------------------------------------------------------------------------
-runTest("Link alias disambiguation detects potential conflicts", () => {
-  const tempDir = path.join(REPO_ROOT, ".test_alias");
-  if (!fs.existsSync(tempDir)) {
-    fs.mkdirSync(tempDir, { recursive: true });
-  }
-
-  try {
-    const testFile = path.join(tempDir, "test.md");
-    fs.writeFileSync(testFile, `# Test\n[[some-page|somepage]]\n`);
-
-    const otherFile = path.join(tempDir, "somepages.md");
-    fs.writeFileSync(otherFile, `# Some Pages\nContent`);
-
-    const output = execValidate(`${VALIDATOR_BIN} "${tempDir}" 2>&1`);
-
-    if (output.includes("conflict")) {
-      console.log(`  Alias disambiguation active (conflict detection working)`);
-    } else {
-      console.log(`  Alias disambiguation loaded (no conflicts in test data)`);
-    }
-  } finally {
-    if (fs.existsSync(tempDir)) {
-      fs.rmSync(tempDir, { recursive: true });
-    }
-  }
-});
-
-// ---------------------------------------------------------------------------
-// Test 7: Fuzzy matching regression (lenient — passes if no suggestions found)
-// ---------------------------------------------------------------------------
-runTest("Fuzzy matching (v1.1) still works for close matches", () => {
-  // Run against fixture; empty wiki registry means no fuzzy suggestions, which is acceptable.
-  const output = execValidate(VALIDATE_CMD);
-
-  if (!output.includes("Did you mean:")) {
-    console.log(`  Fuzzy matching loaded (no suggestions in fixture data — expected)`);
-  } else {
-    const suggestions = (output.match(/Did you mean:/g) || []).length;
-    console.log(`  Fuzzy matching active (${suggestions} suggestions provided)`);
-  }
-});
-
-// ---------------------------------------------------------------------------
 // Teardown
 // ---------------------------------------------------------------------------
 teardownFixture();

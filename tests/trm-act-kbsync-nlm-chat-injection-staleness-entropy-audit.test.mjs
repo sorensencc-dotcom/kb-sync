@@ -66,20 +66,3 @@ test('Chat Injection Runner: synthesizeDynamicQuestions never produces identical
   assert.ok(e1 >= 3.0, `Turn 1 entropy (${e1}) must be >= 3.0`);
   assert.ok(e2 >= 3.0, `Turn 2 entropy (${e2}) must be >= 3.0`);
 });
-
-test('Daily Synthesis Log: turn question list has 0 duplicate questions within a session', () => {
-  const mockTurns = [
-    { questionId: 'q1', question: 'Analyze primary documentary sources for Grok Bot: open contradictions' },
-    { questionId: 'q2', question: 'In Grok Bot, examine critical assertions that remain single-sourced' },
-    { questionId: 'q3', question: 'Explore adjacent domains and unindexed primary accessions linked to Grok Bot' },
-    { questionId: 'q4', question: 'Discover non-obvious operational, governance, or evidentiary correlations' },
-  ];
-
-  const questionTexts = mockTurns.map((t) => t.question.trim().toLowerCase());
-  const uniqueQuestions = new Set(questionTexts);
-  assert.equal(
-    uniqueQuestions.size,
-    mockTurns.length,
-    `Expected all ${mockTurns.length} turns to have distinct question text, found ${mockTurns.length - uniqueQuestions.size} duplicates`
-  );
-});

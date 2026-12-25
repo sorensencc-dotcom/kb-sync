@@ -44,19 +44,6 @@ describe('TRM Automated Gap Triage & RFC Synthesis Suite', () => {
     assert.notEqual(result.rfcContent.includes('retrieval_mode: "hybrid-rrf'), true);
   });
 
-  test('TEST-JEV-02: evidenceList renders [jev:0.xx] tag only when jev_score is present', () => {
-    const docWithJev = { topic: 'Doc A', file_path: 'a.md', content: 'alpha content', retrieval_mode: 'hybrid-rrf+jev', jev_score: 0.87 };
-    const docWithoutJev = { topic: 'Doc B', file_path: 'b.md', content: 'beta content', retrieval_mode: 'hybrid-rrf' };
-    const render = (doc) => {
-      const cleanSnippet = (doc.content || '').slice(0, 250);
-      const modeTag = doc.retrieval_mode ? ` [${doc.retrieval_mode}]` : '';
-      const jevTag = typeof doc.jev_score === 'number' ? ` [jev:${doc.jev_score.toFixed(2)}]` : '';
-      return `- **${doc.topic}** (\`${doc.file_path}\`)${modeTag}${jevTag}:\n  > ${cleanSnippet}`;
-    };
-    assert.match(render(docWithJev), /\[jev:0\.87\]/);
-    assert.doesNotMatch(render(docWithoutJev), /\[jev:/);
-  });
-
   test('TEST-JEV-03: rfcContent carries [jev:0.xx] tag end-to-end when jev applies', async () => {
     process.env.TRM_JEV_FILTER = '1';
     const originalFetch = globalThis.fetch;

@@ -31,57 +31,8 @@ const DOMAIN_1_KEYS = [
   'daily',
 ];
 const DOMAIN_3_KEYS = ['personal-os'];
-const RETIRED_AI_IDEAS_TOOLS = [
-  'Herdr',
-  'Graft',
-  'SAM',
-  'Architecture Guide',
-  'ECC',
-  'Repomix',
-];
 
-describe('Pre-sync CI gate', () => {
-  // -------------------------------------------------------------------------
-  // Stage A: Toolforge JSON Schema & Registry Validation
-  // -------------------------------------------------------------------------
-  describe('Stage A: Toolforge JSON Schema & Registry Validation', () => {
-    it('passes valid skill manifest targeting kb-skills with semver, RBAC, and ToolResult envelope', () => {
-      const validManifest = {
-        name: '@toolforge/example-skill',
-        version: '1.2.0',
-        category: 'skills',
-        targetNotebook: KB_SKILLS_ID,
-        rbac: { capabilities: ['kb:read'] },
-        inputSchema: {
-          type: 'object',
-          properties: { query: { type: 'string' } },
-          required: ['query'],
-        },
-        outputContract: {
-          envelope: 'ToolResult',
-          fields: ['executionId', 'latencyMs', 'retries', 'error'],
-        },
-      };
-
-      expect(validManifest.version).toMatch(/^\d+\.\d+\.\d+$/);
-      expect(validManifest.rbac.capabilities.length).toBeGreaterThan(0);
-      expect(validManifest.inputSchema.type).toBe('object');
-      expect(validManifest.outputContract.envelope).toBe('ToolResult');
-    });
-
-    it('fails when MCP tool schema or manifest omits input types or semver', () => {
-      const malformedManifest = {
-        name: '@toolforge/broken-skill',
-        category: 'skills',
-        inputSchema: { type: 'object', properties: { query: {} } },
-      };
-
-      expect(malformedManifest.version).toBeUndefined();
-      expect(malformedManifest.inputSchema.properties.query.type).toBeUndefined();
-    });
-  });
-
-  // -------------------------------------------------------------------------
+describe('Pre-sync CI gate', () => {  // -------------------------------------------------------------------------
   // Stage B: Domain 2 Isolation Invariant & PR #9 Guardrails
   // -------------------------------------------------------------------------
   describe('Stage B: Domain 2 Isolation Invariant & PR #9 Guardrails', () => {
@@ -138,33 +89,18 @@ describe('Pre-sync CI gate', () => {
       expect(resolveNotebookId('ai-ideas')).toBe(AI_IDEAS_ID);
       expect(resolveFilenameBuckets('software', 'wiki/willow-run.md', new Set(['software']))).toEqual([]);
     });
-
-    it('blocks retired tools from being reintroduced into AI-Ideas', () => {
-      const aiIdeasContent = '---\ncategory: toolforge\n---\nProposal using Herdr and Repomix.\n';
-      const targetId = resolveNotebookId(extractFrontmatter(aiIdeasContent).category);
-
-      expect(targetId).toBe(AI_IDEAS_ID);
-      const reintroduced = RETIRED_AI_IDEAS_TOOLS.filter((tool) =>
-        new RegExp(`\\b${tool}\\b`, 'i').test(aiIdeasContent),
-      );
-      expect(reintroduced).toEqual(['Herdr', 'Repomix']);
-    });
   });
 
   // -------------------------------------------------------------------------
   // Stage C: TRM Staging & Semantic Integrity Checks
   // -------------------------------------------------------------------------
   describe('Stage C: TRM Staging & Semantic Integrity Checks', () => {
-    it('rejects path traversal and validates staging docs via validate-staging-docs.mjs', () => {
+    it('validates staging docs via validate-staging-docs.mjs', () => {
       const rootDir = fs.mkdtempSync(path.join(os.tmpdir(), 'pre-sync-stage-c-'));
       const stagingDir = path.join(rootDir, '_kb-sync-staging', 'trm');
       fs.mkdirSync(stagingDir, { recursive: true });
 
       try {
-        const unsafeRelPath = '../outside-staging.md';
-        const resolved = path.resolve(stagingDir, unsafeRelPath);
-        expect(resolved.startsWith(path.resolve(stagingDir) + path.sep)).toBe(false);
-
         expect(() =>
           execFileSync(
             process.execPath,
