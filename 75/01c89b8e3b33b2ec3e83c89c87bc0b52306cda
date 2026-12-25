@@ -1,0 +1,25 @@
+.github/workflows/test-suite.yml
+  s_b16225b432e450::t_a01fe307cc83c0 10-11,13-87,89-93,98,117-118,120-125,127-134,136-140
+.github/workflows/validate-staging.yml
+  s_b16225b432e450::t_f9e36f544b54ca 29
+.github/workflows/weekly-review-capacity.yml
+  s_b16225b432e450::t_1ecbc37a76e1d1 27
+package.json
+  s_b16225b432e450::t_ae880bc3e1b73c 86-88,90-91,93,95,99
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7501c89b8e3b33b2ec3e83c89c87bc0b52306cda",
+  "prompts": {},
+  "sessions": {
+    "s_b16225b432e450": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1dcad9dc-0ccd-49ee-9111-704e5e3e3a42",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
