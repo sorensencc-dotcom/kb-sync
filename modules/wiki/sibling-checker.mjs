@@ -170,27 +170,6 @@ export function queryGraftCallers(symbol, repoRoot) {
   }
 }
 
-/**
- * Checks if a changed file undergoes exported structural signature changes (e.g., functions, classes, interfaces).
- * @param {string} relativePath 
- * @param {string} repoRoot 
- * @returns {boolean}
- */
-export function isStructuralSignatureChange(relativePath, repoRoot) {
-  const fullPath = path.join(repoRoot, relativePath);
-  if (!fs.existsSync(fullPath)) return false;
-
-  try {
-    // Run Git diff against HEAD to see the changes made in the staging environment
-    const diff = execSync(`git diff -U0 HEAD -- "${relativePath}"`, { cwd: repoRoot, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'] });
-    
-    // Core check signature updates: matches function/class/const/interface modifications
-    return /^\+.*export\s+(function|class|const|interface|default|async|type|let|var)/im.test(diff);
-  } catch (err) {
-    return false;
-  }
-}
-
 export function groupTodoLines(content, { groupMarker, line, legacy }) {
   const lines = content.split(/\r?\n/);
   const openStart = lines.findIndex(item => /^## Open\s*$/.test(item));

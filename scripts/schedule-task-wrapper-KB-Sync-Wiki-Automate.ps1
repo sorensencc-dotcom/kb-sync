@@ -20,25 +20,27 @@ function Write-LogError($Message) {
 Set-Location $RepoRoot
 Write-LogInfo "Starting KB Sync Weekly Wiki Automation Pipeline..."
 
-# Step 1: Autofill Frontmatter
-Write-LogInfo "Step 1/3: Auto-filling frontmatter metadata..."
-npm run wiki:autofill-frontmatter
-if ($LASTEXITCODE -ne 0) {
-    Write-LogError "wiki:autofill-frontmatter failed with exit code $LASTEXITCODE"
-}
+$ExitCode = 0
 
-# Step 2: Validate Staging Docs
-Write-LogInfo "Step 2/3: Validating staging documentation..."
+# Step 1: Validate Staging Docs
+Write-LogInfo "Step 1/2: Validating staging documentation..."
 npm run wiki:validate-staging
 if ($LASTEXITCODE -ne 0) {
     Write-LogError "wiki:validate-staging failed with exit code $LASTEXITCODE"
+    $ExitCode = $LASTEXITCODE
 }
 
-# Step 3: Cleanup Staging Archives
-Write-LogInfo "Step 3/3: Cleaning up staging archives..."
+# Step 2: Cleanup Staging Archives
+Write-LogInfo "Step 2/2: Cleaning up staging archives..."
 npm run wiki:cleanup-archives
 if ($LASTEXITCODE -ne 0) {
     Write-LogError "wiki:cleanup-archives failed with exit code $LASTEXITCODE"
+    $ExitCode = $LASTEXITCODE
+}
+
+if ($ExitCode -ne 0) {
+    Write-LogError "Weekly Wiki Automation Pipeline completed with failures (exit code $ExitCode)."
+    exit $ExitCode
 }
 
 Write-LogInfo "Weekly Wiki Automation Pipeline Completed Successfully!"
