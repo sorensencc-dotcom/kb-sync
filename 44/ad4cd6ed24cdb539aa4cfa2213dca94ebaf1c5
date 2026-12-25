@@ -1,0 +1,25 @@
+package.json
+  s_093e4de5cd68bd::t_0d3edaba001e65 86
+tests/harness-safeguards-verification.ts
+  s_093e4de5cd68bd::t_c1bcea9941eaea 1-39,46-56
+tests/pre-sync-ci-gate.test.mjs
+  s_093e4de5cd68bd::t_593246b8020289 35,98
+tests/synthesize-worker-verification.ts
+  s_093e4de5cd68bd::t_30902ad883ae08 347
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "44ad4cd6ed24cdb539aa4cfa2213dca94ebaf1c5",
+  "prompts": {},
+  "sessions": {
+    "s_093e4de5cd68bd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7f5d7e4b-6839-4171-ae51-27cb55a10307",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
