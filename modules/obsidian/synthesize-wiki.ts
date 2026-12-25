@@ -311,6 +311,7 @@ function parseCLIArgs(): CLIConfig {
     dryRun,
     force,
     allowRemoteEndpoint,
+    enrichLessons,
     localEndpoint,
     model,
   };
@@ -579,7 +580,7 @@ ${(prop.citations || []).map((c) => `- Staged: \`${c}\``).join("\n")}
   }
 
   if (cli.enrichLessons) {
-    const enrichedLessons = await processUnenrichedLessons(transactWikiRoot, provider, lessonsDirName);
+    const enrichedLessons = await processUnenrichedLessons(transactWikiRoot, provider);
     if (enrichedLessons.length > 0) {
       logInfo(`Enriched ${enrichedLessons.length} lesson node(s) in transaction workspace.`);
       createdOrModifiedPaths.push(...enrichedLessons);

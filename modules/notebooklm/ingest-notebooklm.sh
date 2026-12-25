@@ -241,16 +241,6 @@ if ! resolve_nlm_cli; then
   exit 1
 fi
 
-sleep_backoff() {
-  local ms="${1:-2000}"
-  if node -e "setTimeout(() => {}, $ms)" 2>/dev/null; then
-    return 0
-  fi
-  local sec=$(( (ms + 999) / 1000 ))
-  [ "$sec" -lt 1 ] && sec=1
-  sleep "$sec"
-}
-
 if [ -z "${NOTEBOOKLM_COOKIE:-}" ] && [ -z "${NOTEBOOKLM_TOKEN:-}" ] && [ -z "${NOTEBOOKLM_MASTER_TOKEN:-}" ]; then
   log_error "Missing credentials: set NOTEBOOKLM_COOKIE, NOTEBOOKLM_TOKEN, or NOTEBOOKLM_MASTER_TOKEN in .env"
   write_sync_telemetry "FAILED" 0 0
@@ -390,7 +380,6 @@ query_preexisting_pack_sources() {
     return 1
   fi
 
-  PRE_EXISTING_SOURCE_JSON="$sources_json"
   local parsed_ids
   parsed_ids=$(printf '%s' "$sources_json" | node -e '
     const fs = require("fs");

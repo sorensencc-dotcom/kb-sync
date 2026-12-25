@@ -1146,7 +1146,7 @@
           <div style="font-family: var(--font-ui); font-size: 1.4rem; font-weight: 700; color: var(--white);" id="countStructural">27</div>
         </div>
         <div style="font-size: 0.85rem; line-height: 1.5; color: var(--ash);">Missing top-level # Title headings, heading level jumps (e.g. H1 to H3), or missing frontmatter properties that affect automated indexers and AST parsing.</div>
-        <button type="button" class="btn-secondary" onclick="copyCommand('node scripts/fix-wiki-frontmatter.mjs wiki --allow-dirty')">Standardize Headers</button>
+        <button type="button" class="btn-secondary" onclick="copyCommand('node modules/wiki/autoheal-engine.mjs --fix --allow-dirty --target-dir wiki')">Standardize Headers</button>
       </div>
 
       <div class="breakdown-card" style="border-left: 4px solid var(--ash);">

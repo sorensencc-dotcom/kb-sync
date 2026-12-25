@@ -359,34 +359,12 @@ export function purgePackFamilyBeforeUpload({
     return { listed: sources.length, purged: 0, matched, safeToUpload: true };
   }
 
-  if (dryRun) {
-    for (const s of matched) {
-      logWarn(
-        `[DRY RUN] Would purge pack-family source ${s.id || s.sourceId || '?'} ("${s.title || s.name}")`,
-      );
-    }
-    return { listed: sources.length, purged: 0, matched, safeToUpload: true };
-  }
-
-  let purged = 0;
   for (const s of matched) {
-    const id = s.id || s.sourceId || s.source_id;
-    if (!id) {
-      logWarn(`Replace-gate: skipping match without id ("${s.title || s.name}")`);
-      continue;
-    }
-    logInfo(`Replace-gate: purging ${id} ("${s.title || s.name}")...`);
-    try {
-      deleteNotebookSource(cli, notebookId, id, createSourceDeletionLease({ notebookId, sourceIds: [id], reason: 'replacement' }));
-      purged += 1;
-      logInfo(`Replace-gate: purged ${id}`);
-    } catch (err) {
-      logWarn(`Replace-gate: purge failed for ${id}: ${err.message}`);
-      throw err;
-    }
+    logWarn(
+      `[DRY RUN] Would purge pack-family source ${s.id || s.sourceId || '?'} ("${s.title || s.name}")`,
+    );
   }
-
-  return { listed: sources.length, purged, matched, safeToUpload: true };
+  return { listed: sources.length, purged: 0, matched, safeToUpload: true };
 }
 
 export function buildNotebookLmUploadCommand({ cli, notebookId, file }) {

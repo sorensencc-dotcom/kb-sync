@@ -57,12 +57,21 @@ export function ensureDirs(rootDir = defaultRootDir) {
 
 
 export function validateGeneration(rootDir, genDirName) {
+  const dagSchemaPath = path.join(rootDir, 'schemas', 'dag.schema.v2.json');
+  const adjSchemaPath = path.join(rootDir, 'schemas', 'adjacency.schema.v2.json');
+  if (!fs.existsSync(dagSchemaPath)) {
+    throw new Error(`Missing required DAG schema: ${dagSchemaPath}`);
+  }
+  if (!fs.existsSync(adjSchemaPath)) {
+    throw new Error(`Missing required adjacency schema: ${adjSchemaPath}`);
+  }
+  const dagSchema = JSON.parse(fs.readFileSync(dagSchemaPath, 'utf8'));
+  const adjSchema = JSON.parse(fs.readFileSync(adjSchemaPath, 'utf8'));
+  delete dagSchema.$schema;
+  delete adjSchema.$schema;
+
   try {
     const ajv = new Ajv();
-    const dagSchema = JSON.parse(fs.readFileSync(path.join(rootDir, 'kb-sync/schemas/dag.schema.v2.json'), 'utf8'));
-    const adjSchema = JSON.parse(fs.readFileSync(path.join(rootDir, 'kb-sync/schemas/adjacency.schema.v2.json'), 'utf8'));
-    delete dagSchema.$schema;
-    delete adjSchema.$schema;
     const validateDag = ajv.compile(dagSchema);
     const validateAdj = ajv.compile(adjSchema);
 
