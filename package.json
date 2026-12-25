@@ -178,6 +178,7 @@
     "test:invariants": "node --test tests/lint-invariants.test.mjs tests/lint-ratchet.test.mjs tests/trm/gap-triage-engine.test.mjs tests/trm/transaction-manager.test.mjs tests/wiki-frontmatter-sanitization.test.mjs tests/modules/wiki/autoheal-engine.test.mjs tests/trm-drive-mobile-inbox.test.mjs tests/nlm-pack-count-check.test.mjs tests/triage-drift.test.mjs tests/secret-scan-staged.test.mjs tests/lint-invariants-runtime-state.test.mjs tests/notebook-manifest.test.mjs tests/sleep.test.mjs tests/wiki-drift-hook-autoheal.test.mjs tests/trm-act-kbsync-main-ci-failures-and-9page-wiki-drift.test.mjs",
     "test:races": "node --test --test-concurrency=1 tests/lost-update-writers.test.mjs tests/implicit-sm-races.test.mjs tests/key-registry-concurrency.test.mjs tests/categories-concurrency.test.mjs tests/shared-lock-liveness.test.mjs",
     "lint:invariants": "node scripts/lint-invariants.mjs",
+    "eval:kbs": "node evals/run-evals.mjs",
     "kb:file-answer": "node scripts/kb-file-answer.mjs",
     "kb:lint": "node scripts/kb-content-lint.mjs"
   },
