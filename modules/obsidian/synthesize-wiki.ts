@@ -632,6 +632,7 @@ status: "active"
   const validatorResult = spawnSync("node", [validatorScript, transactWikiRoot], {
     cwd: repoRoot,
     encoding: "utf-8",
+    windowsHide: true,
   });
 
   if (validatorResult.status !== 0) {

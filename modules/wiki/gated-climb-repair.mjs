@@ -248,7 +248,8 @@ export async function runGatedClimbRepair(options = {}) {
     try {
       const stdout = execSync(`node "${validatorScript}" --json "${dirPath}"`, {
         encoding: 'utf8',
-        stdio: ['pipe', 'pipe', 'pipe']
+        stdio: ['pipe', 'pipe', 'pipe'],
+        windowsHide: true
       });
       return { status: 0, json: JSON.parse(stdout) };
     } catch (err) {
@@ -623,7 +624,7 @@ Programmatic fix pending background LLM enrichment pass.
     try {
       const pushScript = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../notebooklm/push-source.sh');
       const bashExe = resolveBashExecutable();
-      const result = spawnSync(bashExe, [pushScript, incidentNotebookId, lessonPath], { encoding: 'utf8', timeout: 90000 });
+      const result = spawnSync(bashExe, [pushScript, incidentNotebookId, lessonPath], { encoding: 'utf8', timeout: 90000, windowsHide: true });
       if (result.error || result.status !== 0) {
         const reason = result.error ? result.error.message : (result.stderr || '').trim();
         console.warn(`[GATED-CLIMB] Failed to push incident lesson to NotebookLM: ${reason}`);

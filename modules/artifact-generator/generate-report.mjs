@@ -41,7 +41,7 @@ const TRAILING_PUNCT_RE = /[.,;:!?}]+$/;
 
 function repoRoot() {
   try {
-    return execSync('git rev-parse --show-toplevel', { cwd: SCRIPT_DIR }).toString().trim();
+    return execSync('git rev-parse --show-toplevel', { cwd: SCRIPT_DIR, windowsHide: true }).toString().trim();
   } catch (err) {
     logError(`Not inside a git repository (or git not on PATH): ${err.message.trim()}`);
     process.exit(1);

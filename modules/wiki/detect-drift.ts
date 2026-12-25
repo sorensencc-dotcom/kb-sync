@@ -119,7 +119,8 @@ export function sanitizeRelativePath(relPath: string, repoRoot: string = REPO_RO
   const resolved = path.resolve(repoRoot, normalized);
   const resolvedRepoRoot = path.resolve(repoRoot);
 
-  if (!resolved.startsWith(resolvedRepoRoot)) {
+  const rel = path.relative(resolvedRepoRoot, resolved);
+  if (rel.startsWith("..") || path.isAbsolute(rel)) {
     throw new Error(`Security Violation: Path escapes repository root: ${relPath}`);
   }
 
@@ -581,8 +582,9 @@ function parseWikiLogTimestamp(): string | null {
   for (const logPath of possibleLogPaths) {
     if (!fs.existsSync(logPath)) continue;
 
+    let fd: number | null = null;
     try {
-      const fd = fs.openSync(logPath, "r");
+      fd = fs.openSync(logPath, "r");
       const buffer = Buffer.alloc(bufferSize);
       let bytesRead = 0;
       let leftOver = "";
@@ -637,8 +639,9 @@ function parseWikiLogTimestamp(): string | null {
         }
       }
 
-      fs.closeSync(fd);
-    } catch {}
+    } catch {} finally {
+      if (fd !== null) fs.closeSync(fd);
+    }
   }
 
   if (latestDate) return latestDate.toISOString();
@@ -690,6 +693,7 @@ function buildGitCommitMap(): Map<string, string> {
       encoding: "utf8",
       maxBuffer: 10 * 1024 * 1024,
       stdio: ["ignore", "pipe", "ignore"],
+      windowsHide: true,
     });
 
     let currentCommitDate = "";
@@ -869,7 +873,7 @@ export function runDriftDetection(): DriftReport {
 
   let untrackedPathsCount = 0;
   try {
-    const gitStatus = execSync("git status --porcelain", { cwd: REPO_ROOT, encoding: "utf8" });
+    const gitStatus = execSync("git status --porcelain", { cwd: REPO_ROOT, encoding: "utf8", windowsHide: true });
     untrackedPathsCount = gitStatus.split(/\r?\n/).filter((line: string) => line.trim().length > 0).length;
   } catch {}
 

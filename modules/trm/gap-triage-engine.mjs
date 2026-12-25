@@ -769,7 +769,8 @@ export async function evaluateActionCard(card, options = {}) {
       try {
         execFileSync('gh', ['issue', 'comment', card.issue_url, '--body-file', tmpFile], {
           encoding: 'utf8',
-          timeout: 20000
+          timeout: 20000,
+          windowsHide: true
         });
       } finally {
         try { fs.unlinkSync(tmpFile); } catch {}

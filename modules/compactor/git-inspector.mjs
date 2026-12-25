@@ -28,7 +28,8 @@ export function getGitDirtyFiles(repoRoot) {
       cwd: repoRoot,
       encoding: 'utf8',
       stdio: ['pipe', 'pipe', 'ignore'],
-      maxBuffer: 10 * 1024 * 1024
+      maxBuffer: 10 * 1024 * 1024,
+      windowsHide: true
     });
 
     const dirtyFiles = new Set();
@@ -77,7 +78,8 @@ export function getBulkRecentlyModifiedFiles(repoRoot, windowDays) {
       cwd: repoRoot,
       encoding: 'utf8',
       stdio: ['pipe', 'pipe', 'ignore'],
-      maxBuffer: 20 * 1024 * 1024
+      maxBuffer: 20 * 1024 * 1024,
+      windowsHide: true
     });
 
     const recentFiles = new Set();

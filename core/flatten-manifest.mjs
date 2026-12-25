@@ -92,6 +92,7 @@ export function generateManifest({ repoRoot, globalConfigFile, includeExtensions
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'ignore'],
       maxBuffer: CLI_MAX_BUFFER,
+      windowsHide: true,
     });
   } catch (_) {}
 
@@ -101,6 +102,7 @@ export function generateManifest({ repoRoot, globalConfigFile, includeExtensions
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'ignore'],
       maxBuffer: CLI_MAX_BUFFER,
+      windowsHide: true,
     });
   } catch (_) {}
 
@@ -110,6 +112,7 @@ export function generateManifest({ repoRoot, globalConfigFile, includeExtensions
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'ignore'],
       maxBuffer: CLI_MAX_BUFFER,
+      windowsHide: true,
     });
   } catch (_) {}
 

@@ -38,7 +38,7 @@ function repoRoot() {
   const tryCommands = ['git.exe rev-parse --show-toplevel', 'git rev-parse --show-toplevel'];
   for (const cmd of tryCommands) {
     try {
-      let out = execSync(cmd, { cwd: SCRIPT_DIR, stdio: ['pipe', 'pipe', 'ignore'] }).toString().trim();
+      let out = execSync(cmd, { cwd: SCRIPT_DIR, stdio: ['pipe', 'pipe', 'ignore'], windowsHide: true }).toString().trim();
       if (out) {
         if (process.platform !== 'win32' && /^[A-Za-z]:\//.test(out)) {
           const drive = out[0].toLowerCase();
@@ -57,7 +57,7 @@ function getChangedFiles(targetDir) {
   // match path.relative(targetDir, f) in the caller when targetDir is a subdir.
   for (const cmd of ['git.exe diff --name-only --relative HEAD', 'git diff --name-only --relative HEAD']) {
     try {
-      const output = execSync(cmd, { cwd: targetDir, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'] });
+      const output = execSync(cmd, { cwd: targetDir, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'], windowsHide: true });
       return new Set(output.split('\n').filter(f => f.trim()).map(f => f.replace(/\\/g, '/')));
     } catch {}
   }
@@ -618,8 +618,8 @@ function validateFile(file, registry, repoRootPath, targetDir = null) {
         }
       }
       // If scanning a staging snapshot directory, check if the referenced file exists in source repo
-      if (targetDir && resolved.startsWith(targetDir)) {
-        const relToSnapshot = path.relative(targetDir, resolved);
+      const relToSnapshot = targetDir ? path.relative(targetDir, resolved) : '';
+      if (targetDir && !relToSnapshot.startsWith('..') && !path.isAbsolute(relToSnapshot)) {
         const sourceFileResolved = path.resolve(repoRootPath, relToSnapshot);
         if (fs.existsSync(sourceFileResolved)) {
           continue;

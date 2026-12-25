@@ -21,7 +21,8 @@ function getStagedFiles(repoRoot) {
     const output = execSync('git diff --cached --name-only --diff-filter=ACM', {
       cwd: repoRoot,
       encoding: 'utf8',
-      stdio: ['pipe', 'pipe', 'ignore']
+      stdio: ['pipe', 'pipe', 'ignore'],
+      windowsHide: true
     });
     return output.split('\n').map(f => f.trim()).filter(Boolean);
   } catch (_) {

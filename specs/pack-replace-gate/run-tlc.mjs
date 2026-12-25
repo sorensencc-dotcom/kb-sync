@@ -42,7 +42,7 @@ function tlc(cfg) {
       '-metadir', meta,
       'PackReplaceGate.tla',
     ],
-    { cwd: here, encoding: 'utf8' },
+    { cwd: here, encoding: 'utf8', windowsHide: true },
   );
   const out = `${r.stdout || ''}${r.stderr || ''}`;
   const violated = out.match(/Invariant (\S+) is violated/)?.[1] || null;

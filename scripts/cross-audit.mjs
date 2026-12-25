@@ -21,7 +21,7 @@ export function validatePacket(packet) {
 export async function runCrossAudit(packet, provider) {
   validatePacket(packet);
   const commonDirectory = execFileSync('git', ['rev-parse', '--path-format=absolute', '--git-common-dir'], {
-    cwd: fileURLToPath(new URL('..', import.meta.url)), encoding: 'utf8', timeout: 5000,
+    cwd: fileURLToPath(new URL('..', import.meta.url)), encoding: 'utf8', timeout: 5000, windowsHide: true,
   }).trim();
   const auditorPath = path.resolve(commonDirectory, '../../modules/healing/adversarial-auditor.js');
   const { runAdversarialCrossAudit } = await import(pathToFileURL(auditorPath).href);

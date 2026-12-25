@@ -70,6 +70,7 @@ function darwinStartToken(pid) {
   const out = execFileSync('ps', ['-o', 'lstart=', '-p', String(pid)], {
     encoding: 'utf8',
     timeout: 5000,
+    windowsHide: true,
   }).trim();
   return out || null;
 }
