@@ -734,7 +734,7 @@ export function formatSynthesisLog(notebook, turns, dateStr) {
 // -----------------------------------------------------------------------------
 // 7. Latency & Staleness Audit
 // -----------------------------------------------------------------------------
-export function auditClusterLatency(registry, roots = DEFAULT_OUTPUT_ROOTS) {
+export function auditClusterLatency(registry, roots = DEFAULT_OUTPUT_ROOTS, headerCache = null) {
   const auditResults = [];
   const now = Date.now();
   const ONE_DAY_MS = 24 * 60 * 60 * 1000;
@@ -759,13 +759,24 @@ export function auditClusterLatency(registry, roots = DEFAULT_OUTPUT_ROOTS) {
             const filePath = path.join(dirPath, f);
             try {
               const stat = fs.statSync(filePath);
-              const fd = fs.openSync(filePath, 'r');
-              const buf = Buffer.alloc(1024);
-              const bytesRead = fs.readSync(fd, buf, 0, 1024, 0);
-              fs.closeSync(fd);
-              const head = buf.toString('utf8', 0, bytesRead);
-              const logDate = head.match(/^# Daily Synthesis Log:.*[—-]\s*(\d{4}-\d{2}-\d{2})\s*$/m)?.[1];
-              const logDateMs = logDate ? Date.parse(`${logDate}T00:00:00Z`) : NaN;
+              const cached = headerCache?.get(filePath);
+              let logDateMs;
+              let uuid;
+              if (cached && cached.mtimeMs === stat.mtimeMs && cached.size === stat.size) {
+                logDateMs = cached.logDateMs;
+                uuid = cached.uuid;
+              } else {
+                const fd = fs.openSync(filePath, 'r');
+                const buf = Buffer.alloc(1024);
+                const bytesRead = fs.readSync(fd, buf, 0, 1024, 0);
+                fs.closeSync(fd);
+                const head = buf.toString('utf8', 0, bytesRead);
+                const logDate = head.match(/^# Daily Synthesis Log:.*[—-]\s*(\d{4}-\d{2}-\d{2})\s*$/m)?.[1];
+                logDateMs = logDate ? Date.parse(`${logDate}T00:00:00Z`) : NaN;
+                const uuidMatch = head.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i);
+                uuid = uuidMatch ? uuidMatch[0].toLowerCase() : null;
+                headerCache?.set(filePath, { mtimeMs: stat.mtimeMs, size: stat.size, logDateMs, uuid });
+              }
               if (!Number.isFinite(logDateMs)) continue;
               const effectiveTime = Math.min(stat.mtimeMs, logDateMs + ONE_DAY_MS);
 
@@ -776,9 +787,7 @@ export function auditClusterLatency(registry, roots = DEFAULT_OUTPUT_ROOTS) {
               if (!filesByName.has(fLower)) filesByName.set(fLower, []);
               filesByName.get(fLower).push(entry);
 
-              const uuidMatch = head.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i);
-              if (uuidMatch) {
-                const uuid = uuidMatch[0].toLowerCase();
+              if (uuid) {
                 if (!filesByUuid.has(uuid)) filesByUuid.set(uuid, []);
                 filesByUuid.get(uuid).push(entry);
               }
@@ -937,8 +946,9 @@ export async function runChatInjection(options = {}) {
     }
   }
 
-  // Pre-audit latency
-  const preAudit = auditClusterLatency(registry, roots);
+  // Pre-audit latency (share header cache with post-audit so unchanged files skip re-reading)
+  const headerCache = new Map();
+  const preAudit = auditClusterLatency(registry, roots, headerCache);
   const staleCanonical = preAudit.filter((a) => a.isCanonical && (a.status === 'STALE' || a.status === 'BOILERPLATE_FAIL'));
   const boilerplateFailures = preAudit.filter((a) => a.isCanonical && a.boilerplateDetected);
   console.log(`[AUDIT-PREFLIGHT] Canonical notebooks: ${preAudit.filter((a) => a.isCanonical).length} | Fresh: ${preAudit.filter((a) => a.isCanonical && a.status === 'FRESH').length} | Stale (>24h): ${staleCanonical.length} | Boilerplate violations: ${boilerplateFailures.length}`);
@@ -1150,7 +1160,7 @@ export async function runChatInjection(options = {}) {
   }
 
   // Post-audit latency
-  const postAudit = auditClusterLatency(registry, roots);
+  const postAudit = auditClusterLatency(registry, roots, headerCache);
   if (!fs.existsSync(STATUS_FEED_DIR)) fs.mkdirSync(STATUS_FEED_DIR, { recursive: true });
   const summary = summarizeRunResults(runResults);
   const auditedAt = new Date().toISOString();

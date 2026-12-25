@@ -419,6 +419,7 @@ export async function runCheck({
   manifest = DEFAULT_MANIFEST_PATH,
   runner = defaultRunner,
   now = () => new Date(),
+  concurrency = 4,
 } = {}) {
   const notebooks = loadNotebooks(manifest);
   const counts = {};
@@ -426,7 +427,11 @@ export async function runCheck({
   const unknown = [];
   let notebooksChecked = 0;
 
-  for (const nb of notebooks) {
+  const results = new Array(notebooks.length);
+  let aborted = false;
+
+  async function processNotebook(idx) {
+    const nb = notebooks[idx];
     let res = await runner(nb.id);
     if (!res || !res.ok) {
       const kind = res?.kind || 'ERROR';
@@ -439,22 +444,54 @@ export async function runCheck({
     if (!res || !res.ok) {
       const kind = res?.kind || 'ERROR';
       const detail = res?.error || `Runner failed with ${kind}`;
-      unknown.push({
-        notebook_id: nb.id,
-        alias: nb.alias,
-        kind,
-        detail,
-      });
       if (kind === 'AUTH' || kind === 'CLI_MISSING') {
+        aborted = true;
+      }
+      results[idx] = {
+        ok: false,
+        unknownEntry: {
+          notebook_id: nb.id,
+          alias: nb.alias,
+          kind,
+          detail,
+        },
+      };
+      return;
+    }
+
+    const { counts: nbCounts, findings: nbFindings } = classifyNotebook(nb, res.sources);
+    results[idx] = { ok: true, counts: nbCounts, findings: nbFindings };
+  }
+
+  if (notebooks.length > 0) {
+    // Probe the first notebook sequentially to fail fast on AUTH / CLI_MISSING
+    await processNotebook(0);
+    if (!aborted && notebooks.length > 1) {
+      let nextIdx = 1;
+      const workerCount = Math.max(1, Math.min(concurrency, notebooks.length - 1));
+      const worker = async () => {
+        while (!aborted && nextIdx < notebooks.length) {
+          const idx = nextIdx++;
+          await processNotebook(idx);
+        }
+      };
+      await Promise.all(Array.from({ length: workerCount }, () => worker()));
+    }
+  }
+
+  for (let i = 0; i < notebooks.length; i++) {
+    const r = results[i];
+    if (!r) continue;
+    if (!r.ok) {
+      unknown.push(r.unknownEntry);
+      if (r.unknownEntry.kind === 'AUTH' || r.unknownEntry.kind === 'CLI_MISSING') {
         break;
       }
       continue;
     }
-
     notebooksChecked += 1;
-    const { counts: nbCounts, findings: nbFindings } = classifyNotebook(nb, res.sources);
-    counts[nb.alias] = nbCounts;
-    findings.push(...nbFindings);
+    counts[notebooks[i].alias] = r.counts;
+    findings.push(...r.findings);
   }
 
   const hasRedFindings = findings.some((f) => f.severity === 'red');
