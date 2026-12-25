@@ -1,0 +1,74 @@
+.github/workflows/test-suite.yml
+  h_5c172e9b435f5a 10-11,13-87,89-93,98,117-118,120-125,127-134,136-140
+.github/workflows/validate-staging.yml
+  h_5c172e9b435f5a 29
+.github/workflows/weekly-review-capacity.yml
+  h_5c172e9b435f5a 27
+core/categories.json
+  h_5c172e9b435f5a 89
+modules/cache/db-schema.mjs
+  h_5c172e9b435f5a 77-88
+modules/cache/vector-store.mjs
+  h_5c172e9b435f5a 279-280,284,288,306-330
+modules/obsidian/providers/localProvider.ts
+  h_5c172e9b435f5a 208,223
+modules/obsidian/synthesize-wiki.ts
+  h_5c172e9b435f5a 313-317,582-583
+"modules/wiki/Iron Command Forge - DS Compliant.dc.html"
+  h_5c172e9b435f5a 442
+modules/wiki/dashboard.html
+  h_5c172e9b435f5a 1149
+modules/wiki/gated-climb-repair.mjs
+  h_5c172e9b435f5a 269,411
+modules/wiki/nightly-dag.ts
+  h_5c172e9b435f5a 302
+modules/wiki/pipeline-runner.ts
+  h_5c172e9b435f5a 293,489
+modules/wiki/validate-staging-docs.mjs
+  h_5c172e9b435f5a 971-976
+package.json
+  h_5c172e9b435f5a 86-88,90-91,93,95,99
+scripts/build-dag.mjs
+  h_5c172e9b435f5a 31-59,61-71,87-99
+scripts/consolidate-pack.mjs
+  h_5c172e9b435f5a 85,196,200-244,246-288,291-293,303-307,530
+scripts/lint-baseline.json
+  h_5c172e9b435f5a 18,91
+scripts/mcp-memory-server.mjs
+  h_5c172e9b435f5a 623-627,629,631-639
+scripts/nlm-pack-replace-gate.mjs
+  h_5c172e9b435f5a 363-365,367
+scripts/notebooklm/nlm-source-backend.mjs
+  h_5c172e9b435f5a 190-198,200-216
+scripts/notebooklm/replace-pack-family-cli.mjs
+  h_5c172e9b435f5a 41
+scripts/pipeline/sync-rolling-ledgers.mjs
+  h_5c172e9b435f5a 370,372-374,511
+scripts/schedule-task-wrapper-KB-Sync-Ops.ps1
+  h_5c172e9b435f5a 47-50
+scripts/schedule-task-wrapper-KB-Sync-Wiki-Automate.ps1
+  h_5c172e9b435f5a 23,25-26,30,33-34,38-43
+scripts/validate-drive-findings.mjs
+  h_5c172e9b435f5a 378
+tests/consolidate-pack-filename-buckets.test.mjs
+  h_5c172e9b435f5a 148
+tests/consolidate-pack-promotion-gates.test.mjs
+  h_5c172e9b435f5a 8,10-11,13,15,21,25,33-34,37,43,45-52,56-77,80-100,102-117,122-123,126,132-133,136,141-143,146-147,150,156-169,219,222-225,228,248,250,252-253,276,285,303-304,320,323
+tests/core-scripts-verification.ts
+  h_5c172e9b435f5a 622-627,635,639-646
+wiki/research/helene-reno-crew-email-2026-10-27.md
+  h_5c172e9b435f5a 12,19,22
+wiki/research/helene-reno-crew-follow-up-2026-10-28.md
+  h_5c172e9b435f5a 12,18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "19f2739ce75453e2c126cac225a3be6802ef83b1",
+  "prompts": {},
+  "humans": {
+    "h_5c172e9b435f5a": {
+      "author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
