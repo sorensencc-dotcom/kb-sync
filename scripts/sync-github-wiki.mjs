@@ -37,7 +37,7 @@ const value = (name, fallback = null) => { const i = args.indexOf(name); return 
 
 export function deriveWikiSshUrl(repoRoot) {
   try {
-    const originUrl = execSync('git remote get-url origin', { cwd: repoRoot, encoding: 'utf8' }).trim();
+    const originUrl = execSync('git remote get-url origin', { cwd: repoRoot, encoding: 'utf8', windowsHide: true }).trim();
     if (originUrl.includes('github.com')) {
       // Matches git@github.com:owner/repo.git or https://github.com/owner/repo(.git)
       const match = originUrl.match(/github\.com[:/]([^/]+)\/([^/.]+?)(\.git)?$/);
@@ -323,7 +323,7 @@ export async function publishWiki(customOptions = {}) {
 
     console.log(`Cloning remote wiki git repository...`);
     try {
-      execSync(`git clone "${currentUrl}" "${currentTarget}"`, { stdio: 'inherit' });
+      execSync(`git clone "${currentUrl}" "${currentTarget}"`, { stdio: 'inherit', windowsHide: true });
     } catch (err) {
       throw redactError(err); // execSync puts the full command line, token included, in err.message
     }
@@ -371,29 +371,29 @@ export async function publishWiki(customOptions = {}) {
   let remoteHeadSha = '';
   let localCodeHead = '';
   try {
-    localCodeHead = execSync('git rev-parse HEAD', { cwd: currentRoot, encoding: 'utf8' }).trim();
+    localCodeHead = execSync('git rev-parse HEAD', { cwd: currentRoot, encoding: 'utf8', windowsHide: true }).trim();
   } catch {}
 
   let pushedChanges = false;
   if (pushEnabled) {
     console.log(`Staging and checking status in target wiki...`);
-    execSync('git add -A', { cwd: currentTarget, stdio: 'pipe' });
-    const status = execSync('git status --porcelain', { cwd: currentTarget, encoding: 'utf8' }).trim();
+    execSync('git add -A', { cwd: currentTarget, stdio: 'pipe', windowsHide: true });
+    const status = execSync('git status --porcelain', { cwd: currentTarget, encoding: 'utf8', windowsHide: true }).trim();
 
     if (status) {
       console.log(`Configuring git author for wiki publisher...`);
       try {
-        execSync('git config user.name', { cwd: currentTarget, stdio: 'pipe' });
+        execSync('git config user.name', { cwd: currentTarget, stdio: 'pipe', windowsHide: true });
       } catch {
-        execSync('git config user.name "github-actions[bot]"', { cwd: currentTarget });
-        execSync('git config user.email "github-actions[bot]@users.noreply.github.com"', { cwd: currentTarget });
+        execSync('git config user.name "github-actions[bot]"', { cwd: currentTarget, windowsHide: true });
+        execSync('git config user.email "github-actions[bot]@users.noreply.github.com"', { cwd: currentTarget, windowsHide: true });
       }
 
       console.log(`Committing wiki updates...`);
-      execSync(`git commit -m "${commitMessage}"`, { cwd: currentTarget, stdio: 'inherit' });
+      execSync(`git commit -m "${commitMessage}"`, { cwd: currentTarget, stdio: 'inherit', windowsHide: true });
       console.log(`Pushing to ${safeUrl}...`);
       try {
-        execSync('git push origin HEAD', { cwd: currentTarget, stdio: 'inherit' });
+        execSync('git push origin HEAD', { cwd: currentTarget, stdio: 'inherit', windowsHide: true });
       } catch (err) {
         throw redactError(err);
       }
@@ -404,14 +404,14 @@ export async function publishWiki(customOptions = {}) {
     }
 
     try {
-      remoteHeadSha = execSync('git rev-parse HEAD', { cwd: currentTarget, encoding: 'utf8' }).trim();
+      remoteHeadSha = execSync('git rev-parse HEAD', { cwd: currentTarget, encoding: 'utf8', windowsHide: true }).trim();
     } catch {}
 
     // Verify against the remote itself. A receipt must never name a head the remote does not have.
     let remoteSeen = '';
     try {
-      const branch = execSync('git rev-parse --abbrev-ref HEAD', { cwd: currentTarget, encoding: 'utf8' }).trim();
-      remoteSeen = (execSync(`git ls-remote origin "refs/heads/${branch}"`, { cwd: currentTarget, encoding: 'utf8' }).trim().split(/\s+/)[0]) || '';
+      const branch = execSync('git rev-parse --abbrev-ref HEAD', { cwd: currentTarget, encoding: 'utf8', windowsHide: true }).trim();
+      remoteSeen = (execSync(`git ls-remote origin "refs/heads/${branch}"`, { cwd: currentTarget, encoding: 'utf8', windowsHide: true }).trim().split(/\s+/)[0]) || '';
     } catch {}
     if (!remoteHeadSha || remoteSeen !== remoteHeadSha) {
       throw new Error(`[KB-SYNC WIKI PUBLISHER] publication not verified: local wiki head ${remoteHeadSha || '<none>'} != remote head ${remoteSeen || '<none>'}`);

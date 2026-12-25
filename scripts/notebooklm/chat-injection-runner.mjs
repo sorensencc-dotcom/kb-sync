@@ -185,6 +185,7 @@ export function getRecentGitCommits(maxCount = 5) {
       cwd: REPO_ROOT,
       encoding: 'utf8',
       timeout: 5000,
+      windowsHide: true,
     });
     if (res.status === 0 && res.stdout) {
       return res.stdout.trim().split('\n').filter(Boolean);

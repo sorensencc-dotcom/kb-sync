@@ -78,7 +78,7 @@ export function searchWebFallback(query, options = {}) {
     execFileSync(
       'parallel-cli',
       ['search', cleanQuery, '--json', '--max-results', String(limit), '-o', tempFile],
-      { timeout: timeoutMs, stdio: ['pipe', 'pipe', 'pipe'] }
+      { timeout: timeoutMs, stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true }
     );
 
     if (fs.existsSync(tempFile)) {
@@ -111,7 +111,7 @@ export function searchWebFallback(query, options = {}) {
     const output = execFileSync(
       'tinyfish',
       ['search', 'query', cleanQuery],
-      { timeout: timeoutMs, stdio: ['pipe', 'pipe', 'pipe'], encoding: 'utf8' }
+      { timeout: timeoutMs, stdio: ['pipe', 'pipe', 'pipe'], encoding: 'utf8', windowsHide: true }
     );
     const parsed = JSON.parse(output);
 

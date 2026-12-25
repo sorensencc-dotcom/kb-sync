@@ -148,120 +148,137 @@ export function syncKnowledgeCache(options = {}) {
 
   const scanTargets = options.scanPaths || defaultScanPaths;
   const db = getDatabase(dbPath);
-
-  const existingDocs = new Map();
-  const selectStmt = db.prepare('SELECT id, file_path, sha256, abstract FROM kb_documents');
-  for (const row of selectStmt.all()) {
-    existingDocs.set(row.id, row);
-  }
-
-  const foundDocIds = new Set();
-  let inserted = 0;
-  let updated = 0;
-  let skipped = 0;
-  let abstractsInjected = 0;
-
-  const upsertStmt = db.prepare(`
-    INSERT INTO kb_documents (id, category, topic, file_path, abstract, content, sha256, last_updated)
-    VALUES (?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
-    ON CONFLICT(id) DO UPDATE SET
-      category = excluded.category,
-      topic = excluded.topic,
-      file_path = excluded.file_path,
-      abstract = excluded.abstract,
-      content = excluded.content,
-      sha256 = excluded.sha256,
-      last_updated = CURRENT_TIMESTAMP
-    WHERE kb_documents.sha256 != excluded.sha256 OR kb_documents.abstract IS NULL
-  `);
-
-  function processFile(absPath, relPath) {
-    const content = fs.readFileSync(absPath, 'utf8');
-    const sha256 = computeSha256(content);
-    const { category, topic } = inferDocumentMetadata(relPath, content);
-    const id = (options.idPrefix || '') + relPath.replace(/\\/g, '/');
-    const abstract = extractL0Abstract(content, relPath);
-
-    foundDocIds.add(id);
-    const existing = existingDocs.get(id);
-
-    if (!existing) {
-      upsertStmt.run(id, category, topic, id, abstract, content, sha256);
-      const vec = deterministicHeuristicVector(`${topic} ${abstract} ${content.slice(0, 2000)}`);
-      storeVector(db, id, topic, vec, HEURISTIC_VECTOR_MODEL);
-      inserted++;
-      abstractsInjected++;
-      if (verbose) console.log(`[kb-cache] Inserted (L0 abstract injected): ${id}`);
-    } else if (existing.sha256 !== sha256 || !existing.abstract) {
-      upsertStmt.run(id, category, topic, id, abstract, content, sha256);
-      const vec = deterministicHeuristicVector(`${topic} ${abstract} ${content.slice(0, 2000)}`);
-      storeVector(db, id, topic, vec, HEURISTIC_VECTOR_MODEL);
-      updated++;
-      abstractsInjected++;
-      if (verbose) console.log(`[kb-cache] Updated (L0 abstract injected): ${id}`);
-    } else {
-      skipped++;
-    }
-  }
-
-  function walkDirectory(dirPath, baseRel = '') {
-    if (!fs.existsSync(dirPath)) return;
-    const entries = fs.readdirSync(dirPath, { withFileTypes: true });
-
-    for (const entry of entries) {
-      const fullPath = path.join(dirPath, entry.name);
-      const relPath = path.join(baseRel, entry.name);
-
-      if (entry.isDirectory()) {
-        if (!entry.name.startsWith('.') && entry.name !== 'node_modules') {
-          walkDirectory(fullPath, relPath);
-        }
-      } else if (entry.isFile()) {
-        if (/\.(md|markdown|json|txt)$/i.test(entry.name)) {
-          const repoRelPath = path.relative(repoRoot, fullPath);
-          processFile(fullPath, repoRelPath);
-        }
-      }
-    }
-  }
-
-  let deleted = 0;
-
-  db.exec('BEGIN TRANSACTION');
   try {
-    for (const target of scanTargets) {
-      const targetAbs = path.resolve(repoRoot, target);
-      if (!fs.existsSync(targetAbs)) continue;
+    const existingDocs = new Map();
+    const selectStmt = db.prepare('SELECT id, file_path, sha256, abstract, mtime_ms, size_bytes FROM kb_documents');
+    for (const row of selectStmt.all()) {
+      existingDocs.set(row.id, row);
+    }
 
-      const stat = fs.statSync(targetAbs);
-      if (stat.isDirectory()) {
-        walkDirectory(targetAbs, target);
-      } else if (stat.isFile()) {
-        processFile(targetAbs, target);
+    const foundDocIds = new Set();
+    let inserted = 0;
+    let updated = 0;
+    let skipped = 0;
+    let abstractsInjected = 0;
+
+    const upsertStmt = db.prepare(`
+      INSERT INTO kb_documents (id, category, topic, file_path, abstract, content, sha256, mtime_ms, size_bytes, last_updated)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
+      ON CONFLICT(id) DO UPDATE SET
+        category = excluded.category,
+        topic = excluded.topic,
+        file_path = excluded.file_path,
+        abstract = excluded.abstract,
+        content = excluded.content,
+        sha256 = excluded.sha256,
+        mtime_ms = excluded.mtime_ms,
+        size_bytes = excluded.size_bytes,
+        last_updated = CURRENT_TIMESTAMP
+      WHERE kb_documents.sha256 != excluded.sha256 OR kb_documents.abstract IS NULL
+    `);
+
+    const touchMetaStmt = db.prepare(`
+      UPDATE kb_documents SET mtime_ms = ?, size_bytes = ? WHERE id = ?
+    `);
+
+    function processFile(absPath, relPath) {
+      const stat = fs.statSync(absPath);
+      const mtimeMs = Math.trunc(stat.mtimeMs);
+      const sizeBytes = stat.size;
+      const id = (options.idPrefix || '') + relPath.replace(/\\/g, '/');
+
+      foundDocIds.add(id);
+      const existing = existingDocs.get(id);
+
+      if (existing && existing.abstract && existing.mtime_ms === mtimeMs && existing.size_bytes === sizeBytes) {
+        skipped++;
+        return;
+      }
+
+      const content = fs.readFileSync(absPath, 'utf8');
+      const sha256 = computeSha256(content);
+      const { category, topic } = inferDocumentMetadata(relPath, content);
+      const abstract = extractL0Abstract(content, relPath);
+
+      if (!existing) {
+        upsertStmt.run(id, category, topic, id, abstract, content, sha256, mtimeMs, sizeBytes);
+        const vec = deterministicHeuristicVector(`${topic} ${abstract} ${content.slice(0, 2000)}`);
+        storeVector(db, id, topic, vec, HEURISTIC_VECTOR_MODEL);
+        inserted++;
+        abstractsInjected++;
+        if (verbose) console.log(`[kb-cache] Inserted (L0 abstract injected): ${id}`);
+      } else if (existing.sha256 !== sha256 || !existing.abstract) {
+        upsertStmt.run(id, category, topic, id, abstract, content, sha256, mtimeMs, sizeBytes);
+        const vec = deterministicHeuristicVector(`${topic} ${abstract} ${content.slice(0, 2000)}`);
+        storeVector(db, id, topic, vec, HEURISTIC_VECTOR_MODEL);
+        updated++;
+        abstractsInjected++;
+        if (verbose) console.log(`[kb-cache] Updated (L0 abstract injected): ${id}`);
+      } else {
+        touchMetaStmt.run(mtimeMs, sizeBytes, id);
+        skipped++;
       }
     }
 
-    // Purge removed documents if syncing whole repo context
-    const prefix = options.idPrefix;
-    if (prefix || !options.scanPaths) {
-      const deleteStmt = db.prepare('DELETE FROM kb_documents WHERE id = ?');
-      for (const [id] of existingDocs) {
-        const inScope = prefix ? id.startsWith(prefix) : !id.startsWith('product:');
-        if (inScope && !foundDocIds.has(id)) {
-          deleteStmt.run(id);
-          deleted++;
-          if (verbose) console.log(`[kb-cache] Deleted: ${id}`);
+    function walkDirectory(dirPath, baseRel = '') {
+      if (!fs.existsSync(dirPath)) return;
+      const entries = fs.readdirSync(dirPath, { withFileTypes: true });
+
+      for (const entry of entries) {
+        const fullPath = path.join(dirPath, entry.name);
+        const relPath = path.join(baseRel, entry.name);
+
+        if (entry.isDirectory()) {
+          if (!entry.name.startsWith('.') && entry.name !== 'node_modules') {
+            walkDirectory(fullPath, relPath);
+          }
+        } else if (entry.isFile()) {
+          if (/\.(md|markdown|json|txt)$/i.test(entry.name)) {
+            const repoRelPath = path.relative(repoRoot, fullPath);
+            processFile(fullPath, repoRelPath);
+          }
         }
       }
     }
-    db.exec('COMMIT');
-  } catch (error) {
-    db.exec('ROLLBACK');
-    throw error;
+
+    let deleted = 0;
+
+    db.exec('BEGIN TRANSACTION');
+    try {
+      for (const target of scanTargets) {
+        const targetAbs = path.resolve(repoRoot, target);
+        if (!fs.existsSync(targetAbs)) continue;
+
+        const stat = fs.statSync(targetAbs);
+        if (stat.isDirectory()) {
+          walkDirectory(targetAbs, target);
+        } else if (stat.isFile()) {
+          processFile(targetAbs, target);
+        }
+      }
+
+      // Purge removed documents if syncing whole repo context
+      const prefix = options.idPrefix;
+      if (prefix || !options.scanPaths) {
+        const deleteStmt = db.prepare('DELETE FROM kb_documents WHERE id = ?');
+        for (const [id] of existingDocs) {
+          const inScope = prefix ? id.startsWith(prefix) : !id.startsWith('product:');
+          if (inScope && !foundDocIds.has(id)) {
+            deleteStmt.run(id);
+            deleted++;
+            if (verbose) console.log(`[kb-cache] Deleted: ${id}`);
+          }
+        }
+      }
+      db.exec('COMMIT');
+    } catch (error) {
+      db.exec('ROLLBACK');
+      throw error;
+    }
+
+    const total = inserted + updated + skipped;
+    return { inserted, updated, skipped, deleted, total, abstracts_injected: abstractsInjected };
+  } finally {
+    db.close();
   }
-
-  const total = inserted + updated + skipped;
-  db.close();
-
-  return { inserted, updated, skipped, deleted, total, abstracts_injected: abstractsInjected };
 }

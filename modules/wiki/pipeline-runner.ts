@@ -125,7 +125,7 @@ function resolveOptions(options: PipelineOptions) {
 }
 
 function gitHead(repoRoot: string): string | null {
-  const r = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: repoRoot, encoding: 'utf8' });
+  const r = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: repoRoot, encoding: 'utf8', windowsHide: true });
   const out = (r.stdout || '').trim();
   return r.status === 0 && out ? out : null;
 }
@@ -184,7 +184,7 @@ function defaultValidateContract(repoRoot: string) {
 }
 
 function defaultRunSemantic(repoRoot: string, provider: string) {
-  const r = spawnSync(resolveBashExecutable(), ['modules/obsidian/ingest-wiki.sh', '--provider', provider], { cwd: repoRoot, encoding: 'utf8', maxBuffer: CLI_MAX_BUFFER });
+  const r = spawnSync(resolveBashExecutable(), ['modules/obsidian/ingest-wiki.sh', '--provider', provider], { cwd: repoRoot, encoding: 'utf8', maxBuffer: CLI_MAX_BUFFER, windowsHide: true });
   return { ok: r.status === 0, detail: `bash modules/obsidian/ingest-wiki.sh --provider ${provider} exited ${r.status}` };
 }
 

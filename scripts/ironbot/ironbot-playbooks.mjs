@@ -55,8 +55,8 @@ export function diagnoseAndHeal({ taskName, exitCode, repoRoot = REPO_ROOT }) {
 
   if (exitCode === 2147942667) {
     errorCategory = 'PROCESS_PATH_CRASH';
-    const pwshResult = spawnSync('where', ['pwsh.exe'], { encoding: 'utf8' });
-    const nodeResult = spawnSync('where', ['node.exe'], { encoding: 'utf8' });
+    const pwshResult = spawnSync('where', ['pwsh.exe'], { encoding: 'utf8', windowsHide: true });
+    const nodeResult = spawnSync('where', ['node.exe'], { encoding: 'utf8', windowsHide: true });
     if (pwshResult.status === 0) actions.push('pwsh.exe path verified');
     if (nodeResult.status === 0) actions.push('node.exe path verified');
     healed = pwshResult.status === 0 && nodeResult.status === 0;

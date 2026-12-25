@@ -100,7 +100,7 @@ export interface FleetReconcileReport {
 
 export function deriveRepoWikiUrl(repoPath: string, defaultRepoName: string): string {
   try {
-    const originUrl = execSync('git remote get-url origin', { cwd: repoPath, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'] }).trim();
+    const originUrl = execSync('git remote get-url origin', { cwd: repoPath, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'], windowsHide: true }).trim();
     if (originUrl.includes('github.com')) {
       const match = originUrl.match(/github\.com[:/]([^/]+)\/([^/.]+?)(\.git)?$/);
       if (match) {
@@ -441,7 +441,7 @@ export function syncRepositoryWiki(repoName: string, repoPath: string, options: 
 
   let localCodeHead = '';
   try {
-    localCodeHead = execSync('git rev-parse HEAD', { cwd: repoPath, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'] }).trim();
+    localCodeHead = execSync('git rev-parse HEAD', { cwd: repoPath, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'], windowsHide: true }).trim();
   } catch {}
 
   // Dry run keeps every scratch file outside the repository.
@@ -462,7 +462,7 @@ export function syncRepositoryWiki(repoName: string, repoPath: string, options: 
 
     console.log(`[FLEET-RECONCILER] ${dryRun ? '(dry-run) ' : ''}Syncing ${repoName} -> ${safeRemoteUrl}...`);
     try {
-      execSync(`git clone "${remoteWikiUrl}" "${tempPublishDir}"`, { stdio: ['pipe', 'pipe', 'ignore'], timeout: 30000 });
+      execSync(`git clone "${remoteWikiUrl}" "${tempPublishDir}"`, { stdio: ['pipe', 'pipe', 'ignore'], timeout: 30000, windowsHide: true });
     } catch (err: any) {
       err.message = redactCredentialsInText(err.message, remoteWikiUrl); // execSync quotes the full command line
       throw err;
@@ -536,8 +536,8 @@ export function syncRepositoryWiki(repoName: string, repoPath: string, options: 
     const footerPath = path.join(tempPublishDir, '_Footer.md');
     fs.writeFileSync(footerPath, `---\n*Automated Fleet Wiki Sync - Generated at ${new Date().toISOString()}*`, 'utf8');
 
-    execSync('git add -A', { cwd: tempPublishDir, stdio: ['pipe', 'pipe', 'ignore'] });
-    const status = execSync('git status --porcelain', { cwd: tempPublishDir, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'] }).trim();
+    execSync('git add -A', { cwd: tempPublishDir, stdio: ['pipe', 'pipe', 'ignore'], windowsHide: true });
+    const status = execSync('git status --porcelain', { cwd: tempPublishDir, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'], windowsHide: true }).trim();
     // _Footer.md embeds a timestamp, so ignore it when deciding whether real content changed.
     const pendingContent = status.split(/\r?\n/).filter((l) => l.trim() && !/_Footer\.md$/.test(l.trim())).length > 0;
 
@@ -549,8 +549,8 @@ export function syncRepositoryWiki(repoName: string, repoPath: string, options: 
       syncStatus = pendingContent || generationPending ? 'DRY_RUN_PENDING' : 'UP_TO_DATE';
       console.log(`[FLEET-RECONCILER] (dry-run) ${repoName}: ${syncStatus}; nothing pushed, no receipt written`);
     } else if (pendingContent) {
-      execSync(`git commit -m "docs(wiki): automated fleet reconciliation for ${repoName}"`, { cwd: tempPublishDir, stdio: ['pipe', 'pipe', 'ignore'] });
-      execSync('git push origin HEAD', { cwd: tempPublishDir, stdio: ['pipe', 'pipe', 'ignore'], timeout: 30000 });
+      execSync(`git commit -m "docs(wiki): automated fleet reconciliation for ${repoName}"`, { cwd: tempPublishDir, stdio: ['pipe', 'pipe', 'ignore'], windowsHide: true });
+      execSync('git push origin HEAD', { cwd: tempPublishDir, stdio: ['pipe', 'pipe', 'ignore'], timeout: 30000, windowsHide: true });
       syncStatus = 'SYNCHRONIZED';
       console.log(`[FLEET-RECONCILER] Pushed updates for ${repoName}`);
     } else {
@@ -558,15 +558,15 @@ export function syncRepositoryWiki(repoName: string, repoPath: string, options: 
     }
 
     try {
-      remoteWikiHead = execSync('git rev-parse HEAD', { cwd: tempPublishDir, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'] }).trim();
+      remoteWikiHead = execSync('git rev-parse HEAD', { cwd: tempPublishDir, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'], windowsHide: true }).trim();
     } catch {}
 
     if (!dryRun) {
       // Verify against the remote itself: the receipt must name a head the remote actually has.
-      const branch = execSync('git rev-parse --abbrev-ref HEAD', { cwd: tempPublishDir, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'] }).trim();
+      const branch = execSync('git rev-parse --abbrev-ref HEAD', { cwd: tempPublishDir, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'], windowsHide: true }).trim();
       let remoteSeen = '';
       try {
-        remoteSeen = execSync(`git ls-remote origin "refs/heads/${branch}"`, { cwd: tempPublishDir, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'], timeout: 30000 })
+        remoteSeen = execSync(`git ls-remote origin "refs/heads/${branch}"`, { cwd: tempPublishDir, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'], timeout: 30000, windowsHide: true })
           .trim()
           .split(/\s+/)[0] || '';
       } catch {}

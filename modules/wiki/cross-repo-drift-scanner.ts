@@ -237,7 +237,7 @@ export function scanRepository(repoName: string, repoPath: string, options: Scan
   // Check dirty worktree via Git
   let dirtyWorktreeCount = 0;
   try {
-    const gitStatus = execSync('git status --porcelain', { cwd: repoPath, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'] });
+    const gitStatus = execSync('git status --porcelain', { cwd: repoPath, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'], windowsHide: true });
     const lines = gitStatus.split(/\r?\n/).filter(l => l.trim().length > 0);
     dirtyWorktreeCount = lines.length;
     if (dirtyWorktreeCount > 0) {
@@ -266,7 +266,7 @@ export function scanRepository(repoName: string, repoPath: string, options: Scan
 
   if (executeSubCommands && driftScript) {
     try {
-      execSync(`npm run ${driftScript}`, { cwd: repoPath, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'], timeout: 30000 });
+      execSync(`npm run ${driftScript}`, { cwd: repoPath, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'], timeout: 30000, windowsHide: true });
     } catch {
       violations.push(`EXECUTION_FAILED_FOR_SCRIPT (${driftScript})`);
     }
@@ -283,7 +283,7 @@ export function scanRepository(repoName: string, repoPath: string, options: Scan
         // names this repo's HEAD, a remote head, and is recent enough.
         let currentHead: string | null = null;
         try {
-          currentHead = execSync('git rev-parse HEAD', { cwd: repoPath, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'] }).trim() || null;
+          currentHead = execSync('git rev-parse HEAD', { cwd: repoPath, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'], windowsHide: true }).trim() || null;
         } catch {}
         const freshness = evaluateReceiptFreshness(remoteSyncReceipt, currentHead, {
           maxAgeMs: options.maxReceiptAgeMs,
@@ -308,7 +308,7 @@ export function scanRepository(repoName: string, repoPath: string, options: Scan
     // Check if remote wiki exists or is unavailable
     try {
       const remoteWikiUrl = `git@github.com:sorensencc-dotcom/${repoName}.wiki.git`;
-      execSync(`git ls-remote "${remoteWikiUrl}"`, { stdio: ['pipe', 'pipe', 'ignore'], timeout: 5000 });
+      execSync(`git ls-remote "${remoteWikiUrl}"`, { stdio: ['pipe', 'pipe', 'ignore'], timeout: 5000, windowsHide: true });
       violations.push('MISSING_REMOTE_WIKI_RECEIPT');
       remoteSyncStatus = 'UNKNOWN';
     } catch {

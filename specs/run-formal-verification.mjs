@@ -27,6 +27,7 @@ for (const suite of suites) {
     cwd: here,
     encoding: 'utf8',
     stdio: 'inherit',
+    windowsHide: true,
   });
 
   if (result.status !== 0) {

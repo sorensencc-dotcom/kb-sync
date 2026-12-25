@@ -14,6 +14,8 @@ CREATE TABLE IF NOT EXISTS kb_documents (
   abstract TEXT,                  -- L0 abstract / summary for zero-hop resolution
   content TEXT NOT NULL,          -- raw markdown or JSON payload
   sha256 TEXT NOT NULL,           -- content hash for cache invalidation
+  mtime_ms REAL,                  -- truncated source mtime (ms) for stat-skip caching
+  size_bytes INTEGER,             -- source byte size for stat-skip caching
   last_updated TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -120,9 +122,15 @@ export function getDatabase(dbPath = DEFAULT_DB_PATH, options = {}) {
     db.exec(SCHEMA_SQL);
     try {
       const cols = db.prepare("PRAGMA table_info(kb_documents)").all();
-      const hasAbstract = cols.some((c) => c.name === 'abstract');
-      if (!hasAbstract) {
+      const colNames = new Set(cols.map((c) => c.name));
+      if (!colNames.has('abstract')) {
         db.exec("ALTER TABLE kb_documents ADD COLUMN abstract TEXT");
+      }
+      if (!colNames.has('mtime_ms')) {
+        db.exec("ALTER TABLE kb_documents ADD COLUMN mtime_ms REAL");
+      }
+      if (!colNames.has('size_bytes')) {
+        db.exec("ALTER TABLE kb_documents ADD COLUMN size_bytes INTEGER");
       }
     } catch {}
   } else {

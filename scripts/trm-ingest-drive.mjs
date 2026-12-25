@@ -587,7 +587,8 @@ export async function ingestDriveFindings(options = {}) {
       const stageArgs = uniqueTouched.map(f => `"${f}"`).join(' ');
       execSync(`git add -- ${stageArgs} && git commit --only -- ${stageArgs} -m "chore(trm): ingest drive findings and mobile drops"`, {
         cwd: repoRoot,
-        stdio: 'pipe'
+        stdio: 'pipe',
+        windowsHide: true
       });
     } catch (err) {
       throw new Error(`Git commit failed: ${err.message}`);

@@ -8,7 +8,7 @@ const repoRoot = path.resolve(here, '..');
 
 let gitDir;
 try {
-  gitDir = execFileSync('git', ['rev-parse', '--git-common-dir'], { cwd: repoRoot, encoding: 'utf8' }).trim();
+  gitDir = execFileSync('git', ['rev-parse', '--git-common-dir'], { cwd: repoRoot, encoding: 'utf8', windowsHide: true }).trim();
 } catch {
   process.exit(0);
 }

@@ -94,6 +94,7 @@ function getGitCommitDate(filePath: string, cwd: string): string {
       cwd,
       encoding: 'utf8',
       stdio: ['pipe', 'pipe', 'ignore'],
+      windowsHide: true,
     }).trim();
     if (dateStr) return dateStr;
   } catch {}

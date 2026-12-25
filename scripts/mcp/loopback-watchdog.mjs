@@ -140,6 +140,7 @@ export class LoopbackWatchdog {
         KB_CACHE_DAEMON_TOKEN: this.token,
       },
       stdio: 'inherit',
+      windowsHide: true,
     });
     this.child.once?.('exit', () => {
       if (this.status !== 'stopped' && this.status !== 'alert_only') this.child = null;

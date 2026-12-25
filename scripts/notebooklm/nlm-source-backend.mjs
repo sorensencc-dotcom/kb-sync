@@ -248,6 +248,7 @@ export function queryNotebookBackend(notebookId, question, opts = {}) {
   const result = spawn(bash, [CHAT_BRIDGE, notebookId, question], {
     encoding: 'utf8',
     timeout: opts.timeoutMs ?? 90000,
+    windowsHide: true,
   });
   if (result?.error) throw result.error;
   if (result?.status !== 0) {

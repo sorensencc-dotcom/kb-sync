@@ -43,7 +43,7 @@ function frontmatterDate(text) {
 
 /** One `git log` pass: rel path (under wikiDir) -> last commit ms. */
 export function gitLastCommitTimes(wikiDir) {
-  const r = spawnSync('git', ['log', '--format=@%ct', '--name-only', '--relative', '--', '.'], { cwd: wikiDir, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
+  const r = spawnSync('git', ['log', '--format=@%ct', '--name-only', '--relative', '--', '.'], { cwd: wikiDir, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, windowsHide: true });
   const times = new Map();
   if (r.status !== 0) return times;
   let t = 0;

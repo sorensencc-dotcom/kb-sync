@@ -13,7 +13,7 @@ const forbidden = /(?:\bnlm(?:\.exe)?\s+source\s+(?:delete|remove)\b|\bnlm_sourc
 function trackedFiles() {
   const stagedOnly = process.argv.includes('--staged');
   const args = stagedOnly ? ['diff', '--cached', '--name-only', '--diff-filter=ACM'] : ['ls-files'];
-  return execFileSync('git', args, { cwd: repoRoot, encoding: 'utf8', maxBuffer: CLI_MAX_BUFFER })
+  return execFileSync('git', args, { cwd: repoRoot, encoding: 'utf8', maxBuffer: CLI_MAX_BUFFER, windowsHide: true })
     .split(/\r?\n/)
     .map(file => file.trim().replaceAll('\\', '/'))
     .filter(file => file && sourceFile.test(file) && productionRoots.some(root => file.startsWith(root)) && fs.existsSync(path.join(repoRoot, file)));

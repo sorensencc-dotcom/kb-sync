@@ -344,7 +344,7 @@ export function checkSiblingPatterns(changedFiles, repoRoot) {
     try {
       const fullSourcePath = path.join(repoRoot, cleanFile);
       if (fs.existsSync(fullSourcePath)) {
-        const diff = execSync(`git diff -U0 HEAD -- "${cleanFile}"`, { cwd: repoRoot, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'] });
+        const diff = execSync(`git diff -U0 HEAD -- "${cleanFile}"`, { cwd: repoRoot, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'], windowsHide: true });
         isSigChange = /^\+.*export\s+(function|class|const|interface|default|async|type|let|var)/im.test(diff);
         if (isSigChange) {
           modifiedSymbols = extractExportedSymbolsFromDiff(diff);

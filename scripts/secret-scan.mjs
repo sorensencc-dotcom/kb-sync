@@ -14,7 +14,7 @@ const ALLOWLIST = [
 ];
 
 function stagedFiles() {
-  return execFileSync('git', ['diff', '--cached', '--name-only', '--diff-filter=ACM', '--ignore-submodules=all', '-z'], { encoding: 'utf8', maxBuffer: CLI_MAX_BUFFER })
+  return execFileSync('git', ['diff', '--cached', '--name-only', '--diff-filter=ACM', '--ignore-submodules=all', '-z'], { encoding: 'utf8', maxBuffer: CLI_MAX_BUFFER, windowsHide: true })
     .split('\0')
     .filter(Boolean)
     .filter((f) => !/\.(png|jpg|jpeg|gif|ico|lock)$/i.test(f));
@@ -22,7 +22,7 @@ function stagedFiles() {
 
 function stagedContent(file) {
   // A file that cannot be read fails the scan. Skipping it would let its secrets through.
-  return execFileSync('git', ['show', `:${file}`], { encoding: 'utf8', maxBuffer: CLI_MAX_BUFFER });
+  return execFileSync('git', ['show', `:${file}`], { encoding: 'utf8', maxBuffer: CLI_MAX_BUFFER, windowsHide: true });
 }
 
 let hits = [];

@@ -158,6 +158,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
     const result = spawnSync(bashExe, [BRIDGE_SCRIPT, notebookId, attemptPrompt], {
       encoding: 'utf8',
       timeout: Number(process.env.TIMEOUT_MS) || 90000,
+      windowsHide: true,
     });
 
     if (result.error) {
