@@ -1,0 +1,59 @@
+modules/obsidian/providers/localProvider.ts
+  s_b16225b432e450::t_840e458e62f3df 208,223
+modules/obsidian/synthesize-wiki.ts
+  s_13b58fdabe268a::t_19e8d5780c1dfb 313-317,582-583
+"modules/wiki/Iron Command Forge - DS Compliant.dc.html"
+  s_13b58fdabe268a::t_6679e81b26397c 442
+modules/wiki/dashboard.html
+  s_13b58fdabe268a::t_911c1b322c9bb0 1149
+modules/wiki/gated-climb-repair.mjs
+  s_b16225b432e450::t_84e8e7fc3e0f37 269,411
+modules/wiki/pipeline-runner.ts
+  s_b16225b432e450::t_e39c29a98e920a 293,489
+modules/wiki/validate-staging-docs.mjs
+  s_b16225b432e450::t_88c453db33cdfb 971-976
+scripts/build-dag.mjs
+  s_b16225b432e450::t_b4d3f85e128078 60-72
+scripts/lint-baseline.json
+  s_093e4de5cd68bd::t_b0d17796462967 18,92
+scripts/nlm-pack-replace-gate.mjs
+  s_13b58fdabe268a::t_ef987e742a3dac 363-365,367
+scripts/pipeline/sync-rolling-ledgers.mjs
+  s_093e4de5cd68bd::t_9217968d8272b2 370,372-374,511
+scripts/schedule-task-wrapper-KB-Sync-Wiki-Automate.ps1
+  s_b16225b432e450::t_dbccb3be1136ed 23,25-26,30,33-34,38-43
+scripts/validate-drive-findings.mjs
+  s_13b58fdabe268a::t_129eebfaf14fa7 378
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "01e0d897fbe730456933a5f4253d6fcf76bcd8c3",
+  "prompts": {},
+  "sessions": {
+    "s_093e4de5cd68bd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7f5d7e4b-6839-4171-ae51-27cb55a10307",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    },
+    "s_13b58fdabe268a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7d760baf-6b6f-4258-bece-25469b6318e0",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    },
+    "s_b16225b432e450": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1dcad9dc-0ccd-49ee-9111-704e5e3e3a42",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
