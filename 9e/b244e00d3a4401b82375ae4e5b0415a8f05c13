@@ -1,0 +1,20 @@
+evals/README.md
+  h_5c172e9b435f5a 1-21
+evals/cases.mjs
+  h_5c172e9b435f5a 1-350
+evals/run-evals.mjs
+  h_5c172e9b435f5a 1-69
+package.json
+  h_5c172e9b435f5a 181
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9eb244e00d3a4401b82375ae4e5b0415a8f05c13",
+  "prompts": {},
+  "humans": {
+    "h_5c172e9b435f5a": {
+      "author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
