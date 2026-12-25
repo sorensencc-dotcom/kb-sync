@@ -1,0 +1,21 @@
+scripts/nlm-pack-count-check.mjs
+  s_e0a13823ef1d15::t_c891f0b88c0401 422,430-434,448-487,493-494
+scripts/notebooklm/chat-injection-runner.mjs
+  s_e0a13823ef1d15::t_f8f5a615717de6 737,762-779,790,949-951,1163
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3cbd70579c0726312d35ed2a883353e9bd66303b",
+  "prompts": {},
+  "sessions": {
+    "s_e0a13823ef1d15": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bc4b8700-a346-4203-83d6-940a2bed7bf2",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
