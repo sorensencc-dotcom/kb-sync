@@ -1,0 +1,27 @@
+modules/cache/db-schema.mjs
+  s_73e554ccf5490a::t_08737b04af7982 77-88
+modules/cache/vector-store.mjs
+  s_73e554ccf5490a::t_28fd6513aab8b1 279-280,284,288,306-330
+scripts/build-dag.mjs
+  s_73e554ccf5490a::t_5afd8e4e349c7f 31-59,61-71
+scripts/mcp-memory-server.mjs
+  s_73e554ccf5490a::t_a7adbc306a81f2 623-627,629,631-639
+scripts/notebooklm/nlm-source-backend.mjs
+  s_73e554ccf5490a::t_ed7c621f863f2c 190-198,200-216
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c32b31deb464666371a5350b23da16fe3a8b74b1",
+  "prompts": {},
+  "sessions": {
+    "s_73e554ccf5490a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dda8ad7e-a1a2-47ba-ab2f-51ce4831cdeb",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
