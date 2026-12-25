@@ -153,6 +153,7 @@ export async function runNightlyDag(options: NightlyDagOptions = {}): Promise<Da
       save();
 
       let nlmAuthOk = false;
+      let nlmIngestOk = false;
       let anyFailed = false;
       let anyDegraded = false;
 
@@ -169,17 +170,24 @@ export async function runNightlyDag(options: NightlyDagOptions = {}): Promise<Da
 
       const runStage = async (
         name: string,
-        opts: { nlm?: boolean; requiresNlmAuth?: boolean; softFail?: boolean } ,
+        opts: { nlm?: boolean; requiresNlmAuth?: boolean; requiresNlmIngest?: boolean; softFail?: boolean } ,
         fn: () => Promise<string> | string,
       ) => {
         if (options.resume && sameModePrev?.stages?.[name]?.status === 'ok') {
           state.stages[name] = { ...sameModePrev.stages[name], resumed: true };
           if (name === 'nlm_auth_gate') nlmAuthOk = true;
+          if (name === 'nlm_nightly_ingest') nlmIngestOk = true;
           save();
           return;
         }
         if (opts.requiresNlmAuth && !nlmAuthOk) {
           state.stages[name] = { status: 'skipped', at: stamp(), detail: 'skipped: nlm_auth_gate did not pass' };
+          anyDegraded = true;
+          save();
+          return;
+        }
+        if (opts.requiresNlmIngest && !nlmIngestOk) {
+          state.stages[name] = { status: 'skipped', at: stamp(), detail: 'skipped: nlm_nightly_ingest did not pass' };
           anyDegraded = true;
           save();
           return;
@@ -195,6 +203,7 @@ export async function runNightlyDag(options: NightlyDagOptions = {}): Promise<Da
             : await execBody();
           state.stages[name] = { status: 'ok', at: stamp(), detail };
           if (name === 'nlm_auth_gate') nlmAuthOk = true;
+          if (name === 'nlm_nightly_ingest') nlmIngestOk = true;
         } catch (err: any) {
           const msg = redactCredentialsInText(String(err?.message || err));
           if (opts.softFail) {
@@ -254,15 +263,15 @@ export async function runNightlyDag(options: NightlyDagOptions = {}): Promise<Da
           runCmd('pwsh', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', path.join(repoRoot, 'scripts', 'notebooklm', 'kb-sync-nightly.ps1')]),
         );
 
-        await runStage('nlm_pack_count', { nlm: true, requiresNlmAuth: true, softFail: true }, () =>
+        await runStage('nlm_pack_count', { nlm: true, requiresNlmAuth: true, requiresNlmIngest: true, softFail: true }, () =>
           runCmd('npm', ['run', 'nlm:pack-count']),
         );
 
-        await runStage('nlm_chat_inject', { nlm: true, requiresNlmAuth: true }, () =>
+        await runStage('nlm_chat_inject', { nlm: true, requiresNlmAuth: true, requiresNlmIngest: true }, () =>
           runCmd('npm', ['run', 'nlm:chat:inject']),
         );
 
-        await runStage('trm_chat_archive', { nlm: true, requiresNlmAuth: true, softFail: true }, () => {
+        await runStage('trm_chat_archive', { nlm: true, requiresNlmAuth: true, requiresNlmIngest: true, softFail: true }, () => {
           if (options.skipTrm) return 'skipped (--skip-trm)';
           const script = path.join(trmRoot, 'schedule-task-wrapper-TRM-Notebooklm-Chat-Archive.ps1');
           if (!fs.existsSync(script)) return `skipped (missing ${script})`;
