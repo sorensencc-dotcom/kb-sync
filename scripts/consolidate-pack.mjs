@@ -16,7 +16,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { NOTEBOOK_TARGETS, resolveNotebookId, resolveCategoryKey, getMasterKbExclusions } from '../core/config.mjs';
-import { partitionPackIntoChunks } from '../core/nlm-chunker.mjs';
+import { partitionPackIntoChunks, MAX_PACK_BYTES, MAX_FACT_REGISTRY_BYTES } from '../core/nlm-chunker.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -26,8 +26,7 @@ const logInfo = (msg) => console.log(`${COLOR.green}[CONSOLIDATE-PACK] [INFO]${C
 const logWarn = (msg) => console.log(`${COLOR.yellow}[CONSOLIDATE-PACK] [WARN]${COLOR.reset} ${msg}`);
 const logError = (msg) => console.error(`${COLOR.red}[CONSOLIDATE-PACK] [ERROR]${COLOR.reset} ${msg}`);
 
-export const MAX_FACT_REGISTRY_BYTES = 38 * 1024; // 38 KiB ceiling for fact registry
-export const MAX_PACK_BYTES = 380 * 1024; // 380 KiB chunk ceiling
+export { MAX_FACT_REGISTRY_BYTES, MAX_PACK_BYTES };
 
 export const THEMATIC_PACK_MAP = [
   {
