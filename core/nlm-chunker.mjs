@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 
-export const MAX_PACK_BYTES = 380 * 1024; // 380 KiB hard chunk ceiling
+export const MAX_PACK_BYTES = 340 * 1024; // 340 KiB chunk ceiling (10 KiB headroom below 350 KiB audit gate)
 export const MAX_FACT_REGISTRY_BYTES = 38 * 1024; // 38 KiB ceiling for fact registry
 
 export function computeSha256(content) {
