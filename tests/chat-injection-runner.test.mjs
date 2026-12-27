@@ -20,6 +20,8 @@ import {
   filterPrimarySources,
   selectBaselineDeltaSources,
   resolveTurnSourceIds,
+  listNotebookSources,
+  resolveSourceListTimeoutMs,
 } from '../scripts/notebooklm/chat-injection-runner.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -530,6 +532,24 @@ describe('Chat Injection Runner & Cluster Parity Audit Suite', () => {
       assert.ok(baseline.some((s) => s.id === 'src-log-21-p2'));
       assert.ok(baseline.some((s) => s.id === 'src-log-20'));
       assert.ok(!baseline.some((s) => s.id === 'src-log-18'));
+    });
+  });
+
+  describe('listNotebookSources() timeout', () => {
+    it('defaults to 120000 ms and respects NLM_SOURCE_LIST_TIMEOUT_MS and timeoutMs', () => {
+      assert.equal(resolveSourceListTimeoutMs({}), 120000);
+      assert.equal(resolveSourceListTimeoutMs({ NLM_SOURCE_LIST_TIMEOUT_MS: '180000' }), 180000);
+
+      const seen = [];
+      const mockSpawn = (_cmd, _args, opts) => {
+        seen.push(opts.timeout);
+        return { status: 0, stdout: '[]', stderr: '' };
+      };
+
+      assert.deepEqual(listNotebookSources('nb-1', { spawnFn: mockSpawn, env: {} }), []);
+      assert.deepEqual(listNotebookSources('nb-1', { spawnFn: mockSpawn, env: { NLM_SOURCE_LIST_TIMEOUT_MS: '150000' } }), []);
+      assert.deepEqual(listNotebookSources('nb-1', { spawnFn: mockSpawn, timeoutMs: 210000 }), []);
+      assert.deepEqual(seen, [120000, 150000, 210000]);
     });
   });
 });

@@ -577,11 +577,21 @@ export function buildSourceFilter(sources, options = {}) {
   };
 }
 
+export function resolveSourceListTimeoutMs(env = process.env) {
+  const parsed = Number(env?.NLM_SOURCE_LIST_TIMEOUT_MS);
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : 120000;
+}
+
 // Throws when the source list cannot be read, so the runner can record why.
-export function listNotebookSources(notebookUuid) {
-  const res = spawnSync('nlm', ['source', 'list', notebookUuid, '--json'], {
+export function listNotebookSources(notebookUuid, options = {}) {
+  const spawnFn = options.spawnFn || spawnSync;
+  const parsedOptTimeout = Number(options.timeoutMs);
+  const timeoutMs = Number.isFinite(parsedOptTimeout) && parsedOptTimeout > 0
+    ? parsedOptTimeout
+    : resolveSourceListTimeoutMs(options.env);
+  const res = spawnFn('nlm', ['source', 'list', notebookUuid, '--json'], {
     encoding: 'utf8',
-    timeout: 30000,
+    timeout: timeoutMs,
     maxBuffer: 64 * 1024 * 1024,
     windowsHide: true,
   });

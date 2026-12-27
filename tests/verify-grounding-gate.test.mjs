@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { resolveGroundingPrompt, resolveGroundingQuestion } from '../scripts/notebooklm/verify-grounding-gate.mjs';
+import { resolveBridgeTimeoutMs, resolveGroundingPrompt, resolveGroundingQuestion } from '../scripts/notebooklm/verify-grounding-gate.mjs';
 import { filterUnminedQuestions, recordMinedQuestion } from '../scripts/mining/mining-question-manifest.mjs';
 import { KB_TESTING_SANDBOX_UUID } from '../scripts/notebooklm/sandbox-contract.mjs';
 
@@ -118,4 +118,12 @@ test('filterUnminedQuestions deduplicates kb-sync entity prompts within 24h even
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
+});
+
+test('resolveBridgeTimeoutMs gives outer spawnSync headroom over run-nlm-chat.sh TIMEOUT_MS', () => {
+  assert.equal(resolveBridgeTimeoutMs({}), 120000);
+  assert.equal(resolveBridgeTimeoutMs({ TIMEOUT_MS: '90000' }), 120000);
+  assert.equal(resolveBridgeTimeoutMs({ TIMEOUT_MS: '120000' }), 150000);
+  assert.equal(resolveBridgeTimeoutMs({ TIMEOUT_MS: '90000', GROUNDING_BRIDGE_TIMEOUT_MS: '180000' }), 180000);
+  assert.equal(resolveBridgeTimeoutMs({ TIMEOUT_MS: '90000', GROUNDING_BRIDGE_TIMEOUT_MS: '90000' }), 120000);
 });

@@ -94,6 +94,16 @@ export function resolveGroundingQuestion(targetNotebookId, timestampStr = timest
   };
 }
 
+export function resolveBridgeTimeoutMs(env = process.env) {
+  const parsedInner = Number(env?.TIMEOUT_MS);
+  const innerTimeoutMs = Number.isFinite(parsedInner) && parsedInner > 0 ? parsedInner : 90000;
+  const parsedOuter = Number(env?.GROUNDING_BRIDGE_TIMEOUT_MS);
+  if (Number.isFinite(parsedOuter) && parsedOuter > 0) {
+    return Math.max(parsedOuter, innerTimeoutMs + 30000);
+  }
+  return innerTimeoutMs + 30000;
+}
+
 export function resolveGroundingPrompt(targetNotebookId, timestampStr = timestamp, options = {}) {
   return resolveGroundingQuestion(targetNotebookId, timestampStr, options).prompt;
 }
@@ -157,7 +167,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
 
     const result = spawnSync(bashExe, [BRIDGE_SCRIPT, notebookId, attemptPrompt], {
       encoding: 'utf8',
-      timeout: Number(process.env.TIMEOUT_MS) || 90000,
+      timeout: resolveBridgeTimeoutMs(),
       windowsHide: true,
     });
 
