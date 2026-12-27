@@ -6684,3 +6684,25 @@ New staging includes 3 additional files compared to previous snapshot (85 files 
   - `wiki/kb-sync/wiki/.PerformanceBaselines.md`
   - `wiki/kb-sync/wiki/.GeneratedManifest.md`
   - `wiki/Index.md`
+
+## [2026-12-27 04:01] auto-synthesize
+
+- Provider: `offline-template` (`offline-scaffold-v1`)
+- Session Hash: `e608c6e980f9090c`
+- Staging Path: `c:/dev/kb-sync/obsidian/vault/_kb-sync-staging/kb-sync/20261226-230100`
+- Proposals Accepted: 13 (0 rejected)
+- Created/Updated Files:
+  - `wiki/kb-sync/wiki/.CoverageReport.md`
+  - `wiki/kb-sync/wiki/.CrossRepoDriftReport.md`
+  - `wiki/kb-sync/wiki/.FleetWikiSyncReport.md`
+  - `wiki/kb-sync/wiki/.Gitattributes.md`
+  - `wiki/kb-sync/wiki/.Gitguardian.md`
+  - `wiki/kb-sync/wiki/.Gitignore.md`
+  - `wiki/kb-sync/wiki/.Gitleaksignore.md`
+  - `wiki/kb-sync/wiki/.NlmQuarantine.md`
+  - `wiki/kb-sync/wiki/.PerformanceBaselines.md`
+  - `wiki/kb-sync/wiki/BuildDagSchemaPath.Test.md`
+  - `wiki/kb-sync/wiki/.GeneratedManifest.md`
+  - `wiki/kb-sync/wiki/RfcGap05CicFordExecutiveDynamicsPoliticsCicFordExecutiveDynamicsPCa5b88f3.md`
+  - `wiki/kb-sync/wiki/RfcGap06WillowRunVideosWillowRunVideosDynamicGap4523529f.md`
+  - `wiki/Index.md`
