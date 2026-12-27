@@ -221,7 +221,7 @@ export function clearQuarantine(notebookId, quarantineFile = resolveQuarantineFi
 export function persistClusterTelemetry(payload, statusFile = SYNC_STATUS_FILE) {
   updateJsonLocked(statusFile, (status) => {
     Object.assign(status, payload);
-    status.status = (payload.failed || 0) > 0 ? 'FAILED' : 'SUCCESS';
+    status.status = ((payload.failed || 0) > 0 || (payload.rollingLedgerFailed || 0) > 0) ? 'FAILED' : 'SUCCESS';
     return status;
   });
 }
@@ -589,7 +589,7 @@ export async function executeClusterSync(options = {}) {
 
   if (mode === 'catchup' && notebooks.length === 0) {
     logInfo(`[CATCHUP-NOMINAL] 0 quarantined or dropped notebooks found. Clean state verified.`);
-    return { mode, targetCount: 0, succeeded: 0, failed: 0, results: [] };
+    return { mode, targetCount: 0, succeeded: 0, failed: 0, rollingLedgerFailed: 0, results: [] };
   }
 
   if (!isDryRun && options.checkAuth) {
@@ -617,19 +617,26 @@ export async function executeClusterSync(options = {}) {
     }
   }
 
+  let rollingLedgerFailed = 0;
   if (!isDryRun && !options.skipRollingLedgerSync) {
     try {
-      const { syncRollingLedgers } = await import('./sync-rolling-ledgers.mjs');
-      const rollingRes = await syncRollingLedgers({
+      const syncRollingLedgersFn = options.syncRollingLedgersFn
+        || (await import('./sync-rolling-ledgers.mjs')).syncRollingLedgers;
+      const rollingRes = await syncRollingLedgersFn({
         dryRun: isDryRun,
         cli: options.cli || 'nlm',
         force: Boolean(options.forceRollingLedgerSync),
       });
-      logInfo(`[ROLLING-LEDGER-SYNC] Processed ${rollingRes.total} ledgers: ${rollingRes.synced} synced, ${rollingRes.skipped} skipped, ${rollingRes.failed === 0 ? '0 failures' : `${rollingRes.failed} failed`}.`);
+      rollingLedgerFailed = Number(rollingRes?.failed || 0);
+      logInfo(`[ROLLING-LEDGER-SYNC] Processed ${rollingRes.total} ledgers: ${rollingRes.synced} synced, ${rollingRes.skipped} skipped, ${rollingLedgerFailed === 0 ? '0 failures' : `${rollingLedgerFailed} failed`}.`);
+      if (rollingLedgerFailed > 0 && options.failOnRollingLedgerSync) {
+        throw new Error(`ROLLING_LEDGER_SYNC_FAILED: ${rollingLedgerFailed} ledger(s) failed`);
+      }
     } catch (rollingErr) {
       if (options.failOnRollingLedgerSync) {
         throw new Error(`ROLLING_LEDGER_SYNC_FAILED: ${rollingErr.message}`);
       }
+      rollingLedgerFailed = Math.max(rollingLedgerFailed, 1);
       logWarn(`[ROLLING-LEDGER-SYNC] Rolling ledger sync pass failed: ${rollingErr.message}`);
     }
   }
@@ -643,8 +650,9 @@ export async function executeClusterSync(options = {}) {
   let succeeded = 0;
   let failed = 0;
 
+  const sweepFn = options.sweepFn || runNotebookSweep;
   for (const nb of notebooks) {
-    const res = await runNotebookSweep(nb, { isDryRun, mode });
+    const res = await sweepFn(nb, { isDryRun, mode });
     results.push(res);
     if (res.status === 'SUCCESS') succeeded++;
     else failed++;
@@ -663,20 +671,22 @@ export async function executeClusterSync(options = {}) {
     total: notebooks.length,
     succeeded,
     failed,
+    rollingLedgerFailed,
     results,
   };
   validateRuntimeStatusPayload(statusPayload, contract);
 
   try {
-    persistClusterTelemetry(statusPayload);
+    persistClusterTelemetry(statusPayload, options.statusFile || SYNC_STATUS_FILE);
   } catch (_) {}
 
-  return { mode, targetCount: notebooks.length, succeeded, failed, results };
+  return { mode, targetCount: notebooks.length, succeeded, failed, rollingLedgerFailed, results };
 }
 
-/** Exit 1 when any notebook failed. Every notebook still runs first (fail-soft sweep). */
+/** Exit 1 when any notebook or rolling ledger failed. Every notebook still runs first (fail-soft sweep). */
 export function clusterSyncExitCode(out) {
-  return out && out.failed > 0 ? 1 : 0;
+  if (!out) return 0;
+  return ((out.failed || 0) > 0 || (out.rollingLedgerFailed || 0) > 0) ? 1 : 0;
 }
 
 // CLI invocation

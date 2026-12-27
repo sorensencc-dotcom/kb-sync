@@ -362,7 +362,7 @@ test('syncRollingLedgers synchronizes dirty ledgers and persists state', async (
 });
 
 test('cluster-sync-runner wire-in executes without error on dryRun and supports skip flag', async () => {
-  const { executeClusterSync } = await import('../scripts/pipeline/cluster-sync-runner.mjs');
+  const { executeClusterSync, clusterSyncExitCode } = await import('../scripts/pipeline/cluster-sync-runner.mjs');
 
   const res = await executeClusterSync({
     mode: 'catchup',
@@ -372,6 +372,36 @@ test('cluster-sync-runner wire-in executes without error on dryRun and supports 
 
   assert.equal(res.mode, 'catchup');
   assert.equal(typeof res.targetCount, 'number');
+  assert.equal(clusterSyncExitCode({ succeeded: 15, failed: 0, rollingLedgerFailed: 0 }), 0);
+  assert.equal(clusterSyncExitCode({ succeeded: 15, failed: 0, rollingLedgerFailed: 1 }), 1);
+});
+
+test('clusterSyncExitCode fails when executeClusterSync records rollingRes.failed > 0', async () => {
+  const { executeClusterSync, clusterSyncExitCode } = await import('../scripts/pipeline/cluster-sync-runner.mjs');
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'cluster-rolling-fail-'));
+  const statusFile = path.join(tmpDir, 'sync-status.json');
+  try {
+    const out = await executeClusterSync({
+      mode: 'ops',
+      dryRun: false,
+      notebook: 'ironledger',
+      checkAuth: false,
+      skipDriveSync: true,
+      skipConsolidate: true,
+      statusFile,
+      syncRollingLedgersFn: async () => ({ total: 7, synced: 0, skipped: 6, failed: 1, results: [] }),
+      sweepFn: async (nb) => ({ key: nb.key, uuid: nb.uuid, status: 'SUCCESS', error: null }),
+    });
+    assert.equal(out.succeeded, 1);
+    assert.equal(out.failed, 0);
+    assert.equal(out.rollingLedgerFailed, 1);
+    assert.equal(clusterSyncExitCode(out), 1);
+    const saved = JSON.parse(fs.readFileSync(statusFile, 'utf8'));
+    assert.equal(saved.status, 'FAILED');
+    assert.equal(saved.rollingLedgerFailed, 1);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
 });
 
 function tempLedgerPath(sourceTitle) {
