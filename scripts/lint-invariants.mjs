@@ -19,7 +19,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
-import { BASELINE_PATH, applyBaseline, checkUnlockedReadModifyWrite, checkMissingMaxBuffer, checkRuleTable, checkUnreachedTests, toRepoKey } from './lint-ratchet.mjs';
+import { BASELINE_PATH, applyBaseline, checkUnlockedReadModifyWrite, checkMissingMaxBuffer, checkRuleTable, checkUnreachedTests, checkUnreachedTestBaselineShrinks, loadBaseBaseline, toRepoKey } from './lint-ratchet.mjs';
 import { CLI_MAX_BUFFER } from '../core/spawn-cli.mjs';
 import { ALLOWED_CATEGORIES, ALLOWED_STATUSES } from '../modules/wiki/frontmatter.mjs';
 
@@ -831,6 +831,16 @@ if (process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(__fi
     violations.push(...checkDuplicateNotebookTargets(categoriesData, manifestData));
     violations.push(...checkRepoTrackedGeneratedWikiStubs(REPO_ROOT));
     violations.push(...checkRepoUnreferencedPackExports(REPO_ROOT));
+    const baseResult = loadBaseBaseline(REPO_ROOT);
+    if (baseResult.error) {
+      violations.push({
+        rule: 'unreached-test-baseline-grew',
+        file: BASELINE_PATH,
+        message: `[LINT_UNREACHED_TEST_BASELINE_GREW] ${BASELINE_PATH}: Unable to determine base baseline to verify 'no-unreached-tests' did not grow: ${baseResult.error}`,
+      });
+    } else {
+      violations.push(...checkUnreachedTestBaselineShrinks(baseline, baseResult.baseline));
+    }
     const ruleSources = ['lint-invariants.mjs', 'lint-ratchet.mjs'].map((name) => fs.readFileSync(path.join(__dirname, name), 'utf8'));
     violations.push(...checkRuleTable('CLAUDE.md', fs.readFileSync(path.join(REPO_ROOT, 'CLAUDE.md'), 'utf8'), ruleSources));
   }

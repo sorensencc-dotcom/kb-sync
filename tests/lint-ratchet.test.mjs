@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { applyBaseline, checkMissingMaxBuffer, checkRuleTable, checkUnlockedReadModifyWrite, checkUnreachedTests } from '../scripts/lint-ratchet.mjs';
+import { applyBaseline, checkMissingMaxBuffer, checkRuleTable, checkUnlockedReadModifyWrite, checkUnreachedTests, checkUnreachedTestBaselineShrinks } from '../scripts/lint-ratchet.mjs';
 
 const lint = (source) => checkUnlockedReadModifyWrite('scripts/sample.mjs', source);
 
@@ -91,4 +91,65 @@ test('rule table: flags an unlisted rule and a listed code nothing reports', () 
   assert.equal(messages.length, 2);
   assert.match(messages[0], /LINT_NEW is enforced but not listed/);
   assert.match(messages[1], /LINT_GONE is listed but no rule reports it/);
+});
+
+test('unreached-tests baseline ratchet: flags adding a new entry', () => {
+  const base = { 'no-unreached-tests': { 'tests/sync-rolling-ledgers.test.mjs': 1 } };
+  const current = {
+    'no-unreached-tests': {
+      'tests/sync-rolling-ledgers.test.mjs': 1,
+      'tests/archive-rolling-docs.test.mjs': 1,
+    },
+  };
+  const found = checkUnreachedTestBaselineShrinks(current, base);
+  assert.equal(found.length, 1);
+  assert.match(found[0].message, /LINT_UNREACHED_TEST_BASELINE_GREW/);
+  assert.match(found[0].message, /tests\/archive-rolling-docs\.test\.mjs/);
+  assert.match(found[0].message, /package\.json script that both test:all and CI run/);
+});
+
+test('unreached-tests baseline ratchet: flags increasing an existing count', () => {
+  const base = { 'no-unreached-tests': { 'tests/archive-rolling-docs.test.mjs': 1 } };
+  const current = { 'no-unreached-tests': { 'tests/archive-rolling-docs.test.mjs': 2 } };
+  const found = checkUnreachedTestBaselineShrinks(current, base);
+  assert.equal(found.length, 1);
+  assert.match(found[0].message, /LINT_UNREACHED_TEST_BASELINE_GREW/);
+  assert.match(found[0].message, /tests\/archive-rolling-docs\.test\.mjs/);
+  assert.match(found[0].message, /from 1 to 2/);
+  assert.match(found[0].message, /package\.json script that both test:all and CI run/);
+});
+
+test('unreached-tests baseline ratchet: allows removing entries', () => {
+  const base = {
+    'no-unreached-tests': {
+      'tests/archive-rolling-docs.test.mjs': 1,
+      'tests/trm-drive-ingest.test.mjs': 1,
+    },
+  };
+  const current = { 'no-unreached-tests': { 'tests/archive-rolling-docs.test.mjs': 1 } };
+  assert.deepEqual(checkUnreachedTestBaselineShrinks(current, base), []);
+});
+
+test('unreached-tests baseline ratchet: allows unchanged entries', () => {
+  const base = {
+    'no-unreached-tests': {
+      'tests/archive-rolling-docs.test.mjs': 1,
+      'tests/verify-grounding-gate.test.mjs': 1,
+    },
+  };
+  assert.deepEqual(checkUnreachedTestBaselineShrinks(base, base), []);
+});
+
+test('unreached-tests baseline ratchet: leaves other baseline rules unaffected', () => {
+  const base = {
+    'no-default-max-buffer': { 'scripts/example.mjs': 1 },
+    'no-unlocked-read-modify-write': { 'scripts/example.mjs': 1 },
+    'no-unreached-tests': { 'tests/archive-rolling-docs.test.mjs': 1 },
+  };
+  const current = {
+    'no-default-max-buffer': { 'scripts/example.mjs': 3, 'scripts/new.mjs': 1 },
+    'no-unlocked-read-modify-write': { 'scripts/example.mjs': 2 },
+    'no-unreached-tests': { 'tests/archive-rolling-docs.test.mjs': 1 },
+  };
+  assert.deepEqual(checkUnreachedTestBaselineShrinks(current, base), []);
 });
