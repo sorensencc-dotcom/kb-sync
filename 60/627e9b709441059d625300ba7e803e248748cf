@@ -1,0 +1,23 @@
+modules/wiki/nightly-dag.ts
+  s_1a6c70a831d2a8::t_c84543161cfe7f 283-284
+scripts/trm-gap-backlog.mjs
+  s_1a6c70a831d2a8::t_95bbb3d14ff0b2 81-83,88-93,97,120-122
+tests/trm/gap-backlog.test.mjs
+  s_1a6c70a831d2a8::t_a14bd0c9142f17 87-111
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "60627e9b709441059d625300ba7e803e248748cf",
+  "prompts": {},
+  "sessions": {
+    "s_1a6c70a831d2a8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2c8bdb7d-ee5c-415f-8cc2-e5cd4d9ec720",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
