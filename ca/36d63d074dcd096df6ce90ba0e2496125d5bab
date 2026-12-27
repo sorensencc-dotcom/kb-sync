@@ -1,0 +1,24 @@
+scripts/notebooklm/chat-injection-runner.mjs
+  h_5c172e9b435f5a 580-584,586-592,594
+scripts/notebooklm/verify-grounding-gate.mjs
+  h_5c172e9b435f5a 97-106,170
+scripts/pipeline/cluster-sync-runner.mjs
+  h_5c172e9b435f5a 224,592,620,623-625,630-634,639,653,655,674,680,683,686,688-689
+tests/chat-injection-runner.test.mjs
+  h_5c172e9b435f5a 23-24,537-554
+tests/sync-rolling-ledgers.test.mjs
+  h_5c172e9b435f5a 365,375-404
+tests/verify-grounding-gate.test.mjs
+  h_5c172e9b435f5a 6,122-129
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ca36d63d074dcd096df6ce90ba0e2496125d5bab",
+  "prompts": {},
+  "humans": {
+    "h_5c172e9b435f5a": {
+      "author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
