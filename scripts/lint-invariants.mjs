@@ -19,7 +19,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
-import { BASELINE_PATH, applyBaseline, checkUnlockedReadModifyWrite, checkMissingMaxBuffer, checkRuleTable, checkUnreachedTests, toRepoKey } from './lint-ratchet.mjs';
+import { BASELINE_PATH, applyBaseline, checkEvalHarnessReached, checkUnlockedReadModifyWrite, checkMissingMaxBuffer, checkRuleTable, checkUnreachedTests, toRepoKey } from './lint-ratchet.mjs';
 import { CLI_MAX_BUFFER } from '../core/spawn-cli.mjs';
 import { ALLOWED_CATEGORIES, ALLOWED_STATUSES } from '../modules/wiki/frontmatter.mjs';
 
@@ -831,6 +831,10 @@ if (process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(__fi
     violations.push(...checkDuplicateNotebookTargets(categoriesData, manifestData));
     violations.push(...checkRepoTrackedGeneratedWikiStubs(REPO_ROOT));
     violations.push(...checkRepoUnreferencedPackExports(REPO_ROOT));
+    const ciWorkflowPath = path.join(REPO_ROOT, '.github', 'workflows', 'test-suite.yml');
+    const ciWorkflowText = fs.existsSync(ciWorkflowPath) ? fs.readFileSync(ciWorkflowPath, 'utf8') : '';
+    const { scripts = {} } = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'package.json'), 'utf8'));
+    violations.push(...checkEvalHarnessReached(ciWorkflowText, scripts));
     const ruleSources = ['lint-invariants.mjs', 'lint-ratchet.mjs'].map((name) => fs.readFileSync(path.join(__dirname, name), 'utf8'));
     violations.push(...checkRuleTable('CLAUDE.md', fs.readFileSync(path.join(REPO_ROOT, 'CLAUDE.md'), 'utf8'), ruleSources));
   }

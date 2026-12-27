@@ -10,7 +10,7 @@ node evals/run-evals.mjs --case KBS-E03
 node evals/run-evals.mjs --json
 ```
 
-Exits `0` when all selected evals pass, `1` if any fail.
+Exits `0` when all selected evals pass, `1` if any fail. The full eval suite runs automatically in CI and `npm run test:all` (via `postlint:invariants`).
 
 ## Cases
 

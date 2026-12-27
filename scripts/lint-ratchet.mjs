@@ -141,6 +141,85 @@ export function checkUnreachedTests(testPaths, workflowSources, scripts) {
     }));
 }
 
+function stripShellComments(text) {
+  return String(text ?? '')
+    .split(/\r?\n/)
+    .map((line) => line.replace(/(^|\s)#.*$/, '$1'))
+    .join('\n');
+}
+
+function commandSegments(text) {
+  return stripShellComments(text)
+    .split(/\r?\n|&&|\|\||[;|]/)
+    .map((segment) => segment.trim().replace(/^(?:-\s+)?run:\s*/, '').trim())
+    .filter(Boolean);
+}
+
+function hasCaseFilter(args) {
+  return /(?:^|\s)--case(?:=|\s|$)/.test(args);
+}
+
+function isFullEvalCommand(segment) {
+  const match = segment.match(/^node\s+(?:--[\w=-]+\s+)*(?:\.\/)?evals\/run-evals\.mjs(?:\s+(.*))?$/);
+  if (!match) return false;
+  return !hasCaseFilter(match[1] ?? '');
+}
+
+function reachesFullEval(entryCommands, scripts) {
+  const seen = new Set();
+  const queue = [...entryCommands];
+  for (let i = 0; i < queue.length; i++) {
+    for (const segment of commandSegments(queue[i])) {
+      if (isFullEvalCommand(segment)) return true;
+      const npmRun = segment.match(/^npm\s+(?:(?:-s|--silent)\s+)?run(?:-script)?\s+(?:(?:-s|--silent)\s+)?([\w:-]+)(.*)$/)
+        ?? segment.match(/^npm\s+(?:(?:-s|--silent)\s+)?(test)(.*)$/);
+      if (!npmRun) continue;
+      const [, name, rest = ''] = npmRun;
+      if (hasCaseFilter(rest)) continue;
+      for (const hook of [name, `pre${name}`, `post${name}`]) {
+        if (!seen.has(hook) && typeof scripts[hook] === 'string') {
+          seen.add(hook);
+          queue.push(scripts[hook]);
+        }
+      }
+    }
+  }
+  return false;
+}
+
+/**
+ * Flags the eval harness (eval:kbs) if it no longer runs the full suite or is
+ * disconnected from either .github/workflows/test-suite.yml or test:all.
+ * Follows npm run chains as well as pre<name> / post<name> lifecycle hooks.
+ */
+export function checkEvalHarnessReached(workflowText, scripts = {}) {
+  const fix = 'Connect npm run eval:kbs to a package.json script that both test:all and .github/workflows/test-suite.yml run.';
+  const violations = [];
+  const evalScript = scripts?.['eval:kbs'];
+  if (typeof evalScript !== 'string' || !commandSegments(evalScript).some(isFullEvalCommand)) {
+    violations.push({
+      rule: 'no-unreached-eval',
+      file: 'package.json',
+      message: `[LINT_NO_UNREACHED_EVAL] package.json: scripts.eval:kbs must run evals/run-evals.mjs without --case. ${fix}`,
+    });
+  }
+  if (!reachesFullEval([workflowText], scripts)) {
+    violations.push({
+      rule: 'no-unreached-eval',
+      file: '.github/workflows/test-suite.yml',
+      message: `[LINT_NO_UNREACHED_EVAL] .github/workflows/test-suite.yml: CI does not reach the full eval runner. ${fix}`,
+    });
+  }
+  if (typeof scripts?.['test:all'] !== 'string' || !reachesFullEval(['npm run test:all'], scripts)) {
+    violations.push({
+      rule: 'no-unreached-eval',
+      file: 'package.json',
+      message: `[LINT_NO_UNREACHED_EVAL] package.json: test:all does not reach the full eval runner. ${fix}`,
+    });
+  }
+  return violations;
+}
+
 /** Flags a lint code the rule table does not list, and a listed code no rule reports. */
 export function checkRuleTable(tablePath, tableText, ruleSources) {
   const codes = (text) => new Set(text.match(/\bLINT_[A-Z_]+\b/g) ?? []);
