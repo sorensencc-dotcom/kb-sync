@@ -104,10 +104,14 @@ export function parseGapsRegistry(filePath) {
       continue;
     }
     // Handle Markdown list format: - [/] [GAP-01] **Topic**: Details (Drafted: [RFC](path))
-    const listMatch = trimmed.match(/^-\s*\[([ x/.-]*)\]\s*\[(GAP-[0-9]{2,3}(?:-[A-Z0-9]+)?)\]\s*\*\*([^*]+)\*\*:\s*(.*)$/i);
+    const listMatch = trimmed.match(/^-\s*\[([ xX/~.-]*)\]\s*\[(GAP-[0-9]{2,3}(?:-[A-Z0-9]+)?)\]\s*\*\*(.+?)\*\*:\s*(.*)$/i);
     if (listMatch) {
       const statusMark = listMatch[1].trim().toLowerCase();
-      const status = (statusMark === 'x') ? 'resolved' : 'active';
+      const status =
+        statusMark === 'x' ? 'resolved' :
+        statusMark === '~' ? 'backlog' :
+        statusMark === '/' ? 'in-progress' :
+        'active';
       let rawTopic = listMatch[3].trim().replace(/:\s*$/, '').replace(/\(\s*([^)]*?)\s*:\s*\)/g, '($1)').trim();
       let rawDetails = listMatch[4].trim();
       

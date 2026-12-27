@@ -222,6 +222,13 @@ export async function triageGapAgainstCache(dbInstance, gap, options = {}) {
     query = `${gap.title} ${gap.description}`.replace(/[[\]()#*]/g, ' ').trim();
   }
 
+  const targetLimit = options.limit || 5;
+  const searchLimit = targetLimit * 3;
+  const isCircularResearchArtifact = (doc) => {
+    const p = String(doc?.file_path || doc?.id || '').replace(/\\/g, '/').toLowerCase();
+    return p.includes('/wiki/research/rfc-') || p.startsWith('wiki/research/rfc-') || p.includes('trm-gap-brief-');
+  };
+
   // 1. Lexical search via SQLite FTS5
   let lexicalHits = [];
   if (dbInstance) {
@@ -229,12 +236,14 @@ export async function triageGapAgainstCache(dbInstance, gap, options = {}) {
       const searchRes = handleQueryContextCache(dbInstance, {
         query,
         category: 'all',
-        limit: options.limit || 5
+        limit: searchLimit
       });
 
       if (!searchRes.isError && searchRes.content?.[0]?.text) {
         try {
-          lexicalHits = JSON.parse(searchRes.content[0].text);
+          lexicalHits = JSON.parse(searchRes.content[0].text)
+            .filter((d) => !isCircularResearchArtifact(d))
+            .slice(0, targetLimit);
         } catch {}
       }
     } catch {}
@@ -253,13 +262,13 @@ export async function triageGapAgainstCache(dbInstance, gap, options = {}) {
       });
 
       const vectorHits = searchDenseVectors(dbInstance, embeddingRes.vector, {
-        limit: options.limit || 5,
-      });
+        limit: searchLimit,
+      }).filter((d) => !isCircularResearchArtifact(d)).slice(0, targetLimit);
 
       if (vectorHits.length > 0) {
         matchedDocuments = reciprocalRankFusion(lexicalHits, vectorHits, {
           k: 60,
-          limit: options.limit || 5,
+          limit: targetLimit,
         });
         retrievalMode = 'hybrid-rrf';
       }
