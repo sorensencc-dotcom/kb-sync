@@ -13,6 +13,9 @@ export { atomicRenameSync };
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const defaultRootDir = path.resolve(__dirname, '../..');
+// Schemas ship with this repo, so find them from this file, not from rootDir:
+// rootDir is the workspace above the repo, or a test's temp dir.
+const SCHEMA_DIR = path.resolve(__dirname, '..', 'schemas');
 
 export function getPaths(rootDir = defaultRootDir) {
   const nlmDir = path.join(rootDir, '.nlm_pack');
@@ -84,8 +87,8 @@ export function ensureDirs(rootDir = defaultRootDir) {
 
 
 export function validateGeneration(rootDir, genDirName) {
-  const dagSchemaPath = path.join(rootDir, 'schemas', 'dag.schema.v2.json');
-  const adjSchemaPath = path.join(rootDir, 'schemas', 'adjacency.schema.v2.json');
+  const dagSchemaPath = path.join(SCHEMA_DIR, 'dag.schema.v2.json');
+  const adjSchemaPath = path.join(SCHEMA_DIR, 'adjacency.schema.v2.json');
   if (!fs.existsSync(dagSchemaPath)) {
     throw new Error(`Missing required DAG schema: ${dagSchemaPath}`);
   }
