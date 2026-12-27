@@ -280,8 +280,8 @@ export async function runNightlyDag(options: NightlyDagOptions = {}): Promise<Da
 
         await runStage('drift_and_trm_triage', { softFail: true }, () => {
           const d = runCmd('npm', ['run', 'kb:drift'], repoRoot, true);
-          // The nightly resolver takes 5 gaps, so 2 from the backlog leave room for new ones.
-          const b = runCmd('npm', ['run', 'trm:backlog', '--', '--promote', '2', '--apply'], repoRoot, true);
+          // Auto-resume promotion from backlog whenever active [ ] / [/] count drops below 15.
+          const b = runCmd('npm', ['run', 'trm:backlog', '--', '--promote', '2', '--max-active', '15', '--apply'], repoRoot, true);
           const t = runCmd('npm', ['run', 'trm:triage', '--', '--provider=auto'], repoRoot, true);
           return `${d}; ${b}; ${t}`;
         });
