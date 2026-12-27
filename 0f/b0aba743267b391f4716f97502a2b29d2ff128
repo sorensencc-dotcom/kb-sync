@@ -1,0 +1,22 @@
+modules/trm/web-search-fallback.mjs
+  h_5c172e9b435f5a 39-67,120,149,166
+package.json
+  h_5c172e9b435f5a 43
+scripts/notebooklm/replace-pack-family-cli.mjs
+  h_5c172e9b435f5a 4,6,14-24,26,28,30-47,50-54,57-58,60,90-101,103-109,111-149,151-153
+tests/replace-pack-family-cli.test.mjs
+  h_5c172e9b435f5a 1-99
+tests/web-search-fallback.test.mjs
+  h_5c172e9b435f5a 172-228
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0fb0aba743267b391f4716f97502a2b29d2ff128",
+  "prompts": {},
+  "humans": {
+    "h_5c172e9b435f5a": {
+      "author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
