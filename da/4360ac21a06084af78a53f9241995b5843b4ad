@@ -1,0 +1,16 @@
+package.json
+  h_5c172e9b435f5a 110
+tests/source-domain-policy.test.mjs
+  h_5c172e9b435f5a 1-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "da4360ac21a06084af78a53f9241995b5843b4ad",
+  "prompts": {},
+  "humans": {
+    "h_5c172e9b435f5a": {
+      "author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
