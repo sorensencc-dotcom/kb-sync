@@ -36,6 +36,35 @@ function isHttpUrl(url) {
   return typeof url === 'string' && /^https?:\/\//i.test(url);
 }
 
+const BOT_WALL_PATTERNS = [
+  /please verify that you are not a robot/i,
+  /verify you are human/i,
+  /enable javascript and cookies to continue/i,
+  /attention required!\s*\|\s*cloudflare/i,
+  /checking your browser before accessing/i,
+  /\bjust a moment\.{3}/i,
+  /access denied.*(?:captcha|bot|cloudflare|akamai)/i,
+  /\b(?:recaptcha|hcaptcha|turnstile)\b.*\b(?:challenge|verify|robot)\b/i,
+];
+
+/**
+ * Returns true if a search result's title or text is a CAPTCHA / bot-wall interstitial.
+ * @param {unknown} result
+ * @returns {boolean}
+ */
+function isBotWallOrCaptcha(result) {
+  if (!result || typeof result !== 'object') return false;
+  const parts = [
+    result.title,
+    result.snippet,
+    ...(Array.isArray(result.excerpts) ? result.excerpts : []),
+  ]
+    .filter((v) => typeof v === 'string' && v.length > 0)
+    .join(' ');
+  if (!parts) return false;
+  return BOT_WALL_PATTERNS.some((re) => re.test(parts));
+}
+
 /**
  * Best-effort temp file cleanup.
  * @param {string} tempFile
@@ -88,7 +117,7 @@ export function searchWebFallback(query, options = {}) {
 
       if (Array.isArray(parsed.results) && parsed.results.length > 0) {
         return parsed.results
-          .filter((r) => isHttpUrl(r?.url))
+          .filter((r) => isHttpUrl(r?.url) && !isBotWallOrCaptcha(r))
           .slice(0, limit)
           .map((r) => ({
             id: r.url,
@@ -117,7 +146,7 @@ export function searchWebFallback(query, options = {}) {
 
     if (Array.isArray(parsed.results) && parsed.results.length > 0) {
       return parsed.results
-        .filter((r) => isHttpUrl(r?.url))
+        .filter((r) => isHttpUrl(r?.url) && !isBotWallOrCaptcha(r))
         .slice(0, limit)
         .map((r) => ({
           id: r.url,
@@ -134,4 +163,4 @@ export function searchWebFallback(query, options = {}) {
   return [];
 }
 
-export { clampLimit, sanitizeQuery, isHttpUrl };
+export { clampLimit, sanitizeQuery, isHttpUrl, isBotWallOrCaptcha };

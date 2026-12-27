@@ -169,4 +169,61 @@ describe('searchWebFallback hardening', () => {
     assert.equal(low.length, 1);
     assert.ok(seenArgs.includes('1'));
   });
+
+  test('CAPTCHA and bot-wall interstitials are filtered out in both providers', () => {
+    const runMock = (cmd, args) => {
+      if (cmd === 'parallel-cli') {
+        const outPath = args[args.indexOf('-o') + 1];
+        fs.writeFileSync(
+          outPath,
+          JSON.stringify({
+            results: [
+              {
+                url: 'https://cloud.google.com/docs?q=notebook',
+                title: 'Google Cloud Documentation',
+                excerpts: ['Please verify that you are not a robot to view search results.']
+              },
+              {
+                url: 'https://blocked.example/cf',
+                title: 'Attention Required! | Cloudflare',
+                excerpts: ['Enable JavaScript and cookies to continue']
+              },
+              {
+                url: 'https://real.example/docs',
+                title: 'Real Engineering Doc',
+                excerpts: ['Deterministic AST context graph']
+              }
+            ]
+          })
+        );
+        return;
+      }
+      return JSON.stringify({
+        results: [
+          {
+            url: 'https://tiny-bot.example/',
+            title: 'Verify you are human',
+            snippet: 'reCAPTCHA challenge required'
+          },
+          {
+            url: 'https://tiny-real.example/',
+            title: 'Valid TinyFish Hit',
+            snippet: 'Clean technical reference'
+          }
+        ]
+      });
+    };
+
+    const pResults = searchWebFallback('notebook', { execFileSync: runMock });
+    assert.equal(pResults.length, 1);
+    assert.equal(pResults[0].id, 'https://real.example/docs');
+
+    const tExec = (cmd, args) => {
+      if (cmd === 'parallel-cli') throw new Error('force tinyfish');
+      return runMock(cmd, args);
+    };
+    const tResults = searchWebFallback('notebook', { execFileSync: tExec });
+    assert.equal(tResults.length, 1);
+    assert.equal(tResults[0].id, 'https://tiny-real.example/');
+  });
 });
