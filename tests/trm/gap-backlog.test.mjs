@@ -84,3 +84,28 @@ test('promote does not queue the same gap twice', () => withRepo([open(1), backl
   promoteGaps(gapsPath, 5, { apply: true });
   assert.deepEqual(rows(), [`- [ ] ${body(2)}`, open(1), backlog(1), backlog(2)]);
 }));
+
+test('promote pauses at maxActive and auto-resumes when queue drains below it', () => withRepo(
+  [open(1), open(2), backlog(3), backlog(4)],
+  ({ gapsPath }) => {
+    const paused = promoteGaps(gapsPath, 2, { apply: true, maxActive: 2 });
+    assert.equal(paused.promoted, 0);
+    assert.equal(paused.pausedByMaxActive, 2);
+    const resumed = promoteGaps(gapsPath, 2, { apply: true, maxActive: 3 });
+    assert.equal(resumed.promoted, 1);
+  }
+));
+
+test('promote skips [FACT], [ARCHIVE], and [REPAIR] tagged backlog lines', () => withRepo(
+  [
+    `- [~] ${body(1)} [FACT] (Drafted: [RFC](${LINK}))`,
+    `- [~] ${body(2)} [ARCHIVE] (Drafted: [RFC](${LINK}))`,
+    `- [~] ${body(3)} [REPAIR] (Drafted: [RFC](${LINK}))`,
+    backlog(4),
+  ],
+  ({ gapsPath, rows }) => {
+    const result = promoteGaps(gapsPath, 3, { apply: true });
+    assert.equal(result.promoted, 1);
+    assert.equal(rows()[0], `- [ ] ${body(4)}`);
+  }
+));

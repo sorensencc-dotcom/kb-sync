@@ -78,16 +78,23 @@ export function demoteGaps(gapsPath, texts, { repoRoot, apply = false }) {
   });
 }
 
-export function promoteGaps(gapsPath, count, { apply = false } = {}) {
+const NON_PROMOTABLE_TAG = /\[(FACT|ARCHIVE|REPAIR)\]/;
+
+export function promoteGaps(gapsPath, count, { apply = false, maxActive = Infinity } = {}) {
   return editRegistry(gapsPath, apply, (lines) => {
     const heading = lines.indexOf(QUEUE_HEADING);
     if (heading === -1) throw new Error(`"${QUEUE_HEADING}" not found in ${gapsPath}`);
     const isBacklog = (line) => line.startsWith('- [~]');
-    const queued = new Set(lines.filter((line) => /^- \[[ /]\]/.test(line)).map(gapText));
+    const activeLines = lines.filter((line) => /^- \[[ /]\]/.test(line));
+    if (activeLines.length >= maxActive) {
+      return { lines, result: { promoted: 0, remaining: lines.filter(isBacklog).length, active: activeLines.length, pausedByMaxActive: maxActive } };
+    }
+    const allowance = Number.isFinite(maxActive) ? Math.min(count, maxActive - activeLines.length) : count;
+    const queued = new Set(activeLines.map(gapText));
     const promoted = [];
     const rest = lines.filter((line) => {
       const text = gapText(line);
-      if (!isBacklog(line) || promoted.length >= count || queued.has(text)) return true;
+      if (!isBacklog(line) || NON_PROMOTABLE_TAG.test(line) || promoted.length >= allowance || queued.has(text)) return true;
       queued.add(text);
       promoted.push(`- [ ] ${text}`);
       return false;
@@ -110,7 +117,9 @@ function main(argv) {
     const { notFound, hasFindings, ...counts } = demoteGaps(gapsPath, texts, { repoRoot, apply });
     result = { ...counts, notFound: notFound.length, hasFindings: hasFindings.length };
   } else if (/^\d+$/.test(value('--promote') ?? '')) {
-    result = promoteGaps(gapsPath, Number(value('--promote')), { apply });
+    const maxActiveRaw = value('--max-active');
+    const maxActive = /^\d+$/.test(maxActiveRaw ?? '') ? Number(maxActiveRaw) : Infinity;
+    result = promoteGaps(gapsPath, Number(value('--promote')), { apply, maxActive });
   } else {
     throw new Error('Use --demote <file> or --promote <n>');
   }
