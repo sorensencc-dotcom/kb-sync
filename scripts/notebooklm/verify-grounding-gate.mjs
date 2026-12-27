@@ -94,14 +94,21 @@ export function resolveGroundingQuestion(targetNotebookId, timestampStr = timest
   };
 }
 
+// run-nlm-chat.sh makes two NLM calls in a row (query, then source list), and
+// each one gets its own TIMEOUT_MS. The outer limit has to cover both plus
+// startup, or a slow query followed by a slow source list is killed mid-run.
+export const BRIDGE_NLM_CALLS = 2;
+export const BRIDGE_STARTUP_HEADROOM_MS = 30000;
+
 export function resolveBridgeTimeoutMs(env = process.env) {
   const parsedInner = Number(env?.TIMEOUT_MS);
   const innerTimeoutMs = Number.isFinite(parsedInner) && parsedInner > 0 ? parsedInner : 90000;
+  const floorMs = innerTimeoutMs * BRIDGE_NLM_CALLS + BRIDGE_STARTUP_HEADROOM_MS;
   const parsedOuter = Number(env?.GROUNDING_BRIDGE_TIMEOUT_MS);
   if (Number.isFinite(parsedOuter) && parsedOuter > 0) {
-    return Math.max(parsedOuter, innerTimeoutMs + 30000);
+    return Math.max(parsedOuter, floorMs);
   }
-  return innerTimeoutMs + 30000;
+  return floorMs;
 }
 
 export function resolveGroundingPrompt(targetNotebookId, timestampStr = timestamp, options = {}) {
