@@ -1,0 +1,25 @@
+obsidian/vault/wiki/Index.md
+  s_1a6c70a831d2a8::t_e567252aedefaf 16,19,21-22
+obsidian/vault/wiki/Log.md
+  s_1a6c70a831d2a8::t_d7b3b7a818080d 6687-6708
+obsidian/vault/wiki/kb-sync/wiki/Index.md
+  s_1a6c70a831d2a8::t_7cee2a2e837d5e 16,19,21-22
+trm-research-gaps.md
+  s_1a6c70a831d2a8::t_c4b2a56e256a67 26,46,194,297,411,438-439,466,504-505
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "79a5e0412e4619a648b8a00fe0ce4dcafa118a6a",
+  "prompts": {},
+  "sessions": {
+    "s_1a6c70a831d2a8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2c8bdb7d-ee5c-415f-8cc2-e5cd4d9ec720",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
