@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { resolveBridgeTimeoutMs, resolveGroundingPrompt, resolveGroundingQuestion } from '../scripts/notebooklm/verify-grounding-gate.mjs';
+import { fileURLToPath } from 'node:url';
+import { BRIDGE_NLM_CALLS, resolveBridgeTimeoutMs, resolveGroundingPrompt, resolveGroundingQuestion } from '../scripts/notebooklm/verify-grounding-gate.mjs';
 import { filterUnminedQuestions, recordMinedQuestion } from '../scripts/mining/mining-question-manifest.mjs';
 import { KB_TESTING_SANDBOX_UUID } from '../scripts/notebooklm/sandbox-contract.mjs';
 
@@ -120,10 +121,16 @@ test('filterUnminedQuestions deduplicates kb-sync entity prompts within 24h even
   }
 });
 
-test('resolveBridgeTimeoutMs gives outer spawnSync headroom over run-nlm-chat.sh TIMEOUT_MS', () => {
-  assert.equal(resolveBridgeTimeoutMs({}), 120000);
-  assert.equal(resolveBridgeTimeoutMs({ TIMEOUT_MS: '90000' }), 120000);
-  assert.equal(resolveBridgeTimeoutMs({ TIMEOUT_MS: '120000' }), 150000);
-  assert.equal(resolveBridgeTimeoutMs({ TIMEOUT_MS: '90000', GROUNDING_BRIDGE_TIMEOUT_MS: '180000' }), 180000);
-  assert.equal(resolveBridgeTimeoutMs({ TIMEOUT_MS: '90000', GROUNDING_BRIDGE_TIMEOUT_MS: '90000' }), 120000);
+test('resolveBridgeTimeoutMs covers both run-nlm-chat.sh NLM calls (query + source list) plus headroom', () => {
+  assert.equal(resolveBridgeTimeoutMs({}), 210000);
+  assert.equal(resolveBridgeTimeoutMs({ TIMEOUT_MS: '90000' }), 210000);
+  assert.equal(resolveBridgeTimeoutMs({ TIMEOUT_MS: '120000' }), 270000);
+  assert.equal(resolveBridgeTimeoutMs({ TIMEOUT_MS: '90000', GROUNDING_BRIDGE_TIMEOUT_MS: '300000' }), 300000);
+  assert.equal(resolveBridgeTimeoutMs({ TIMEOUT_MS: '90000', GROUNDING_BRIDGE_TIMEOUT_MS: '120000' }), 210000);
+});
+
+test('run-nlm-chat.sh still makes exactly the two NLM calls resolveBridgeTimeoutMs budgets for', () => {
+  const bridge = fs.readFileSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../scripts/notebooklm/run-nlm-chat.sh'), 'utf8');
+  const calls = bridge.split('\n').filter((l) => !l.trim().startsWith('#') && /\bnlm_(chat|source_list)_json\s+"/.test(l));
+  assert.equal(calls.length, BRIDGE_NLM_CALLS);
 });
