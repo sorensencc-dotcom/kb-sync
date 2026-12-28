@@ -1,0 +1,21 @@
+tests/modules/test-notebooklm-ingest.sh
+  s_3d38bac7e15d1b::t_3cdc2f34c00922 177,182,263,268
+modules/notebooklm/ingest-notebooklm.sh
+  s_3d38bac7e15d1b::t_9c3c352b88cff5 429-431,435
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a668bbbc78e37637bf129f99b807f030566d3f46",
+  "prompts": {},
+  "sessions": {
+    "s_3d38bac7e15d1b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a956a126-35be-4c43-8cad-7bac2d057604",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
