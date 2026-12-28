@@ -914,7 +914,8 @@ if (process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(__fi
     violations.push(...checkRepoTrackedGeneratedWikiStubs(REPO_ROOT));
     violations.push(...checkRepoUnreferencedPackExports(REPO_ROOT));
     const ciWorkflowPath = path.join(REPO_ROOT, '.github', 'workflows', 'test-suite.yml');
-    const ciWorkflowText = fs.readFileSync(ciWorkflowPath, 'utf8') ? fs.readFileSync(ciWorkflowPath, 'utf8') : '';
+    // A missing workflow reads as empty, so checkEvalHarnessReached reports LINT_NO_UNREACHED_EVAL instead of the lint crashing.
+    const ciWorkflowText = fs.existsSync(ciWorkflowPath) ? fs.readFileSync(ciWorkflowPath, 'utf8') : '';
     const { scripts: pkgScripts = {} } = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'package.json'), 'utf8'));
     violations.push(...checkEvalHarnessReached(ciWorkflowText, pkgScripts));
     violations.push(...checkRepoUndeclaredImports(REPO_ROOT, targetFiles));

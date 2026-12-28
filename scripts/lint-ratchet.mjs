@@ -422,13 +422,25 @@ function resolveBaseCommit(repoRoot, env) {
       // Fall back to fetching the base branch below.
     }
 
+    // On a push to main, the branch tip is the commit under test, so a branch
+    // fallback that resolves to HEAD would compare the baseline with itself.
     const branch = env.GITHUB_BASE_REF || 'main';
+    let head = null;
+    try {
+      head = runGit(repoRoot, ['rev-parse', 'HEAD']);
+    } catch {
+      // No HEAD: any fetched branch tip is a real base.
+    }
     try {
       runGit(repoRoot, ['fetch', '--no-tags', '--depth=1', 'origin', branch]);
-      if (commitExists(repoRoot, 'FETCH_HEAD')) {
-        return { ref: runGit(repoRoot, ['rev-parse', 'FETCH_HEAD']) };
+      for (const candidate of ['FETCH_HEAD', `origin/${branch}`]) {
+        if (!commitExists(repoRoot, candidate)) continue;
+        const ref = runGit(repoRoot, ['rev-parse', candidate]);
+        if (ref === head) {
+          return { error: `Could not fetch base commit ${sha}, and branch ${branch} resolves to the commit under test (${ref}), so there is nothing to compare against.` };
+        }
+        return { ref };
       }
-      if (commitExists(repoRoot, `origin/${branch}`)) return { ref: `origin/${branch}` };
     } catch {
       // Report error below.
     }

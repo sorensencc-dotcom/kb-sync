@@ -1,7 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { applyBaseline, checkBaselineShrinks, checkEvalHarnessReached, checkMissingMaxBuffer, checkMissingWindowsHide, checkRuleTable, checkUnlockedReadModifyWrite, checkUnreachedTests, checkUnreachedTestBaselineShrinks } from '../scripts/lint-ratchet.mjs';
+import os from 'node:os';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { applyBaseline, checkBaselineShrinks, checkEvalHarnessReached, checkMissingMaxBuffer, checkMissingWindowsHide, checkRuleTable, checkUnlockedReadModifyWrite, checkUnreachedTests, checkUnreachedTestBaselineShrinks, loadBaseBaseline } from '../scripts/lint-ratchet.mjs';
+import { CLI_MAX_BUFFER } from '../core/spawn-cli.mjs';
 
 const lint = (source) => checkUnlockedReadModifyWrite('scripts/sample.mjs', source);
 
@@ -226,4 +230,62 @@ test('baseline growth: flags a rule whose total rose, allows moves between files
   assert.match(checkBaselineShrinks({ r: { 'a.mjs': 2, 'b.mjs': 2 } }, base)[0].message, /LINT_BASELINE_GREW.*'r' from 3 to 4/);
   assert.deepEqual(checkBaselineShrinks({ r: { 'renamed.mjs': 2, 'b.mjs': 1 } }, base), []);
   assert.deepEqual(checkBaselineShrinks({ ...base, added: { 'a.mjs': 9 } }, base), []);
+});
+
+function makeBaselineRepo() {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'lint-base-'));
+  const work = path.join(root, 'work');
+  const git = (cwd, ...args) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.invalid', '-c', 'commit.gpgsign=false', ...args], {
+    cwd, encoding: 'utf8', windowsHide: true, maxBuffer: CLI_MAX_BUFFER, stdio: ['ignore', 'pipe', 'pipe'],
+  }).trim();
+  fs.mkdirSync(path.join(work, 'scripts'), { recursive: true });
+  git(work, 'init', '-q', '-b', 'main');
+  const commit = (baseline) => {
+    fs.writeFileSync(path.join(work, 'scripts', 'lint-baseline.json'), JSON.stringify(baseline));
+    git(work, 'add', '-A');
+    git(work, 'commit', '-q', '--no-verify', '-m', 'c');
+    return git(work, 'rev-parse', 'HEAD');
+  };
+  const first = commit({ 'no-unreached-tests': { 'tests/a.test.mjs': 1 } });
+  const second = commit({ 'no-unreached-tests': { 'tests/a.test.mjs': 1, 'tests/b.test.mjs': 1 } });
+  git(root, 'clone', '-q', '--bare', work, 'origin.git');
+  git(work, 'remote', 'add', 'origin', path.join(root, 'origin.git'));
+  const env = (event) => {
+    const eventPath = path.join(root, 'event.json');
+    fs.writeFileSync(eventPath, JSON.stringify(event));
+    return { GITHUB_ACTIONS: 'true', GITHUB_EVENT_PATH: eventPath };
+  };
+  return { root, work, first, second, env, cleanup: () => fs.rmSync(root, { recursive: true, force: true }) };
+}
+
+test('base baseline: a push compares against the before commit', () => {
+  const repo = makeBaselineRepo();
+  try {
+    const result = loadBaseBaseline(repo.work, { env: repo.env({ before: repo.first }) });
+    assert.equal(result.ref, repo.first);
+    assert.deepEqual(result.baseline, { 'no-unreached-tests': { 'tests/a.test.mjs': 1 } });
+  } finally {
+    repo.cleanup();
+  }
+});
+
+test('base baseline: a pull request compares against its base sha', () => {
+  const repo = makeBaselineRepo();
+  try {
+    const result = loadBaseBaseline(repo.work, { env: repo.env({ pull_request: { base: { sha: repo.first } } }) });
+    assert.equal(result.ref, repo.first);
+  } finally {
+    repo.cleanup();
+  }
+});
+
+test('base baseline: a push whose before commit is gone fails instead of comparing HEAD with itself', () => {
+  const repo = makeBaselineRepo();
+  try {
+    const result = loadBaseBaseline(repo.work, { env: repo.env({ before: 'f'.repeat(40) }) });
+    assert.equal(result.baseline, undefined);
+    assert.match(result.error, /resolves to the commit under test/);
+  } finally {
+    repo.cleanup();
+  }
 });
