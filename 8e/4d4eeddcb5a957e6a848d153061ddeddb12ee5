@@ -1,0 +1,14 @@
+modules/cache/db-schema.mjs
+  h_5c172e9b435f5a 115-117
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8e4d4eeddcb5a957e6a848d153061ddeddb12ee5",
+  "prompts": {},
+  "humans": {
+    "h_5c172e9b435f5a": {
+      "author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
