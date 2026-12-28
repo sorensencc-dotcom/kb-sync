@@ -1,0 +1,100 @@
+.github/workflows/test-suite.yml
+  h_5c172e9b435f5a 31-36,95-136
+CLAUDE.md
+  h_5c172e9b435f5a 18-19,26-27,29-30
+modules/compactor/skeletonizer.mjs
+  h_5c172e9b435f5a 83
+modules/notebooklm/ingest-notebooklm.sh
+  h_5c172e9b435f5a 429-434,438
+modules/obsidian/synthesize-wiki.ts
+  h_5c172e9b435f5a 389-397
+modules/wiki/credential-redaction.mjs
+  h_5c172e9b435f5a 19,21
+package-lock.json
+  h_5c172e9b435f5a 14-15,19,31-32,1083-1085,1088,1241-1253,2432,3025-3027
+package.json
+  h_5c172e9b435f5a 100-101,179-181,184-185,198-199,203
+scripts/lint-baseline.json
+  h_5c172e9b435f5a 93
+scripts/lint-invariants.mjs
+  h_5c172e9b435f5a 20,23,90,94-110,537,544-546,549,552,812-876,917-930
+scripts/lint-ratchet.mjs
+  h_5c172e9b435f5a 6,8,10,13,120-170,186-197,199-205,207,211,341-470
+scripts/lint-repo-syntax.mjs
+  h_5c172e9b435f5a 1-178
+scripts/nlm-pack-replace-gate.mjs
+  h_5c172e9b435f5a 176,424,461
+scripts/notebooklm/chat-injection-runner.mjs
+  h_5c172e9b435f5a 611
+scripts/run-closed-loop-research-v2.mjs
+  h_5c172e9b435f5a 444
+scripts/run-tests.mjs
+  h_5c172e9b435f5a 1-91
+scripts/schedule-task-wrapper-KB-Sync-Mermaid-Map.ps1
+  h_5c172e9b435f5a 20-22,24-29,31-36
+scripts/schedule-task-wrapper-KB-Sync-Wiki-Automate.ps1
+  h_5c172e9b435f5a 20-48
+scripts/test-frontier-rescue.ts
+  h_5c172e9b435f5a 4
+scripts/typecheck.mjs
+  h_5c172e9b435f5a 1-48
+tests/build-dag-cli.test.mjs
+  h_5c172e9b435f5a 5,7-8,10,12,35,45,49,57,61,65
+tests/context-cache.test.ts
+  h_5c172e9b435f5a 201,296
+tests/coverage-audit.test.ts
+  h_5c172e9b435f5a 13-19
+tests/dag-builder.test.mjs
+  h_5c172e9b435f5a 6,8-10,16-21,76,82,97,118,132,198,219,263,272,278
+tests/helpers/dag-workspace.mjs
+  h_5c172e9b435f5a 1-37
+tests/kb-sync-cli-integration.test.ts
+  h_5c172e9b435f5a 180,184
+tests/lint-invariants.test.mjs
+  h_5c172e9b435f5a 13,358-374,523-530
+tests/lint-ratchet.test.mjs
+  h_5c172e9b435f5a 4,145-229
+tests/lint-repo-syntax.test.mjs
+  h_5c172e9b435f5a 1-94
+tests/modules/test-notebooklm-ingest.sh
+  h_5c172e9b435f5a 20-24
+tests/notebooklm-and-wiki-contracts.test.mjs
+  h_5c172e9b435f5a 1-107
+tests/pipeline-and-pack-contracts.test.mjs
+  h_5c172e9b435f5a 1-69
+tests/quarantine.json
+  h_5c172e9b435f5a 1-15
+tests/run-tests.test.mjs
+  h_5c172e9b435f5a 1-46
+tests/scheduled-cluster-sync-stale-guide.test.mjs
+  h_5c172e9b435f5a 9,20-24
+tests/test_wsl_path_normalization.sh
+  h_5c172e9b435f5a 2-3,6-7,9-14,18-51
+tests/trm-and-dag-contracts.test.mjs
+  h_5c172e9b435f5a 1-87
+tests/trm-drive-gdoc-export.test.mjs
+  h_5c172e9b435f5a 49,174,200
+tests/trm-gaps-rfc-links.test.mjs
+  h_5c172e9b435f5a 10-61,76,81-82
+tests/trm/trm-diff-ingestion.test.mjs
+  h_5c172e9b435f5a 231,254,284,301-321,324,328,335,346
+tests/watch-competitors-v2.test.mjs
+  h_5c172e9b435f5a 84
+tests/wiki-metadata-root-causes.test.mjs
+  h_5c172e9b435f5a 23,27-30
+tests/wiki-pipeline-contracts.test.mjs
+  h_5c172e9b435f5a 1-134
+tsconfig.json
+  h_5c172e9b435f5a 1-18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e452c75737f9c36218d9b2fe09ae1ab3fee1435b",
+  "prompts": {},
+  "humans": {
+    "h_5c172e9b435f5a": {
+      "author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
