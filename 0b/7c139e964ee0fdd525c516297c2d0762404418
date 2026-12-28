@@ -1,0 +1,22 @@
+.github/workflows/test-suite.yml
+  s_f7957543e6923c::t_330f1b3ee45cbe 106,120-122,173
+tests/trm-ACT-20261227-kbsync-races-shell-tests-ci.test.mjs
+  s_f7957543e6923c::t_5ea504d81ffdbc 3-12,20,22-26,29-30
+  s_f7957543e6923c::t_4aa557ec761bcf 13-19,27-28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0b7c139e964ee0fdd525c516297c2d0762404418",
+  "prompts": {},
+  "sessions": {
+    "s_f7957543e6923c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bb8e-e309-7cf0-a515-dfa6efaef07f",
+        "model": "gpt-5.6-luna"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
