@@ -1,0 +1,23 @@
+scripts/nlm-pack-count-check.mjs
+  s_7fce84c3ab5867::t_38488c5aff9fd9 183
+state/knowledge-plane-notebooks.json
+  s_7fce84c3ab5867::t_60d0548436db99 29
+tests/nlm-pack-count-check.test.mjs
+  s_7fce84c3ab5867::t_285d17f288e8e3 519-544
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bbea089b5cb329bc25d3f9f4953a85121ed27f14",
+  "prompts": {},
+  "sessions": {
+    "s_7fce84c3ab5867": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d7d403c-c998-4389-9dd3-aa44f1b3e438",
+        "model": "unknown"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
