@@ -113,10 +113,12 @@ export function getDatabase(dbPath = DEFAULT_DB_PATH, options = {}) {
 
   if (!options.readonly) {
     try {
+      db.exec('PRAGMA busy_timeout = 5000;');
+    } catch {}
+    try {
       db.exec(`
         PRAGMA journal_mode = WAL;
         PRAGMA synchronous = NORMAL;
-        PRAGMA busy_timeout = 5000;
       `);
     } catch {}
     db.exec(SCHEMA_SQL);
