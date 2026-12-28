@@ -228,6 +228,7 @@ test('TEST-DIFF-17: runClosedLoopResearch routes --mode active, demotes idle >72
     const resActive = await runClosedLoopResearch({
       mode: 'active',
       baseDir: tmpDir,
+      logFile: path.join(tmpDir, 'Log.md'),
       mockSources: [{ id: 's_new', modified_at: new Date().toISOString() }]
     });
 
@@ -250,6 +251,7 @@ test('TEST-DIFF-17: runClosedLoopResearch routes --mode active, demotes idle >72
     const resWeekly = await runClosedLoopResearch({
       mode: 'weekly',
       baseDir: tmpDir,
+      logFile: path.join(tmpDir, 'Log.md'),
       mockSources: [{ id: 's_weekly_new', modified_at: new Date().toISOString() }]
     });
     assert.equal(resWeekly.results.find(r => r.notebookId === 'nb-active').status, 'SKIPPED_ACTIVE_MODE');
@@ -279,6 +281,7 @@ test('TEST-DIFF-19: Dry-run execution generates zero WAL staging files or disk m
       mode: 'active',
       dryRun: true,
       baseDir: tmpDir,
+      logFile: path.join(tmpDir, 'Log.md'),
       targetNotebook: 'willow-run',
       mockSources: [{ id: 's_dry_run_1', modified_at: new Date().toISOString() }]
     });
@@ -295,21 +298,41 @@ test('TEST-DIFF-19: Dry-run execution generates zero WAL staging files or disk m
   }
 });
 
-test('TEST-DIFF-20: Discovery resolves grounded sources and gaps without synthetic placeholders', () => {
+// These read this machine's research vault and sibling checkouts, which a CI runner does not have.
+const needsWorkspace = { skip: fs.existsSync('C:/dev/sigil-repo') ? false : 'needs the C:/dev workspace' };
+
+test('TEST-DIFF-20: Discovery resolves grounded sources and gaps without synthetic placeholders', needsWorkspace, (t) => {
+  const gapsPath = path.join(process.cwd(), 'trm-research-gaps.md');
+  // The flattener generates these packs, so a fresh checkout has none.
+  const generatedPacks = { meta: 'pack_meta.txt', modules: 'pack_modules.txt' };
+  const discover = (nb) => {
+    if (!generatedPacks[nb]) return getRealSourcesForNotebook(nb, { useCli: false });
+    const repoRoot = process.cwd();
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'trm-diff-20-'));
+    t.after(() => fs.rmSync(tmpDir, { recursive: true, force: true }));
+    fs.mkdirSync(path.join(tmpDir, '.nlm_pack'));
+    fs.writeFileSync(path.join(tmpDir, '.nlm_pack', generatedPacks[nb]), `# ${nb} pack\n\nThe ${nb} pack describes how this workspace is organised and which documents govern it.\n`);
+    process.chdir(tmpDir);
+    try {
+      return getRealSourcesForNotebook(nb, { useCli: false });
+    } finally {
+      process.chdir(repoRoot);
+    }
+  };
   const targets = ['willow-run', 'ford-politics', 'post-war', 'cuba-claims', 'skills', 'governance', 'meta', 'modules'];
   for (const nb of targets) {
-    const sources = getRealSourcesForNotebook(nb, { useCli: false });
+    const sources = discover(nb);
     assert.ok(Array.isArray(sources) && sources.length > 0, `Expected real sources for ${nb}`);
     assert.ok(!sources[0].id.includes('_spec.pdf'), `Expected grounded source, got synthetic for ${nb}`);
 
-    const gap = getRealGapForNotebook(nb, path.join(process.cwd(), 'trm-research-gaps.md'), { currentSources: sources });
+    const gap = getRealGapForNotebook(nb, gapsPath, { currentSources: sources });
     assert.ok(gap.targetGap, `Expected targetGap for ${nb}`);
     assert.ok(gap.rawExcerpt, `Expected rawExcerpt for ${nb}`);
     assert.ok(!gap.rawExcerpt.includes('production volume confirmed in sources'), `Expected real gap excerpt for ${nb}`);
   }
 });
 
-test('TEST-DIFF-21: Configured category aliases resolve correctly to canonical domains for discovery and gaps', () => {
+test('TEST-DIFF-21: Configured category aliases resolve correctly to canonical domains for discovery and gaps', needsWorkspace, () => {
   const aliases = ['cuba', 'gov', 'module', 'b24', 'rouge', 'willys', 'living-matrix'];
   for (const alias of aliases) {
     const sources = getRealSourcesForNotebook(alias, { useCli: false });
@@ -320,7 +343,7 @@ test('TEST-DIFF-21: Configured category aliases resolve correctly to canonical d
   }
 });
 
-test('TEST-DIFF-22: Shared gap prefixes disambiguate by keywords and markdown frontmatter gap_id is preserved', () => {
+test('TEST-DIFF-22: Shared gap prefixes disambiguate by keywords and markdown frontmatter gap_id is preserved', needsWorkspace, () => {
   const gapsPath = path.join(process.cwd(), 'trm-research-gaps.md');
   const tmpFixtureDir = fs.mkdtempSync(path.join(os.tmpdir(), 'trm-diff-22-'));
   try {

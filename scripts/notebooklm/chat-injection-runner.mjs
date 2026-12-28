@@ -608,6 +608,7 @@ export function listNotebookSources(notebookUuid, options = {}) {
 // -----------------------------------------------------------------------------
 // 4b. Question Selection (source anchoring, domain routing, dedup)
 // -----------------------------------------------------------------------------
+/** @type {Array<[string, (title: string, source: string) => string]>} */
 const SOURCE_LENSES = [
   ['corroboration', (title, source) => `In ${title}, which claims in the source "${source}" are corroborated or contradicted by the other sources here? Cite each.`],
   ['provenance', (title, source) => `For ${title}, what dates, authors, and primary records does the source "${source}" rest on, and which remain unverified?`],

@@ -10,6 +10,7 @@ import ts from 'typescript';
 import { CLI_MAX_BUFFER } from '../core/spawn-cli.mjs';
 
 export const BASELINE_PATH = 'scripts/lint-baseline.json';
+export const QUARANTINE_PATH = 'tests/quarantine.json';
 
 function parse(filePath, content) {
   const kind = filePath.endsWith('.ts') ? ts.ScriptKind.TS : ts.ScriptKind.JS;
@@ -116,7 +117,57 @@ export function checkMissingMaxBuffer(filePath, content) {
   return violations;
 }
 
-const TEST_FILE = /\.test\.(?:mjs|cjs|js|ts|sh|ps1)$/;
+const SPAWN_CALL = /^(?:execSync|execFileSync|spawnSync|spawn|exec|execFile|execAsync|execFileAsync)$/;
+
+/** Flags child-process calls in production code that omit windowsHide: true (causes Windows console popups). */
+export function checkMissingWindowsHide(filePath, content) {
+  const sourceFile = parse(filePath, content);
+  const violations = [];
+
+  function omitsWindowsHide(node) {
+    const callee = node.expression;
+    const isChildProcess = ts.isIdentifier(callee)
+      || (ts.isPropertyAccessExpression(callee) && /^(?:cp|childProcess|child_process)$/.test(callee.expression.getText(sourceFile)));
+    if (!isChildProcess || !SPAWN_CALL.test(calleeName(callee))) return false;
+
+    const options = node.arguments.slice(1).find((arg) => ts.isObjectLiteralExpression(arg));
+    if (!options) {
+      const optionsIndex = /^exec(?:Sync|Async)?$/.test(calleeName(callee)) ? 1 : 2;
+      const candidate = node.arguments[optionsIndex];
+      return !candidate || ts.isArrowFunction(candidate) || ts.isFunctionExpression(candidate);
+    }
+    return !options.properties.some((prop) => {
+      if (ts.isSpreadAssignment(prop)) return true;
+      const name = prop.name?.getText(sourceFile);
+      return name === 'windowsHide' && ts.isPropertyAssignment(prop) && prop.initializer.getText(sourceFile) === 'true';
+    });
+  }
+
+  function walk(node) {
+    if (ts.isCallExpression(node) && omitsWindowsHide(node)) {
+      violations.push(violation('no-missing-windows-hide', 'LINT_NO_MISSING_WINDOWS_HIDE', filePath, sourceFile, node,
+        `Spawns a subprocess without windowsHide: true, which flashes a console window on Windows. Pass windowsHide: true or use spawnResolvedCli from core/spawn-cli.mjs.`));
+    }
+    ts.forEachChild(node, walk);
+  }
+  walk(sourceFile);
+  return violations;
+}
+
+const TEST_FILE = /\.test\.(?:mjs|cjs|js|ts|sh|ps1)$|-verification\.ts$|(?:^|\/)tests\/(?:.*\/)?test[-_][^/]*\.(?:sh|ps1)$/;
+const DISCOVERY_RUNNER = 'scripts/run-tests.mjs';
+
+export const isTestFile = (file) => TEST_FILE.test(file) && !file.includes('/fixtures/');
+
+/** Tracked files plus new ones git does not ignore, as repo-relative paths. */
+export function listRepoFiles(repoRoot, dirs = []) {
+  return execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard', ...dirs], {
+    cwd: repoRoot,
+    encoding: 'utf8',
+    windowsHide: true,
+    maxBuffer: CLI_MAX_BUFFER,
+  }).split('\0').filter((file) => file && fs.existsSync(path.join(repoRoot, file)));
+}
 
 /** The commands CI runs: every workflow, plus each npm script a workflow reaches. */
 function ciCommands(workflowSources, scripts) {
@@ -132,15 +183,32 @@ function ciCommands(workflowSources, scripts) {
   return commands.join('\n');
 }
 
-/** Flags test files that no CI command names. A test CI never runs protects nothing. */
-export function checkUnreachedTests(testPaths, workflowSources, scripts) {
+/** ciCommands for the workflows and package.json of a repo on disk. */
+export function readCiCommands(repoRoot) {
+  const workflowsDir = path.join(repoRoot, '.github', 'workflows');
+  const workflows = fs.readdirSync(workflowsDir).map((name) => fs.readFileSync(path.join(workflowsDir, name), 'utf8'));
+  return ciCommands(workflows, JSON.parse(fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf8')).scripts);
+}
+
+/**
+ * Flags test files CI never runs. The discovery runner picks up every file that no
+ * other command names, so with it in CI only quarantined files are left.
+ */
+export function checkUnreachedTests(testPaths, workflowSources, scripts, quarantine = {}) {
   const commands = ciCommands(workflowSources, scripts);
+  const runsDiscovery = commands.split('\n').some((line) => line.includes(DISCOVERY_RUNNER) && !line.includes('--windows-only'));
+  const runsWindows = commands.includes(`${DISCOVERY_RUNNER} --windows-only`);
+  const isReached = (file) => {
+    if (commands.includes(file)) return true;
+    if (file in (quarantine.windowsOnly ?? {})) return runsWindows;
+    return runsDiscovery && !(file in (quarantine.quarantined ?? {}));
+  };
   return testPaths
-    .filter((file) => TEST_FILE.test(file) && !commands.includes(file))
+    .filter((file) => isTestFile(file) && !isReached(file))
     .map((file) => ({
       rule: 'no-unreached-tests',
       file,
-      message: `[LINT_NO_UNREACHED_TEST] ${file}: CI never runs this test. Add it to a package.json script that test:all runs: test:invariants for node:test files, test:vitest for vitest files.`,
+      message: `[LINT_NO_UNREACHED_TEST] ${file}: CI never runs this test. Fix it and delete its ${QUARANTINE_PATH} entry, or add it to a package.json script that test:all runs: test:invariants for node:test files, test:vitest for vitest files.`,
     }));
 }
 
@@ -211,6 +279,18 @@ export function checkUnreachedTestBaselineShrinks(currentBaseline, baseBaseline)
     }
   }
   return violations;
+}
+
+/** Flags a rule whose total rose above the base branch. Totals let a file be renamed. */
+export function checkBaselineShrinks(currentBaseline, baseBaseline) {
+  const total = (files) => Object.values(files).reduce((sum, count) => sum + count, 0);
+  return Object.entries(currentBaseline)
+    .filter(([rule, files]) => baseBaseline[rule] && total(files) > total(baseBaseline[rule]))
+    .map(([rule, files]) => ({
+      rule: 'baseline-grew',
+      file: BASELINE_PATH,
+      message: `[LINT_BASELINE_GREW] ${BASELINE_PATH}: the change raised '${rule}' from ${total(baseBaseline[rule])} to ${total(files)}. Fix the new case instead of allowing it.`,
+    }));
 }
 
 function runGit(repoRoot, args) {

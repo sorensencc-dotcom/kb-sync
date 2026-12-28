@@ -10,9 +10,13 @@ const REPO_ROOT = path.resolve(__dirname, "..");
 console.log("[TEST] Running: Coverage audit verification...");
 
 const reportPath = path.join(REPO_ROOT, ".coverage-report.json");
-if (fs.existsSync(reportPath)) {
-  fs.unlinkSync(reportPath);
-}
+// The audit always writes to the repo, so put the committed report back afterwards.
+const committed = fs.existsSync(reportPath) ? fs.readFileSync(reportPath) : null;
+if (committed) fs.unlinkSync(reportPath);
+process.on("exit", () => {
+  if (committed) fs.writeFileSync(reportPath, committed);
+  else fs.rmSync(reportPath, { force: true });
+});
 
 execSync("npx tsx modules/wiki/audit-coverage.ts", { cwd: REPO_ROOT, stdio: "inherit" });
 

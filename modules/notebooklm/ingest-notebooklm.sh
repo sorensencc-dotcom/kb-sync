@@ -426,13 +426,16 @@ replace_pack_sources() {
   for file in "${UPLOAD_FILES[@]}"; do command+=(--pack-file "$file"); done
   if ! result="$(node "${command[@]}")"; then
     log_error "Atomic pack replacement failed: $result"
-    local purged=0
-    if purged="$(printf '%s' "$result" | node -e 'try { const r=JSON.parse(require("fs").readFileSync(0,"utf8")); console.log(Array.isArray(r.purgedSourceIds) ? r.purgedSourceIds.length : 0); } catch (_) { console.log(0); }')"; then
-      :
+    local purged=0 uploaded=0 status="FAILED"
+    if IFS=' ' read -r purged remaining <<< "$(printf '%s' "$result" | node -e 'try { const r=JSON.parse(require("fs").readFileSync(0,"utf8")); console.log((Array.isArray(r.purgedSourceIds)?r.purgedSourceIds.length:0), (Array.isArray(r.remainingSourceIds)?r.remainingSourceIds.length:0)); } catch (_) { console.log("0 0"); }')"; then
+      if [ "${remaining:-0}" -gt 0 ]; then
+        status="PARTIAL_SUCCESS"
+        uploaded="${#UPLOAD_FILES[@]}"
+      fi
     else
       purged=0
     fi
-    write_sync_telemetry "FAILED" "$purged" 0 "$result"
+    write_sync_telemetry "$status" "$purged" "$uploaded" "$result"
     return 1
   fi
   UPLOADED_COUNT=$(printf '%s' "$result" | node -e 'const r=JSON.parse(require("fs").readFileSync(0,"utf8")); console.log(r.newSourceIds.length)')

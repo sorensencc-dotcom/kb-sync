@@ -16,9 +16,9 @@ function userinfoParts(url) {
 }
 
 /**
- * Drop userinfo from a scheme URL: the part between the scheme and the host, ending in @, is removed, so
+ * Drop userinfo from a scheme URL: the part between the scheme and the host, ending in `@`, is removed, so
  * the URL keeps only scheme, host and path.
- * Values without userinfo (including scp-style git@github.com:o/r.git and non-URLs such as "prepare-only")
+ * Values without userinfo (including scp-style `git@github.com:o/r.git` and non-URLs such as "prepare-only")
  * are returned unchanged.
  */
 export function redactRemoteUrl(url) {

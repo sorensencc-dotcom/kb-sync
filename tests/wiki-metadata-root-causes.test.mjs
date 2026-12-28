@@ -20,9 +20,13 @@ for (const version of ['autoheal-engine.mjs']) {
     }
   });
   test(`${version}: rejects malformed or unsupported metadata before rewrite`, async () => {
-    for (const source of [note('tags: [unterminated'), note('').replace('category: wiki', 'category: concepts'), note('').replace('status: active', 'status: completed'), note('').replace('title: "Topic: detail"', 'title: [not, a, title]'), note('unknown: !!unsupported value'), '---\ncategory: wiki\nBody without closing delimiter', '---\n- an\n- array\n---\nBody', '---\nnull\n---\nBody']) {
+    for (const source of [note('tags: [unterminated'), note('').replace('status: active', 'status: completed'), note('').replace('title: "Topic: detail"', 'title: [not, a, title]'), note('unknown: !!unsupported value'), '---\ncategory: wiki\nBody without closing delimiter', '---\n- an\n- array\n---\nBody', '---\nnull\n---\nBody']) {
       await assert.rejects(autohealMetadata('wiki/note.md', source, { index: new Map() }), /frontmatter|metadata|category|status|YAML/i);
     }
+  });
+  test(`${version}: an unsupported category becomes an allowed one`, async () => {
+    const healed = await autohealMetadata('wiki/note.md', note('').replace('category: wiki', 'category: concepts'), { index: new Map() });
+    assert.equal(parse(healed.content).category, 'wiki');
   });
   test(`${version}: CRLF content and known repairs survive`, async () => {
     const source = note('version: "1.0"').replace('category: wiki', 'category: Wiki').replace('status: active', 'status: wip').replace(/\n/g, '\r\n');

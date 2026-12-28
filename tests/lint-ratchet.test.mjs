@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { applyBaseline, checkBaselineShrinks, checkMissingMaxBuffer, checkRuleTable, checkUnlockedReadModifyWrite, checkUnreachedTests, checkUnreachedTestBaselineShrinks } from '../scripts/lint-ratchet.mjs';
+import { applyBaseline, checkBaselineShrinks, checkMissingMaxBuffer, checkMissingWindowsHide, checkRuleTable, checkUnlockedReadModifyWrite, checkUnreachedTests, checkUnreachedTestBaselineShrinks } from '../scripts/lint-ratchet.mjs';
 
 const lint = (source) => checkUnlockedReadModifyWrite('scripts/sample.mjs', source);
 
@@ -162,6 +162,13 @@ test('unreached tests: once CI runs the discovery runner, only quarantined files
   assert.deepEqual(unreached('run: npm run test:discovered'), ['tests/broken.test.mjs', 'tests/win.test.mjs']);
   assert.deepEqual(unreached('run: npm run test:discovered\nrun: node scripts/run-tests.mjs --windows-only'), ['tests/broken.test.mjs']);
   assert.deepEqual(unreached('run: node scripts/run-tests.mjs --windows-only'), ['tests/new.test.mjs', 'tests/broken.test.mjs']);
+});
+
+test('checkMissingWindowsHide flags subprocess calls without windowsHide: true', () => {
+  const bad = `execFileSync('git', ['status'], { encoding: 'utf8' }); spawn('node', ['a.mjs']);`;
+  const good = `execFileSync('git', ['status'], { encoding: 'utf8', windowsHide: true }); spawn('node', ['a.mjs'], { windowsHide: true });`;
+  assert.equal(checkMissingWindowsHide('scripts/a.mjs', bad).length, 2);
+  assert.equal(checkMissingWindowsHide('scripts/a.mjs', good).length, 0);
 });
 
 test('baseline growth: flags a rule whose total rose, allows moves between files and new rules', () => {

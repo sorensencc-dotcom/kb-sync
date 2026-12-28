@@ -46,6 +46,7 @@ Exported Google Doc finding successfully parsed.
     rfcDir,
     debounceMs: 10,
     commit: false,
+    logPath: path.join(tmpDir, 'Log.md'),
     docFetcher
   });
 
@@ -170,6 +171,7 @@ Acceptance Criteria:
     rateLimitBackoffBaseMs: 5,
     maxAttempts: 3,
     commit: false,
+    logPath: path.join(tmpDir, 'Log.md'),
     docFetcher: recoveringFetcher,
     topicTargets: { kb: path.join(tmpDir, 'wiki', 'concepts', '2026-12-13') }
   });
@@ -195,6 +197,7 @@ Acceptance Criteria:
     rateLimitBackoffBaseMs: 5,
     maxAttempts: 2,
     commit: false,
+    logPath: path.join(tmpDir, 'Log.md'),
     docFetcher: always503Fetcher
   });
   assert.equal(exhaustedCalls, 2);

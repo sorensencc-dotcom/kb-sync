@@ -81,6 +81,6 @@ test('dry-run monitors targets without writing watchlist state', async () => awa
   const watchlistPath = path.join(dir, 'watchlist.json');
   const original = validWatchlist({ targets: [{ ...validWatchlist().targets[0], url: 'https://github.com/google/sam' }] });
   fs.writeFileSync(watchlistPath, JSON.stringify(original)); const previous = process.env.DRY_RUN; process.env.DRY_RUN = 'true';
-  try { const result = await monitorCompetitorWatchlist(watchlistPath); assert.equal(result.totalTargets, 1); assert.equal(result.driftsDetected, 1); assert.deepEqual(JSON.parse(fs.readFileSync(watchlistPath, 'utf8')), original); }
+  try { const result = await monitorCompetitorWatchlist(watchlistPath, { forceMock: true }); assert.equal(result.totalTargets, 1); assert.equal(result.driftsDetected, 1); assert.deepEqual(JSON.parse(fs.readFileSync(watchlistPath, 'utf8')), original); }
   finally { if (previous === undefined) delete process.env.DRY_RUN; else process.env.DRY_RUN = previous; }
 }));
