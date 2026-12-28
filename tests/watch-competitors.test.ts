@@ -490,7 +490,9 @@ describe('Production Hardened TRM Watchlist & Sigil Protocol Suite', () => {
   });
 
   describe('6. Live Transport & Fail-Closed Guardrails', () => {
-    it('successfully completes live HTTPS fetch with pinned DNS to public API', async () => {
+    // Calls api.github.com unauthenticated, which rate-limits shared CI runners (HTTP 403).
+    // Opt in with WATCH_LIVE_TEST=1 to run it.
+    it.skipIf(process.env.WATCH_LIVE_TEST !== '1')('successfully completes live HTTPS fetch with pinned DNS to public API', async () => {
       // Integration test against live HTTPS endpoint with pinned DNS
       const zen = await fetchTargetContent({
         target_id: 'github-zen',
