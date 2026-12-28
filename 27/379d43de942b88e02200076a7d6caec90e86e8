@@ -1,0 +1,93 @@
+package-lock.json
+  s_3d38bac7e15d1b::t_24d093496c79bf 14-15,19,31-32,1083-1085,1088,1241-1253,2432,3025-3027
+package.json
+  s_3d38bac7e15d1b::t_b21218f00f1103 100-101,181,183-184,197-198,202
+scripts/run-closed-loop-research-v2.mjs
+  s_3d38bac7e15d1b::t_32cd6f428c5a05 444
+scripts/run-tests.mjs
+  s_3d38bac7e15d1b::t_ecedaecd0a880b 1-91
+scripts/typecheck.mjs
+  s_1268a12f91ea79::t_443636ca7943c6 1-48
+tests/build-dag-cli.test.mjs
+  s_3d38bac7e15d1b::t_3fb2f92576835c 5,7-8,10,12,35,45,49,57,61,65
+tests/context-cache.test.ts
+  s_3d38bac7e15d1b::t_c3668dc0d7af79 201,296
+tests/coverage-audit.test.ts
+  s_3d38bac7e15d1b::t_7205047f899b01 13-19
+tests/dag-builder.test.mjs
+  s_3d38bac7e15d1b::t_3f0e08f65acd7e 6,8-10,16-21,76,82,97,118,132,198,219,263,272,278
+tests/helpers/dag-workspace.mjs
+  s_3d38bac7e15d1b::t_3fcc61b463d23c 1-37
+tests/kb-sync-cli-integration.test.ts
+  s_3d38bac7e15d1b::t_ac61f4dc60f037 180,184
+tests/lint-ratchet.test.mjs
+  s_3d38bac7e15d1b::t_abf56056fd614e 3,167-173
+tests/modules/test-notebooklm-ingest.sh
+  s_3d38bac7e15d1b::t_369b9fa20e3ff2 20-24
+tests/quarantine.json
+  s_3d38bac7e15d1b::t_ecbff15bc24878 1-15
+tests/trm-gaps-rfc-links.test.mjs
+  s_3d38bac7e15d1b::t_5211bc157a7438 10-61,76,81-82
+tests/trm/trm-diff-ingestion.test.mjs
+  s_3d38bac7e15d1b::t_276a4e85f1a6b6 231,254,284,301-321,324,328,335,346
+tests/watch-competitors-v2.test.mjs
+  s_3d38bac7e15d1b::t_501b50c4f071c8 84
+tsconfig.json
+  s_3d38bac7e15d1b::t_8b5029b418d218 1-18
+.github/workflows/test-suite.yml
+  s_3d38bac7e15d1b::t_79751d5551278b 31-36,95-136
+CLAUDE.md
+  s_3d38bac7e15d1b::t_e28e0af9ea4e87 18-19,25-26,28
+modules/compactor/skeletonizer.mjs
+  s_3d38bac7e15d1b::t_f55959f5907d0c 83
+modules/notebooklm/ingest-notebooklm.sh
+  s_3d38bac7e15d1b::t_31b7eedef47048 429-434,438
+modules/obsidian/synthesize-wiki.ts
+  s_3d38bac7e15d1b::t_032c985a5e57a2 389-397
+modules/wiki/credential-redaction.mjs
+  s_3d38bac7e15d1b::t_99f06f232542f3 19,21
+scripts/lint-baseline.json
+  s_3d38bac7e15d1b::t_e76a11c9f0f8dc 93
+scripts/nlm-pack-replace-gate.mjs
+  s_7fce84c3ab5867::t_f14e940053e686 176,424,461
+tests/pipeline-and-pack-contracts.test.mjs
+  s_7fce84c3ab5867::t_b14ddfbda1a6a4 1-69
+tests/scheduled-cluster-sync-stale-guide.test.mjs
+  s_3d38bac7e15d1b::t_9d2b3b414f6de6 9,20-24
+tests/test_wsl_path_normalization.sh
+  s_3d38bac7e15d1b::t_c15790bffb9fe8 2-3,6-7,9-14,18-51
+tests/wiki-metadata-root-causes.test.mjs
+  s_3d38bac7e15d1b::t_93b52f0fd6ece5 23,27-30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "27379d43de942b88e02200076a7d6caec90e86e8",
+  "prompts": {},
+  "sessions": {
+    "s_1268a12f91ea79": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4be588a7-f646-4e05-ad5d-ef4054af3d05",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    },
+    "s_3d38bac7e15d1b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a956a126-35be-4c43-8cad-7bac2d057604",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    },
+    "s_7fce84c3ab5867": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d7d403c-c998-4389-9dd3-aa44f1b3e438",
+        "model": "unknown"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
