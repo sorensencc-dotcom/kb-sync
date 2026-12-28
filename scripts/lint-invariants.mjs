@@ -20,7 +20,7 @@ import { execFileSync } from 'node:child_process';
 import { builtinModules } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
-import { BASELINE_PATH, QUARANTINE_PATH, applyBaseline, checkBaselineShrinks, checkUnlockedReadModifyWrite, checkMissingMaxBuffer, checkMissingWindowsHide, checkRuleTable, checkUnreachedTests, checkUnreachedTestBaselineShrinks, listRepoFiles, loadBaseBaseline, toRepoKey } from './lint-ratchet.mjs';
+import { BASELINE_PATH, QUARANTINE_PATH, applyBaseline, checkBaselineShrinks, checkEvalHarnessReached, checkUnlockedReadModifyWrite, checkMissingMaxBuffer, checkMissingWindowsHide, checkRuleTable, checkUnreachedTests, checkUnreachedTestBaselineShrinks, listRepoFiles, loadBaseBaseline, toRepoKey } from './lint-ratchet.mjs';
 import { CLI_MAX_BUFFER } from '../core/spawn-cli.mjs';
 import { ALLOWED_CATEGORIES, ALLOWED_STATUSES } from '../modules/wiki/frontmatter.mjs';
 
@@ -913,6 +913,10 @@ if (process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(__fi
     violations.push(...checkDuplicateNotebookTargets(categoriesData, manifestData));
     violations.push(...checkRepoTrackedGeneratedWikiStubs(REPO_ROOT));
     violations.push(...checkRepoUnreferencedPackExports(REPO_ROOT));
+    const ciWorkflowPath = path.join(REPO_ROOT, '.github', 'workflows', 'test-suite.yml');
+    const ciWorkflowText = fs.readFileSync(ciWorkflowPath, 'utf8') ? fs.readFileSync(ciWorkflowPath, 'utf8') : '';
+    const { scripts: pkgScripts = {} } = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'package.json'), 'utf8'));
+    violations.push(...checkEvalHarnessReached(ciWorkflowText, pkgScripts));
     violations.push(...checkRepoUndeclaredImports(REPO_ROOT, targetFiles));
     const baseResult = loadBaseBaseline(REPO_ROOT);
     if (baseResult.error) {

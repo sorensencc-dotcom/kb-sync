@@ -17,6 +17,7 @@ Run `npm test`, `npm run lint:invariants`, and `npm run test:formal` to verify c
 | Child-process calls that capture output pass `maxBuffer: CLI_MAX_BUFFER` or use `spawnResolvedCli`, both from `core/spawn-cli.mjs` | `LINT_NO_DEFAULT_MAX_BUFFER` |
 | Production child-process calls pass `windowsHide: true` or use `spawnResolvedCli` from `core/spawn-cli.mjs` | `LINT_NO_MISSING_WINDOWS_HIDE` |
 | Every test file runs in CI. `scripts/run-tests.mjs` finds new ones; an exception needs a reason in `tests/quarantine.json` | `LINT_NO_UNREACHED_TEST` |
+| The full eval harness (`eval:kbs`) runs in both `test:all` and `.github/workflows/test-suite.yml` without `--case` | `LINT_NO_UNREACHED_EVAL` |
 | Files in `_kb-sync-staging/` are append-only: add a new one, never edit or delete a committed one | `LINT_IMMUTABLE_STAGING` |
 | Runtime state stays out of git: write it to `.kb_cache/` or gitignore it | `LINT_NO_STAGED_RUNTIME_STATE` |
 | Generated offline wiki stubs stay out of git; the pipeline rebuilds them | `LINT_NO_TRACKED_GENERATED_WIKI_STUB` |

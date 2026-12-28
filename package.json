@@ -180,6 +180,7 @@
     "test:regressions": "node --test --experimental-strip-types tests/notebook-audit-summary.test.mjs tests/archive-rolling-docs.test.mjs tests/trm-drive-ingest.test.mjs tests/validate-drive-findings.test.mjs tests/notebooklm-social-creation.test.mjs tests/drift-classify.test.ts tests/trm/rfc-filename-collisions.test.mjs tests/trm-gap-triage.test.ts tests/trm/gap-backlog.test.mjs tests/trm-drive-sync-wrapper.test.mjs tests/sync-rolling-ledgers.test.mjs tests/verify-grounding-gate.test.mjs",
     "test:races": "node --test --test-concurrency=1 tests/lost-update-writers.test.mjs tests/implicit-sm-races.test.mjs tests/key-registry-concurrency.test.mjs tests/categories-concurrency.test.mjs tests/shared-lock-liveness.test.mjs tests/wal-concurrency-spike.test.mjs",
     "lint:invariants": "node scripts/lint-invariants.mjs",
+    "postlint:invariants": "npm run eval:kbs",
     "lint:syntax": "node scripts/lint-repo-syntax.mjs",
     "typecheck": "node scripts/typecheck.mjs",
     "eval:kbs": "node evals/run-evals.mjs",

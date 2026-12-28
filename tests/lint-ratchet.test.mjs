@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { applyBaseline, checkBaselineShrinks, checkMissingMaxBuffer, checkMissingWindowsHide, checkRuleTable, checkUnlockedReadModifyWrite, checkUnreachedTests, checkUnreachedTestBaselineShrinks } from '../scripts/lint-ratchet.mjs';
+import fs from 'node:fs';
+import { applyBaseline, checkBaselineShrinks, checkEvalHarnessReached, checkMissingMaxBuffer, checkMissingWindowsHide, checkRuleTable, checkUnlockedReadModifyWrite, checkUnreachedTests, checkUnreachedTestBaselineShrinks } from '../scripts/lint-ratchet.mjs';
 
 const lint = (source) => checkUnlockedReadModifyWrite('scripts/sample.mjs', source);
 
@@ -91,6 +92,55 @@ test('rule table: flags an unlisted rule and a listed code nothing reports', () 
   assert.equal(messages.length, 2);
   assert.match(messages[0], /LINT_NEW is enforced but not listed/);
   assert.match(messages[1], /LINT_GONE is listed but no rule reports it/);
+});
+
+test('eval harness: actual repository wires eval:kbs into CI and test:all', () => {
+  const workflow = fs.readFileSync(new URL('../.github/workflows/test-suite.yml', import.meta.url), 'utf8');
+  const { scripts } = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+  assert.deepEqual(checkEvalHarnessReached(workflow, scripts), []);
+});
+
+test('eval harness: flags disconnected, half-connected, commented, and --case-filtered wirings', () => {
+  const unreached = checkEvalHarnessReached(
+    'run: npm run lint:invariants\n# npm run eval:kbs\n',
+    {
+      'lint:invariants': 'node scripts/lint-invariants.mjs',
+      'test:all': 'npm run lint:invariants',
+      'eval:kbs': 'node evals/run-evals.mjs',
+    },
+  );
+  assert.equal(unreached.length, 2);
+  assert.match(unreached[0].message, /LINT_NO_UNREACHED_EVAL.*connect npm run eval:kbs/i);
+
+  const missingCi = checkEvalHarnessReached(
+    'run: npm run test:other\n',
+    {
+      'test:other': 'node --test tests/other.test.mjs',
+      'test:all': 'npm run test:other && npm run eval:kbs',
+      'eval:kbs': 'node evals/run-evals.mjs',
+    },
+  );
+  assert.deepEqual(missingCi.map((v) => v.file), ['.github/workflows/test-suite.yml']);
+
+  const missingTestAll = checkEvalHarnessReached(
+    'run: npm run eval:kbs\n',
+    {
+      'test:all': 'npm run test:other',
+      'test:other': 'node --test tests/other.test.mjs',
+      'eval:kbs': 'node evals/run-evals.mjs',
+    },
+  );
+  assert.deepEqual(missingTestAll.map((v) => v.file), ['package.json']);
+
+  const filtered = checkEvalHarnessReached(
+    'run: npm run eval:kbs\n',
+    {
+      'test:all': 'npm run eval:kbs -- --case KBS-E03',
+      'eval:kbs': 'node evals/run-evals.mjs --case KBS-E03',
+    },
+  );
+  assert.equal(filtered.length, 3);
+  for (const v of filtered) assert.match(v.message, /LINT_NO_UNREACHED_EVAL/);
 });
 
 test('unreached-tests baseline ratchet: flags adding a new entry', () => {
