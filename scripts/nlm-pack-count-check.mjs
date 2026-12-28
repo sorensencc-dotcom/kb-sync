@@ -180,7 +180,7 @@ export function normalizePackFamilyKey(rawTitle, notebook) {
     familyKey = 'agent_harness';
   }
 
-  if (packFamily && (matchesPackFamily(rawTitle, packFamily) || (legacyAlias && matchesPackFamily(rawTitle, legacyAlias)) || (legacyAlias && String(rawTitle).toLowerCase().trim() === String(legacyAlias).toLowerCase().trim()))) {
+  if (packFamily && (matchesPackFamily(rawTitle, packFamily) || (legacyAlias && matchesPackFamily(rawTitle, legacyAlias)) || (legacyAlias && [String(rawTitle).toLowerCase().trim(), lowerCore].includes(String(legacyAlias).toLowerCase().trim())))) {
     familyKey = packFamily;
   }
 

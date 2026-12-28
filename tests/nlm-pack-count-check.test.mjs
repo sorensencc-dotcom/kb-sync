@@ -516,6 +516,32 @@ test('modules and personal-os live H1 pack titles classify correctly as pack sou
   assert.equal(posRes.findings.length, 0);
 });
 
+test('real manifest: master-kb accepts the miner pack beside pack_master_kb, and still flags a third family or a duplicate', () => {
+  const manifestPath = path.join(REPO_ROOT, 'state', 'knowledge-plane-notebooks.json');
+  const masterKb = loadNotebooks(manifestPath).find((n) => n.alias === 'master-kb');
+  const minerTitle = 'CIC-KB (Engineering, AI & Platform Knowledge Base) Pack';
+  const kbSyncParts = [1, 2, 3].map((n) => ({ id: `k${n}`, title: `pack_master_kb_part${n}.txt`, status: 2 }));
+  const live = [{ id: 'miner', title: minerTitle, status: 2 }, ...kbSyncParts];
+
+  const ok = classifyNotebook(masterKb, live);
+  assert.deepEqual(ok.findings, []);
+  assert.equal(ok.counts.pack_sources, 4);
+
+  // The miner splits large packs into "(Part N of M)" titles.
+  const sharded = classifyNotebook(masterKb, [
+    { id: 's1', title: `${minerTitle} (Part 1 of 2)`, status: 2 },
+    { id: 's2', title: `${minerTitle} (Part 2 of 2)`, status: 2 },
+    ...kbSyncParts,
+  ]);
+  assert.deepEqual(sharded.findings, []);
+  assert.equal(sharded.counts.pack_sources, 5);
+
+  const redCodes = (extra) =>
+    classifyNotebook(masterKb, [...live, extra]).findings.filter((f) => f.severity === 'red').map((f) => f.code);
+  assert.ok(redCodes({ id: 'x', title: 'pack_willow_run.txt', status: 2 }).includes('MULTI_FAMILY'));
+  assert.ok(redCodes({ id: 'dup', title: minerTitle, status: 2 }).includes('MULTI_FAMILY'));
+});
+
 test('pack_daily_part1..pack_daily_part21 for pack_daily notebook: one family, status GREEN, no MULTI_FAMILY', async () => {
   const dailyManifest = {
     clusters: {

@@ -26,7 +26,7 @@
       "execution_target": "research_sync",
       "target_count": 10,
       "notebooks": [
-        { "key": "master-kb", "uuid": "679b8bab-2d87-42cb-a726-6dc54c83acc2", "partition": "historical", "has_pack": true, "pack_family": "pack_master_kb", "multipart": true },
+        { "key": "master-kb", "uuid": "679b8bab-2d87-42cb-a726-6dc54c83acc2", "partition": "historical", "has_pack": true, "pack_family": "pack_master_kb", "multipart": true, "legacy_title_alias": "CIC-KB (Engineering, AI & Platform Knowledge Base) Pack" },
         { 
           "key": "daily", 
           "uuid": "1b4861a3-931f-4632-8fc1-343a8dd37df8", 
