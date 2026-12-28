@@ -1,14 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { createDagWorkspace } from './helpers/dag-workspace.mjs';
+
+const { rootDir, buildDag, cleanup } = await createDagWorkspace();
+test.after(cleanup);
 
 test('build-dag.mjs builds initial generation and passes --check-only', () => {
-  const rootDir = process.cwd();
-
   // 1. Execute build-dag CLI runner to build initial generation
-  const buildOutput = execSync('node kb-sync/scripts/build-dag.mjs', { cwd: rootDir, encoding: 'utf8' });
+  const buildOutput = buildDag();
   assert.ok(buildOutput.includes('[SUCCESS] Generated DAG build:'), 'Build output should indicate success');
 
   // 2. Verify current_generation.json pointer exists and is valid
@@ -31,40 +32,37 @@ test('build-dag.mjs builds initial generation and passes --check-only', () => {
   assert.ok(fs.existsSync(path.join(genDir, 'manifest.json')), 'manifest.json must exist in generation dir');
 
   // 5. Execute --check-only to verify health check returns 0 and produces output
-  const checkOutput = execSync('node kb-sync/scripts/build-dag.mjs --check-only', { cwd: rootDir, encoding: 'utf8' });
+  const checkOutput = buildDag('--check-only');
   assert.ok(checkOutput.includes('[OK] KBSync DAG Health Check PASS'), 'Check output should indicate PASS');
 });
 
 test('build-dag.mjs --recover restores active generation on corrupt pointer', () => {
-  const rootDir = process.cwd();
-
   // Corrupt current_generation.json pointer
   const pointerFile = path.join(rootDir, '.nlm_pack', 'current_generation.json');
   fs.writeFileSync(pointerFile, JSON.stringify({ active_generation: 'non_existent_gen', sha256: 'sha256:0000000000000000000000000000000000000000000000000000000000000000' }));
 
   // Run --recover
-  const recoverOutput = execSync('node kb-sync/scripts/build-dag.mjs --recover', { cwd: rootDir, encoding: 'utf8' });
+  const recoverOutput = buildDag('--recover');
   assert.ok(recoverOutput.includes('[Recovery] Successfully recovered'), 'Recovery output should indicate success');
 
   // Verify health check passes after recovery
-  const checkOutput = execSync('node kb-sync/scripts/build-dag.mjs --check-only', { cwd: rootDir, encoding: 'utf8' });
+  const checkOutput = buildDag('--check-only');
   assert.ok(checkOutput.includes('[OK] KBSync DAG Health Check PASS'));
 });
 
 test('build-dag.mjs --gc runs garbage collection via the CLI entry point', () => {
-  const rootDir = process.cwd();
   const gensDir = path.join(rootDir, '.nlm_pack', 'generations');
 
   // Ensure at least one generation exists to garbage-collect against.
-  execSync('node kb-sync/scripts/build-dag.mjs', { cwd: rootDir, encoding: 'utf8' });
+  buildDag();
 
   const before = fs.readdirSync(gensDir).filter(d => fs.statSync(path.join(gensDir, d)).isDirectory());
 
-  const gcOutput = execSync('node kb-sync/scripts/build-dag.mjs --gc', { cwd: rootDir, encoding: 'utf8' });
+  const gcOutput = buildDag('--gc');
   assert.ok(gcOutput.includes('[GC] Garbage collection completed.'), 'GC output should indicate completion');
 
   // The active generation must survive GC — health check still passes afterward.
-  const checkOutput = execSync('node kb-sync/scripts/build-dag.mjs --check-only', { cwd: rootDir, encoding: 'utf8' });
+  const checkOutput = buildDag('--check-only');
   assert.ok(checkOutput.includes('[OK] KBSync DAG Health Check PASS'));
 
   const after = fs.readdirSync(gensDir).filter(d => fs.statSync(path.join(gensDir, d)).isDirectory());

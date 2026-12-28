@@ -28,6 +28,12 @@ jobs:
       - name: Lint invariants
         run: npm run lint:invariants
 
+      - name: Lint repo syntax
+        run: npm run lint:syntax
+
+      - name: Typecheck
+        run: npm run typecheck
+
       - name: Run invariant tests
         run: npm run test:invariants
 
@@ -85,6 +91,48 @@ jobs:
           npm run test:path
           npm run test:perf
           npm run test:pipeline-freshness
+
+  discovered-tests:
+    name: Discovered Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run every test no other step names
+        run: npm run test:discovered
+
+  windows-tests:
+    name: Windows-only Tests
+    runs-on: windows-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests that need Windows
+        run: node scripts/run-tests.mjs --windows-only
 
   races-and-shell-tests:
     name: Races & Shell Tests (Bash coverage required)

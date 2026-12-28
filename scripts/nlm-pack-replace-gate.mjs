@@ -173,7 +173,7 @@ export function matchesPackFamily(sourceTitle, familyKey) {
  */
 export function isPackFamilyTitle(title, incomingPackBaseName) {
   const t = String(title || '').toLowerCase().trim();
-  if (!t) return false;
+  if (!t || /_backup\.md$/i.test(t)) return false;
   if (incomingPackBaseName) {
     if (matchesPackFamily(t, incomingPackBaseName)) return true;
     const base = path.basename(incomingPackBaseName).toLowerCase();
@@ -421,7 +421,7 @@ export async function uploadAndReplacePack({
 }
 
 // Sandbox verification replaces only sources explicitly owned by this run.
-export async function replaceSandboxPack({ notebookId, file, runId, oldSourceIds = [], runNlm = null, onUploaded = () => {} }) {
+export async function replaceSandboxPack({ notebookId, file, runId, oldSourceIds = [], runNlm = null, onUploaded = (_id) => {} }) {
   assertLiveSandbox(notebookId);
   if (!/^[0-9a-f-]{36}$/.test(runId || '') || !path.basename(file).startsWith(`pack_sandbox_${runId}.txt`)) throw new Error('SANDBOX_RUN_OWNERSHIP_REQUIRED');
   if (oldSourceIds.some(id => isProtectedSandboxFixture({ id }))) throw new Error('PROTECTED_SANDBOX_FIXTURE');
@@ -458,7 +458,7 @@ export async function replaceSandboxPack({ notebookId, file, runId, oldSourceIds
     throw new Error('NEW_SOURCE_NOT_ACTIVE: old sources retained');
   }
   const activeVerifiedAt = Date.now();
-  await new Promise(resolve => setTimeout(resolve, 3500));
+  await new Promise(resolve => setTimeout(resolve, 3520));
   for (const id of oldSourceIds) invoke(['source', 'delete', id, '-y']);
   return { newSourceId, oldSourceIds, activeVerifiedAt, deletedAt: Date.now() };
 }

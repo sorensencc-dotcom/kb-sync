@@ -80,7 +80,7 @@ export function skeletonizeFile(filePath, relativePath, contentHash, reason) {
           }
           if (ts.isFunctionExpression(node) && node.body) {
             return ts.factory.updateFunctionExpression(
-              node, node.modifiers, node.name, node.typeParameters,
+              node, node.modifiers, node.asteriskToken, node.name, node.typeParameters,
               node.parameters, node.type,
               createPlaceholderBlock()
             );

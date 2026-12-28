@@ -17,9 +17,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { builtinModules } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
-import { BASELINE_PATH, applyBaseline, checkEvalHarnessReached, checkUnlockedReadModifyWrite, checkMissingMaxBuffer, checkRuleTable, checkUnreachedTests, toRepoKey } from './lint-ratchet.mjs';
+import { BASELINE_PATH, QUARANTINE_PATH, applyBaseline, checkBaselineShrinks, checkEvalHarnessReached, checkUnlockedReadModifyWrite, checkMissingMaxBuffer, checkMissingWindowsHide, checkRuleTable, checkUnreachedTests, checkUnreachedTestBaselineShrinks, listRepoFiles, loadBaseBaseline, toRepoKey } from './lint-ratchet.mjs';
 import { CLI_MAX_BUFFER } from '../core/spawn-cli.mjs';
 import { ALLOWED_CATEGORIES, ALLOWED_STATUSES } from '../modules/wiki/frontmatter.mjs';
 
@@ -86,7 +87,25 @@ export function lintSourceFile(filePath, content) {
   if (!isTest) checkInlinePidProbe(sourceFile, filePath, violations);
   if (!isTest) checkInlineWinSpawn(sourceFile, filePath, violations);
   if (!isTest) checkInlineWikiVocabulary(sourceFile, filePath, violations);
+  if (!isTest) checkPrivateTsApi(sourceFile, filePath, violations);
   return violations;
+}
+
+function checkPrivateTsApi(sourceFile, filePath, violations) {
+  function visit(node) {
+    if (ts.isPropertyAccessExpression(node) && node.name.text === 'parseDiagnostics') {
+      const { line, character } = sourceFile.getLineAndCharacterOfPosition(node.getStart(sourceFile));
+      violations.push({
+        rule: 'no-private-ts-api',
+        file: filePath,
+        line: line + 1,
+        col: character + 1,
+        message: `[LINT_NO_PRIVATE_TS_API] ${filePath}:${line + 1}:${character + 1}: Avoid private TypeScript AST property 'parseDiagnostics'; use public ts.transpileModule diagnostics instead.`,
+      });
+    }
+    ts.forEachChild(node, visit);
+  }
+  visit(sourceFile);
 }
 
 function checkInlineRetiredCheck(sourceFile, filePath, violations) {
@@ -515,24 +534,22 @@ export function lintRatchetedFiles(filePaths) {
     violations.push(...checkMissingMaxBuffer(file, content));
     if (/(?:^|[\\/])tests[\\/]|\.test\.[a-z]+$/i.test(file)) continue;
     violations.push(...checkUnlockedReadModifyWrite(file, content));
+    violations.push(...checkMissingWindowsHide(file, content));
   }
   return violations;
 }
 
 /** Every ratcheted violation in the repo: per-file rules plus the ones that need the whole tree. */
 export function collectRatchetedViolations(repoRoot = REPO_ROOT, files = collectDefaultFiles(repoRoot)) {
-  const testPaths = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard', 'tests', 'modules', 'scripts'], {
-    cwd: repoRoot,
-    encoding: 'utf8',
-    windowsHide: true,
-    maxBuffer: 64 * 1024 * 1024,
-  }).split('\0').filter((file) => file && fs.existsSync(path.join(repoRoot, file)));
+  const testPaths = listRepoFiles(repoRoot, ['tests', 'modules', 'scripts']);
+  const readJson = (file) => JSON.parse(fs.readFileSync(path.join(repoRoot, file), 'utf8'));
+  const quarantine = fs.existsSync(path.join(repoRoot, QUARANTINE_PATH)) ? readJson(QUARANTINE_PATH) : {};
   const workflowsDir = path.join(repoRoot, '.github', 'workflows');
   const workflows = fs.readdirSync(workflowsDir).map((name) => fs.readFileSync(path.join(workflowsDir, name), 'utf8'));
-  const { scripts } = JSON.parse(fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf8'));
+  const { scripts } = readJson('package.json');
   const testFiles = [];
   collectRecursive(path.join(repoRoot, 'tests'), testFiles);
-  return [...lintRatchetedFiles([...files, ...testFiles]), ...checkUnreachedTests(testPaths, workflows, scripts)];
+  return [...lintRatchetedFiles([...files, ...testFiles]), ...checkUnreachedTests(testPaths, workflows, scripts, quarantine)];
 }
 
 export function lintFiles(filePaths) {
@@ -792,6 +809,71 @@ export function checkRepoUnreferencedPackExports(repoRoot = REPO_ROOT) {
   return checkUnreferencedPackExports(exportNames, otherContents);
 }
 
+export function checkUndeclaredImports(filePath, content, declaredPackages) {
+  const rel = toRepoPath(filePath);
+  if (rel.startsWith('modules/wiki/_ds/') || rel.startsWith('tests/fixtures/')) return [];
+  const sourceFile = ts.createSourceFile(
+    filePath,
+    content,
+    ts.ScriptTarget.Latest,
+    true,
+    filePath.endsWith('.ts') ? ts.ScriptKind.TS : ts.ScriptKind.JS
+  );
+  const builtins = new Set(builtinModules);
+  const violations = [];
+
+  function checkSpecifier(specifier, node) {
+    if (!specifier || specifier.startsWith('.') || specifier.startsWith('/') || specifier.startsWith('node:') || specifier.startsWith('#')) return;
+    const pkg = specifier.startsWith('@')
+      ? specifier.split('/').slice(0, 2).join('/')
+      : specifier.split('/')[0];
+    if (builtins.has(pkg) || declaredPackages.has(pkg)) return;
+    const { line, character } = sourceFile.getLineAndCharacterOfPosition(node.getStart(sourceFile));
+    violations.push({
+      rule: 'no-undeclared-imports',
+      file: filePath,
+      line: line + 1,
+      col: character + 1,
+      message: `[LINT_NO_UNDECLARED_IMPORT] ${filePath}:${line + 1}:${character + 1}: Package '${pkg}' is imported but not declared in package.json.`,
+    });
+  }
+
+  function walk(node) {
+    if (ts.isImportDeclaration(node) && ts.isStringLiteral(node.moduleSpecifier)) {
+      checkSpecifier(node.moduleSpecifier.text, node.moduleSpecifier);
+    } else if (ts.isCallExpression(node)) {
+      const expr = node.expression;
+      const isRequire = ts.isIdentifier(expr) && expr.text === 'require';
+      const isDynImport = expr.kind === ts.SyntaxKind.ImportKeyword;
+      if ((isRequire || isDynImport) && node.arguments[0] && ts.isStringLiteral(node.arguments[0])) {
+        checkSpecifier(node.arguments[0].text, node.arguments[0]);
+      }
+    }
+    ts.forEachChild(node, walk);
+  }
+  walk(sourceFile);
+  return violations;
+}
+
+export function checkRepoUndeclaredImports(repoRoot = REPO_ROOT, files = collectDefaultFiles(repoRoot)) {
+  const pkgPath = path.join(repoRoot, 'package.json');
+  if (!fs.existsSync(pkgPath)) return [];
+  const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
+  const declared = new Set([
+    ...Object.keys(pkg.dependencies || {}),
+    ...Object.keys(pkg.optionalDependencies || {}),
+    ...Object.keys(pkg.devDependencies || {}),
+    ...Object.keys(pkg.peerDependencies || {}),
+  ]);
+  const violations = [];
+  for (const file of files) {
+    try {
+      violations.push(...checkUndeclaredImports(file, fs.readFileSync(file, 'utf8'), declared));
+    } catch {}
+  }
+  return violations;
+}
+
 if (process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(__filename)) {
   const args = process.argv.slice(2);
   if (args.includes('--check-staging')) {
@@ -832,9 +914,20 @@ if (process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(__fi
     violations.push(...checkRepoTrackedGeneratedWikiStubs(REPO_ROOT));
     violations.push(...checkRepoUnreferencedPackExports(REPO_ROOT));
     const ciWorkflowPath = path.join(REPO_ROOT, '.github', 'workflows', 'test-suite.yml');
-    const ciWorkflowText = fs.existsSync(ciWorkflowPath) ? fs.readFileSync(ciWorkflowPath, 'utf8') : '';
-    const { scripts = {} } = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'package.json'), 'utf8'));
-    violations.push(...checkEvalHarnessReached(ciWorkflowText, scripts));
+    const ciWorkflowText = fs.readFileSync(ciWorkflowPath, 'utf8') ? fs.readFileSync(ciWorkflowPath, 'utf8') : '';
+    const { scripts: pkgScripts = {} } = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'package.json'), 'utf8'));
+    violations.push(...checkEvalHarnessReached(ciWorkflowText, pkgScripts));
+    violations.push(...checkRepoUndeclaredImports(REPO_ROOT, targetFiles));
+    const baseResult = loadBaseBaseline(REPO_ROOT);
+    if (baseResult.error) {
+      violations.push({
+        rule: 'unreached-test-baseline-grew',
+        file: BASELINE_PATH,
+        message: `[LINT_UNREACHED_TEST_BASELINE_GREW] ${BASELINE_PATH}: Unable to determine base baseline to verify 'no-unreached-tests' did not grow: ${baseResult.error}`,
+      });
+    } else {
+      violations.push(...checkUnreachedTestBaselineShrinks(baseline, baseResult.baseline), ...checkBaselineShrinks(baseline, baseResult.baseline));
+    }
     const ruleSources = ['lint-invariants.mjs', 'lint-ratchet.mjs'].map((name) => fs.readFileSync(path.join(__dirname, name), 'utf8'));
     violations.push(...checkRuleTable('CLAUDE.md', fs.readFileSync(path.join(REPO_ROOT, 'CLAUDE.md'), 'utf8'), ruleSources));
   }

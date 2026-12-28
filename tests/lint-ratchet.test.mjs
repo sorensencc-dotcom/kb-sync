@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { applyBaseline, checkEvalHarnessReached, checkMissingMaxBuffer, checkRuleTable, checkUnlockedReadModifyWrite, checkUnreachedTests } from '../scripts/lint-ratchet.mjs';
+import { applyBaseline, checkBaselineShrinks, checkEvalHarnessReached, checkMissingMaxBuffer, checkMissingWindowsHide, checkRuleTable, checkUnlockedReadModifyWrite, checkUnreachedTests, checkUnreachedTestBaselineShrinks } from '../scripts/lint-ratchet.mjs';
 
 const lint = (source) => checkUnlockedReadModifyWrite('scripts/sample.mjs', source);
 
@@ -141,4 +141,89 @@ test('eval harness: flags disconnected, half-connected, commented, and --case-fi
   );
   assert.equal(filtered.length, 3);
   for (const v of filtered) assert.match(v.message, /LINT_NO_UNREACHED_EVAL/);
+});
+
+test('unreached-tests baseline ratchet: flags adding a new entry', () => {
+  const base = { 'no-unreached-tests': { 'tests/sync-rolling-ledgers.test.mjs': 1 } };
+  const current = {
+    'no-unreached-tests': {
+      'tests/sync-rolling-ledgers.test.mjs': 1,
+      'tests/archive-rolling-docs.test.mjs': 1,
+    },
+  };
+  const found = checkUnreachedTestBaselineShrinks(current, base);
+  assert.equal(found.length, 1);
+  assert.match(found[0].message, /LINT_UNREACHED_TEST_BASELINE_GREW/);
+  assert.match(found[0].message, /tests\/archive-rolling-docs\.test\.mjs/);
+  assert.match(found[0].message, /package\.json script that both test:all and CI run/);
+});
+
+test('unreached-tests baseline ratchet: flags increasing an existing count', () => {
+  const base = { 'no-unreached-tests': { 'tests/archive-rolling-docs.test.mjs': 1 } };
+  const current = { 'no-unreached-tests': { 'tests/archive-rolling-docs.test.mjs': 2 } };
+  const found = checkUnreachedTestBaselineShrinks(current, base);
+  assert.equal(found.length, 1);
+  assert.match(found[0].message, /LINT_UNREACHED_TEST_BASELINE_GREW/);
+  assert.match(found[0].message, /tests\/archive-rolling-docs\.test\.mjs/);
+  assert.match(found[0].message, /from 1 to 2/);
+  assert.match(found[0].message, /package\.json script that both test:all and CI run/);
+});
+
+test('unreached-tests baseline ratchet: allows removing entries', () => {
+  const base = {
+    'no-unreached-tests': {
+      'tests/archive-rolling-docs.test.mjs': 1,
+      'tests/trm-drive-ingest.test.mjs': 1,
+    },
+  };
+  const current = { 'no-unreached-tests': { 'tests/archive-rolling-docs.test.mjs': 1 } };
+  assert.deepEqual(checkUnreachedTestBaselineShrinks(current, base), []);
+});
+
+test('unreached-tests baseline ratchet: allows unchanged entries', () => {
+  const base = {
+    'no-unreached-tests': {
+      'tests/archive-rolling-docs.test.mjs': 1,
+      'tests/verify-grounding-gate.test.mjs': 1,
+    },
+  };
+  assert.deepEqual(checkUnreachedTestBaselineShrinks(base, base), []);
+});
+
+test('unreached-tests baseline ratchet: leaves other baseline rules unaffected', () => {
+  const base = {
+    'no-default-max-buffer': { 'scripts/example.mjs': 1 },
+    'no-unlocked-read-modify-write': { 'scripts/example.mjs': 1 },
+    'no-unreached-tests': { 'tests/archive-rolling-docs.test.mjs': 1 },
+  };
+  const current = {
+    'no-default-max-buffer': { 'scripts/example.mjs': 3, 'scripts/new.mjs': 1 },
+    'no-unlocked-read-modify-write': { 'scripts/example.mjs': 2 },
+    'no-unreached-tests': { 'tests/archive-rolling-docs.test.mjs': 1 },
+  };
+  assert.deepEqual(checkUnreachedTestBaselineShrinks(current, base), []);
+});
+
+test('unreached tests: once CI runs the discovery runner, only quarantined files are unreached', () => {
+  const scripts = { 'test:discovered': 'node scripts/run-tests.mjs' };
+  const quarantine = { quarantined: { 'tests/broken.test.mjs': 'why' }, windowsOnly: { 'tests/win.test.mjs': 'why' } };
+  const files = ['tests/new.test.mjs', 'tests/broken.test.mjs', 'tests/win.test.mjs'];
+  const unreached = (workflow) => checkUnreachedTests(files, [workflow], scripts, quarantine).map((v) => v.file);
+  assert.deepEqual(unreached('run: npm run test:discovered'), ['tests/broken.test.mjs', 'tests/win.test.mjs']);
+  assert.deepEqual(unreached('run: npm run test:discovered\nrun: node scripts/run-tests.mjs --windows-only'), ['tests/broken.test.mjs']);
+  assert.deepEqual(unreached('run: node scripts/run-tests.mjs --windows-only'), ['tests/new.test.mjs', 'tests/broken.test.mjs']);
+});
+
+test('checkMissingWindowsHide flags subprocess calls without windowsHide: true', () => {
+  const bad = `execFileSync('git', ['status'], { encoding: 'utf8' }); spawn('node', ['a.mjs']);`;
+  const good = `execFileSync('git', ['status'], { encoding: 'utf8', windowsHide: true }); spawn('node', ['a.mjs'], { windowsHide: true });`;
+  assert.equal(checkMissingWindowsHide('scripts/a.mjs', bad).length, 2);
+  assert.equal(checkMissingWindowsHide('scripts/a.mjs', good).length, 0);
+});
+
+test('baseline growth: flags a rule whose total rose, allows moves between files and new rules', () => {
+  const base = { r: { 'a.mjs': 2, 'b.mjs': 1 } };
+  assert.match(checkBaselineShrinks({ r: { 'a.mjs': 2, 'b.mjs': 2 } }, base)[0].message, /LINT_BASELINE_GREW.*'r' from 3 to 4/);
+  assert.deepEqual(checkBaselineShrinks({ r: { 'renamed.mjs': 2, 'b.mjs': 1 } }, base), []);
+  assert.deepEqual(checkBaselineShrinks({ ...base, added: { 'a.mjs': 9 } }, base), []);
 });

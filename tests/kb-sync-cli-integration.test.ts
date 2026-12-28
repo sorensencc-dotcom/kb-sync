@@ -177,11 +177,11 @@ describe('kb-sync CLI Script Subprocess Integration Suite', () => {
 
     const initResp = responses.find((r) => r.id === 1);
     assert.ok(initResp, 'Must receive initialize response');
-    assert.equal(initResp.result?.serverInfo?.name, 'local-context-cache');
+    assert.equal(initResp.result?.serverInfo?.name, 'kb-context-cache');
 
     const listResp = responses.find((r) => r.id === 2);
     assert.ok(listResp, 'Must receive tools/list response');
-    assert.equal(listResp.result?.tools?.length, 2);
+    assert.deepEqual(listResp.result?.tools?.map((tool: any) => tool.name).sort(), ['fetch_topic_note', 'query_context_cache', 'vfs_upsert_document']);
 
     const callResp = responses.find((r) => r.id === 3);
     assert.ok(callResp, 'Must receive tools/call response');

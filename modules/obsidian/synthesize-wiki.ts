@@ -361,10 +361,6 @@ async function main() {
   logInfo(`Resolved Vault Root: ${vaultRoot}`);
   logInfo(`Resolved Wiki Directory: ${wikiDir}`);
 
-  const wikiLock = acquireLock(path.join(wikiDir, ".synthesize-wiki.lock"));
-  process.once("exit", () => wikiLock.release());
-  executeStartupRecovery(vaultRoot, wikiDir, canonicalWikiRoot);
-
   let stagingPath = cli.stagingPath;
   if (!stagingPath) {
     const repoName = path.basename(repoRoot);
@@ -390,7 +386,15 @@ async function main() {
     }
   }
 
-  if (!stagingPath || !fs.existsSync(stagingPath)) {
+  const stagingExists = Boolean(stagingPath) && fs.existsSync(stagingPath);
+  // Taking the lock creates wikiDir, so a run with no staging and no wiki must skip it.
+  if (stagingExists || fs.existsSync(wikiDir)) {
+    const wikiLock = acquireLock(path.join(wikiDir, ".synthesize-wiki.lock"));
+    process.once("exit", () => wikiLock.release());
+    executeStartupRecovery(vaultRoot, wikiDir, canonicalWikiRoot);
+  }
+
+  if (!stagingPath || !stagingExists) {
     logError(`Staging path not found: '${stagingPath || "none"}'`);
     process.exit(1);
   }
