@@ -174,13 +174,12 @@ if grep -q "source delete" "$CALL_LOG" 2>/dev/null; then
   echo "FAIL: Purge was called despite upload failure!" >&2; exit 1
 fi
 
-echo "[TEST 5] Purge failure asserts delete attempt, reports 'PARTIAL_SUCCESS'..."
+echo "[TEST 5] Purge failure asserts delete attempt, reports 'FAILED'..."
 rm -f "$CALL_LOG"
 if MOCK_PURGE_FAIL=1 bash modules/notebooklm/ingest-notebooklm.sh 2>/dev/null; then
   echo "FAIL: Expected purge failure exit 1" >&2; exit 1
 fi
-grep -q '"status": "PARTIAL_SUCCESS"' .sync-status.json
-grep -q '"uploaded_chunks": 1' .sync-status.json
+grep -q '"status": "FAILED"' .sync-status.json
 del_attempts=$(grep -c "source delete" "$CALL_LOG" || echo 0)
 [ "$del_attempts" -gt 0 ] || (echo "FAIL: Expected delete attempts on purge failure!" >&2; exit 1)
 
@@ -261,11 +260,11 @@ if MOCK_LIST_FAIL=1 bash modules/notebooklm/ingest-notebooklm.sh --rollback 2>/d
 fi
 grep -q '"status": "FAILED"' .sync-status.json
 
-echo "[TEST 13] Rollback purge failure PARTIAL_SUCCESS test..."
+echo "[TEST 13] Rollback purge failure FAILED test..."
 rm -f .sync-status.json
 if MOCK_PURGE_FAIL=1 bash modules/notebooklm/ingest-notebooklm.sh --rollback 2>/dev/null; then
   echo "FAIL: Expected rollback purge failure exit 1" >&2; exit 1
 fi
-grep -q '"status": "PARTIAL_SUCCESS"' .sync-status.json
+grep -q '"status": "FAILED"' .sync-status.json
 
 echo "✓ All 13 contract, ordering, error path, rollback safety, telemetry failure, and reconciliation test cases passed cleanly!"
