@@ -15,13 +15,17 @@ Run `npm test`, `npm run lint:invariants`, and `npm run test:formal` to verify c
 | Windows CLI spawns go through `spawnResolvedCli` in `core/spawn-cli.mjs` (bash via `resolveBashExecutable`), never an inline `ComSpec` wrapper or bare `'bash'` | `LINT_NO_INLINE_WIN_SPAWN` |
 | Wiki category and status lists come from `modules/wiki/frontmatter.mjs`, in code and in prompts | `LINT_NO_INLINE_WIKI_VOCABULARY` |
 | Child-process calls that capture output pass `maxBuffer: CLI_MAX_BUFFER` or use `spawnResolvedCli`, both from `core/spawn-cli.mjs` | `LINT_NO_DEFAULT_MAX_BUFFER` |
-| Every test file is named by a `package.json` script that `test:all` runs | `LINT_NO_UNREACHED_TEST` |
+| Production child-process calls pass `windowsHide: true` or use `spawnResolvedCli` from `core/spawn-cli.mjs` | `LINT_NO_MISSING_WINDOWS_HIDE` |
+| Every test file runs in CI. `scripts/run-tests.mjs` finds new ones; an exception needs a reason in `tests/quarantine.json` | `LINT_NO_UNREACHED_TEST` |
 | Files in `_kb-sync-staging/` are append-only: add a new one, never edit or delete a committed one | `LINT_IMMUTABLE_STAGING` |
 | Runtime state stays out of git: write it to `.kb_cache/` or gitignore it | `LINT_NO_STAGED_RUNTIME_STATE` |
 | Generated offline wiki stubs stay out of git; the pipeline rebuilds them | `LINT_NO_TRACKED_GENERATED_WIKI_STUB` |
 | Each notebook UUID belongs to one category and one knowledge-plane entry | `LINT_DUPLICATE_NOTEBOOK_TARGET` |
 | Every export of the pack consolidator is used by another file; wire it in or delete it | `LINT_NO_UNREFERENCED_PACK_EXPORT` |
+| Every imported third-party package is declared in `package.json` | `LINT_NO_UNDECLARED_IMPORT` |
+| Production code uses public TypeScript APIs instead of private `parseDiagnostics` | `LINT_NO_PRIVATE_TS_API` |
 | Counts in `scripts/lint-baseline.json` match the code: lower a count when you fix a case | `LINT_STALE_BASELINE` |
+| No rule's total in `scripts/lint-baseline.json` is higher than on the base branch | `LINT_BASELINE_GREW` |
 | `no-unreached-tests` in `scripts/lint-baseline.json` may only shrink relative to the base branch: wire new tests into a `package.json` script that both `test:all` and CI run | `LINT_UNREACHED_TEST_BASELINE_GREW` |
 | Every lint code has a row in this table, and every row has a rule | `LINT_RULE_TABLE_MISMATCH` |
 

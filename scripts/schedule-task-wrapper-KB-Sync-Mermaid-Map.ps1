@@ -17,15 +17,20 @@ function Write-LogError($Message) {
     Write-Host "[KB-MERMAID-MAP] [ERROR] $Message" -ForegroundColor Red
 }
 
-Set-Location $RepoRoot
-Write-LogInfo "Starting KB Sync Mermaid Topology Map Generator..."
+try {
+    Set-Location $RepoRoot
+    Write-LogInfo "Starting KB Sync Mermaid Topology Map Generator..."
 
-# Execute map generation
-npm run wiki:generate-map
-if ($LASTEXITCODE -ne 0) {
-    Write-LogError "wiki:generate-map failed with exit code $LASTEXITCODE"
-    exit $LASTEXITCODE
+    # Execute map generation
+    npm run wiki:generate-map
+    if ($LASTEXITCODE -ne 0) {
+        Write-LogError "wiki:generate-map failed with exit code $LASTEXITCODE"
+        exit $LASTEXITCODE
+    }
+
+    Write-LogInfo "Mermaid Topology Map generation completed successfully!"
+    exit 0
+} catch {
+    Write-LogError "Unhandled failure: $($_.Exception.Message)"
+    exit 1
 }
-
-Write-LogInfo "Mermaid Topology Map generation completed successfully!"
-exit 0

@@ -10,6 +10,7 @@ import {
   checkRepoTrackedGeneratedWikiStubs,
   checkUnreferencedPackExports,
   checkRepoUnreferencedPackExports,
+  checkUndeclaredImports,
 } from '../scripts/lint-invariants.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -354,6 +355,23 @@ test('lintFiles: no no-inline-win-spawn violations remain under scripts, modules
   assert.deepEqual(violations, []);
 });
 
+test('checkUndeclaredImports: flags undeclared packages and allows builtins, relative imports, and declared packages', () => {
+  const declared = new Set(['js-yaml', '@google/genai']);
+  const code = `
+    import fs from 'node:fs';
+    import path from 'path';
+    import yaml from 'js-yaml';
+    import { GoogleGenAI } from '@google/genai/web';
+    import { foo } from './local.mjs';
+    import Ajv from 'ajv';
+    const sqlite = require('better-sqlite3');
+  `;
+  const violations = checkUndeclaredImports('scripts/sample.mjs', code, declared);
+  assert.equal(violations.length, 2);
+  assert.match(violations[0].message, /ajv/);
+  assert.match(violations[1].message, /better-sqlite3/);
+});
+
 test('checkDuplicateNotebookTargets: flags duplicate target UUIDs in categories and manifest', () => {
   const dupCategories = {
     categories: {
@@ -501,4 +519,12 @@ test('wiki vocabulary: flags copied category and status lists, in code and in pr
 
   assert.equal(rules('const VALID = ["active", "beta", "archived"];', 'modules/wiki/frontmatter.mjs').length, 0);
   assert.equal(rules('const other = ["active", "beta", "paused"]; const two = ["draft", "active"];').length, 0);
+});
+
+test('lintSourceFile: flags private TypeScript parseDiagnostics property', () => {
+  const bad = 'const diags = sourceFile.parseDiagnostics;';
+  const violations = lintSourceFile('modules/compactor/skeletonizer.mjs', bad)
+    .filter((v) => v.rule === 'no-private-ts-api');
+  assert.equal(violations.length, 1);
+  assert.match(violations[0].message, /LINT_NO_PRIVATE_TS_API/);
 });

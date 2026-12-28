@@ -1,16 +1,23 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { runGC, checkHealth, runRecovery, atomicRenameSync, getPaths, getDeterministicTimestamp, validateGeneration } from '../scripts/build-dag.mjs';
+import { createDagWorkspace } from './helpers/dag-workspace.mjs';
 
-const rootDir = process.cwd();
+const { rootDir, dag, buildDag, cleanup } = await createDagWorkspace();
+const { runGC, checkHealth, runRecovery, atomicRenameSync, getPaths, getDeterministicTimestamp, validateGeneration } = dag;
+test.after(cleanup);
 const nlmDir = path.join(rootDir, '.nlm_pack');
 const gensDir = path.join(nlmDir, 'generations');
 const pointerFile = path.join(nlmDir, 'current_generation.json');
 const docsFile = path.join(rootDir, 'docs', 'KB_SYNC_DAG.md');
+
+// The CLI tests above leave a generation stamped with today's date, which would outrank any fixture.
+function clearGenerations() {
+  fs.rmSync(gensDir, { recursive: true, force: true });
+  fs.mkdirSync(gensDir, { recursive: true });
+}
 
 // Helper to create a valid generation directory
 function createMockGen(genId, sha = 'sha256:0000000000000000000000000000000000000000000000000000000000000000') {
@@ -66,13 +73,13 @@ function createMockGen(genId, sha = 'sha256:000000000000000000000000000000000000
 // 1. L12: Determinism test
 test('L12: Determinism test', () => {
   // Run build twice
-  execSync('npm run kb:dag', { cwd: rootDir, encoding: 'utf8' });
+  buildDag();
   const ptr1 = JSON.parse(fs.readFileSync(pointerFile, 'utf8'));
   const genDir1 = path.join(gensDir, ptr1.active_generation);
   const dag1 = JSON.parse(fs.readFileSync(path.join(genDir1, 'dag.json'), 'utf8'));
   const adj1 = JSON.parse(fs.readFileSync(path.join(genDir1, 'adjacency.json'), 'utf8'));
 
-  execSync('npm run kb:dag', { cwd: rootDir, encoding: 'utf8' });
+  buildDag();
   const ptr2 = JSON.parse(fs.readFileSync(pointerFile, 'utf8'));
   const genDir2 = path.join(gensDir, ptr2.active_generation);
   const dag2 = JSON.parse(fs.readFileSync(path.join(genDir2, 'dag.json'), 'utf8'));
@@ -87,7 +94,7 @@ test('L12: Determinism test', () => {
 // 2. L35: Read-Only Check test
 test('L35: Read-Only Check test', () => {
   // Ensure workspace is healthy first
-  execSync('npm run kb:dag', { cwd: rootDir, encoding: 'utf8' });
+  buildDag();
 
   const getSnapshot = () => {
     const files = [];
@@ -108,7 +115,7 @@ test('L35: Read-Only Check test', () => {
   };
 
   const snapBefore = getSnapshot();
-  const output = execSync('npm run kb:dag:check', { cwd: rootDir, encoding: 'utf8' });
+  const output = buildDag('--check-only');
   assert.ok(output.includes('[OK] KBSync DAG Health Check PASS'), 'Check output should indicate PASS');
   const snapAfter = getSnapshot();
 
@@ -122,7 +129,7 @@ test('L35: Read-Only Check test', () => {
 
 // 3. L58: JSON Schema Validation test
 test('L58: JSON Schema Validation test', () => {
-  execSync('npm run kb:dag', { cwd: rootDir, encoding: 'utf8' });
+  buildDag();
   const ptr = JSON.parse(fs.readFileSync(pointerFile, 'utf8'));
   const genDir = path.join(gensDir, ptr.active_generation);
 
@@ -188,7 +195,7 @@ test('L58: JSON Schema Validation test', () => {
 // 4. L80: Atomic Rollback & State Validation test
 test('L80: Atomic Rollback & State Validation test', () => {
   // Ensure valid build first
-  execSync('npm run kb:dag', { cwd: rootDir, encoding: 'utf8' });
+  buildDag();
   const initialPtr = JSON.parse(fs.readFileSync(pointerFile, 'utf8'));
 
   // Simulate crash during pointer swap by leaving a partial .tmp file
@@ -209,6 +216,7 @@ test('L80: Atomic Rollback & State Validation test', () => {
 
 // 5. L92: Self-Healing Forward Mismatch test
 test('L92: Self-Healing Forward Mismatch test', () => {
+  clearGenerations();
   // Create Gen 1 and make it active
   const gen1 = '20260808_100000_11111111';
   const mock1 = createMockGen(gen1);
@@ -252,7 +260,7 @@ test('L110: Recovery & Self-Healing test', () => {
   fs.writeFileSync(docsFile, 'CORRUPT_INVALID_DOC_CONTENT');
 
   // Run recovery CLI
-  const recoverOutput = execSync('npm run kb:dag:recover', { cwd: rootDir, encoding: 'utf8' });
+  const recoverOutput = buildDag('--recover');
   assert.ok(recoverOutput.includes('[Recovery] Successfully recovered'), 'Recovery output should signal success');
 
   // Verify pointer restored and docs healed
@@ -261,18 +269,13 @@ test('L110: Recovery & Self-Healing test', () => {
   assert.equal(ptr.active_generation, genId, 'Active generation should point to restored valid generation');
   assert.equal(fs.readFileSync(docsFile, 'utf8'), mock.docText, 'docs/KB_SYNC_DAG.md should be healed');
 
-  const checkOutput = execSync('npm run kb:dag:check', { cwd: rootDir, encoding: 'utf8' });
+  const checkOutput = buildDag('--check-only');
   assert.ok(checkOutput.includes('[OK] KBSync DAG Health Check PASS'));
 });
 
 // 7. L135: GC Retention with Stale Active Pointer test
 test('L135: GC Retention with Stale Active Pointer test', () => {
-  // Clear existing mock generations for clean test isolation
-  if (fs.existsSync(gensDir)) {
-    for (const d of fs.readdirSync(gensDir)) {
-      fs.rmSync(path.join(gensDir, d), { recursive: true, force: true });
-    }
-  }
+  clearGenerations();
 
   // Create 5 valid generations sorted by timestamp (Gen5 newest, Gen1 oldest)
   const g1 = '20260808_010000_00000001';

@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { enrichPendingLessons } from "../modules/obsidian/synthesize-wiki.js";
-import { AnthropicProvider } from "../modules/obsidian/providers/index.js";
+import { AnthropicProvider } from "../modules/obsidian/providers/anthropicProvider.js";
 
 async function runFrontierRescueTest() {
   // Using active vault root 

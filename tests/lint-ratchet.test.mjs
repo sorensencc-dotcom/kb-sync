@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { applyBaseline, checkMissingMaxBuffer, checkRuleTable, checkUnlockedReadModifyWrite, checkUnreachedTests, checkUnreachedTestBaselineShrinks } from '../scripts/lint-ratchet.mjs';
+import { applyBaseline, checkBaselineShrinks, checkMissingMaxBuffer, checkMissingWindowsHide, checkRuleTable, checkUnlockedReadModifyWrite, checkUnreachedTests, checkUnreachedTestBaselineShrinks } from '../scripts/lint-ratchet.mjs';
 
 const lint = (source) => checkUnlockedReadModifyWrite('scripts/sample.mjs', source);
 
@@ -152,4 +152,28 @@ test('unreached-tests baseline ratchet: leaves other baseline rules unaffected',
     'no-unreached-tests': { 'tests/archive-rolling-docs.test.mjs': 1 },
   };
   assert.deepEqual(checkUnreachedTestBaselineShrinks(current, base), []);
+});
+
+test('unreached tests: once CI runs the discovery runner, only quarantined files are unreached', () => {
+  const scripts = { 'test:discovered': 'node scripts/run-tests.mjs' };
+  const quarantine = { quarantined: { 'tests/broken.test.mjs': 'why' }, windowsOnly: { 'tests/win.test.mjs': 'why' } };
+  const files = ['tests/new.test.mjs', 'tests/broken.test.mjs', 'tests/win.test.mjs'];
+  const unreached = (workflow) => checkUnreachedTests(files, [workflow], scripts, quarantine).map((v) => v.file);
+  assert.deepEqual(unreached('run: npm run test:discovered'), ['tests/broken.test.mjs', 'tests/win.test.mjs']);
+  assert.deepEqual(unreached('run: npm run test:discovered\nrun: node scripts/run-tests.mjs --windows-only'), ['tests/broken.test.mjs']);
+  assert.deepEqual(unreached('run: node scripts/run-tests.mjs --windows-only'), ['tests/new.test.mjs', 'tests/broken.test.mjs']);
+});
+
+test('checkMissingWindowsHide flags subprocess calls without windowsHide: true', () => {
+  const bad = `execFileSync('git', ['status'], { encoding: 'utf8' }); spawn('node', ['a.mjs']);`;
+  const good = `execFileSync('git', ['status'], { encoding: 'utf8', windowsHide: true }); spawn('node', ['a.mjs'], { windowsHide: true });`;
+  assert.equal(checkMissingWindowsHide('scripts/a.mjs', bad).length, 2);
+  assert.equal(checkMissingWindowsHide('scripts/a.mjs', good).length, 0);
+});
+
+test('baseline growth: flags a rule whose total rose, allows moves between files and new rules', () => {
+  const base = { r: { 'a.mjs': 2, 'b.mjs': 1 } };
+  assert.match(checkBaselineShrinks({ r: { 'a.mjs': 2, 'b.mjs': 2 } }, base)[0].message, /LINT_BASELINE_GREW.*'r' from 3 to 4/);
+  assert.deepEqual(checkBaselineShrinks({ r: { 'renamed.mjs': 2, 'b.mjs': 1 } }, base), []);
+  assert.deepEqual(checkBaselineShrinks({ ...base, added: { 'a.mjs': 9 } }, base), []);
 });

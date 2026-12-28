@@ -1,0 +1,15 @@
+{
+  "windowsOnly": {
+    "tests/ironbot-task-monitor.test.mjs": "Runs the Task Scheduler monitor through Windows PowerShell.",
+    "tests/stale-lock-sweeper.test.mjs": "Checks process identity through Windows process queries.",
+    "tests/kb-sync-nightly-cli-args.test.mjs": "Runs the nightly wrapper through powershell.exe.",
+    "tests/review-capacity.test.ts": "Runs the capacity tracker through powershell.exe.",
+    "modules/review-capacity/tests/test-ai-telemetry.ps1": "Fakes the GitHub CLI with a gh.cmd batch file."
+  },
+  "quarantined": {
+    "tests/cross-audit.test.mjs": "Loads modules/healing/adversarial-auditor.js from the parent C:\\dev workspace, which is not in this repo.",
+    "tests/integration/nlm-live.test.mjs": "Calls the live NotebookLM service with real credentials.",
+    "tests/notebooklm-ps1-verification.test.ps1": "Dot-sources kb-sync-nightly.ps1, which has no guard and runs the whole nightly pipeline.",
+    "skills/html-visual-verify/tests/render-quality.test.ts": "Needs a downloaded Chromium build."
+  }
+}

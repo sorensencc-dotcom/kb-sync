@@ -198,7 +198,7 @@ Content here...`;
       params: {}
     });
     assert.equal(initRes?.id, 1);
-    assert.equal(initRes?.result.serverInfo.name, 'local-context-cache');
+    assert.equal(initRes?.result.serverInfo.name, 'kb-context-cache');
 
     // 2. Test tools/list
     const listRes = processRpcMessage(db, {
@@ -293,7 +293,7 @@ Content here...`;
     });
     assert.equal(unknownToolRes?.id, 11);
     assert.equal(unknownToolRes?.error.code, -32601);
-    assert.ok(unknownToolRes?.error.message.includes('Unknown tool'));
+    assert.ok(unknownToolRes?.error.message.includes('unregistered_tool'));
 
     // 3. Notification message (no id) returns null
     const notifRes = processRpcMessage(db, {
