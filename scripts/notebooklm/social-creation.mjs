@@ -7,9 +7,16 @@ const folders = {
   'rewrite-labs': 'Rewrite Labs',
   'cast-iron-charlie': 'Cast Iron Charlie',
 };
+const defaultDriveRoot = 'G:/My Drive/Admin/Notebook Social Assets';
 const root =
   process.env.NOTEBOOK_SOCIAL_DRIVE_DIR ||
-  'G:/My Drive/Admin/Notebook Social Assets';
+  (fs.existsSync('G:/My Drive')
+    ? defaultDriveRoot
+    : (() => {
+        const fallback = path.resolve('.kb_cache/notebook-social-assets');
+        console.warn(`[SOCIAL-CREATION] G:/My Drive is not mounted; staging assets in ${fallback}`);
+        return fallback;
+      })());
 const cic = 'cast-iron-charlie';
 const read = (file) =>
   JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));

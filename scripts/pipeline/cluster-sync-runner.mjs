@@ -24,7 +24,8 @@ import {
   listNotebookSources
 } from '../nlm-pack-replace-gate.mjs';
 import { consolidatePacks, isSoftwareEntityReference } from '../consolidate-pack.mjs';
-import { updateJsonLocked } from '../../modules/trm/storage/transaction-manager.mjs';
+import { writeFileAtomic } from '../../core/atomic-write.mjs';
+import { acquireLock, updateJsonLocked } from '../../modules/trm/storage/transaction-manager.mjs';
 import {
   DEFAULT_MINING_QUESTION_MANIFEST_PATH,
   filterUnminedQuestions,
@@ -116,15 +117,20 @@ export function loadManifest() {
     try {
       const parentDir = path.dirname(altPath);
       if (fs.existsSync(parentDir)) {
-        let needsWrite = true;
-        if (fs.existsSync(altPath)) {
-          const existingText = fs.readFileSync(altPath, 'utf8');
-          if (existingText === rawContent) {
-            needsWrite = false;
+        const lock = acquireLock(`${altPath}.lock`);
+        try {
+          let needsWrite = true;
+          if (fs.existsSync(altPath)) {
+            const existingText = fs.readFileSync(altPath, 'utf8');
+            if (existingText === rawContent) {
+              needsWrite = false;
+            }
           }
-        }
-        if (needsWrite) {
-          fs.writeFileSync(altPath, rawContent, 'utf8');
+          if (needsWrite) {
+            writeFileAtomic(altPath, rawContent);
+          }
+        } finally {
+          lock.release();
         }
       }
     } catch (_) {}

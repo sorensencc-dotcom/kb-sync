@@ -44,37 +44,43 @@ export function demoteGaps(gapsPath, texts, { repoRoot, apply = false }) {
     for (const text of texts) wanted.set(text, (wanted.get(text) ?? 0) + 1);
     const hasFindings = [];
     const rfcEdits = new Map();
+    const rfcLocks = new Map();
     let demoted = 0;
-    const updated = lines.map((line) => {
-      const text = gapText(line);
-      if (!/^- \[[xX]\]/.test(line) || !wanted.get(text)) return line;
-      wanted.set(text, wanted.get(text) - 1);
+    try {
+      const updated = lines.map((line) => {
+        const text = gapText(line);
+        if (!/^- \[[xX]\]/.test(line) || !wanted.get(text)) return line;
+        wanted.set(text, wanted.get(text) - 1);
 
-      const file = path.join(repoRoot, 'wiki', 'research', `${rfcSlugForGap(parseGapItems(line)[0])}.md`);
-      if (fs.existsSync(file)) {
-        const rfc = fs.readFileSync(file, 'utf8');
-        const draft = clearResolved(rfc);
-        if (rfcHasFindings(draft)) {
-          hasFindings.push(text);
-          return line;
+        const file = path.join(repoRoot, 'wiki', 'research', `${rfcSlugForGap(parseGapItems(line)[0])}.md`);
+        if (fs.existsSync(file)) {
+          if (!rfcLocks.has(file)) rfcLocks.set(file, acquireLock(`${file}.lock`));
+          const rfc = fs.readFileSync(file, 'utf8');
+          const draft = clearResolved(rfc);
+          if (rfcHasFindings(draft)) {
+            hasFindings.push(text);
+            return line;
+          }
+          // Otherwise the promoted gap would link to a resolved RFC and be closed again.
+          if (draft !== rfc) rfcEdits.set(file, draft);
         }
-        // Otherwise the promoted gap would link to a resolved RFC and be closed again.
-        if (draft !== rfc) rfcEdits.set(file, draft);
-      }
-      demoted++;
-      return line.replace(/^- \[[xX]\]/, '- [~]').replace(/\(Resolved: (?=[^()]*(?:\([^)]*\))?\)\s*$)/, '(Drafted: ');
-    });
+        demoted++;
+        return line.replace(/^- \[[xX]\]/, '- [~]').replace(/\(Resolved: (?=[^()]*(?:\([^)]*\))?\)\s*$)/, '(Drafted: ');
+      });
 
-    let backupPath = null;
-    if (apply && demoted > 0) {
-      const backupDir = path.join(repoRoot, '.kb_cache', 'backups');
-      fs.mkdirSync(backupDir, { recursive: true });
-      backupPath = path.join(backupDir, `${path.basename(gapsPath)}.${new Date().toISOString().replace(/[:.]/g, '-')}.bak`);
-      fs.writeFileSync(backupPath, content, { flag: 'wx' });
-      for (const [file, rfc] of rfcEdits) writeFileAtomic(file, rfc);
+      let backupPath = null;
+      if (apply && demoted > 0) {
+        const backupDir = path.join(repoRoot, '.kb_cache', 'backups');
+        fs.mkdirSync(backupDir, { recursive: true });
+        backupPath = path.join(backupDir, `${path.basename(gapsPath)}.${new Date().toISOString().replace(/[:.]/g, '-')}.bak`);
+        fs.writeFileSync(backupPath, content, { flag: 'wx' });
+        for (const [file, rfc] of rfcEdits) writeFileAtomic(file, rfc);
+      }
+      const notFound = [...wanted].flatMap(([text, count]) => Array(count).fill(text));
+      return { lines: updated, result: { demoted, notFound, hasFindings, rfcsReset: rfcEdits.size, backupPath } };
+    } finally {
+      for (const lock of rfcLocks.values()) lock.release();
     }
-    const notFound = [...wanted].flatMap(([text, count]) => Array(count).fill(text));
-    return { lines: updated, result: { demoted, notFound, hasFindings, rfcsReset: rfcEdits.size, backupPath } };
   });
 }
 

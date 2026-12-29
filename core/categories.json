@@ -135,7 +135,7 @@
       "exclude_from_master_kb": true
     },
     "agent-harness": {
-      "title": "Agent Harnesses & Local Execution (Graft, SAM, Herdr)",
+      "title": "Agent Harnesses & Local Execution",
       "target": "359b346c-6af7-4ba3-baef-b985c9e6e1af",
       "aliases": [
         "agent_harness",

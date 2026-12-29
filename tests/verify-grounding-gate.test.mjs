@@ -72,7 +72,7 @@ test('verify-grounding-gate deduplicates repeated prompts via mining-question-ma
     const r3 = resolveGroundingQuestion(agentHarnessUuid, '2026-12-12T16:21:00.458Z', { manifestPath });
     assert.ok(r3.question?.text);
     assert.ok(!seenTexts.has(r3.question.text), 'Third run must not repeat earlier questions');
-    assert.match(r3.prompt, /(Graft|SAM|Herdr)/i);
+    assert.match(r3.prompt, /(Agent Harnesses|Local Execution|harness|subagent|terminal)/i);
     seenTexts.add(r3.question.text);
     recordMinedQuestion(agentHarnessUuid, r3.question, manifestPath);
 
@@ -80,7 +80,7 @@ test('verify-grounding-gate deduplicates repeated prompts via mining-question-ma
     const r4 = resolveGroundingQuestion(agentHarnessUuid, '2026-12-12T20:00:00.000Z', { manifestPath });
     assert.ok(r4.question?.text);
     assert.ok(!seenTexts.has(r4.question.text), 'Fourth run on same day must remain unique');
-    assert.match(r4.prompt, /(Graft|SAM|Herdr)/i);
+    assert.match(r4.prompt, /(Agent Harnesses|Local Execution|harness|subagent|terminal)/i);
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }

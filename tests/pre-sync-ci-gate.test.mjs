@@ -123,5 +123,16 @@ describe('Pre-sync CI gate', () => {  // ---------------------------------------
       expect(governanceConfig.categories).toContain(fm.category);
       expect(governanceConfig.statuses).toContain(fm.status);
     });
+
+    it('blocks retired tool names (Graft, SAM, Herdr, ECC, Repomix) from active category titles and descriptions', () => {
+      const categoriesRaw = JSON.parse(
+        fs.readFileSync(path.resolve('core/categories.json'), 'utf8'),
+      );
+      const retiredToolPattern = /\b(Graft|Herdr|SAM|ECC|Repomix)\b/;
+      for (const [key, entry] of Object.entries(categoriesRaw.categories || {})) {
+        const text = `${entry.title || ''} ${entry.description || ''}`;
+        expect(text, `Category "${key}" still mentions a retired tool`).not.toMatch(retiredToolPattern);
+      }
+    });
   });
 });

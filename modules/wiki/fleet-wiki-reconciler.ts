@@ -16,7 +16,9 @@ import {
   toPosix,
   writeJsonAtomic,
 } from './generated-ownership.mjs';
-import { atomicWriteJson } from '../trm/storage/transaction-manager.mjs';
+import { acquireLock, atomicWriteJson } from '../trm/storage/transaction-manager.mjs';
+import { writeFileAtomic } from '../../core/atomic-write.mjs';
+import { CLI_MAX_BUFFER } from '../../core/spawn-cli.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -100,7 +102,7 @@ export interface FleetReconcileReport {
 
 export function deriveRepoWikiUrl(repoPath: string, defaultRepoName: string): string {
   try {
-    const originUrl = execSync('git remote get-url origin', { cwd: repoPath, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'], windowsHide: true }).trim();
+    const originUrl = execSync('git remote get-url origin', { cwd: repoPath, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'], windowsHide: true, maxBuffer: CLI_MAX_BUFFER }).trim();
     if (originUrl.includes('github.com')) {
       const match = originUrl.match(/github\.com[:/]([^/]+)\/([^/.]+?)(\.git)?$/);
       if (match) {
@@ -266,47 +268,52 @@ export function applyGuardedSidebar(options: {
   let candidate = '';
   let mode = 'generate-default';
 
-  if (options.curatedSidebarPath && fs.existsSync(options.curatedSidebarPath)) {
-    candidate = fs.readFileSync(options.curatedSidebarPath, 'utf8');
-    mode = 'curated-remote';
-  } else if (options.sourceSidebarPath && fs.existsSync(options.sourceSidebarPath)) {
-    candidate = fs.readFileSync(options.sourceSidebarPath, 'utf8');
-    mode = 'source-docs';
-  } else if (fs.existsSync(sidebarPath)) {
-    candidate = fs.readFileSync(sidebarPath, 'utf8');
-    mode = 'existing-dest';
-  }
+  const sidebarLock = acquireLock(`${sidebarPath}.lock`);
+  try {
+    if (options.curatedSidebarPath && fs.existsSync(options.curatedSidebarPath)) {
+      candidate = fs.readFileSync(options.curatedSidebarPath, 'utf8');
+      mode = 'curated-remote';
+    } else if (options.sourceSidebarPath && fs.existsSync(options.sourceSidebarPath)) {
+      candidate = fs.readFileSync(options.sourceSidebarPath, 'utf8');
+      mode = 'source-docs';
+    } else if (fs.existsSync(sidebarPath)) {
+      candidate = fs.readFileSync(sidebarPath, 'utf8');
+      mode = 'existing-dest';
+    }
 
-  const sanitized = candidate
-    ? sanitizeSidebarContent(candidate, existingPages, { allowlist, repoName })
-    : { content: '', removedTargets: [] as string[], skippedForeign: false };
+    const sanitized = candidate
+      ? sanitizeSidebarContent(candidate, existingPages, { allowlist, repoName })
+      : { content: '', removedTargets: [] as string[], skippedForeign: false };
 
-  let finalContent = sanitized.content;
-  let finalMode = mode;
+    let finalContent = sanitized.content;
+    let finalMode = mode;
 
-  if (!finalContent.trim() || sanitized.skippedForeign) {
-    finalContent = generateDefaultSidebar(repoName, wikiDir, allowlist);
-    finalMode = sanitized.skippedForeign ? 'skipped-foreign-generated-default' : 'generate-default';
-    if (sanitized.skippedForeign) {
+    if (!finalContent.trim() || sanitized.skippedForeign) {
+      finalContent = generateDefaultSidebar(repoName, wikiDir, allowlist);
+      finalMode = sanitized.skippedForeign ? 'skipped-foreign-generated-default' : 'generate-default';
+      if (sanitized.skippedForeign) {
+        console.warn(
+          `[FLEET-RECONCILER] Skipping foreign sidebar fragment for ${repoName}; generating default from local pages only`
+        );
+      }
+    }
+
+    if (sanitized.removedTargets.length > 0) {
       console.warn(
-        `[FLEET-RECONCILER] Skipping foreign sidebar fragment for ${repoName}; generating default from local pages only`
+        `[FLEET-RECONCILER] Stripped ${sanitized.removedTargets.length} non-local sidebar link(s) for ${repoName}: ${sanitized.removedTargets.join(', ')}`
       );
     }
-  }
 
-  if (sanitized.removedTargets.length > 0) {
-    console.warn(
-      `[FLEET-RECONCILER] Stripped ${sanitized.removedTargets.length} non-local sidebar link(s) for ${repoName}: ${sanitized.removedTargets.join(', ')}`
-    );
+    writeFileAtomic(sidebarPath, finalContent.endsWith('\n') ? finalContent : finalContent + '\n');
+    return {
+      wrote: true,
+      removedTargets: sanitized.removedTargets,
+      skippedForeign: sanitized.skippedForeign,
+      mode: finalMode,
+    };
+  } finally {
+    sidebarLock.release();
   }
-
-  fs.writeFileSync(sidebarPath, finalContent.endsWith('\n') ? finalContent : finalContent + '\n', 'utf8');
-  return {
-    wrote: true,
-    removedTargets: sanitized.removedTargets,
-    skippedForeign: sanitized.skippedForeign,
-    mode: finalMode,
-  };
 }
 
 export interface DocCopyResult {
@@ -441,7 +448,7 @@ export function syncRepositoryWiki(repoName: string, repoPath: string, options: 
 
   let localCodeHead = '';
   try {
-    localCodeHead = execSync('git rev-parse HEAD', { cwd: repoPath, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'], windowsHide: true }).trim();
+    localCodeHead = execSync('git rev-parse HEAD', { cwd: repoPath, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'], windowsHide: true, maxBuffer: CLI_MAX_BUFFER }).trim();
   } catch {}
 
   // Dry run keeps every scratch file outside the repository.
@@ -462,7 +469,7 @@ export function syncRepositoryWiki(repoName: string, repoPath: string, options: 
 
     console.log(`[FLEET-RECONCILER] ${dryRun ? '(dry-run) ' : ''}Syncing ${repoName} -> ${safeRemoteUrl}...`);
     try {
-      execSync(`git clone "${remoteWikiUrl}" "${tempPublishDir}"`, { stdio: ['pipe', 'pipe', 'ignore'], timeout: 30000, windowsHide: true });
+      execSync(`git clone "${remoteWikiUrl}" "${tempPublishDir}"`, { stdio: ['pipe', 'pipe', 'ignore'], timeout: 30000, windowsHide: true, maxBuffer: CLI_MAX_BUFFER });
     } catch (err: any) {
       err.message = redactCredentialsInText(err.message, remoteWikiUrl); // execSync quotes the full command line
       throw err;
@@ -536,8 +543,8 @@ export function syncRepositoryWiki(repoName: string, repoPath: string, options: 
     const footerPath = path.join(tempPublishDir, '_Footer.md');
     fs.writeFileSync(footerPath, `---\n*Automated Fleet Wiki Sync - Generated at ${new Date().toISOString()}*`, 'utf8');
 
-    execSync('git add -A', { cwd: tempPublishDir, stdio: ['pipe', 'pipe', 'ignore'], windowsHide: true });
-    const status = execSync('git status --porcelain', { cwd: tempPublishDir, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'], windowsHide: true }).trim();
+    execSync('git add -A', { cwd: tempPublishDir, stdio: ['pipe', 'pipe', 'ignore'], windowsHide: true, maxBuffer: CLI_MAX_BUFFER });
+    const status = execSync('git status --porcelain', { cwd: tempPublishDir, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'], windowsHide: true, maxBuffer: CLI_MAX_BUFFER }).trim();
     // _Footer.md embeds a timestamp, so ignore it when deciding whether real content changed.
     const pendingContent = status.split(/\r?\n/).filter((l) => l.trim() && !/_Footer\.md$/.test(l.trim())).length > 0;
 
@@ -549,8 +556,8 @@ export function syncRepositoryWiki(repoName: string, repoPath: string, options: 
       syncStatus = pendingContent || generationPending ? 'DRY_RUN_PENDING' : 'UP_TO_DATE';
       console.log(`[FLEET-RECONCILER] (dry-run) ${repoName}: ${syncStatus}; nothing pushed, no receipt written`);
     } else if (pendingContent) {
-      execSync(`git commit -m "docs(wiki): automated fleet reconciliation for ${repoName}"`, { cwd: tempPublishDir, stdio: ['pipe', 'pipe', 'ignore'], windowsHide: true });
-      execSync('git push origin HEAD', { cwd: tempPublishDir, stdio: ['pipe', 'pipe', 'ignore'], timeout: 30000, windowsHide: true });
+      execSync(`git commit -m "docs(wiki): automated fleet reconciliation for ${repoName}"`, { cwd: tempPublishDir, stdio: ['pipe', 'pipe', 'ignore'], windowsHide: true, maxBuffer: CLI_MAX_BUFFER });
+      execSync('git push origin HEAD', { cwd: tempPublishDir, stdio: ['pipe', 'pipe', 'ignore'], timeout: 30000, windowsHide: true, maxBuffer: CLI_MAX_BUFFER });
       syncStatus = 'SYNCHRONIZED';
       console.log(`[FLEET-RECONCILER] Pushed updates for ${repoName}`);
     } else {
@@ -558,15 +565,15 @@ export function syncRepositoryWiki(repoName: string, repoPath: string, options: 
     }
 
     try {
-      remoteWikiHead = execSync('git rev-parse HEAD', { cwd: tempPublishDir, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'], windowsHide: true }).trim();
+      remoteWikiHead = execSync('git rev-parse HEAD', { cwd: tempPublishDir, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'], windowsHide: true, maxBuffer: CLI_MAX_BUFFER }).trim();
     } catch {}
 
     if (!dryRun) {
       // Verify against the remote itself: the receipt must name a head the remote actually has.
-      const branch = execSync('git rev-parse --abbrev-ref HEAD', { cwd: tempPublishDir, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'], windowsHide: true }).trim();
+      const branch = execSync('git rev-parse --abbrev-ref HEAD', { cwd: tempPublishDir, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'], windowsHide: true, maxBuffer: CLI_MAX_BUFFER }).trim();
       let remoteSeen = '';
       try {
-        remoteSeen = execSync(`git ls-remote origin "refs/heads/${branch}"`, { cwd: tempPublishDir, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'], timeout: 30000, windowsHide: true })
+        remoteSeen = execSync(`git ls-remote origin "refs/heads/${branch}"`, { cwd: tempPublishDir, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'], timeout: 30000, windowsHide: true, maxBuffer: CLI_MAX_BUFFER })
           .trim()
           .split(/\s+/)[0] || '';
       } catch {}

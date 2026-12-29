@@ -162,11 +162,17 @@ export function saveRollingLedgerState(statePath = DEFAULT_STATE_FILE, state = {
 export function findLocalFileCandidates(mapping, candidateRoots = []) {
   const roots = [
     ...candidateRoots,
-    'G:/My Drive/research-gaps',
-    'G:/My Drive/TRM-Research/research-gaps',
-    'G:/My Drive/TRM-Research',
-    'G:/My Drive/AI/AI_News',
-    'G:/My Drive',
+    path.resolve('.kb_cache/research-gaps'),
+    path.resolve('.kb_cache'),
+    ...(fs.existsSync('G:/My Drive')
+      ? [
+          'G:/My Drive/research-gaps',
+          'G:/My Drive/TRM-Research/research-gaps',
+          'G:/My Drive/TRM-Research',
+          'G:/My Drive/AI/AI_News',
+          'G:/My Drive',
+        ]
+      : []),
   ].filter(Boolean);
 
   const folderParts = mapping.folderName

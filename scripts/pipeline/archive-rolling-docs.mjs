@@ -16,6 +16,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { writeFileAtomic } from '../../core/atomic-write.mjs';
+import { acquireLock } from '../../modules/trm/storage/transaction-manager.mjs';
 import { findLocalFileCandidates } from './sync-rolling-ledgers.mjs';
 
 export const DEFAULT_RETENTION_DAYS = 14;
@@ -101,71 +102,82 @@ export function archiveRollingDoc(docPath, options = {}) {
     };
   }
 
-  const raw = fs.readFileSync(docPath, 'utf8');
-  const { preamble, entries } = parseRollingDocEntries(raw);
-  const kept = [];
-  const toArchiveByMonth = new Map();
+  const docLock = acquireLock(`${docPath}.lock`);
+  try {
+    const raw = fs.readFileSync(docPath, 'utf8');
+    const { preamble, entries } = parseRollingDocEntries(raw);
+    const kept = [];
+    const toArchiveByMonth = new Map();
 
-  for (const entry of entries) {
-    if (entry.date < cutoffIso) {
-      if (!toArchiveByMonth.has(entry.month)) toArchiveByMonth.set(entry.month, []);
-      toArchiveByMonth.get(entry.month).push(entry);
-    } else {
-      kept.push(entry);
-    }
-  }
-
-  const archivedCount = [...toArchiveByMonth.values()].reduce((acc, list) => acc + list.length, 0);
-  if (archivedCount === 0) {
-    return { docPath, skipped: false, cutoffIso, keptCount: kept.length, archivedCount: 0, archivesWritten: [] };
-  }
-
-  const archiveDir = options.archiveDir || path.dirname(docPath);
-  const docFileName = path.basename(docPath);
-  const archivesWritten = [];
-
-  for (const [month, monthEntries] of [...toArchiveByMonth.entries()].sort()) {
-    const archivePath = path.join(archiveDir, archiveFilenameFor(docFileName, month));
-    const existingRaw = fs.existsSync(archivePath) ? fs.readFileSync(archivePath, 'utf8') : '';
-    const existingHeadings = new Set(parseRollingDocEntries(existingRaw).entries.map((e) => e.heading));
-    const newEntries = monthEntries.filter((e) => !existingHeadings.has(e.heading));
-
-    if (newEntries.length > 0) {
-      const header = existingRaw.trim()
-        ? existingRaw.trimEnd()
-        : `# ${docFileName.replace(/\.md$/i, '')} — Archive ${month}`;
-      const nextArchive = `${header}\n\n${newEntries.map((e) => e.text).join('\n\n')}\n`;
-      if (!dryRun) {
-        fs.mkdirSync(archiveDir, { recursive: true });
-        writeFileAtomic(archivePath, nextArchive);
+    for (const entry of entries) {
+      if (entry.date < cutoffIso) {
+        if (!toArchiveByMonth.has(entry.month)) toArchiveByMonth.set(entry.month, []);
+        toArchiveByMonth.get(entry.month).push(entry);
+      } else {
+        kept.push(entry);
       }
-      archivesWritten.push({ archivePath, month, addedCount: newEntries.length });
     }
+
+    const archivedCount = [...toArchiveByMonth.values()].reduce((acc, list) => acc + list.length, 0);
+    if (archivedCount === 0) {
+      return { docPath, skipped: false, cutoffIso, keptCount: kept.length, archivedCount: 0, archivesWritten: [] };
+    }
+
+    const archiveDir = options.archiveDir || path.dirname(docPath);
+    const docFileName = path.basename(docPath);
+    const archivesWritten = [];
+
+    for (const [month, monthEntries] of [...toArchiveByMonth.entries()].sort()) {
+      const archivePath = path.join(archiveDir, archiveFilenameFor(docFileName, month));
+      const archiveLock = acquireLock(`${archivePath}.lock`);
+      try {
+        const existingRaw = fs.existsSync(archivePath) ? fs.readFileSync(archivePath, 'utf8') : '';
+        const existingHeadings = new Set(parseRollingDocEntries(existingRaw).entries.map((e) => e.heading));
+        const newEntries = monthEntries.filter((e) => !existingHeadings.has(e.heading));
+
+        if (newEntries.length > 0) {
+          const header = existingRaw.trim()
+            ? existingRaw.trimEnd()
+            : `# ${docFileName.replace(/\.md$/i, '')} — Archive ${month}`;
+          const nextArchive = `${header}\n\n${newEntries.map((e) => e.text).join('\n\n')}\n`;
+          if (!dryRun) {
+            fs.mkdirSync(archiveDir, { recursive: true });
+            writeFileAtomic(archivePath, nextArchive);
+          }
+          archivesWritten.push({ archivePath, month, addedCount: newEntries.length });
+        }
+      } finally {
+        archiveLock.release();
+      }
+    }
+
+    const nextActiveParts = [];
+    if (preamble) nextActiveParts.push(preamble);
+    for (const entry of kept) nextActiveParts.push(entry.text);
+    const nextActive = `${nextActiveParts.join('\n\n')}\n`;
+
+    if (!dryRun) {
+      writeFileAtomic(docPath, nextActive);
+    }
+
+    return {
+      docPath,
+      skipped: false,
+      cutoffIso,
+      keptCount: kept.length,
+      archivedCount,
+      archivesWritten,
+      dryRun,
+    };
+  } finally {
+    docLock.release();
   }
-
-  const nextActiveParts = [];
-  if (preamble) nextActiveParts.push(preamble);
-  for (const entry of kept) nextActiveParts.push(entry.text);
-  const nextActive = `${nextActiveParts.join('\n\n')}\n`;
-
-  if (!dryRun) {
-    writeFileAtomic(docPath, nextActive);
-  }
-
-  return {
-    docPath,
-    skipped: false,
-    cutoffIso,
-    keptCount: kept.length,
-    archivedCount,
-    archivesWritten,
-    dryRun,
-  };
 }
 
 export function runRollingDocsRetention(options = {}) {
   const docs = options.docs || DEFAULT_ROLLING_DOCS;
-  const candidateRoots = options.dir ? [options.dir] : [];
+  const cacheFallbackDir = path.resolve('.kb_cache/research-gaps');
+  const candidateRoots = options.dir ? [options.dir] : [cacheFallbackDir];
   return docs.map((fileName) => {
     const directPath = options.dir ? path.join(options.dir, fileName) : null;
     if (directPath && fs.existsSync(directPath)) {
@@ -174,7 +186,10 @@ export function runRollingDocsRetention(options = {}) {
     const resolved = options.dir
       ? findLocalFileCandidates({ folderName: '', fileName }, candidateRoots)
       : findLocalFileCandidates({ folderName: 'research-gaps', fileName }, candidateRoots);
-    const targetPath = resolved || directPath || path.join('G:/My Drive/research-gaps', fileName);
+    const defaultTarget = fs.existsSync('G:/My Drive')
+      ? path.join('G:/My Drive/research-gaps', fileName)
+      : path.join(cacheFallbackDir, fileName);
+    const targetPath = resolved || directPath || defaultTarget;
     return archiveRollingDoc(targetPath, options);
   });
 }

@@ -31,6 +31,20 @@ export const DEFAULT_CONFIG = {
   }
 };
 
+export function resolveDriveBufferRoot(configuredRoot = DEFAULT_CONFIG.drive_buffer_root, fallbackSubdir = 'trm-research') {
+  if (process.env.TRM_DRIVE_BUFFER_ROOT) {
+    return process.env.TRM_DRIVE_BUFFER_ROOT;
+  }
+  const normalized = String(configuredRoot || '').replace(/\\/g, '/');
+  const driveMount = normalized.match(/^([a-zA-Z]:\/My Drive)/i)?.[1];
+  if (driveMount && !fs.existsSync(driveMount)) {
+    const fallback = path.join(KB_SYNC_ROOT, '.kb_cache', fallbackSubdir);
+    console.warn(`[TRM-DRIVE] ${driveMount} is not mounted; falling back to local staging ${fallback}`);
+    return fallback;
+  }
+  return configuredRoot;
+}
+
 export function loadDriveConfig(customPath = null) {
   const configPath = customPath || path.join(KB_SYNC_ROOT, 'configs', 'global.yaml');
   try {

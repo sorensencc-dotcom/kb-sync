@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { execSync } from 'child_process';
 import { fileURLToPath } from 'url';
+import { CLI_MAX_BUFFER } from '../../core/spawn-cli.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -237,7 +238,7 @@ export function scanRepository(repoName: string, repoPath: string, options: Scan
   // Check dirty worktree via Git
   let dirtyWorktreeCount = 0;
   try {
-    const gitStatus = execSync('git status --porcelain', { cwd: repoPath, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'], windowsHide: true });
+    const gitStatus = execSync('git status --porcelain', { cwd: repoPath, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'], windowsHide: true, maxBuffer: CLI_MAX_BUFFER });
     const lines = gitStatus.split(/\r?\n/).filter(l => l.trim().length > 0);
     dirtyWorktreeCount = lines.length;
     if (dirtyWorktreeCount > 0) {
@@ -266,7 +267,7 @@ export function scanRepository(repoName: string, repoPath: string, options: Scan
 
   if (executeSubCommands && driftScript) {
     try {
-      execSync(`npm run ${driftScript}`, { cwd: repoPath, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'], timeout: 30000, windowsHide: true });
+      execSync(`npm run ${driftScript}`, { cwd: repoPath, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'], timeout: 30000, windowsHide: true, maxBuffer: CLI_MAX_BUFFER });
     } catch {
       violations.push(`EXECUTION_FAILED_FOR_SCRIPT (${driftScript})`);
     }
@@ -283,7 +284,7 @@ export function scanRepository(repoName: string, repoPath: string, options: Scan
         // names this repo's HEAD, a remote head, and is recent enough.
         let currentHead: string | null = null;
         try {
-          currentHead = execSync('git rev-parse HEAD', { cwd: repoPath, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'], windowsHide: true }).trim() || null;
+          currentHead = execSync('git rev-parse HEAD', { cwd: repoPath, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'], windowsHide: true, maxBuffer: CLI_MAX_BUFFER }).trim() || null;
         } catch {}
         const freshness = evaluateReceiptFreshness(remoteSyncReceipt, currentHead, {
           maxAgeMs: options.maxReceiptAgeMs,
@@ -308,7 +309,7 @@ export function scanRepository(repoName: string, repoPath: string, options: Scan
     // Check if remote wiki exists or is unavailable
     try {
       const remoteWikiUrl = `git@github.com:sorensencc-dotcom/${repoName}.wiki.git`;
-      execSync(`git ls-remote "${remoteWikiUrl}"`, { stdio: ['pipe', 'pipe', 'ignore'], timeout: 5000, windowsHide: true });
+      execSync(`git ls-remote "${remoteWikiUrl}"`, { stdio: ['pipe', 'pipe', 'ignore'], timeout: 5000, windowsHide: true, maxBuffer: CLI_MAX_BUFFER });
       violations.push('MISSING_REMOTE_WIKI_RECEIPT');
       remoteSyncStatus = 'UNKNOWN';
     } catch {

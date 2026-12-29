@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import { CLI_MAX_BUFFER } from './spawn-cli.mjs';
 
 let selfStartToken;
 
@@ -54,7 +55,7 @@ function windowsStartToken(pid, timeoutMs = 15000) {
   const out = execFileSync(
     'powershell.exe',
     ['-NoProfile', '-NonInteractive', '-Command', `(Get-Process -Id ${pid} -ErrorAction Stop).StartTime.ToFileTimeUtc()`],
-    { encoding: 'utf8', windowsHide: true, timeout: timeoutMs },
+    { encoding: 'utf8', windowsHide: true, timeout: timeoutMs, maxBuffer: CLI_MAX_BUFFER },
   ).trim();
   return /^\d+$/.test(out) ? out : null;
 }
@@ -71,6 +72,7 @@ function darwinStartToken(pid) {
     encoding: 'utf8',
     timeout: 5000,
     windowsHide: true,
+    maxBuffer: CLI_MAX_BUFFER,
   }).trim();
   return out || null;
 }

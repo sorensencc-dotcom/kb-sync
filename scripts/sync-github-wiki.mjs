@@ -16,6 +16,7 @@ import {
   writeJsonAtomic,
 } from '../modules/wiki/generated-ownership.mjs';
 import { atomicWriteJson, updateJsonLocked } from '../modules/trm/storage/transaction-manager.mjs';
+import { CLI_MAX_BUFFER } from '../core/spawn-cli.mjs';
 
 export function applyWikiSyncStatus(syncStatusPath) {
   updateJsonLocked(syncStatusPath, (syncStatusData) => {
@@ -37,7 +38,7 @@ const value = (name, fallback = null) => { const i = args.indexOf(name); return 
 
 export function deriveWikiSshUrl(repoRoot) {
   try {
-    const originUrl = execSync('git remote get-url origin', { cwd: repoRoot, encoding: 'utf8', windowsHide: true }).trim();
+    const originUrl = execSync('git remote get-url origin', { cwd: repoRoot, encoding: 'utf8', windowsHide: true, maxBuffer: CLI_MAX_BUFFER }).trim();
     if (originUrl.includes('github.com')) {
       // Matches git@github.com:owner/repo.git or https://github.com/owner/repo(.git)
       const match = originUrl.match(/github\.com[:/]([^/]+)\/([^/.]+?)(\.git)?$/);
@@ -371,22 +372,22 @@ export async function publishWiki(customOptions = {}) {
   let remoteHeadSha = '';
   let localCodeHead = '';
   try {
-    localCodeHead = execSync('git rev-parse HEAD', { cwd: currentRoot, encoding: 'utf8', windowsHide: true }).trim();
+    localCodeHead = execSync('git rev-parse HEAD', { cwd: currentRoot, encoding: 'utf8', windowsHide: true, maxBuffer: CLI_MAX_BUFFER }).trim();
   } catch {}
 
   let pushedChanges = false;
   if (pushEnabled) {
     console.log(`Staging and checking status in target wiki...`);
-    execSync('git add -A', { cwd: currentTarget, stdio: 'pipe', windowsHide: true });
-    const status = execSync('git status --porcelain', { cwd: currentTarget, encoding: 'utf8', windowsHide: true }).trim();
+    execSync('git add -A', { cwd: currentTarget, stdio: 'pipe', windowsHide: true, maxBuffer: CLI_MAX_BUFFER });
+    const status = execSync('git status --porcelain', { cwd: currentTarget, encoding: 'utf8', windowsHide: true, maxBuffer: CLI_MAX_BUFFER }).trim();
 
     if (status) {
       console.log(`Configuring git author for wiki publisher...`);
       try {
-        execSync('git config user.name', { cwd: currentTarget, stdio: 'pipe', windowsHide: true });
+        execSync('git config user.name', { cwd: currentTarget, stdio: 'pipe', windowsHide: true, maxBuffer: CLI_MAX_BUFFER });
       } catch {
-        execSync('git config user.name "github-actions[bot]"', { cwd: currentTarget, windowsHide: true });
-        execSync('git config user.email "github-actions[bot]@users.noreply.github.com"', { cwd: currentTarget, windowsHide: true });
+        execSync('git config user.name "github-actions[bot]"', { cwd: currentTarget, windowsHide: true, maxBuffer: CLI_MAX_BUFFER });
+        execSync('git config user.email "github-actions[bot]@users.noreply.github.com"', { cwd: currentTarget, windowsHide: true, maxBuffer: CLI_MAX_BUFFER });
       }
 
       console.log(`Committing wiki updates...`);
@@ -404,14 +405,14 @@ export async function publishWiki(customOptions = {}) {
     }
 
     try {
-      remoteHeadSha = execSync('git rev-parse HEAD', { cwd: currentTarget, encoding: 'utf8', windowsHide: true }).trim();
+      remoteHeadSha = execSync('git rev-parse HEAD', { cwd: currentTarget, encoding: 'utf8', windowsHide: true, maxBuffer: CLI_MAX_BUFFER }).trim();
     } catch {}
 
     // Verify against the remote itself. A receipt must never name a head the remote does not have.
     let remoteSeen = '';
     try {
-      const branch = execSync('git rev-parse --abbrev-ref HEAD', { cwd: currentTarget, encoding: 'utf8', windowsHide: true }).trim();
-      remoteSeen = (execSync(`git ls-remote origin "refs/heads/${branch}"`, { cwd: currentTarget, encoding: 'utf8', windowsHide: true }).trim().split(/\s+/)[0]) || '';
+      const branch = execSync('git rev-parse --abbrev-ref HEAD', { cwd: currentTarget, encoding: 'utf8', windowsHide: true, maxBuffer: CLI_MAX_BUFFER }).trim();
+      remoteSeen = (execSync(`git ls-remote origin "refs/heads/${branch}"`, { cwd: currentTarget, encoding: 'utf8', windowsHide: true, maxBuffer: CLI_MAX_BUFFER }).trim().split(/\s+/)[0]) || '';
     } catch {}
     if (!remoteHeadSha || remoteSeen !== remoteHeadSha) {
       throw new Error(`[KB-SYNC WIKI PUBLISHER] publication not verified: local wiki head ${remoteHeadSha || '<none>'} != remote head ${remoteSeen || '<none>'}`);

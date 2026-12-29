@@ -3,6 +3,8 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import yaml from 'js-yaml';
 import { loadDriveConfig, KB_SYNC_ROOT } from './trm-drive-common.mjs';
+import { writeFileAtomic } from '../core/atomic-write.mjs';
+import { acquireLock } from '../modules/trm/storage/transaction-manager.mjs';
 
 const DENY_PATTERNS = [
   /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g, // emails
@@ -217,27 +219,32 @@ export async function exportGapsToDrive(options = {}) {
     if (exported.length >= limit) break;
 
     const cardPath = path.join(gapsDir, `${gap.gap_id}.md`);
-    // Skip if card already exported or locked
-    if (fs.existsSync(cardPath)) continue;
-    
     // Check locks
     const lockFiles = fs.readdirSync(locksDir).filter(f => f.startsWith(gap.gap_id));
     if (lockFiles.length > 0) continue;
 
-    const description = gap.description ? `\n\n## Specific Research Targets\n${gap.description}` : '';
-    const bodyText = `# RESEARCH TASK: Corroborate ${gap.gap_id}\n\n## Topic\n${gap.topic}${description}\n\n## Open Questions & Targets\n- What primary accession filings, corporate archives, or court dockets corroborate ${gap.gap_id}?\n- What specific contradictions exist between primary witness accounts and secondary publications regarding this record?`;
-    const body_sha256 = crypto.createHash('sha256').update(bodyText, 'utf8').digest('hex');
+    const cardLock = acquireLock(`${cardPath}.lock`);
+    try {
+      // Skip if card already exported
+      if (fs.existsSync(cardPath)) continue;
 
-    const frontmatter = {
-      gap_id: gap.gap_id,
-      topic: gap.topic,
-      urgency: gap.priority,
-      created_at: new Date().toISOString(),
-      body_sha256
-    };
+      const description = gap.description ? `\n\n## Specific Research Targets\n${gap.description}` : '';
+      const bodyText = `# RESEARCH TASK: Corroborate ${gap.gap_id}\n\n## Topic\n${gap.topic}${description}\n\n## Open Questions & Targets\n- What primary accession filings, corporate archives, or court dockets corroborate ${gap.gap_id}?\n- What specific contradictions exist between primary witness accounts and secondary publications regarding this record?`;
+      const body_sha256 = crypto.createHash('sha256').update(bodyText, 'utf8').digest('hex');
 
-    const cardContent = `---\n${yaml.dump(frontmatter)}---\n\n${bodyText}\n`;
-    fs.writeFileSync(cardPath, cardContent, 'utf8');
+      const frontmatter = {
+        gap_id: gap.gap_id,
+        topic: gap.topic,
+        urgency: gap.priority,
+        created_at: new Date().toISOString(),
+        body_sha256
+      };
+
+      const cardContent = `---\n${yaml.dump(frontmatter)}---\n\n${bodyText}\n`;
+      writeFileAtomic(cardPath, cardContent);
+    } finally {
+      cardLock.release();
+    }
 
     // Context pack: embed actual RFC draft content if available
     let rawContext = '';

@@ -5,7 +5,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { buildDagGraph } from '../core/dag.mjs';
-import { atomicRenameSync } from '../core/atomic-write.mjs';
+import { atomicRenameSync, writeFileAtomic } from '../core/atomic-write.mjs';
 import { acquireLock } from '../modules/trm/storage/transaction-manager.mjs';
 
 export { atomicRenameSync };
@@ -335,21 +335,23 @@ function runCli() {
   const targetGenDir = path.join(gensDir, genId);
   fs.mkdirSync(targetGenDir, { recursive: true });
 
-  fs.writeFileSync(path.join(targetGenDir, 'dag.json'), JSON.stringify(dag, null, 2));
-  fs.writeFileSync(path.join(targetGenDir, 'adjacency.json'), JSON.stringify(adjacency, null, 2));
-  fs.writeFileSync(path.join(targetGenDir, 'KB_SYNC_DAG.md'), markdownDoc);
+  const dagJson = JSON.stringify(dag, null, 2);
+  const adjJson = JSON.stringify(adjacency, null, 2);
+  writeFileAtomic(path.join(targetGenDir, 'dag.json'), dagJson);
+  writeFileAtomic(path.join(targetGenDir, 'adjacency.json'), adjJson);
+  writeFileAtomic(path.join(targetGenDir, 'KB_SYNC_DAG.md'), markdownDoc);
 
   const manifest = {
     generation_id: genId,
     created_at: dag.metadata.created_at,
     sha256: dag.metadata.content_hash,
     signatures: {
-      'dag.json': crypto.createHash('sha256').update(fs.readFileSync(path.join(targetGenDir, 'dag.json'))).digest('hex'),
-      'adjacency.json': crypto.createHash('sha256').update(fs.readFileSync(path.join(targetGenDir, 'adjacency.json'))).digest('hex'),
-      'KB_SYNC_DAG.md': crypto.createHash('sha256').update(fs.readFileSync(path.join(targetGenDir, 'KB_SYNC_DAG.md'))).digest('hex')
+      'dag.json': crypto.createHash('sha256').update(dagJson).digest('hex'),
+      'adjacency.json': crypto.createHash('sha256').update(adjJson).digest('hex'),
+      'KB_SYNC_DAG.md': crypto.createHash('sha256').update(markdownDoc).digest('hex')
     }
   };
-  fs.writeFileSync(path.join(targetGenDir, 'manifest.json'), JSON.stringify(manifest, null, 2));
+  writeFileAtomic(path.join(targetGenDir, 'manifest.json'), JSON.stringify(manifest, null, 2));
 
   // Atomic doc update
   const tmpDoc = `${docsFile}.tmp`;

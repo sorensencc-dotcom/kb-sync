@@ -37,7 +37,7 @@ import { fileURLToPath } from 'node:url';
 import { createLockFile, ownProcessStartToken, removeDeadLockFile } from '../../core/pid-lock.mjs';
 import { MAX_PACK_BYTES, segmentOversizedItem } from '../../core/nlm-chunker.mjs';
 import { sleepSync } from '../../core/sleep.mjs';
-import { spawnResolvedCli } from '../../core/spawn-cli.mjs';
+import { CLI_MAX_BUFFER, spawnResolvedCli } from '../../core/spawn-cli.mjs';
 import { assertLiveSandbox, findActiveUploadedSource } from './sandbox-contract.mjs';
 import { isAuthScopeError, listSourcesBackend, uploadSourceBackend, useCliBackend } from './nlm-source-backend.mjs';
 import { updateJsonLocked } from '../../modules/trm/storage/transaction-manager.mjs';
@@ -187,13 +187,13 @@ function resolveNlmRunner() {
     }
   }
 
-  const check = spawnSync('nlm', ['--version'], { encoding: 'utf8', timeout: 15000, shell: false, windowsHide: true });
+  const check = spawnSync('nlm', ['--version'], { encoding: 'utf8', timeout: 15000, shell: false, windowsHide: true, maxBuffer: CLI_MAX_BUFFER });
   if (check.status === 0) return { cmd: 'nlm', dialect: 'nlm', prefix: [] };
 
-  const pyCheck = spawnSync('notebooklm', ['--version'], { encoding: 'utf8', timeout: 15000, shell: false, windowsHide: true });
+  const pyCheck = spawnSync('notebooklm', ['--version'], { encoding: 'utf8', timeout: 15000, shell: false, windowsHide: true, maxBuffer: CLI_MAX_BUFFER });
   if (pyCheck.status === 0) return { cmd: 'notebooklm', dialect: 'notebooklm', prefix: [] };
 
-  const uvCheck = spawnSync('uv', ['--version'], { encoding: 'utf8', timeout: 15000, shell: false, windowsHide: true });
+  const uvCheck = spawnSync('uv', ['--version'], { encoding: 'utf8', timeout: 15000, shell: false, windowsHide: true, maxBuffer: CLI_MAX_BUFFER });
   const localPyproject = path.resolve(__dirname, '../../notebooklm-mcp-cli/pyproject.toml');
   if (uvCheck.status === 0 && fs.existsSync(localPyproject)) {
     return { cmd: 'uv', dialect: 'nlm', prefix: ['--directory', path.dirname(localPyproject), 'run', 'nlm'] };
