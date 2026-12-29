@@ -1,0 +1,14 @@
+tests/trm-ACT-20261228-kbsync-main-f543fdd-ci-and-drift.test.mjs
+  h_5c172e9b435f5a 41-50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "51d30dd53388e24e0d35d262de4dfa5809657ebf",
+  "prompts": {},
+  "humans": {
+    "h_5c172e9b435f5a": {
+      "author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
