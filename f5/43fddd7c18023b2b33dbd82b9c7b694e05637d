@@ -1,0 +1,37 @@
+core/categories.json
+  s_bf7003425d7139::t_9e7264313fd639 138
+scripts/pipeline/cluster-sync-runner.mjs
+  s_1a6c70a831d2a8::t_d4c907179afd61 27-28,120-127,129-133
+scripts/trm-export-gaps.mjs
+  s_1a6c70a831d2a8::t_043adfbfb326ef 6-7,226-229,231-233,235-247
+scripts/trm-gap-backlog.mjs
+  s_1a6c70a831d2a8::t_d6f207e7b5843c 47,49-53,55-65,67-69,71-82
+tests/pre-sync-ci-gate.test.mjs
+  s_bf7003425d7139::t_1c04dbcff5c60b 126-136
+tests/verify-grounding-gate.test.mjs
+  s_bf7003425d7139::t_72bde1d91ac1b8 75,83
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f543fddd7c18023b2b33dbd82b9c7b694e05637d",
+  "prompts": {},
+  "sessions": {
+    "s_1a6c70a831d2a8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2c8bdb7d-ee5c-415f-8cc2-e5cd4d9ec720",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    },
+    "s_bf7003425d7139": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "450537d3-3c55-4b83-ac06-6216ff600b33",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
