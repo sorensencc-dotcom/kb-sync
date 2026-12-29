@@ -1,0 +1,16 @@
+evals/fleet-failures/env/hooks/guard-root-writes.mjs
+  h_5c172e9b435f5a 14-18,22-26,44-51,66
+tests/notebooklm-telemetry-contract.test.mjs
+  h_5c172e9b435f5a 17,22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5fcd8a7530c5676de70d3a38fc11e01d2a491943",
+  "prompts": {},
+  "humans": {
+    "h_5c172e9b435f5a": {
+      "author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
