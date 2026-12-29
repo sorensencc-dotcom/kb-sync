@@ -6706,3 +6706,175 @@ New staging includes 3 additional files compared to previous snapshot (85 files 
   - `wiki/kb-sync/wiki/RfcGap05CicFordExecutiveDynamicsPoliticsCicFordExecutiveDynamicsPCa5b88f3.md`
   - `wiki/kb-sync/wiki/RfcGap06WillowRunVideosWillowRunVideosDynamicGap4523529f.md`
   - `wiki/Index.md`
+
+## [2026-12-27 04:05] auto-synthesize
+
+- Provider: `offline-template` (`offline-scaffold-v1`)
+- Session Hash: `a8ea235382c486b1`
+- Staging Path: `c:/dev/kb-sync/obsidian/vault/_kb-sync-staging/kb-sync/20261226-230454`
+- Proposals Accepted: 10 (0 rejected)
+- Created/Updated Files:
+  - `wiki/kb-sync/wiki/.CoverageReport.md`
+  - `wiki/kb-sync/wiki/.CrossRepoDriftReport.md`
+  - `wiki/kb-sync/wiki/.FleetWikiSyncReport.md`
+  - `wiki/kb-sync/wiki/.Gitattributes.md`
+  - `wiki/kb-sync/wiki/.Gitguardian.md`
+  - `wiki/kb-sync/wiki/.Gitignore.md`
+  - `wiki/kb-sync/wiki/.Gitleaksignore.md`
+  - `wiki/kb-sync/wiki/.NlmQuarantine.md`
+  - `wiki/kb-sync/wiki/.PerformanceBaselines.md`
+  - `wiki/kb-sync/wiki/.GeneratedManifest.md`
+  - `wiki/Index.md`
+
+## [2026-12-28 01:02] auto-synthesize
+
+- Provider: `offline-template` (`offline-scaffold-v1`)
+- Session Hash: `8a9dcb19d6a594ab`
+- Staging Path: `c:/dev/kb-sync/obsidian/vault/_kb-sync-staging/kb-sync/20261227-200027`
+- Proposals Accepted: 12 (0 rejected)
+- Created/Updated Files:
+  - `wiki/kb-sync/wiki/.CoverageReport.md`
+  - `wiki/kb-sync/wiki/.CrossRepoDriftReport.md`
+  - `wiki/kb-sync/wiki/.FleetWikiSyncReport.md`
+  - `wiki/kb-sync/wiki/.Gitattributes.md`
+  - `wiki/kb-sync/wiki/.Gitguardian.md`
+  - `wiki/kb-sync/wiki/.Gitignore.md`
+  - `wiki/kb-sync/wiki/.Gitleaksignore.md`
+  - `wiki/kb-sync/wiki/.NlmQuarantine.md`
+  - `wiki/kb-sync/wiki/.PerformanceBaselines.md`
+  - `wiki/kb-sync/wiki/ReplacePackFamilyCli.Test.md`
+  - `wiki/kb-sync/wiki/SourceDomainPolicy.Test.md`
+  - `wiki/kb-sync/wiki/.GeneratedManifest.md`
+  - `wiki/Index.md`
+
+## [2026-12-28 02:14] auto-synthesize
+
+- Provider: `offline-template` (`offline-scaffold-v1`)
+- Session Hash: `493b117625c1b029`
+- Staging Path: `c:/dev/kb-sync/obsidian/vault/_kb-sync-staging/kb-sync/20261227-211204`
+- Proposals Accepted: 28 (0 rejected)
+- Created/Updated Files:
+  - `wiki/kb-sync/wiki/.CoverageReport.md`
+  - `wiki/kb-sync/wiki/.CrossRepoDriftReport.md`
+  - `wiki/kb-sync/wiki/.FleetWikiSyncReport.md`
+  - `wiki/kb-sync/wiki/.Gitattributes.md`
+  - `wiki/kb-sync/wiki/.Gitguardian.md`
+  - `wiki/kb-sync/wiki/.Gitignore.md`
+  - `wiki/kb-sync/wiki/.Gitleaksignore.md`
+  - `wiki/kb-sync/wiki/.NlmQuarantine.md`
+  - `wiki/kb-sync/wiki/.PerformanceBaselines.md`
+  - `wiki/kb-sync/wiki/LintRepoSyntax.md`
+  - `wiki/kb-sync/wiki/RunTests.md`
+  - `wiki/kb-sync/wiki/Typecheck.md`
+  - `wiki/kb-sync/wiki/DagWorkspace.md`
+  - `wiki/kb-sync/wiki/LintRepoSyntax.Test.md`
+  - `wiki/kb-sync/wiki/NotebooklmAndWikiContracts.Test.md`
+  - `wiki/kb-sync/wiki/PipelineAndPackContracts.Test.md`
+  - `wiki/kb-sync/wiki/Quarantine.md`
+  - `wiki/kb-sync/wiki/RunTests.Test.md`
+  - `wiki/kb-sync/wiki/TrmAndDagContracts.Test.md`
+  - `wiki/kb-sync/wiki/WikiPipelineContracts.Test.md`
+  - `wiki/kb-sync/wiki/Tsconfig.md`
+  - `wiki/kb-sync/wiki/.GeneratedManifest.md`
+  - `wiki/kb-sync/wiki/BuildDagSchemaPath.Test.Mjs.md`
+  - `wiki/kb-sync/wiki/KbSyncTestsBuildDagSchemaPath.Test.MjsAea905ed.md`
+  - `wiki/kb-sync/wiki/KbSyncTestsReplacePackFamilyCli.Test.Mjs2a00ea3e.md`
+  - `wiki/kb-sync/wiki/KbSyncTestsSourceDomainPolicy.Test.Mjs3978e039.md`
+  - `wiki/kb-sync/wiki/ReplacePackFamilyCli.Test.Mjs.md`
+  - `wiki/kb-sync/wiki/SourceDomainPolicy.Test.Mjs.md`
+  - `wiki/Index.md`
+
+## [2026-12-28 14:31] auto-synthesize
+
+- Provider: `offline-template` (`offline-scaffold-v1`)
+- Session Hash: `91401456ff2956c6`
+- Staging Path: `c:/dev/kb-sync/obsidian/vault/_kb-sync-staging/kb-sync/20261228-093036`
+- Proposals Accepted: 32 (0 rejected)
+- Created/Updated Files:
+  - `wiki/kb-sync/wiki/.CoverageReport.md`
+  - `wiki/kb-sync/wiki/.CrossRepoDriftReport.md`
+  - `wiki/kb-sync/wiki/.FleetWikiSyncReport.md`
+  - `wiki/kb-sync/wiki/.Gitattributes.md`
+  - `wiki/kb-sync/wiki/.Gitguardian.md`
+  - `wiki/kb-sync/wiki/.Gitignore.md`
+  - `wiki/kb-sync/wiki/.Gitleaksignore.md`
+  - `wiki/kb-sync/wiki/.NlmQuarantine.md`
+  - `wiki/kb-sync/wiki/.PerformanceBaselines.md`
+  - `wiki/kb-sync/wiki/.GeneratedManifest.md`
+  - `wiki/kb-sync/wiki/DagWorkspace.Mjs.md`
+  - `wiki/kb-sync/wiki/KbSyncScriptsLintRepoSyntax.Mjs30e301f1.md`
+  - `wiki/kb-sync/wiki/KbSyncScriptsRunTests.Mjs4ca6939d.md`
+  - `wiki/kb-sync/wiki/KbSyncScriptsTypecheck.Mjs04183334.md`
+  - `wiki/kb-sync/wiki/KbSyncTestsHelpersDagWorkspace.Mjs04fa4108.md`
+  - `wiki/kb-sync/wiki/KbSyncTestsLintRepoSyntax.Test.Mjs89120e0f.md`
+  - `wiki/kb-sync/wiki/KbSyncTestsNotebooklmAndWikiContracts.Test.MjsAa089d5d.md`
+  - `wiki/kb-sync/wiki/KbSyncTestsPipelineAndPackContracts.Test.MjsF1805b08.md`
+  - `wiki/kb-sync/wiki/KbSyncTestsQuarantine.Json4e014c9b.md`
+  - `wiki/kb-sync/wiki/KbSyncTestsRunTests.Test.Mjs99b73891.md`
+  - `wiki/kb-sync/wiki/KbSyncTestsTrmAndDagContracts.Test.Mjs6c82276e.md`
+  - `wiki/kb-sync/wiki/KbSyncTestsWikiPipelineContracts.Test.Mjs85e5fe90.md`
+  - `wiki/kb-sync/wiki/LintRepoSyntax.Mjs.md`
+  - `wiki/kb-sync/wiki/LintRepoSyntax.Test.Mjs.md`
+  - `wiki/kb-sync/wiki/NotebooklmAndWikiContracts.Test.Mjs.md`
+  - `wiki/kb-sync/wiki/PipelineAndPackContracts.Test.Mjs.md`
+  - `wiki/kb-sync/wiki/Quarantine.Json.md`
+  - `wiki/kb-sync/wiki/RunTests.Mjs.md`
+  - `wiki/kb-sync/wiki/RunTests.Test.Mjs.md`
+  - `wiki/kb-sync/wiki/TrmAndDagContracts.Test.Mjs.md`
+  - `wiki/kb-sync/wiki/Typecheck.Mjs.md`
+  - `wiki/kb-sync/wiki/WikiPipelineContracts.Test.Mjs.md`
+  - `wiki/Index.md`
+
+## [2026-12-29 01:05] auto-synthesize
+
+- Provider: `offline-template` (`offline-scaffold-v1`)
+- Session Hash: `db62d36d31710a28`
+- Staging Path: `c:/dev/kb-sync/obsidian/vault/_kb-sync-staging/kb-sync/20261228-200044`
+- Proposals Accepted: 11 (0 rejected)
+- Created/Updated Files:
+  - `wiki/kb-sync/wiki/.CoverageReport.md`
+  - `wiki/kb-sync/wiki/.CrossRepoDriftReport.md`
+  - `wiki/kb-sync/wiki/.FleetWikiSyncReport.md`
+  - `wiki/kb-sync/wiki/.Gitattributes.md`
+  - `wiki/kb-sync/wiki/.Gitguardian.md`
+  - `wiki/kb-sync/wiki/.Gitignore.md`
+  - `wiki/kb-sync/wiki/.Gitleaksignore.md`
+  - `wiki/kb-sync/wiki/.NlmQuarantine.md`
+  - `wiki/kb-sync/wiki/.PerformanceBaselines.md`
+  - `wiki/kb-sync/wiki/TrmACT20261227KbsyncRacesShellTestsCi.Test.md`
+  - `wiki/kb-sync/wiki/.GeneratedManifest.md`
+  - `wiki/Index.md`
+
+## [2026-12-29 12:16] auto-synthesize
+
+- Provider: `offline-template` (`offline-scaffold-v1`)
+- Session Hash: `fa3105c834a534b1`
+- Staging Path: `c:/dev/kb-sync/obsidian/vault/_kb-sync-staging/kb-sync/20261229-071525`
+- Proposals Accepted: 25 (0 rejected)
+- Created/Updated Files:
+  - `wiki/kb-sync/wiki/.CoverageReport.md`
+  - `wiki/kb-sync/wiki/.CrossRepoDriftReport.md`
+  - `wiki/kb-sync/wiki/.FleetWikiSyncReport.md`
+  - `wiki/kb-sync/wiki/.Gitattributes.md`
+  - `wiki/kb-sync/wiki/.Gitguardian.md`
+  - `wiki/kb-sync/wiki/.Gitignore.md`
+  - `wiki/kb-sync/wiki/.Gitleaksignore.md`
+  - `wiki/kb-sync/wiki/.NlmQuarantine.md`
+  - `wiki/kb-sync/wiki/.PerformanceBaselines.md`
+  - `wiki/kb-sync/wiki/GuardRootWrites.md`
+  - `wiki/kb-sync/wiki/GuardSecrets.md`
+  - `wiki/kb-sync/wiki/GuardTestCommand.md`
+  - `wiki/kb-sync/wiki/InterceptGrep.md`
+  - `wiki/kb-sync/wiki/SessionLengthCheck.md`
+  - `wiki/kb-sync/wiki/SessionLengthLib.md`
+  - `wiki/kb-sync/wiki/SessionStartSettings.md`
+  - `wiki/kb-sync/wiki/SkillLocationGate.md`
+  - `wiki/kb-sync/wiki/SystemPrompt.md`
+  - `wiki/kb-sync/wiki/ExportPrompts.md`
+  - `wiki/kb-sync/wiki/Run.md`
+  - `wiki/kb-sync/wiki/ScorePrompts.md`
+  - `wiki/kb-sync/wiki/NlmPackReplaceGateMutation.Test.md`
+  - `wiki/kb-sync/wiki/.GeneratedManifest.md`
+  - `wiki/kb-sync/wiki/KbSyncTestsTrmACT20261227KbsyncRacesShellTestsCi.Test.MjsEa6c9b7a.md`
+  - `wiki/kb-sync/wiki/TrmACT20261227KbsyncRacesShellTestsCi.Test.Mjs.md`
+  - `wiki/Index.md`
