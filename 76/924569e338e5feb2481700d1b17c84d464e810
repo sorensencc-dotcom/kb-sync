@@ -1,0 +1,21 @@
+evals/fleet-failures/cases.mjs
+  s_bf7003425d7139::t_1b153328ecb25b 1-319
+evals/fleet-failures/score-prompts.mjs
+  s_bf7003425d7139::t_f8455248121a43 1-56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "76924569e338e5feb2481700d1b17c84d464e810",
+  "prompts": {},
+  "sessions": {
+    "s_bf7003425d7139": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "450537d3-3c55-4b83-ac06-6216ff600b33",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
