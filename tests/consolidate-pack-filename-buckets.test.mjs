@@ -170,6 +170,10 @@ test('buildPacks routes governance and rolling-ledger entity inventories to thei
     ['kb-sync--tests-notebooklm-deletion-policy.test.mjs--68b0435b.md', 'scaffolds', 'tests/notebooklm-deletion-policy.test.mjs', 'governance'],
     ['kb-sync--scripts-pipeline-sync-rolling-ledgers.mjs.md', 'utilities', 'scripts/pipeline/sync-rolling-ledgers.mjs', 'operations'],
     ['kb-sync--tests-sync-rolling-ledgers.test.mjs.md', 'scaffolds', 'tests/sync-rolling-ledgers.test.mjs', 'operations'],
+    ['kb-sync--scripts-schedule-task-wrapper-KB-Sync-Ops.ps1--6e5e04d4.md', 'utilities', 'scripts/schedule-task-wrapper-KB-Sync-Ops.ps1', 'operations'],
+    ['kb-sync--scripts-schedule-task-wrapper-KB-Sync-Ops-Audit.ps1--f061b351.md', 'utilities', 'scripts/schedule-task-wrapper-KB-Sync-Ops-Audit.ps1', 'operations'],
+    ['kb-sync--scripts-register-trm-triage-task.ps1--12345678.md', 'utilities', 'scripts/register-trm-triage-task.ps1', 'operations'],
+    ['kb-sync--scripts-pipeline-cluster-sync-runner.mjs--b492b5c3.md', 'utilities', 'scripts/pipeline/cluster-sync-runner.mjs', 'operations'],
   ];
   try {
     for (const [filename, category, sourceFile] of entities) {
@@ -179,6 +183,12 @@ test('buildPacks routes governance and rolling-ledger entity inventories to thei
         'utf8'
       );
     }
+    // Legacy alias redirect without sourceFile must not enter pack_operations.txt
+    fs.writeFileSync(
+      path.join(entitiesDir, 'schedule-task-wrapper-KB-Sync-Ops.ps1.md'),
+      `---\ntitle: schedule-task-wrapper-KB-Sync-Ops.ps1\ncategory: utilities\nstatus: redirect\ngenerationKind: legacy-alias\n---\nLegacy redirect stub.\n`,
+      'utf8'
+    );
 
     const outDir = path.join(rootDir, '.nlm_pack');
     buildPacks({ rootDir, outDir });
@@ -189,9 +199,15 @@ test('buildPacks routes governance and rolling-ledger entity inventories to thei
     assert.match(governance, /tests\/notebooklm-deletion-policy\.test\.mjs/);
     assert.match(operations, /scripts\/pipeline\/sync-rolling-ledgers\.mjs/);
     assert.match(operations, /tests\/sync-rolling-ledgers\.test\.mjs/);
-    assert.doesNotMatch(governance, /sync-rolling-ledgers/);
+    assert.match(operations, /scripts\/schedule-task-wrapper-KB-Sync-Ops\.ps1/);
+    assert.match(operations, /scripts\/schedule-task-wrapper-KB-Sync-Ops-Audit\.ps1/);
+    assert.match(operations, /scripts\/register-trm-triage-task\.ps1/);
+    assert.match(operations, /scripts\/pipeline\/cluster-sync-runner\.mjs/);
+    assert.doesNotMatch(operations, /Legacy redirect stub/);
+    assert.doesNotMatch(governance, /sync-rolling-ledgers|schedule-task-wrapper-KB-Sync-Ops/);
     assert.doesNotMatch(operations, /scan-nlm-deletion-policy/);
     assert.doesNotMatch(fs.readFileSync(path.join(outDir, 'pack_daily.txt'), 'utf8'), /kb-sync--/);
+    assert.doesNotMatch(fs.readFileSync(path.join(outDir, 'pack_master_kb.txt'), 'utf8'), /kb-sync--/);
   } finally {
     fs.rmSync(rootDir, { recursive: true, force: true });
   }

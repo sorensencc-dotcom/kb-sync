@@ -145,6 +145,18 @@ const SOURCE_FILE_PACK_CATEGORIES = new Map([
   ['wiki/concepts/ironledger-architecture.md', 'ironledger'],
 ]);
 
+const SOURCE_FILE_PACK_PATTERNS = [
+  { category: 'operations', pattern: /^scripts\/(?:schedule-task-wrapper-[^/]+\.ps1|register-[^/]+-task\.ps1|pipeline\/[^/]+\.mjs)$/ },
+];
+
+function resolveSourceFilePackCategory(sourceFile, relPath) {
+  const exact = SOURCE_FILE_PACK_CATEGORIES.get(sourceFile) || SOURCE_FILE_PACK_CATEGORIES.get(relPath);
+  if (exact) return exact;
+  if (!sourceFile) return null;
+  const matched = SOURCE_FILE_PACK_PATTERNS.find(({ pattern }) => pattern.test(sourceFile));
+  return matched ? matched.category : null;
+}
+
 // Filename patterns for packs whose notes are rarely tagged with their own
 // frontmatter category. Those notes ship as `research`, which resolves to daily.
 const FILENAME_BUCKET_PATTERNS = [
@@ -621,8 +633,7 @@ export function consolidatePacks(options = {}) {
 
       const sourceFile = String(fm.sourceFile || '').replace(/\\/g, '/').replace(/^\.\//, '');
       const rawCat = String(fm.category || '').toLowerCase().trim();
-      let cat = SOURCE_FILE_PACK_CATEGORIES.get(sourceFile)
-        || SOURCE_FILE_PACK_CATEGORIES.get(relPath)
+      let cat = resolveSourceFilePackCategory(sourceFile, relPath)
         || resolveCategoryKey(fm.category || '');
       // Keep stub adapter metadata inventories out of KB - Targets so pack_targets.txt
       // reflects core target/gate sources (core/targets.mjs, nlm-pack-replace-gate.mjs).
