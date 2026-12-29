@@ -11,18 +11,19 @@ function respond(decision, reason) {
 }
 
 const ALLOWED_ROADMAP_DIRS = new Set([
-  'c:\\dev\\docs\\meta',
-  'c:\\dev\\cic-ingestion',
-  'c:\\dev\\rewrite-docs',
-  'c:\\dev\\rewrite-mcp',
-  'c:\\dev\\kb-sync',
+  'c:/dev/docs/meta',
+  'c:/dev/cic-ingestion',
+  'c:/dev/rewrite-docs',
+  'c:/dev/rewrite-mcp',
+  'c:/dev/kb-sync',
 ]);
 
 const FORBIDDEN_ROADMAP_SEGMENTS = [
-  '\\.claude\\worktrees\\',
-  '\\archive\\',
-  '\\node_modules\\',
-  '\\_kb-sync-staging\\',
+  '/.claude/worktrees/',
+  '/.worktrees/',
+  '/archive/',
+  '/node_modules/',
+  '/_kb-sync-staging/',
 ];
 
 try {
@@ -40,10 +41,14 @@ try {
     process.exit(0);
   }
 
-  const resolved = path.resolve(String(rawTarget));
-  const lower = resolved.toLowerCase();
-  const dirLower = path.dirname(resolved).toLowerCase();
-  const baseUpper = path.basename(resolved).toUpperCase();
+  const rawStr = String(rawTarget);
+  const isWinAbs = /^[a-zA-Z]:[\\/]/.test(rawStr);
+  const normalized = path.posix.normalize(
+    (isWinAbs ? rawStr : path.resolve(rawStr)).replace(/\\/g, '/')
+  );
+  const lower = normalized.toLowerCase();
+  const dirLower = path.posix.dirname(normalized).toLowerCase();
+  const baseUpper = path.posix.basename(normalized).toUpperCase();
 
   // Rule 1: Enforce ROADMAP.md placement
   if (baseUpper === 'ROADMAP.MD') {
@@ -58,7 +63,7 @@ try {
   }
 
   // Rule 2: Block creating new untracked project/temp files directly at C:\dev\ root
-  if (dirLower === 'c:\\dev' && !fs.existsSync(resolved)) {
+  if (dirLower === 'c:/dev' && !fs.existsSync(rawStr)) {
     respond(
       'deny',
       'Poteto guard: Do not create new files directly at `C:\\dev\\` root. Place them inside an explicitly named repository subdirectory.'
