@@ -69,3 +69,6 @@ state/rolling-ledgers-state.json
 # Local-only notes: third-party correspondence, not for a public repo
 obsidian/vault/wiki/research/rfc-act-1793112899265.md
 obsidian/vault/wiki/research/rfc-act-1793199534166.md
+
+# Generated fleet-failure eval receipts / prompt exports
+evals/fleet-failures/receipts/

@@ -31,3 +31,9 @@ Run `npm test`, `npm run lint:invariants`, and `npm run test:formal` to verify c
 | Every lint code has a row in this table, and every row has a rule | `LINT_RULE_TABLE_MISMATCH` |
 
 Rules in `scripts/lint-ratchet.mjs` allow the old cases counted in `scripts/lint-baseline.json`. Fix the new case; never raise a count. When you fix an old one, lower its count.
+
+## Operational & Testing Notes
+- **Test runner split:** `tests/*.test.mjs` run with `node --test`; `tests/modules/wiki/contract-schema.test.mjs`, `tests/schema-validation.test.ts`, and `tests/pre-sync-ci-gate.test.mjs` require `vitest run`; `tests/core-scripts-verification.ts` and `tests/synthesize-worker-verification.ts` require `npx tsx`. See `.agents/rules/kb-sync-testing.md` for full fixture invariants.
+- **Locking & state helpers:** `updateJsonLocked` and `acquireLock` live in `modules/trm/storage/transaction-manager.mjs`.
+- **Windows AppContainer sandbox:** `fs.linkSync` fails with `EPERM` and Git Bash (`tests/notebooklm-multipart.test.mjs`) fails with `0xC0000142` inside the AppContainer sandbox; `npm run build`, `npm run lint:invariants`, and `npm run eval:kbs` are sandbox-safe.
+- **Evals:** `npm run eval:kbs` runs deterministic code-invariant evals (CI-gated). `npm run eval:fleet` runs the editable fleet-failure eval suite in `evals/fleet-failures/`.

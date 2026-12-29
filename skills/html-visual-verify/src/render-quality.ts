@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { PNG } from 'pngjs';
 
@@ -50,7 +51,7 @@ export async function verifyRender(filePath: string, options: RenderOptions = {}
   } finally { await browser.close(); }
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) {
   const file = process.argv[2]; if (!file) { console.error('Usage: render-quality.ts <html-file> [screenshot-path]'); process.exit(1); }
   verifyRender(file, { screenshotPath: process.argv[3] }).then(result => { console.log(JSON.stringify(result, null, 2)); if (result.blank) process.exitCode = 1; }).catch(error => { console.error(error.message); process.exitCode = 1; });
 }
