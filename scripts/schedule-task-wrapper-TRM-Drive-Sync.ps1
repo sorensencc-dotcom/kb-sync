@@ -63,11 +63,23 @@ $ExitCode = 0
 
 try {
     # 1. Ingest mobile action cards and sync receipts to mobile-outbox (Live Action Receipts)
+    if (-not $env:GEMINI_API_KEY) {
+        $env:GEMINI_API_KEY = [System.Environment]::GetEnvironmentVariable('GEMINI_API_KEY', 'User')
+    }
+    if (-not $env:GEMINI_API_KEY) {
+        $geminiEnvPath = Join-Path $env:USERPROFILE '.gemini\.env'
+        if (Test-Path $geminiEnvPath) {
+            $keyLine = Get-Content $geminiEnvPath | Where-Object { $_ -match '^GEMINI_API_KEY=' } | Select-Object -First 1
+            if ($keyLine) {
+                $env:GEMINI_API_KEY = ($keyLine -replace '^GEMINI_API_KEY=', '').Trim().Trim('"', "'")
+            }
+        }
+    }
     $devRoot = (Resolve-Path "$RepoRoot\..").Path
     $watcherScript = Join-Path $devRoot "toolforge\scripts\trm-ingress-watcher.mjs"
     if (Test-Path $watcherScript) {
         Write-LogInfo "Running TRM Action Card Ingress and Receipt Sync..."
-        & node $watcherScript --once 2>&1 | Tee-Object -FilePath $LogFile -Append | Out-Null
+        & node $watcherScript --once --decision-gate 2>&1 | Tee-Object -FilePath $LogFile -Append | Out-Null
         if ($LASTEXITCODE -ne 0) {
             Write-LogWarn "TRM Ingress Watcher exited with code $LASTEXITCODE"
         } else {

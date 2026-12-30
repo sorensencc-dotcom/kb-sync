@@ -30,7 +30,7 @@ test('TRM Drive Sync runs the toolforge ingress watcher, not the workspace scrip
     });
 
     assert.equal(result.status, 0, result.stderr || result.stdout);
-    assert.equal(fs.readFileSync(path.join(workspace, 'toolforge-ran'), 'utf8'), '--once');
+    assert.equal(fs.readFileSync(path.join(workspace, 'toolforge-ran'), 'utf8'), '--once --decision-gate');
     assert.equal(fs.existsSync(path.join(workspace, 'stale-ran')), false);
   } finally {
     fs.rmSync(workspace, { recursive: true, force: true });
