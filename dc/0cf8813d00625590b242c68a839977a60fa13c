@@ -1,0 +1,46 @@
+modules/compactor/overrides-manager.mjs
+  h_5c172e9b435f5a 4-5,75-80
+modules/compactor/secret-pii-sanitizer.mjs
+  h_5c172e9b435f5a 2-3,94-106
+modules/obsidian/synthesize-wiki.ts
+  h_5c172e9b435f5a 8-9,141-146,911-918,968-975
+modules/wiki/audit-coverage.ts
+  h_5c172e9b435f5a 5-6,89-100
+modules/wiki/detect-drift.ts
+  h_5c172e9b435f5a 8-9,768-777
+modules/wiki/frontmatter.mjs
+  h_5c172e9b435f5a 4-5,150-166
+modules/wiki/generated-ownership.mjs
+  h_5c172e9b435f5a 18,43-48
+modules/wiki/link-sanitizer.ts
+  h_5c172e9b435f5a 3-4,125,127-132,134,136-139,141-146
+modules/wiki/sibling-checker.mjs
+  h_5c172e9b435f5a 5-6,218,221-224,226-256
+modules/wiki/validate-contract.mjs
+  h_5c172e9b435f5a 7,55-60
+modules/wiki/viking-vfs-mount-v4.mjs
+  h_5c172e9b435f5a 4-5,133-145
+scripts/generate-mermaid-maps.mjs
+  h_5c172e9b435f5a 6-7,205-209,224-227,229-248,250-254
+scripts/lint-baseline.json
+  h_5c172e9b435f5a 62
+scripts/run-closed-loop-research.mjs
+  h_5c172e9b435f5a 7-8,30-36
+scripts/test-frontier-rescue.ts
+  h_5c172e9b435f5a 5-6,46-51
+scripts/trm-review-queue.mjs
+  h_5c172e9b435f5a 4-5,32-34,36-38,40-43,45-49
+tests/lost-update-writers.test.mjs
+  h_5c172e9b435f5a 103-164
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "dc0cf8813d00625590b242c68a839977a60fa13c",
+  "prompts": {},
+  "humans": {
+    "h_5c172e9b435f5a": {
+      "author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
