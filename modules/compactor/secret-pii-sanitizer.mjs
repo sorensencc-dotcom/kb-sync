@@ -1,4 +1,6 @@
 import fs from 'node:fs';
+import { writeFileAtomic } from '../../core/atomic-write.mjs';
+import { acquireLock } from '../trm/storage/transaction-manager.mjs';
 
 /**
  * Secret & PII Sanitizer for kb-sync / Compacted Context Engine.
@@ -89,15 +91,20 @@ export function scanAndSanitizeText(content, options = {}) {
  */
 export function sanitizeFile(filePath, options = {}) {
   try {
-    const raw = fs.readFileSync(filePath, 'utf8');
-    const result = scanAndSanitizeText(raw, options);
-    // Gate on any change, not just secretsFound: hidden-directive stripping
-    // can alter the text with zero redacted secrets, and that change must
-    // still be persisted (fail-closed) rather than silently discarded.
-    if (result.sanitizedText !== raw && options.overwrite !== false) {
-      fs.writeFileSync(filePath, result.sanitizedText, 'utf8');
+    const lock = acquireLock(`${filePath}.lock`);
+    try {
+      const raw = fs.readFileSync(filePath, 'utf8');
+      const result = scanAndSanitizeText(raw, options);
+      // Gate on any change, not just secretsFound: hidden-directive stripping
+      // can alter the text with zero redacted secrets, and that change must
+      // still be persisted (fail-closed) rather than silently discarded.
+      if (result.sanitizedText !== raw && options.overwrite !== false) {
+        writeFileAtomic(filePath, result.sanitizedText);
+      }
+      return result;
+    } finally {
+      lock.release();
     }
-    return result;
   } catch (err) {
     throw new Error(`[SECRET_SANITIZER] Failed to sanitize file ${filePath}: ${err.message}`);
   }

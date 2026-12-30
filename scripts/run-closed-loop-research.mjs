@@ -4,6 +4,8 @@ import { NOTEBOOK_TARGETS, resolveNotebookId, extractFrontmatterCategory } from 
 import { replaceSandboxPack } from './nlm-pack-replace-gate.mjs';
 import { assertLiveSandbox } from './notebooklm/sandbox-contract.mjs';
 import { runClosedLoopResearch } from './run-closed-loop-research-v2.mjs';
+import { writeFileAtomic } from '../core/atomic-write.mjs';
+import { acquireLock } from '../modules/trm/storage/transaction-manager.mjs';
 
 export { NOTEBOOK_TARGETS, resolveNotebookId, extractFrontmatterCategory };
 
@@ -25,8 +27,13 @@ async function run() {
     const oldSourceIds = args.flatMap((arg, index) => arg === '--owned-source-id' ? [args[index + 1]] : []);
     const receiptPath = `${file}.sources.json`;
     const result = await replaceSandboxPack({ notebookId, file, runId: value('--sandbox-run-id'), oldSourceIds, onUploaded: sourceId => {
-      const owned = fs.existsSync(receiptPath) ? JSON.parse(fs.readFileSync(receiptPath, 'utf8')) : [];
-      fs.writeFileSync(receiptPath, JSON.stringify([...owned, sourceId]));
+      const lock = acquireLock(`${receiptPath}.lock`);
+      try {
+        const owned = fs.existsSync(receiptPath) ? JSON.parse(fs.readFileSync(receiptPath, 'utf8')) : [];
+        writeFileAtomic(receiptPath, JSON.stringify([...owned, sourceId]));
+      } finally {
+        lock.release();
+      }
     } });
     console.log(JSON.stringify(result));
     return;

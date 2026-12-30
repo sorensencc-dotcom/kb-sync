@@ -3,6 +3,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import yaml from 'js-yaml';
+import { writeFileAtomic } from '../core/atomic-write.mjs';
+import { acquireLock } from '../modules/trm/storage/transaction-manager.mjs';
 
 // Standard styling colors for console logging
 const COLOR = {
@@ -200,9 +202,11 @@ function buildMermaidChart(dag, adjacency) {
  * Inlines or replaces the Mermaid diagram inside the target Index.md file
  */
 function updateIndexDoc(indexPath, chart) {
-  if (!fs.existsSync(indexPath)) {
-    logWarn(`Index file not found at ${indexPath}. Creating a fresh Index file.`);
-    const freshIndex = `---
+  const lock = acquireLock(`${indexPath}.lock`);
+  try {
+    if (!fs.existsSync(indexPath)) {
+      logWarn(`Index file not found at ${indexPath}. Creating a fresh Index file.`);
+      const freshIndex = `---
 title: "Wiki Index"
 category: "wiki"
 status: "active"
@@ -217,34 +221,37 @@ ${chart}
 #### Pages
 - [[kb-sync/wiki/Index]]
 `;
-    fs.writeFileSync(indexPath, freshIndex, 'utf8');
-    logInfo(`✓ Successfully created and populated ${indexPath}`);
-    return;
+      writeFileAtomic(indexPath, freshIndex);
+      logInfo(`✓ Successfully created and populated ${indexPath}`);
+      return;
+    }
+
+    const content = fs.readFileSync(indexPath, 'utf8');
+    const startDelimiter = '<!-- MERMAID-MAP-START -->';
+    const endDelimiter = '<!-- MERMAID-MAP-END -->';
+
+    const startIndex = content.indexOf(startDelimiter);
+    const endIndex = content.indexOf(endDelimiter);
+
+    let updatedContent;
+    if (startIndex !== -1 && endIndex !== -1) {
+      // Replace the existing block
+      updatedContent = 
+        content.slice(0, startIndex + startDelimiter.length) + '\n' +
+        chart + '\n' +
+        content.slice(endIndex);
+      logInfo('Detected existing Mermaid map delimiters. Replacing inline block...');
+    } else {
+      // Append to the end of the Index if no delimiters are present
+      updatedContent = content.trim() + `\n\n### System Topology Map\n\n${startDelimiter}\n${chart}\n${endDelimiter}\n`;
+      logInfo('No existing delimiters found. Appended visual map to the end of Index.md.');
+    }
+
+    writeFileAtomic(indexPath, updatedContent);
+    logInfo(`✓ Successfully updated ${path.basename(indexPath)} with the active code graph.`);
+  } finally {
+    lock.release();
   }
-
-  const content = fs.readFileSync(indexPath, 'utf8');
-  const startDelimiter = '<!-- MERMAID-MAP-START -->';
-  const endDelimiter = '<!-- MERMAID-MAP-END -->';
-
-  const startIndex = content.indexOf(startDelimiter);
-  const endIndex = content.indexOf(endDelimiter);
-
-  let updatedContent;
-  if (startIndex !== -1 && endIndex !== -1) {
-    // Replace the existing block
-    updatedContent = 
-      content.slice(0, startIndex + startDelimiter.length) + '\n' +
-      chart + '\n' +
-      content.slice(endIndex);
-    logInfo('Detected existing Mermaid map delimiters. Replacing inline block...');
-  } else {
-    // Append to the end of the Index if no delimiters are present
-    updatedContent = content.trim() + `\n\n### System Topology Map\n\n${startDelimiter}\n${chart}\n${endDelimiter}\n`;
-    logInfo('No existing delimiters found. Appended visual map to the end of Index.md.');
-  }
-
-  fs.writeFileSync(indexPath, updatedContent, 'utf8');
-  logInfo(`✓ Successfully updated ${path.basename(indexPath)} with the active code graph.`);
 }
 
 function main() {

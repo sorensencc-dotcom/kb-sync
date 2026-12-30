@@ -2,6 +2,8 @@ import fs from "fs";
 import path from "path";
 import { enrichPendingLessons } from "../modules/obsidian/synthesize-wiki.js";
 import { AnthropicProvider } from "../modules/obsidian/providers/anthropicProvider.js";
+import { writeFileAtomic } from "../core/atomic-write.mjs";
+import { acquireLock } from "../modules/trm/storage/transaction-manager.mjs";
 
 async function runFrontierRescueTest() {
   // Using active vault root 
@@ -41,7 +43,12 @@ Pending.
 `;
 
   // 2. Write the failure state to disk
-  fs.writeFileSync(mockFilePath, mockContent, "utf8");
+  const writeLock = acquireLock(`${mockFilePath}.lock`);
+  try {
+    writeFileAtomic(mockFilePath, mockContent);
+  } finally {
+    writeLock.release();
+  }
   console.log(`[Test] 🛑 Mock quarantine lesson written to: ${mockFilePath}`);
 
   // 3. Boot the Frontier Tier and run the rescue

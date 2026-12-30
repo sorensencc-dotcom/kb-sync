@@ -1,6 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import yaml from 'js-yaml';
+import { writeFileAtomic } from '../../core/atomic-write.mjs';
+import { acquireLock } from '../trm/storage/transaction-manager.mjs';
 
 const OVERRIDES_FILENAME = '.compaction-overrides.yaml';
 
@@ -70,5 +72,10 @@ export function saveOverrides(repoRoot, map) {
     }))
   };
 
-  fs.writeFileSync(filePath, yaml.dump(doc), 'utf8');
+  const lock = acquireLock(`${filePath}.lock`);
+  try {
+    writeFileAtomic(filePath, yaml.dump(doc));
+  } finally {
+    lock.release();
+  }
 }

@@ -1,6 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import yaml from 'js-yaml';
+import { writeFileAtomic } from '../../core/atomic-write.mjs';
+import { acquireLock } from '../trm/storage/transaction-manager.mjs';
 
 export const ALLOWED_CATEGORIES = new Set([
   'daemons', 'utilities', 'sync-tools', 'adapters', 'mcp-servers', 'scaffolds', 'prototypes', 'wiki', 'research', 'lessons'
@@ -145,18 +147,23 @@ export function sanitizeDirectoryFrontmatter(rootDir, options = {}) {
         if (skipDirPrefix && entry.name.startsWith(skipDirPrefix)) continue;
         walk(fullPath);
       } else if (entry.isFile() && entry.name.endsWith('.md')) {
-        const content = fs.readFileSync(fullPath, 'utf8');
-        const rel = path.relative(rootDir, fullPath).replace(/\\/g, '/');
-        const base = path.basename(entry.name, '.md');
-        const title = base.replace(/[-_]+/g, ' ').replace(/\b\w/g, (l) => l.toUpperCase());
-        const defaultCategory = rel.includes('research/') ? 'research' : 'wiki';
-        const dateMatch = useConversationDate ? rel.match(/conversations\/(\d{4}-\d{2}-\d{2})\//) : null;
-        const createdAt = dateMatch ? dateMatch[1] : new Date().toISOString().slice(0, 10);
+        const lock = acquireLock(`${fullPath}.lock`);
+        try {
+          const content = fs.readFileSync(fullPath, 'utf8');
+          const rel = path.relative(rootDir, fullPath).replace(/\\/g, '/');
+          const base = path.basename(entry.name, '.md');
+          const title = base.replace(/[-_]+/g, ' ').replace(/\b\w/g, (l) => l.toUpperCase());
+          const defaultCategory = rel.includes('research/') ? 'research' : 'wiki';
+          const dateMatch = useConversationDate ? rel.match(/conversations\/(\d{4}-\d{2}-\d{2})\//) : null;
+          const createdAt = dateMatch ? dateMatch[1] : new Date().toISOString().slice(0, 10);
 
-        const result = normalizeLegacyFrontmatterContent(content, { title, defaultCategory, createdAt });
-        if (result.changed) {
-          fs.writeFileSync(fullPath, result.content, 'utf8');
-          onFileUpdated?.(rel, result.action);
+          const result = normalizeLegacyFrontmatterContent(content, { title, defaultCategory, createdAt });
+          if (result.changed) {
+            writeFileAtomic(fullPath, result.content);
+            onFileUpdated?.(rel, result.action);
+          }
+        } finally {
+          lock.release();
         }
       }
     }

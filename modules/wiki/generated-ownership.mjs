@@ -15,6 +15,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { writeFileAtomic } from '../../core/atomic-write.mjs';
+import { acquireLock } from '../trm/storage/transaction-manager.mjs';
 
 export const OWNERSHIP_MANIFEST_VERSION = 1;
 /** Written inside a published wiki checkout; records files the publisher wrote. */
@@ -39,7 +40,12 @@ export function sha256File(filePath) {
 }
 
 export function writeJsonAtomic(filePath, value) {
-  writeFileAtomic(filePath, JSON.stringify(value, null, 2) + '\n');
+  const lock = acquireLock(`${filePath}.lock`);
+  try {
+    writeFileAtomic(filePath, JSON.stringify(value, null, 2) + '\n');
+  } finally {
+    lock.release();
+  }
 }
 
 /**
