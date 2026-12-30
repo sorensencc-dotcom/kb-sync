@@ -4,6 +4,7 @@ import crypto from 'crypto';
 import { fileURLToPath } from 'url';
 import jsYaml from 'js-yaml';
 import { writeFileAtomic } from '../../core/atomic-write.mjs';
+import { acquireLock } from '../trm/storage/transaction-manager.mjs';
 import { ALLOWED_CATEGORIES, ALLOWED_STATUSES } from './frontmatter.mjs';
 
 // Define directories and ESM paths
@@ -51,7 +52,12 @@ export function quarantineMalformedPayload(rawPayload, quarantineDir = DEFAULT_Q
   const safeLabel = String(label || 'payload').replace(/[^a-z0-9._-]+/gi, '-');
   const filename = `${safeLabel}-${Date.now()}-${crypto.randomBytes(4).toString('hex')}.json`;
   const filePath = path.join(quarantineDir, filename);
-  writeFileAtomic(filePath, typeof rawPayload === 'string' ? rawPayload : JSON.stringify(rawPayload, null, 2));
+  const lock = acquireLock(`${filePath}.lock`);
+  try {
+    writeFileAtomic(filePath, typeof rawPayload === 'string' ? rawPayload : JSON.stringify(rawPayload, null, 2));
+  } finally {
+    lock.release();
+  }
   return filePath;
 }
 

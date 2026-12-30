@@ -1,6 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { KB_SYNC_ROOT } from './trm-drive-common.mjs';
+import { writeFileAtomic } from '../core/atomic-write.mjs';
+import { acquireLock } from '../modules/trm/storage/transaction-manager.mjs';
 
 export function listCandidateEvidence(rfcDir = path.join(KB_SYNC_ROOT, 'wiki', 'research')) {
   if (!fs.existsSync(rfcDir)) return [];
@@ -27,19 +29,24 @@ export function promoteCandidateEvidence(options = {}) {
   if (!gapId || !findingId) throw new Error('Missing gapId or findingId');
 
   const rfcFile = path.join(rfcDir, `rfc-${gapId.toLowerCase()}.md`);
-  if (!fs.existsSync(rfcFile)) throw new Error(`RFC file not found: ${rfcFile}`);
+  const lock = acquireLock(`${rfcFile}.lock`);
+  try {
+    if (!fs.existsSync(rfcFile)) throw new Error(`RFC file not found: ${rfcFile}`);
 
-  let content = fs.readFileSync(rfcFile, 'utf8');
-  const marker = `<!-- finding_id: ${findingId} -->`;
-  if (!content.includes(marker)) throw new Error(`Finding ID ${findingId} not found in RFC`);
+    let content = fs.readFileSync(rfcFile, 'utf8');
+    const marker = `<!-- finding_id: ${findingId} -->`;
+    if (!content.includes(marker)) throw new Error(`Finding ID ${findingId} not found in RFC`);
 
-  content = content.replace(
-    new RegExp(`(<!-- finding_id:\\s*${findingId}\\s*-->[\\s\\S]*?\\*\\*Verification Status\\*\\*:\\s*\`)(inferred)(\`)`),
-    `$1verified$3`
-  );
+    content = content.replace(
+      new RegExp(`(<!-- finding_id:\\s*${findingId}\\s*-->[\\s\\S]*?\\*\\*Verification Status\\*\\*:\\s*\`)(inferred)(\`)`),
+      `$1verified$3`
+    );
 
-  fs.writeFileSync(rfcFile, content, 'utf8');
-  return { success: true, gapId, findingId, status: 'verified' };
+    writeFileAtomic(rfcFile, content);
+    return { success: true, gapId, findingId, status: 'verified' };
+  } finally {
+    lock.release();
+  }
 }
 
 if (process.argv[1] && process.argv[1].endsWith('trm-review-queue.mjs')) {

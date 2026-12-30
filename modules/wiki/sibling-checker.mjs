@@ -2,6 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execSync, execFileSync } from 'node:child_process';
 import yaml from 'js-yaml';
+import { writeFileAtomic } from '../../core/atomic-write.mjs';
+import { acquireLock } from '../trm/storage/transaction-manager.mjs';
 
 /**
  * Loads configurations from configs/obsidian.yaml, with robust defaults.
@@ -213,43 +215,45 @@ export function getTodosPath(repoRoot) {
  * @param {string} signatureKey
  */
 export function appendDriftTodo(repoRoot, taskLine, signatureKey) {
-  let targetPath = getTodosPath(repoRoot);
-  
-  // If TODOS.md does not exist anywhere, auto-create a baseline one in repo root
-  if (!targetPath) {
-    targetPath = path.join(repoRoot, 'TODOS.md');
-    fs.writeFileSync(targetPath, '# TODOS\n\n## Open\n\n', 'utf8');
-  }
+  let targetPath = getTodosPath(repoRoot) || path.join(repoRoot, 'TODOS.md');
 
   try {
-    const content = fs.readFileSync(targetPath, 'utf8');
-    const groupedContent = groupTodoLines(content, {
-      groupMarker: '<!-- todo-group: kb-sync-documentation-drift -->',
-      line: taskLine,
-      legacy: /^- \[ \] \*\*kb-sync documentation drift remediation\*\*/
-    });
-    if (groupedContent !== content) {
-      fs.writeFileSync(targetPath, groupedContent, 'utf8');
-      return;
-    }
-    
-    // If the batch signature already exists in Open section, update the line in place
-    if (content.includes(signatureKey)) {
-      const regex = new RegExp(`- \\[ \\] \\*\\*\\[P2\\] kb-sync documentation drift remediation \\(batch\\)\\*\\*.*\\r?\\n?`);
-      if (regex.test(content)) {
-        const updated = content.replace(regex, `${taskLine}\n`);
-        fs.writeFileSync(targetPath, updated, 'utf8');
+    const lock = acquireLock(`${targetPath}.lock`);
+    try {
+      if (!fs.existsSync(targetPath)) {
+        writeFileAtomic(targetPath, '# TODOS\n\n## Open\n\n');
       }
-      return;
-    }
-    
-    if (content.includes(taskLine)) {
-      return;
-    }
-    
-    if (content.includes('## Open')) {
-      const updated = content.replace(/## Open\r?\n/, `## Open\n\n${taskLine}\n`);
-      fs.writeFileSync(targetPath, updated, 'utf8');
+      const content = fs.readFileSync(targetPath, 'utf8');
+      const groupedContent = groupTodoLines(content, {
+        groupMarker: '<!-- todo-group: kb-sync-documentation-drift -->',
+        line: taskLine,
+        legacy: /^- \[ \] \*\*kb-sync documentation drift remediation\*\*/
+      });
+      if (groupedContent !== content) {
+        writeFileAtomic(targetPath, groupedContent);
+        return;
+      }
+
+      // If the batch signature already exists in Open section, update the line in place
+      if (content.includes(signatureKey)) {
+        const regex = new RegExp(`- \\[ \\] \\*\\*\\[P2\\] kb-sync documentation drift remediation \\(batch\\)\\*\\*.*\\r?\\n?`);
+        if (regex.test(content)) {
+          const updated = content.replace(regex, `${taskLine}\n`);
+          writeFileAtomic(targetPath, updated);
+        }
+        return;
+      }
+
+      if (content.includes(taskLine)) {
+        return;
+      }
+
+      if (content.includes('## Open')) {
+        const updated = content.replace(/## Open\r?\n/, `## Open\n\n${taskLine}\n`);
+        writeFileAtomic(targetPath, updated);
+      }
+    } finally {
+      lock.release();
     }
   } catch (_) {}
 }

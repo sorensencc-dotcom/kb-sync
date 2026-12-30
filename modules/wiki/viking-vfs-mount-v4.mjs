@@ -1,6 +1,8 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import { URL } from 'url';
+import { writeFileAtomic } from '../../core/atomic-write.mjs';
+import { acquireLock } from '../trm/storage/transaction-manager.mjs';
 
 /**
  * VikingVFSMount (v4 - Production Hardened)
@@ -128,8 +130,19 @@ ${excerpt}
     const abstractPath = path.join(targetAbsDir, '.abstract');
     const overviewPath = path.join(targetAbsDir, '.overview');
 
-    fs.writeFileSync(abstractPath, abstractContent, 'utf8');
-    fs.writeFileSync(overviewPath, overviewContent, 'utf8');
+    const abstractLock = acquireLock(`${abstractPath}.lock`);
+    try {
+      writeFileAtomic(abstractPath, abstractContent);
+    } finally {
+      abstractLock.release();
+    }
+
+    const overviewLock = acquireLock(`${overviewPath}.lock`);
+    try {
+      writeFileAtomic(overviewPath, overviewContent);
+    } finally {
+      overviewLock.release();
+    }
 
     const abstractSize = fs.statSync(abstractPath).size;
     const overviewSize = fs.statSync(overviewPath).size;

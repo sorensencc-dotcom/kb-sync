@@ -1,5 +1,7 @@
 import fs from 'fs';
 import path from 'path';
+import { writeFileAtomic } from '../../core/atomic-write.mjs';
+import { acquireLock } from '../trm/storage/transaction-manager.mjs';
 
 export interface LinkValidationFinding {
   file: string;
@@ -120,23 +122,28 @@ export function auditAndSanitizeWikiDirectory(wikiDir: string, options: { fix?: 
 
   for (const relFile of mdFiles) {
     const fullPath = path.join(wikiDir, relFile);
-    let content = '';
+    const lock = options.fix ? acquireLock(`${fullPath}.lock`) : null;
     try {
-      content = fs.readFileSync(fullPath, 'utf8');
-    } catch {
-      continue;
-    }
+      let content = '';
+      try {
+        content = fs.readFileSync(fullPath, 'utf8');
+      } catch {
+        continue;
+      }
 
-    const { sanitized, findings, fixesApplied } = sanitizeMarkdownContent(content, availableSlugs);
+      const { sanitized, findings, fixesApplied } = sanitizeMarkdownContent(content, availableSlugs);
 
-    for (const finding of findings) {
-      finding.file = relFile;
-      allFindings.push(finding);
-    }
+      for (const finding of findings) {
+        finding.file = relFile;
+        allFindings.push(finding);
+      }
 
-    if (options.fix && fixesApplied > 0) {
-      fs.writeFileSync(fullPath, sanitized, 'utf8');
-      totalFixes += fixesApplied;
+      if (options.fix && fixesApplied > 0) {
+        writeFileAtomic(fullPath, sanitized);
+        totalFixes += fixesApplied;
+      }
+    } finally {
+      lock?.release();
     }
   }
 

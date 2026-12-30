@@ -6,6 +6,7 @@ import jsYaml from "js-yaml";
 import { validateLessonSchema } from "../wiki/validate-contract.mjs";
 import { ALLOWED_CATEGORIES, ALLOWED_STATUSES, sanitizeDirectoryFrontmatter } from "../wiki/frontmatter.mjs";
 import { acquireLock } from "../trm/storage/transaction-manager.mjs";
+import { writeFileAtomic } from "../../core/atomic-write.mjs";
 import { createProvider, SynthesisProvider, SynthesisInput, SynthesisProposal, ProviderError } from "./providers/index.js";
 
 function logInfo(msg: string) {
@@ -137,7 +138,12 @@ function executeStartupRecovery(vaultRoot: string, wikiDir: string, canonicalWik
           }
         }
         recoveryManifest!.state = "RECOVERED";
-        fs.writeFileSync(manifestPath, JSON.stringify(recoveryManifest, null, 2), "utf-8");
+        const manifestLock = acquireLock(`${manifestPath}.lock`);
+        try {
+          writeFileAtomic(manifestPath, JSON.stringify(recoveryManifest, null, 2));
+        } finally {
+          manifestLock.release();
+        }
         fs.rmSync(backupPath, { recursive: true, force: true });
         logInfo(`✓ Crash recovery complete: Restored from '${backupDirName}'.`);
       } catch (err) {
@@ -902,7 +908,14 @@ export async function processUnenrichedLessons(
         
         // Ensure schema passes, content actually changed, and tag was removed
         if (schemaErrors.length === 0 && updatedContent !== content && !updatedContent.includes("needs-enrichment")) {
-          fs.writeFileSync(filePath, updatedContent, "utf-8");
+          const lessonLock = acquireLock(`${filePath}.lock`);
+          try {
+            if (fs.readFileSync(filePath, "utf-8") === content) {
+              writeFileAtomic(filePath, updatedContent);
+            }
+          } finally {
+            lessonLock.release();
+          }
           enrichedFiles.push(path.join(lessonsDirName, file).replace(/\\/g, "/"));
         } else if (schemaErrors.length > 0) {
           logWarn(`Enriched content for '${file}' failed schema validation: ${schemaErrors.join("; ")}. Preserving original file.`);
@@ -952,7 +965,14 @@ ${content}
       // Validate schema contract before atomic promotion
       const errors = validateLessonSchema(enrichedContent, filePath);
       if (errors.length === 0) {
-        await fs.promises.writeFile(filePath, enrichedContent, 'utf8');
+        const lessonLock = acquireLock(`${filePath}.lock`);
+        try {
+          if (fs.readFileSync(filePath, 'utf8') === content) {
+            writeFileAtomic(filePath, enrichedContent);
+          }
+        } finally {
+          lessonLock.release();
+        }
         logInfo(`[Frontier Rescue] Successfully resolved and enriched ${file}`);
       } else {
         logError(`[Frontier Rescue] Schema validation failed for ${file}: ${errors.join('; ')}`);

@@ -100,3 +100,65 @@ test('commitTransaction refuses to replace a table it cannot parse', (t) => {
   assert.throws(() => tx.commitTransaction(1), SyntaxError);
   assert.equal(fs.readFileSync(target, 'utf8'), '{"kept": ');
 });
+
+test('appendDriftTodo waits for the TODOS.md lock', (t) => {
+  const dir = tempDir(t);
+  const target = path.join(dir, 'TODOS.md');
+  fs.writeFileSync(target, '# TODOS\n\n## Open\n\n');
+  runAgainstLockHolder(dir, target,
+    `fs.writeFileSync(target, '# TODOS\\n\\n## Open\\n\\n- [ ] [P1] Existing task\\n');`,
+    `import { appendDriftTodo } from ${moduleUrl('modules/wiki/sibling-checker.mjs')};
+     process.stdout.write('ready');
+     appendDriftTodo(${JSON.stringify(dir)}, '- [ ] [P2] Drift task', 'Drift task');`);
+  const saved = fs.readFileSync(target, 'utf8');
+  assert.match(saved, /Existing task/);
+  assert.match(saved, /Drift task/);
+});
+
+test('promoteCandidateEvidence waits for the RFC lock', (t) => {
+  const dir = tempDir(t);
+  const target = path.join(dir, 'rfc-gap-01.md');
+  fs.writeFileSync(target, [
+    '<!-- finding_id: aaa111 -->',
+    '**Verification Status**: `inferred`',
+    '',
+    '<!-- finding_id: bbb222 -->',
+    '**Verification Status**: `inferred`',
+  ].join('\n'));
+  runAgainstLockHolder(dir, target,
+    `const cur = fs.readFileSync(target, 'utf8');
+     fs.writeFileSync(target, cur.replace('<!-- finding_id: bbb222 -->\\n**Verification Status**: \`inferred\`', '<!-- finding_id: bbb222 -->\\n**Verification Status**: \`verified\`'));`,
+    `import { promoteCandidateEvidence } from ${moduleUrl('scripts/trm-review-queue.mjs')};
+     process.stdout.write('ready');
+     promoteCandidateEvidence({ rfcDir: ${JSON.stringify(dir)}, gapId: 'gap-01', findingId: 'aaa111' });`);
+  const saved = fs.readFileSync(target, 'utf8');
+  assert.match(saved, /finding_id: aaa111[\s\S]*`verified`/);
+  assert.match(saved, /finding_id: bbb222[\s\S]*`verified`/);
+});
+
+test('sanitizeFile waits for the file lock before reading and writing', (t) => {
+  const dir = tempDir(t);
+  const target = path.join(dir, 'note.md');
+  fs.writeFileSync(target, 'clean initial text\n');
+  runAgainstLockHolder(dir, target,
+    `fs.writeFileSync(target, 'token = "' + 'ghp' + '_' + '9'.repeat(36) + '"\\n');`,
+    `import { sanitizeFile } from ${moduleUrl('modules/compactor/secret-pii-sanitizer.mjs')};
+     process.stdout.write('ready');
+     sanitizeFile(${JSON.stringify(target)});`);
+  const saved = fs.readFileSync(target, 'utf8');
+  assert.match(saved, /\[REDACTED_SECRET:/);
+  assert.notEqual(saved, 'clean initial text\n');
+});
+
+test('writeJsonAtomic waits for the manifest lock', (t) => {
+  const dir = tempDir(t);
+  const target = path.join(dir, 'manifest.json');
+  fs.writeFileSync(target, '{"version":1,"files":{}}\n');
+  runAgainstLockHolder(dir, target,
+    `fs.writeFileSync(target, '{"version":1,"files":{"fromHolder":{"sha256":"abc"}}}\\n');`,
+    `import { writeJsonAtomic } from ${moduleUrl('modules/wiki/generated-ownership.mjs')};
+     process.stdout.write('ready');
+     writeJsonAtomic(${JSON.stringify(target)}, { version: 1, files: { fromWriter: { sha256: 'def' } } });`);
+  const saved = JSON.parse(fs.readFileSync(target, 'utf8'));
+  assert.deepEqual(saved, { version: 1, files: { fromWriter: { sha256: 'def' } } });
+});

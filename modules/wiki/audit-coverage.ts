@@ -2,6 +2,8 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import yaml from "js-yaml";
+import { writeFileAtomic } from "../../core/atomic-write.mjs";
+import { acquireLock } from "../trm/storage/transaction-manager.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -84,13 +86,18 @@ function appendToTodos(taskLine: string, signatureKey: string) {
   if (!targetPath) return;
 
   try {
-    const content = fs.readFileSync(targetPath, "utf8");
-    if (content.includes(signatureKey)) {
-      return;
-    }
-    if (content.includes("## Open")) {
-      const updated = content.replace(/## Open\r?\n/, `## Open\n\n${taskLine}\n`);
-      fs.writeFileSync(targetPath, updated, "utf8");
+    const lock = acquireLock(`${targetPath}.lock`);
+    try {
+      const content = fs.readFileSync(targetPath, "utf8");
+      if (content.includes(signatureKey)) {
+        return;
+      }
+      if (content.includes("## Open")) {
+        const updated = content.replace(/## Open\r?\n/, `## Open\n\n${taskLine}\n`);
+        writeFileAtomic(targetPath, updated);
+      }
+    } finally {
+      lock.release();
     }
   } catch {}
 }
