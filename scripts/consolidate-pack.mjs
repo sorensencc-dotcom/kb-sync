@@ -16,7 +16,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { NOTEBOOK_TARGETS, resolveNotebookId, resolveCategoryKey, getMasterKbExclusions } from '../core/config.mjs';
-import { partitionPackIntoChunks, MAX_PACK_BYTES, MAX_FACT_REGISTRY_BYTES } from '../core/nlm-chunker.mjs';
+import { partitionPackIntoChunks, MAX_PACK_BYTES, MAX_FACT_REGISTRY_BYTES, MAX_PACK_WORDS, HARD_NLM_WORD_LIMIT } from '../core/nlm-chunker.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -26,7 +26,7 @@ const logInfo = (msg) => console.log(`${COLOR.green}[CONSOLIDATE-PACK] [INFO]${C
 const logWarn = (msg) => console.log(`${COLOR.yellow}[CONSOLIDATE-PACK] [WARN]${COLOR.reset} ${msg}`);
 const logError = (msg) => console.error(`${COLOR.red}[CONSOLIDATE-PACK] [ERROR]${COLOR.reset} ${msg}`);
 
-export { MAX_FACT_REGISTRY_BYTES, MAX_PACK_BYTES };
+export { MAX_FACT_REGISTRY_BYTES, MAX_PACK_BYTES, MAX_PACK_WORDS, HARD_NLM_WORD_LIMIT };
 
 export const THEMATIC_PACK_MAP = [
   {
@@ -708,14 +708,19 @@ export function consolidatePacks(options = {}) {
 
       if (bytes > MAX_PACK_BYTES) {
         logWarn(`Pack ${shard.filename} (${(bytes / 1024).toFixed(2)} KB) exceeds ${MAX_PACK_BYTES / 1024} KiB chunk boundary!`);
+      } else if (shard.wordCount > HARD_NLM_WORD_LIMIT) {
+        logWarn(`Pack ${shard.filename} (${shard.wordCount} words) exceeds ${HARD_NLM_WORD_LIMIT} NotebookLM hard word limit!`);
+      } else if (shard.wordCount > MAX_PACK_WORDS) {
+        logWarn(`Pack ${shard.filename} (${shard.wordCount} words) exceeds ${MAX_PACK_WORDS} soft word target!`);
       } else {
-        logInfo(`✓ Emitted ${shard.filename} (${(bytes / 1024).toFixed(2)} KB, ${shard.itemCount} files, ${shard.factCount} facts) -> Target: ${packDef.notebookId}`);
+        logInfo(`✓ Emitted ${shard.filename} (${(bytes / 1024).toFixed(2)} KB, ${shard.wordCount} words, ${shard.itemCount} files, ${shard.factCount} facts) -> Target: ${packDef.notebookId}`);
       }
 
       generatedPacks.push({
         packDef,
         packFile,
         bytes,
+        wordCount: shard.wordCount,
         fileCount: shard.itemCount,
         factCount: shard.factCount,
         shardIndex: shard.shardIndex || 1,

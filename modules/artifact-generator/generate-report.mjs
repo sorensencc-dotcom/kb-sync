@@ -16,6 +16,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { writeFileAtomic } from '../../core/atomic-write.mjs';
+import { acquireLock } from '../trm/storage/transaction-manager.mjs';
 
 const COLOR = { red: '\x1b[31m', green: '\x1b[32m', yellow: '\x1b[33m', reset: '\x1b[0m' };
 const TAG = '[ARTIFACT-GENERATOR]';
@@ -385,20 +387,34 @@ function renderHtml({ source, config, metrics, generatedAt }) {
 // --- Main ---------------------------------------------------------------------
 
 function parseArgs(argv) {
-  const args = { source: 'notebooklm', configFile: null };
+  const args = { source: 'notebooklm', configFile: null, strictRatchet: false, updateBaseline: false };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--source') args.source = argv[++i];
     else if (argv[i] === '--config-file') args.configFile = argv[++i];
     else if (argv[i].startsWith('--source=')) args.source = argv[i].split('=')[1];
     else if (argv[i].startsWith('--config-file=')) args.configFile = argv[i].split('=')[1];
+    else if (argv[i] === '--strict-ratchet') args.strictRatchet = true;
+    else if (argv[i] === '--update-baseline') args.updateBaseline = true;
   }
   return args;
+}
+
+function findRegressions(previous, current) {
+  if (!previous || typeof previous !== 'object') return [];
+  const checks = ['fileCount', 'uniqueUrls', 'totalRefs'];
+  const regressions = [];
+  for (const key of checks) {
+    if (Number.isFinite(previous[key]) && Number.isFinite(current[key]) && current[key] < previous[key]) {
+      regressions.push(`${key}: ${previous[key]} -> ${current[key]}`);
+    }
+  }
+  return regressions;
 }
 
 function main() {
   const start = Date.now();
   const root = repoRoot();
-  const { source, configFile } = parseArgs(process.argv.slice(2));
+  const { source, configFile, strictRatchet, updateBaseline } = parseArgs(process.argv.slice(2));
 
   if (source !== 'notebooklm' && source !== 'obsidian') {
     logError(`Unknown source: "${source}". Expected "notebooklm" or "obsidian".`);
@@ -426,7 +442,43 @@ function main() {
   // Namespace the output by source so notebooklm and obsidian reports coexist.
   const base = config.report_filename.replace(/\.html$/i, '');
   const outFile = path.join(outDir, `${base}-${source}.html`);
-  fs.writeFileSync(outFile, html, 'utf8');
+  const baselineFile = path.join(outDir, `${base}-${source}.metrics.json`);
+  const currentMetrics = {
+    source,
+    fileCount: metrics.fileCount,
+    filesWithUrls: metrics.filesWithUrls,
+    uniqueUrls: metrics.uniqueUrls,
+    totalRefs: metrics.totalRefs,
+    generatedAt,
+  };
+
+  const baselineLock = acquireLock(`${baselineFile}.lock`);
+  try {
+    let previousMetrics = null;
+    if (fs.existsSync(baselineFile)) {
+      try {
+        previousMetrics = JSON.parse(fs.readFileSync(baselineFile, 'utf8'));
+      } catch (err) {
+        logWarn(`Could not parse previous metrics baseline ${baselineFile}: ${err.message}`);
+      }
+    }
+
+    const regressions = findRegressions(previousMetrics, currentMetrics);
+    if (regressions.length > 0 && !updateBaseline) {
+      logWarn(`[RATCHET] Report metrics regressed vs baseline (${baselineFile}): ${regressions.join(', ')}`);
+      if (strictRatchet) {
+        logError(`[RATCHET] Aborting due to --strict-ratchet. Pass --update-baseline to accept new counts.`);
+        process.exit(1);
+      }
+    }
+
+    fs.writeFileSync(outFile, html, 'utf8');
+    if (regressions.length === 0 || updateBaseline) {
+      writeFileAtomic(baselineFile, JSON.stringify(currentMetrics, null, 2) + '\n');
+    }
+  } finally {
+    baselineLock.release();
+  }
 
   const elapsed = ((Date.now() - start) / 1000).toFixed(2);
   logInfo(`Report written: ${outFile}`);

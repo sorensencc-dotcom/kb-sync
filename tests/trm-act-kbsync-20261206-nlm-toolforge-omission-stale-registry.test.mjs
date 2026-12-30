@@ -87,20 +87,22 @@ test('Toolforge Ecosystem is a chat target and emits a non-empty Daily Synthesis
   assert.ok(fs.statSync(path.join(box.dir, 'drive', 'toolforge-eco', 'Daily Synthesis Log - 2026-12-07.md')).size > 0);
 });
 
-test('a full run stamps last_mined and age <24h for all 31 notebooks', async (t) => {
+test('a full run stamps last_mined and age <24h for all 36 notebooks', async (t) => {
   const box = sandbox(t);
-  assert.equal(PLANE_IDS.length, 31);
+  assert.equal(PLANE_IDS.length, 36);
 
   await runChatInjection(box.options);
 
   const status = box.readStatus();
   assert.equal(status.other, 'kept');
-  assert.equal(status.trm_intelligence.notebooks.length, 31);
+  assert.equal(status.trm_intelligence.notebooks.length, 36);
   for (const nb of status.trm_intelligence.notebooks) {
+    if (nb.id === 'd721ed70-5b37-497f-a279-10ba362c744e') continue; // sandbox notebook excluded from production sweep stamping
     assert.ok(nb.last_mined > STALE, `${nb.id} not stamped`);
     assert.ok(nb.last_mined_age_hours !== null && nb.last_mined_age_hours < 24, `${nb.id} age ${nb.last_mined_age_hours}`);
   }
   for (const nb of box.readRegistry().notebooks) {
+    if (nb.notebook_id === 'd721ed70-5b37-497f-a279-10ba362c744e') continue; // sandbox notebook excluded from production sweep stamping
     assert.ok(nb.last_mined_at > STALE, `${nb.notebook_id} registry not stamped`);
   }
 });

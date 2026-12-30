@@ -10,6 +10,14 @@ import crypto from 'node:crypto';
 
 export const MAX_PACK_BYTES = 340 * 1024; // 340 KiB chunk ceiling (10 KiB headroom below 350 KiB audit gate)
 export const MAX_FACT_REGISTRY_BYTES = 38 * 1024; // 38 KiB ceiling for fact registry
+export const MAX_PACK_WORDS = 120_000; // Soft target ceiling (80k-120k words sweet spot for NLM retrieval)
+export const HARD_NLM_WORD_LIMIT = 500_000; // NotebookLM hard per-source word limit
+
+export function countWords(text) {
+  if (!text) return 0;
+  const trimmed = String(text).trim();
+  return trimmed ? trimmed.split(/\s+/).length : 0;
+}
 
 export function computeSha256(content) {
   return crypto.createHash('sha256').update(content || '', 'utf8').digest('hex');
@@ -130,6 +138,7 @@ export function buildChunkHeader(packDef, shardIndex, totalShards, itemCount, fa
 export function partitionPackIntoChunks(packDef, items = [], facts = [], options = {}) {
   const maxPackBytes = options.maxPackBytes || MAX_PACK_BYTES;
   const maxFactBytes = options.maxFactBytes || MAX_FACT_REGISTRY_BYTES;
+  const maxPackWords = options.maxPackWords || MAX_PACK_WORDS;
 
   if (items.length === 0) {
     const header = buildChunkHeader(packDef, 1, 1, 0, facts.length);
@@ -139,30 +148,38 @@ export function partitionPackIntoChunks(packDef, items = [], facts = [], options
       filename: packDef.filename,
       payload,
       bytes: Buffer.byteLength(payload, 'utf8'),
+      wordCount: countWords(payload),
       itemCount: 0,
       factCount: facts.length
     }];
   }
 
   // Pre-calculate formatted file strings
-  const formattedItems = items.map(item => ({
-    item,
-    formatted: formatFileSection(item),
-    bytes: Buffer.byteLength(formatFileSection(item), 'utf8')
-  }));
+  const formattedItems = items.map(item => {
+    const formatted = formatFileSection(item);
+    return {
+      item,
+      formatted,
+      bytes: Buffer.byteLength(formatted, 'utf8'),
+      words: countWords(formatted)
+    };
+  });
 
   // Estimate single-chunk size
   const sampleHeader = buildChunkHeader(packDef, 1, 1, items.length, facts.length);
   const factSection = formatFactRegistrySection(facts, maxFactBytes);
   const baseOverhead = Buffer.byteLength(sampleHeader, 'utf8') + Buffer.byteLength(factSection, 'utf8');
+  const baseWords = countWords(sampleHeader) + countWords(factSection);
   const totalItemBytes = formattedItems.reduce((acc, curr) => acc + curr.bytes, 0);
+  const totalItemWords = formattedItems.reduce((acc, curr) => acc + curr.words, 0);
 
-  if (baseOverhead + totalItemBytes <= maxPackBytes) {
+  if (baseOverhead + totalItemBytes <= maxPackBytes && baseWords + totalItemWords <= maxPackWords) {
     const payload = sampleHeader + factSection + formattedItems.map(f => f.formatted).join('');
     return [{
       filename: packDef.filename,
       payload,
       bytes: Buffer.byteLength(payload, 'utf8'),
+      wordCount: countWords(payload),
       itemCount: items.length,
       factCount: facts.length
     }];
@@ -177,6 +194,7 @@ export function partitionPackIntoChunks(packDef, items = [], facts = [], options
   const shards = [];
   let currentShardItems = [];
   let currentBytes = 0;
+  let currentWords = 0;
 
   function flushShard(shardNumber) {
     const header = buildChunkHeader(packDef, shardNumber, 0, currentShardItems.length, facts.length);
@@ -188,22 +206,25 @@ export function partitionPackIntoChunks(packDef, items = [], facts = [], options
     });
     currentShardItems = [];
     currentBytes = 0;
+    currentWords = 0;
   }
 
   for (const formattedItem of segmentedItems) {
-    // If a single item exceeds maxPackBytes on its own, it must be included as its own shard
-    if (formattedItem.bytes + shardOverhead > maxPackBytes && currentShardItems.length === 0) {
+    const itemWords = formattedItem.words ?? countWords(formattedItem.formatted);
+    // If a single item exceeds maxPackBytes or maxPackWords on its own, it must be included as its own shard
+    if ((formattedItem.bytes + shardOverhead > maxPackBytes || baseWords + itemWords > maxPackWords) && currentShardItems.length === 0) {
       currentShardItems.push(formattedItem);
       flushShard(shards.length + 1);
       continue;
     }
 
-    if (currentBytes + formattedItem.bytes + shardOverhead > maxPackBytes) {
+    if (currentBytes + formattedItem.bytes + shardOverhead > maxPackBytes || baseWords + currentWords + itemWords > maxPackWords) {
       flushShard(shards.length + 1);
     }
 
     currentShardItems.push(formattedItem);
     currentBytes += formattedItem.bytes;
+    currentWords += itemWords;
   }
 
   if (currentShardItems.length > 0) {
@@ -224,6 +245,7 @@ export function partitionPackIntoChunks(packDef, items = [], facts = [], options
       filename,
       payload: finalPayload,
       bytes,
+      wordCount: countWords(finalPayload),
       itemCount: shard.items.length,
       factCount: facts.length,
       shardIndex,

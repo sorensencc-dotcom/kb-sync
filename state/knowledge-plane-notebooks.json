@@ -1,8 +1,8 @@
 {
-  "version": "2026.10.16",
+  "version": "2026.12.30",
   "authority": "First-Mate-State-Engine",
-  "total_registered": 31,
-  "total_active_swept": 30,
+  "total_registered": 36,
+  "total_active_swept": 34,
   "clusters": {
     "cluster_a_historical_core": {
       "execution_target": "research_sync",
@@ -48,12 +48,13 @@
     },
     "cluster_c_core_dev_personal_os": {
       "execution_target": "ops_sync",
-      "target_count": 6,
+      "target_count": 7,
       "notebooks": [
         { "key": "ironledger", "uuid": "76e1932c-054a-4520-9e83-5e882dffc938", "partition": "software_dev", "has_pack": true, "pack_family": "pack_ironledger" },
         { "key": "sigil", "uuid": "26eacb85-2c97-443d-9d81-3bd99cc98412", "partition": "software_dev", "has_pack": true, "pack_family": "pack_sigil" },
         { "key": "agent-harness", "uuid": "359b346c-6af7-4ba3-baef-b985c9e6e1af", "partition": "software_dev", "has_pack": true, "pack_family": "pack_agent_harness", "multipart": true, "pack_writer": "master" },
         { "key": "personal-os", "uuid": "9724e682-c5ea-4693-8e21-caf8de68611e", "partition": "personal_os", "has_pack": true, "pack_family": "pack_personal_os", "legacy_title_alias": "Personal OS (Household, Utilities, Florida Logistics) Pack" },
+        { "key": "morning-briefings", "uuid": "a641e129-9eaf-4960-b7df-5a2b81420e51", "partition": "personal_os", "has_pack": false },
         { "key": "rewrite-labs", "uuid": "140119ae-3496-45c9-bf0c-71c955136afc", "partition": "software_dev", "has_pack": false },
         { "key": "dev-triage", "uuid": "cb0498ce-1ea5-4668-9f65-ac368753404e", "partition": "software_dev", "has_pack": false }
       ]
@@ -61,7 +62,7 @@
     "cluster_d_canonical_standards": {
       "execution_target": "ops_sync",
       "authority": "toolforge-registry",
-      "target_count": 7,
+      "target_count": 8,
       "notebooks": [
         { "key": "governance", "uuid": "b42534be-a208-437e-828e-dad645631c66", "partition": "software_dev", "has_pack": true, "pack_family": "pack_governance" },
         { "key": "modules", "uuid": "096b5b92-55d0-44b2-b074-3b3fef0a0d12", "partition": "software_dev", "has_pack": true, "pack_family": "pack_modules", "legacy_title_alias": "KB - Modules Pack" },
@@ -69,15 +70,18 @@
         { "key": "operations", "uuid": "1ab8f1a2-f066-4246-8489-75f223d5f9d2", "partition": "software_dev", "has_pack": true, "pack_family": "pack_operations" },
         { "key": "meta", "uuid": "30f80cc0-80f7-421a-a79b-c510d98aaf94", "partition": "software_dev", "has_pack": true, "pack_family": "pack_meta" },
         { "key": "targets", "uuid": "0cab9d12-0f0e-4cc0-9009-69ec809fce4a", "partition": "software_dev", "has_pack": false, "pack_family": "pack_targets" },
-        { "key": "superpowers", "uuid": "95867d03-1175-4516-9b38-d95592b1a321", "partition": "software_dev", "has_pack": false, "pack_family": "pack_superpowers" }
+        { "key": "superpowers", "uuid": "95867d03-1175-4516-9b38-d95592b1a321", "partition": "software_dev", "has_pack": false, "pack_family": "pack_superpowers" },
+        { "key": "artifact-design", "uuid": "a574fa62-68f5-4cd7-8589-57d35f04268a", "partition": "software_dev", "has_pack": false }
       ]
     },
     "cluster_e_automation_ecosystem": {
       "execution_target": "ops_sync",
-      "target_count": 2,
+      "target_count": 4,
       "notebooks": [
         { "key": "grok-bot", "uuid": "52332bef-552c-427a-afb5-8cc48e6f0079", "partition": "ops", "has_pack": false },
-        { "key": "ai-news-radar", "uuid": "bec5a197-8256-4eba-af78-c4881cc28fdd", "partition": "ops", "has_pack": false }
+        { "key": "ai-news-radar", "uuid": "bec5a197-8256-4eba-af78-c4881cc28fdd", "partition": "ops", "has_pack": false },
+        { "key": "digital-ops", "uuid": "92636b28-f5fe-47f3-a5ee-00e7dbe4cb05", "partition": "ops", "has_pack": false },
+        { "key": "operations-briefings", "uuid": "c17c2a18-3562-4fe4-9880-c1289ec5f506", "partition": "ops", "has_pack": false }
       ]
     },
     "excluded_not_swept": [
@@ -87,6 +91,13 @@
         "partition": "ops",
         "display_name": "Toolforge Ecosystem",
         "reason": "Skills library. Not pack swept; stays in daily synthesis. Do not retire."
+      },
+      {
+        "key": "kb-testing",
+        "uuid": "d721ed70-5b37-497f-a279-10ba362c744e",
+        "partition": "sandbox",
+        "display_name": "KB Testing (Sandbox)",
+        "reason": "Sandbox notebook excluded from production pack sweeps."
       }
     ]
   }

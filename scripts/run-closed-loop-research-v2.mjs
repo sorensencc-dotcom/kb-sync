@@ -9,6 +9,62 @@ import { evaluateClaim } from '../modules/trm/gap-triage-engine.mjs';
 import { NOTEBOOK_TARGETS, resolveNotebookId, resolveCategoryKey } from '../core/targets.mjs';
 import { loadCategoriesData } from '../core/config.mjs';
 import { listNotebookSources } from './nlm-pack-replace-gate.mjs';
+import { resolveWikiTarget } from '../modules/wiki/autoheal-engine.mjs';
+
+export const DEFAULT_RESEARCH_STEP_CAP = 10; // 8-12 step cap guardrail
+
+/**
+ * Decomposes a gap prompt into 3-5 primary-source-focused research angles.
+ */
+export function decomposeGapAngles(targetGap, { maxAngles = 5 } = {}) {
+  const clean = String(targetGap || '').trim();
+  if (!clean) return [];
+  const cap = Math.min(5, Math.max(3, maxAngles));
+  const angles = [
+    `Primary source verification: locate original filings, PDFs, or archival records directly addressing: ${clean}`,
+    `Dates, figures, and attribution: confirm exact timestamps, quantities, and named actors for: ${clean}`,
+    `Contradictions and alternate claims: check for conflicting primary accounts or revisions on: ${clean}`,
+    `Entity and scope boundary: verify whether evidence belongs exclusively to this notebook partition for: ${clean}`,
+    `Provenance gaps: identify missing citations or unverified secondary claims needing follow-up on: ${clean}`,
+  ];
+  return angles.slice(0, cap);
+}
+
+/**
+ * Builds a lowercase-slug -> canonical-slug Map from wiki/.catalog.json.
+ */
+export function loadWikiSlugIndex(catalogPath) {
+  const index = new Map();
+  if (!catalogPath || !fs.existsSync(catalogPath)) return index;
+  try {
+    const catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
+    for (const entry of catalog.files || []) {
+      const file = String(entry.file || '');
+      const base = path.basename(file, path.extname(file));
+      if (!base) continue;
+      index.set(base.toLowerCase(), base);
+      if (entry.title) {
+        index.set(String(entry.title).toLowerCase(), base);
+      }
+    }
+  } catch {}
+  return index;
+}
+
+/**
+ * Reuses autoheal-engine's resolveWikiTarget to rewrite [[broken-slug]] links
+ * to [[canonical-slug]] before SHA-256 paragraph deduplication and logging.
+ */
+export function repointWikilinks(text, wikiIndex = new Map()) {
+  if (!text || !wikiIndex || wikiIndex.size === 0) return String(text || '');
+  return String(text).replace(/\[\[([^\]|#]+)(#[^\]|]+)?(?:\|([^\]]+))?\]\]/g, (fullMatch, rawTarget, rawHash = '', rawLabel) => {
+    const target = rawTarget.trim();
+    if (!target || target.includes('/') || target.startsWith('#')) return fullMatch;
+    const resolved = resolveWikiTarget(target, wikiIndex);
+    if (!resolved || resolved === target) return fullMatch;
+    return rawLabel !== undefined ? `[[${resolved}${rawHash}|${rawLabel}]]` : `[[${resolved}${rawHash}]]`;
+  });
+}
 
 export function computeManifestHash(sources = []) {
   const canonical = [...sources]
@@ -454,6 +510,8 @@ export async function runClosedLoopResearch(options = {}) {
   try { cadenceState = JSON.parse(fs.readFileSync(cadencePath, 'utf8')); } catch {}
   let settledFacts = {};
   try { settledFacts = JSON.parse(fs.readFileSync(settledFactsPath, 'utf8')); } catch {}
+  const wikiCatalogPath = options.wikiCatalogPath || path.join(process.cwd(), 'wiki', '.catalog.json');
+  const wikiIndex = options.wikiIndex || loadWikiSlugIndex(wikiCatalogPath);
   let paragraphHashes = {};
   try { paragraphHashes = JSON.parse(fs.readFileSync(paragraphHashesPath, 'utf8')); } catch {}
 
@@ -531,7 +589,10 @@ export async function runClosedLoopResearch(options = {}) {
     const minedGap = getRealGapForNotebook(nbId, gapsFilePath, { ...options, currentSources });
     const evalPayload = {
       targetGap: minedGap.targetGap,
-      sourceTitle: minedGap.sourceTitle || currentSources[0]?.id || 'unknown_source'
+      sourceTitle: minedGap.sourceTitle || currentSources[0]?.id || 'unknown_source',
+      angles: decomposeGapAngles(minedGap.targetGap),
+      stepCap: options.stepCap ?? DEFAULT_RESEARCH_STEP_CAP,
+      primarySourcesOnly: options.primarySourcesOnly ?? true,
     };
 
     const isRemoteAllowed = options.remoteEvaluatorAllowed !== undefined
@@ -556,7 +617,7 @@ export async function runClosedLoopResearch(options = {}) {
     }
 
     // Stage 3: Attribution Extraction & Canonical Span Normalization
-    const rawExcerpt = minedGap.rawExcerpt;
+    const rawExcerpt = repointWikilinks(minedGap.rawExcerpt, wikiIndex);
     const canonicalExcerpt = canonicalizeSpanText(rawExcerpt);
     const spanHash = computeSpanHash(currentSources[0]?.id || 'src', canonicalExcerpt);
 

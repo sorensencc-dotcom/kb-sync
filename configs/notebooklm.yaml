@@ -197,3 +197,27 @@ notebook_registry:
       domain: "ALPHA-101, BRAVO-202, and CHARLIE-303 live verification"
       partition: "sandbox"
       aliases: ["testing-sandbox"]
+
+    - slug: "morning-briefings"
+      uuid: "a641e129-9eaf-4960-b7df-5a2b81420e51"
+      title: "Morning Briefings"
+      domain: "Daily personal briefings and priorities"
+      partition: "personal_os"
+
+    - slug: "artifact-design"
+      uuid: "a574fa62-68f5-4cd7-8589-57d35f04268a"
+      title: "Artifact Design"
+      domain: "Artifact design standards and templates"
+      partition: "software_dev"
+
+    - slug: "digital-ops"
+      uuid: "92636b28-f5fe-47f3-a5ee-00e7dbe4cb05"
+      title: "Digital Ops"
+      domain: "Digital operations and automation workflows"
+      partition: "ops"
+
+    - slug: "operations-briefings"
+      uuid: "c17c2a18-3562-4fe4-9880-c1289ec5f506"
+      title: "Operations Briefings"
+      domain: "Operational briefing digests and reviews"
+      partition: "ops"

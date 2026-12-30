@@ -57,12 +57,13 @@ const INLINE_MANIFEST = {
   },
 };
 
-test('real repo manifest loads 30 active swept notebooks and skips excluded_not_swept', () => {
+test('real repo manifest loads 34 active swept notebooks and skips excluded_not_swept', () => {
   const manifestPath = path.join(REPO_ROOT, 'state', 'knowledge-plane-notebooks.json');
   const notebooks = loadNotebooks(manifestPath);
-  assert.equal(notebooks.length, 30);
+  assert.equal(notebooks.length, 34);
   assert.equal(notebooks.some((n) => n.alias === 'toolforge-ecosystem'), false);
   assert.equal(notebooks.some((n) => n.id === '39a71593-eb5b-4605-a4a4-f212ae010da2'), false);
+  assert.equal(notebooks.some((n) => n.alias === 'kb-testing'), false);
 });
 
 test('GREEN case: single family, contiguous multipart aa..ac, has_pack:false without packs, and NO_PACK info stays GREEN', async () => {
