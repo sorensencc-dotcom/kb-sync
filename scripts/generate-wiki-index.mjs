@@ -4,7 +4,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { getDatabase, DEFAULT_DB_PATH } from '../modules/cache/db-schema.mjs';
 
-const RESERVED = new Set(['Index.md', 'Home.md', 'Log.md', '_Sidebar.md']);
+const RESERVED = new Set(['Index.md', 'Home.md', 'Log.md', '_Sidebar.md', 'hot.md']);
 const SUB_INDEX = /^index-[a-z0-9-]+\.md$/;
 const SUMMARY_MAX = 140;
 

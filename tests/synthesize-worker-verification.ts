@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import { execSync } from "child_process";
 import { fileURLToPath } from "url";
+import { CLI_MAX_BUFFER } from "../core/spawn-cli.mjs";
 import { OfflineTemplateProvider } from "../modules/obsidian/providers/offlineTemplateProvider.js";
 import { LocalProvider } from "../modules/obsidian/providers/localProvider.js";
 import { AnthropicProvider } from "../modules/obsidian/providers/anthropicProvider.js";
@@ -329,6 +330,57 @@ async function test9_StartupRecoveryInterruption() {
   if (fs.existsSync(tempVault)) fs.rmSync(tempVault, { recursive: true, force: true });
 }
 
+async function test10_IndexPreservesExistingEntries() {
+  const tempVault = path.join(REPO_ROOT, ".test_worker_index_merge_vault");
+  const staging1 = path.join(tempVault, "_kb-sync-staging", "20261231-120001");
+  const staging2 = path.join(tempVault, "_kb-sync-staging", "20261231-120002");
+  const wikiDir = path.join(tempVault, "wiki");
+
+  if (fs.existsSync(tempVault)) fs.rmSync(tempVault, { recursive: true, force: true });
+
+  fs.mkdirSync(path.join(staging1, "core"), { recursive: true });
+  fs.mkdirSync(path.join(staging2, "core"), { recursive: true });
+  fs.mkdirSync(wikiDir, { recursive: true });
+
+  fs.writeFileSync(path.join(staging1, "core/alpha.ts"), "// Alpha");
+  fs.writeFileSync(path.join(staging1, "FILES.manifest.txt"), "core/alpha.ts\n");
+
+  fs.writeFileSync(path.join(staging2, "core/beta.ts"), "// Beta");
+  fs.writeFileSync(path.join(staging2, "FILES.manifest.txt"), "core/beta.ts\n");
+
+  try {
+    const scriptPath = path.join(REPO_ROOT, "modules/obsidian/synthesize-wiki.ts");
+    execSync(`node --import tsx "${scriptPath}" --offline-template --staging-path "${staging1}" --vault-root "${tempVault}"`, {
+      cwd: REPO_ROOT,
+      encoding: "utf-8",
+      maxBuffer: CLI_MAX_BUFFER,
+    });
+    execSync(`node --import tsx "${scriptPath}" --offline-template --staging-path "${staging2}" --vault-root "${tempVault}"`, {
+      cwd: REPO_ROOT,
+      encoding: "utf-8",
+      maxBuffer: CLI_MAX_BUFFER,
+    });
+
+    for (const relIndex of ["Index.md", "kb-sync/wiki/Index.md"]) {
+      const content = fs.readFileSync(path.join(wikiDir, relIndex), "utf-8");
+      if (!content.includes("[[kb-sync/wiki/Alpha]]")) {
+        throw new Error(`${relIndex} lost prior entry [[kb-sync/wiki/Alpha]] after second run:\n${content}`);
+      }
+      if (!content.includes("[[kb-sync/wiki/Beta]]")) {
+        throw new Error(`${relIndex} missing new entry [[kb-sync/wiki/Beta]] after second run:\n${content}`);
+      }
+      const alphaCount = content.split("[[kb-sync/wiki/Alpha]]").length - 1;
+      if (alphaCount !== 1) {
+        throw new Error(`${relIndex} duplicated [[kb-sync/wiki/Alpha]] (${alphaCount} times)`);
+      }
+    }
+
+    console.log("  Index.md and kb-sync/wiki/Index.md preserved and deduplicated entries across runs.");
+  } finally {
+    if (fs.existsSync(tempVault)) fs.rmSync(tempVault, { recursive: true, force: true });
+  }
+}
+
 async function runAsyncTests() {
   console.log("================================================================================");
   console.log("Headless Wiki Synthesis Worker Verification Tests");
@@ -341,10 +393,11 @@ async function runAsyncTests() {
   await runTest("Contract validator failure rejection (Phase 5 aborts & Log.md NOT appended)", test5_ContractValidatorFailureRejection);
   await runTest("Unmanifested citation rejection (rejects proposals referencing unmanifested files)", test7_UnmanifestedCitationRejection);
   await runTest("Startup recovery: restores valid COMMITTING_PROMOTION and quarantines unmarked backups", test9_StartupRecoveryInterruption);
+  await runTest("Index.md merges and preserves existing entries across consecutive synthesis runs", test10_IndexPreservesExistingEntries);
 
   console.log("================================================================================");
   if (allTestsPassed) {
-    console.log("SUCCESS: All 7 Headless Wiki Synthesis Worker tests passed!");
+    console.log("SUCCESS: All 8 Headless Wiki Synthesis Worker tests passed!");
     console.log("================================================================================");
   } else {
     console.log("FAILURE: One or more worker verification tests failed.");
@@ -365,6 +418,7 @@ if (typeof process.env.VITEST !== "undefined") {
     it("Contract validator failure rejection (Phase 5 aborts & Log.md NOT appended)", test5_ContractValidatorFailureRejection);
     it("Unmanifested citation rejection (rejects proposals referencing unmanifested files)", test7_UnmanifestedCitationRejection);
     it("Startup recovery: restores valid COMMITTING_PROMOTION and quarantines unmarked backups", test9_StartupRecoveryInterruption);
+    it("Index.md merges and preserves existing entries across consecutive synthesis runs", test10_IndexPreservesExistingEntries);
   });
 } else {
   runAsyncTests().then(() => {

@@ -597,7 +597,29 @@ ${(prop.citations || []).map((c) => `- Staged: \`${c}\``).join("\n")}
     }
   }
 
+  const extractIndexLinks = (filePath: string): string[] => {
+    if (!fs.existsSync(filePath)) return [];
+    const links: string[] = [];
+    for (const match of fs.readFileSync(filePath, "utf-8").matchAll(/^- \[\[([^\]]+)\]\]/gm)) {
+      links.push(match[1]);
+    }
+    return links;
+  };
   const indexFilePath = path.join(transactWikiRoot, "Index.md");
+  const nestedIndexFilePath = path.join(transactWikiRoot, "kb-sync", "wiki", "Index.md");
+  const mergedLinks: string[] = [];
+  const seenLinks = new Set<string>();
+  const addLink = (target: string) => {
+    if (!target || seenLinks.has(target)) return;
+    seenLinks.add(target);
+    mergedLinks.push(target);
+  };
+  for (const existing of extractIndexLinks(indexFilePath)) addLink(existing);
+  for (const existing of extractIndexLinks(nestedIndexFilePath)) addLink(existing);
+  for (const p of createdOrModifiedPaths) {
+    const cleanP = p.replace(/\.md$/, "");
+    addLink(cleanP.startsWith("kb-sync/") ? cleanP : `kb-sync/${cleanP}`);
+  }
   const indexContent = `---
 title: "Wiki Index"
 category: "wiki"
@@ -607,15 +629,10 @@ status: "active"
 # Wiki Index
 
 ## Pages
-${createdOrModifiedPaths.map((p) => {
-  const cleanP = p.replace(/\.md$/, "");
-  const targetLink = cleanP.startsWith("kb-sync/") ? cleanP : `kb-sync/${cleanP}`;
-  return `- [[${targetLink}]]`;
-}).join("\n") || "- None"}
+${mergedLinks.map((targetLink) => `- [[${targetLink}]]`).join("\n") || "- None"}
 `;
 
   fs.writeFileSync(indexFilePath, indexContent, "utf-8");
-  const nestedIndexFilePath = path.join(transactWikiRoot, "kb-sync", "wiki", "Index.md");
   fs.mkdirSync(path.dirname(nestedIndexFilePath), { recursive: true });
   fs.writeFileSync(nestedIndexFilePath, indexContent, "utf-8");
   createdOrModifiedPaths.push("Index.md");

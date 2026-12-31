@@ -127,6 +127,7 @@
     "test:trm": "node --test --experimental-strip-types tests/trm-pipeline.test.ts",
     "kb:cache:sync": "node scripts/sync-kb-cache.mjs",
     "wiki:index": "node scripts/generate-wiki-index.mjs",
+    "wiki:hot": "node scripts/generate-hot-cache.mjs",
     "test:wiki-index": "node --test tests/generate-wiki-index.test.mjs",
     "kb:cache:server": "node scripts/mcp-memory-server.mjs",
     "kb:cache:daemon": "node scripts/mcp-memory-daemon.mjs",

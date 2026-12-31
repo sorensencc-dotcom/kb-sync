@@ -125,6 +125,74 @@ export function acquireLock(lockPath, options = {}) {
   throw new Error(`Failed to acquire lock on ${lockPath} within ${timeoutMs}ms`);
 }
 
+export class OptimisticLockConflictError extends Error {
+  constructor(filePath, expectedSha256, actualSha256) {
+    const exp = expectedSha256 === null ? '<absent>' : expectedSha256.slice(0, 12);
+    const act = actualSha256 === null ? '<absent>' : actualSha256.slice(0, 12);
+    super(`Optimistic lock conflict on ${filePath}: expected ${exp}, found ${act}`);
+    this.name = 'OptimisticLockConflictError';
+    this.code = 'ERR_OPTIMISTIC_LOCK_CONFLICT';
+    this.filePath = filePath;
+    this.expectedSha256 = expectedSha256;
+    this.actualSha256 = actualSha256;
+  }
+}
+
+export function sha256Content(content) {
+  if (Buffer.isBuffer(content)) {
+    return crypto.createHash('sha256').update(content).digest('hex');
+  }
+  return crypto.createHash('sha256').update(String(content ?? ''), 'utf8').digest('hex');
+}
+
+export function readFileWithHash(filePath) {
+  try {
+    const raw = fs.readFileSync(filePath);
+    return {
+      exists: true,
+      content: raw.toString('utf8'),
+      sha256: crypto.createHash('sha256').update(raw).digest('hex'),
+    };
+  } catch (err) {
+    if (err.code === 'ENOENT') return { exists: false, content: null, sha256: null };
+    throw err;
+  }
+}
+
+/**
+ * Optimistic compare-and-swap text/Markdown write guarded by SHA-256 and a per-file lock.
+ * Pass `expectedSha256 = null` for create-only writes, or the 64-char hex SHA-256 read
+ * earlier to fail closed if an external editor (e.g. Obsidian) modified the file in between.
+ */
+export function writeFileIfUnchanged(filePath, contents, expectedSha256, options = {}) {
+  if (expectedSha256 !== null && (typeof expectedSha256 !== 'string' || !/^[0-9a-f]{64}$/i.test(expectedSha256))) {
+    throw new TypeError('expectedSha256 must be a 64-char hex SHA-256 string or null');
+  }
+  const normalizedExpected = expectedSha256 === null ? null : expectedSha256.toLowerCase();
+  const lock = acquireLock(`${filePath}.lock`, options);
+  try {
+    let actualSha256 = null;
+    try {
+      const existing = fs.readFileSync(filePath);
+      actualSha256 = crypto.createHash('sha256').update(existing).digest('hex');
+    } catch (err) {
+      if (err.code !== 'ENOENT') throw err;
+    }
+    if (actualSha256 !== normalizedExpected) {
+      throw new OptimisticLockConflictError(filePath, normalizedExpected, actualSha256);
+    }
+    writeFileAtomic(filePath, contents);
+    return {
+      written: true,
+      path: filePath,
+      previousSha256: actualSha256,
+      sha256: sha256Content(contents),
+    };
+  } finally {
+    lock.release();
+  }
+}
+
 export function atomicWriteJson(filePath, data) {
   const lock = acquireLock(`${filePath}.lock`);
   try {

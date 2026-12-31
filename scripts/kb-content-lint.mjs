@@ -14,7 +14,7 @@ import { spawnSync } from 'node:child_process';
 export const DEFAULT_MAX_AGE_DAYS = 90;
 const DAY_MS = 86400000;
 // Entry points and nav pages are expected to have no inbound links.
-const ROOT_PAGES = new Set(['index', 'home', '_sidebar', '_footer', 'log', 'readme']);
+const ROOT_PAGES = new Set(['index', 'home', '_sidebar', '_footer', 'log', 'readme', 'hot']);
 const WIKILINK = /\[\[([^\]\n]+?)\]\]/g;
 
 function walk(dir, base = dir, out = []) {
@@ -30,6 +30,31 @@ function walk(dir, base = dir, out = []) {
 }
 
 const norm = (p) => p.toLowerCase().replace(/\.md$/, '');
+
+/** Strip CommonMark fenced code blocks (``` or ~~~) so link-like examples are treated as data. */
+export function stripFencedCodeBlocks(text) {
+  let fenceChar = '';
+  let fenceLen = 0;
+  const kept = [];
+  for (const line of String(text).split(/\r?\n/)) {
+    if (!fenceChar) {
+      const open = line.match(/^\s{0,3}(`{3,}|~{3,})/);
+      if (open && !(open[1][0] === '`' && line.slice(open[0].length).includes('`'))) {
+        fenceChar = open[1][0];
+        fenceLen = open[1].length;
+        continue;
+      }
+      kept.push(line);
+    } else {
+      const close = line.match(/^\s{0,3}(`{3,}|~{3,})\s*$/);
+      if (close && close[1][0] === fenceChar && close[1].length >= fenceLen) {
+        fenceChar = '';
+        fenceLen = 0;
+      }
+    }
+  }
+  return kept.join('\n');
+}
 
 function frontmatterDate(text) {
   const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---/);
@@ -81,7 +106,7 @@ export function lintContent({ wikiDir, maxAgeDays = DEFAULT_MAX_AGE_DAYS, now = 
   for (const p of pages) {
     const full = path.join(wikiDir, p);
     const text = fs.readFileSync(full, 'utf8');
-    for (const m of text.matchAll(WIKILINK)) {
+    for (const m of stripFencedCodeBlocks(text).matchAll(WIKILINK)) {
       const target = resolve(p, m[1]);
       if (!target) dead.push({ page: p, link: m[1] });
       else if (target !== p) inbound.set(target, inbound.get(target) + 1);

@@ -67,7 +67,7 @@ export function scanAndSanitizeText(content, options = {}) {
         totalFound++;
         categories[pattern.name] = (categories[pattern.name] || 0) + 1;
 
-        if (group1) {
+        if (typeof group1 === 'string') {
           // Replace specific captured secret value inside key-value match
           return match.replace(group1, `[REDACTED_SECRET:${pattern.name}]`);
         }
