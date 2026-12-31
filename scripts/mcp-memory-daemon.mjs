@@ -9,6 +9,8 @@ import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
 import { DEFAULT_DB_PATH, walCheckpoint } from "../modules/cache/db-schema.mjs";
 import { applyIdempotency, createLedger } from "./mcp-idempotency.mjs";
+import { writeFileAtomic } from "../core/atomic-write.mjs";
+import { acquireLock } from "../modules/trm/storage/transaction-manager.mjs";
 
 const require = createRequire(import.meta.url);
 const zodEntry = require.resolve("zod", {
@@ -295,16 +297,89 @@ export async function closeDaemonDatabase() {
   database.close();
 }
 
+export function resolveCacheDaemonEndpointPath(env = process.env) {
+  return env.KB_CACHE_DAEMON_ENDPOINT_FILE || path.join("C:\\dev\\_status-feed", "kb-cache-daemon-endpoint.json");
+}
+
+export function writeCacheDaemonEndpointFile(endpointPath, { pid, host, port }) {
+  const baseUrl = `http://${host}:${port}`;
+  const payload = {
+    pid,
+    host,
+    port,
+    baseUrl,
+    mcpUrl: `${baseUrl}/mcp`,
+    healthUrl: `${baseUrl}/health`,
+    startedAt: new Date().toISOString(),
+  };
+  const lock = acquireLock(`${endpointPath}.lock`);
+  try {
+    writeFileAtomic(endpointPath, JSON.stringify(payload, null, 2) + "\n");
+  } finally {
+    lock.release();
+  }
+  return payload;
+}
+
+export function removeCacheDaemonEndpointIfOwned(endpointPath, pid = process.pid) {
+  try {
+    const lock = acquireLock(`${endpointPath}.lock`);
+    try {
+      if (!fs.existsSync(endpointPath)) return;
+      const raw = JSON.parse(fs.readFileSync(endpointPath, "utf8"));
+      if (raw?.pid === pid) fs.unlinkSync(endpointPath);
+    } finally {
+      lock.release();
+    }
+  } catch {}
+}
+
+export function listenCacheDaemonWithDynamicPort(
+  server,
+  {
+    requestedPort = Number(process.env.KB_CACHE_DAEMON_PORT || 8765),
+    host = "127.0.0.1",
+    strictPort = process.env.KB_CACHE_DAEMON_STRICT_PORT === "1",
+    endpointPath = resolveCacheDaemonEndpointPath(),
+  } = {},
+) {
+  return new Promise((resolvePromise, rejectPromise) => {
+    let fellBackToEphemeral = false;
+    const onListening = () => {
+      server.off("error", onError);
+      const addr = server.address();
+      const boundPort = typeof addr === "object" && addr ? addr.port : requestedPort;
+      const endpoint = writeCacheDaemonEndpointFile(endpointPath, { pid: process.pid, host, port: boundPort });
+      resolvePromise({ port: boundPort, endpoint, fellBackToEphemeral });
+    };
+    const onError = (err) => {
+      if (err?.code === "EADDRINUSE" && !strictPort && !fellBackToEphemeral && requestedPort !== 0) {
+        fellBackToEphemeral = true;
+        process.stderr.write(`[mcp-memory-daemon] Port ${requestedPort} in use; falling back to dynamic ephemeral port.\n`);
+        server.listen(0, host);
+        return;
+      }
+      server.off("listening", onListening);
+      rejectPromise(err);
+    };
+    server.on("error", onError);
+    server.once("listening", onListening);
+    server.listen(requestedPort, host);
+  });
+}
+
 const entryUrl = pathToFileURL(path.resolve(process.argv[1] || "")).href;
 if (entryUrl === import.meta.url) {
   const started = await loadDaemon();
-  const port = Number(process.env.KB_CACHE_DAEMON_PORT || 8765);
+  const requestedPort = Number(process.env.KB_CACHE_DAEMON_PORT || 8765);
+  const endpointPath = resolveCacheDaemonEndpointPath();
   const server = createHttpServer();
   let closing = false;
 
   function shutdown() {
     if (closing) return;
     closing = true;
+    removeCacheDaemonEndpointIfOwned(endpointPath, process.pid);
     fs.rmSync(`${started.paths.dest}.ready`, { force: true });
     server.close(() => {
       closeDaemonDatabase()
@@ -330,10 +405,13 @@ if (entryUrl === import.meta.url) {
     );
   }
 
-  server.listen(port, "127.0.0.1", () => {
-    const { source, dest } = started.paths;
-    const banner = `kb-sync daemon http://127.0.0.1:${port}/mcp subject ${CALLER_SUBJECT} source ${source} opened ${dest}\n`;
-    fs.writeFileSync(`${dest}.ready`, `${source}\n${dest}\n`);
-    process.stdout.write(banner);
+  const { port } = await listenCacheDaemonWithDynamicPort(server, {
+    requestedPort,
+    host: "127.0.0.1",
+    endpointPath,
   });
+  const { source, dest } = started.paths;
+  const banner = `kb-sync daemon http://127.0.0.1:${port}/mcp subject ${CALLER_SUBJECT} source ${source} opened ${dest}\n`;
+  fs.writeFileSync(`${dest}.ready`, `${source}\n${dest}\n`);
+  process.stdout.write(banner);
 }
