@@ -33,6 +33,7 @@ Run `npm test`, `npm run lint:invariants`, and `npm run test:formal` to verify c
 Rules in `scripts/lint-ratchet.mjs` allow the old cases counted in `scripts/lint-baseline.json`. Fix the new case; never raise a count. When you fix an old one, lower its count.
 
 ## Operational & Testing Notes
+- **Wiki hot cache:** Before searching the wiki or reading full files, read `wiki/hot.md` first for current state, open gaps, and recent synthesis logs (`npm run wiki:hot` regenerates it).
 - **Test runner split:** `tests/*.test.mjs` run with `node --test`; `tests/modules/wiki/contract-schema.test.mjs`, `tests/schema-validation.test.ts`, and `tests/pre-sync-ci-gate.test.mjs` require `vitest run`; `tests/core-scripts-verification.ts` and `tests/synthesize-worker-verification.ts` require `npx tsx`. See `.agents/rules/kb-sync-testing.md` for full fixture invariants.
 - **Locking & state helpers:** `updateJsonLocked` and `acquireLock` live in `modules/trm/storage/transaction-manager.mjs`.
 - **Windows AppContainer sandbox:** `fs.linkSync` fails with `EPERM` and Git Bash (`tests/notebooklm-multipart.test.mjs`) fails with `0xC0000142` inside the AppContainer sandbox; `npm run build`, `npm run lint:invariants`, and `npm run eval:kbs` are sandbox-safe.

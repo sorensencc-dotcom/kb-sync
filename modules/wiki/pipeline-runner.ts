@@ -36,6 +36,7 @@ import { scanAndSanitizeText } from '../compactor/secret-pii-sanitizer.mjs';
 import { syncKnowledgeCache } from '../cache/sync-cache.mjs';
 import { getDatabase } from '../cache/db-schema.mjs';
 import { generateWikiIndex } from '../../scripts/generate-wiki-index.mjs';
+import { generateHotCache } from '../../scripts/generate-hot-cache.mjs';
 import { runContentLint } from '../../scripts/kb-content-lint.mjs';
 import { sleepSync } from '../../core/sleep.mjs';
 import { isPidAlive } from '../../core/pid-lock.mjs';
@@ -453,7 +454,8 @@ export async function runPipeline(options: PipelineOptions = {}): Promise<Pipeli
           throw new Error(`index not current: missing=${missing.length} stale=${stale.length} obsolete_indexed=${indexedExtras.length}${missing[0] ? ` (e.g. ${missing[0]})` : ''}`);
         }
         const index = generateWikiIndex({ dbPath: o.dbPath, wikiDir: o.wikiDir });
-        return `indexed ${pages.length} generated pages (inserted=${stats.inserted} updated=${stats.updated} deleted=${stats.deleted}); Index.md lists ${index.pages} pages in ${index.files.length} file(s)`;
+        const hot = generateHotCache({ repoRoot: o.repoRoot, dbPath: o.dbPath, wikiDir: o.wikiDir, now: new Date(o.now()) });
+        return `indexed ${pages.length} generated pages (inserted=${stats.inserted} updated=${stats.updated} deleted=${stats.deleted}); Index.md lists ${index.pages} pages in ${index.files.length} file(s); hot.md ${hot.bytes}B`;
       } finally {
         db.close();
       }

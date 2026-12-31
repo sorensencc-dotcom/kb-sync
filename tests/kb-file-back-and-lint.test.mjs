@@ -48,3 +48,30 @@ test('content lint counts dot-named pages and resolves full-suffix links to them
   const r = lintContent({ wikiDir: w, now: Date.parse('2026-11-03'), gitTimes: new Map() });
   assert.deepEqual(r.counts, { pages: 3, orphans: 0, dead_links: 0, stale: 0 });
 });
+
+test('content lint ignores wikilinks inside fenced code blocks (``` and ~~~)', () => {
+  const w = tmp('lint-fences-');
+  fs.mkdirSync(path.join(w, 'concepts'));
+  fs.writeFileSync(path.join(w, 'concepts', 'real.md'), '---\nupdated: 2026-11-01\n---\nReal note.\n');
+  fs.writeFileSync(
+    path.join(w, 'Index.md'),
+    [
+      'See [[concepts/real]].',
+      '```md',
+      'Example syntax: [[fake-inside-backticks]]',
+      '```',
+      '~~~markdown',
+      'Example syntax: [[fake-inside-tildes]]',
+      '~~~',
+      '````md',
+      '```',
+      '[[nested-fence-example]]',
+      '```',
+      '````',
+      'Real broken link: [[still-dead]]',
+    ].join('\n')
+  );
+  const r = lintContent({ wikiDir: w, now: Date.parse('2026-11-03'), gitTimes: new Map() });
+  assert.deepEqual(r.dead_links, [{ page: 'Index.md', link: 'still-dead' }]);
+  assert.deepEqual(r.orphans, []);
+});
