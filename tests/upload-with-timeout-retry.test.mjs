@@ -218,3 +218,30 @@ test('an upload error that is not a timeout is not retried', t => {
   assert.equal(run.calls.filter(call => call.verb === 'add').length, 1);
   assert.deepEqual(run.deletedIds, []);
 });
+
+test('a server disconnect is retried once and only the retry result is returned', async () => {
+  const disconnect = new Error(JSON.stringify({
+    status: 'error',
+    error: 'Could not add file source: Server disconnected without sending a response.',
+  }));
+  const result = { source_id: 'new-3' };
+  const fake = fakeUpload([disconnect, result]);
+  assert.equal(await fake.run(), result);
+  assert.equal(fake.uploads(), 2);
+  const extraCopy = fake.warnings.filter(message => /extra copy/.test(message));
+  assert.equal(extraCopy.length, 1);
+  assert.ok(extraCopy[0].includes('disconnected'));
+  assert.ok(extraCopy[0].includes(AR) && extraCopy[0].includes(NOTEBOOK));
+});
+
+test('two server disconnects fail the run and report the possible partial copy', t => {
+  const disconnect = 'Could not add file source: Server disconnected without sending a response.';
+  const run = runCli(t, { uploads: [{ fails: disconnect }, { fails: disconnect }] });
+  assert.equal(run.status, 1);
+  assert.equal(run.calls.filter(call => call.verb === 'add').length, 2);
+  assert.match(run.output.error, /Server disconnected without sending a response/);
+  assert.match(run.output.error, /first attempt disconnected/);
+  assert.match(run.output.error, /partial copy/);
+  assert.deepEqual(run.deletedIds, []);
+  assert.ok(run.finalIds.includes('old-ar'));
+});
