@@ -3,11 +3,12 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { CLI_MAX_BUFFER } from '../core/spawn-cli.mjs';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 function ignored(rel) {
-  const r = spawnSync('git', ['check-ignore', '-q', '--no-index', rel], { cwd: repoRoot });
+  const r = spawnSync('git', ['check-ignore', '-q', '--no-index', rel], { cwd: repoRoot, maxBuffer: CLI_MAX_BUFFER });
   return r.status === 0;
 }
 
