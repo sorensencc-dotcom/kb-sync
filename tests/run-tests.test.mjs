@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { checkQuarantine, planTests } from '../scripts/run-tests.mjs';
+import { checkQuarantine, planTests, selectChangedTests } from '../scripts/run-tests.mjs';
 
 const contents = {
   'tests/new.test.mjs': "import test from 'node:test';",
@@ -43,4 +43,43 @@ test('quarantine: rejects an entry without a reason or without a file', () => {
   assert.equal(problems.length, 2);
   assert.match(problems[0], /new\.test\.mjs.*reason/);
   assert.match(problems[1], /gone\.test\.mjs.*does not exist/);
+});
+
+test('selectChangedTests: selects direct edits and transitive local import consumers', () => {
+  const files = {
+    'modules/a/leaf.mjs': 'export const leaf = 1;',
+    'modules/a/mid.mjs': "import { leaf } from './leaf.mjs'; export const mid = leaf;",
+    'tests/a.test.mjs': "import { mid } from '../modules/a/mid.mjs';",
+    'tests/unrelated.test.mjs': "import test from 'node:test';",
+  };
+  const basePlan = { node: ['tests/a.test.mjs', 'tests/unrelated.test.mjs'], vitest: [], bash: [], pwsh: [] };
+  const result = selectChangedTests({
+    plan: basePlan,
+    changedFiles: ['modules/a/leaf.mjs'],
+    readFile: (file) => files[file] ?? '',
+  });
+  assert.equal(result.mode, 'changed');
+  assert.deepEqual(result.plan.node, ['tests/a.test.mjs']);
+  assert.equal(result.selected, 1);
+  assert.equal(result.total, 2);
+});
+
+test('selectChangedTests: falls back to full plan on global inputs or missing diff', () => {
+  const basePlan = { node: ['tests/a.test.mjs', 'tests/b.test.mjs'], vitest: [], bash: [], pwsh: [] };
+  const onConfig = selectChangedTests({
+    plan: basePlan,
+    changedFiles: ['configs/notebooklm.yaml'],
+    readFile: () => '',
+  });
+  assert.equal(onConfig.mode, 'full');
+  assert.equal(onConfig.selected, 2);
+  assert.match(onConfig.reason, /global-input:configs\/notebooklm\.yaml/);
+
+  const onMissingDiff = selectChangedTests({
+    plan: basePlan,
+    changedFiles: null,
+    readFile: () => '',
+  });
+  assert.equal(onMissingDiff.mode, 'full');
+  assert.equal(onMissingDiff.reason, 'diff-unavailable');
 });

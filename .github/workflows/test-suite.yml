@@ -1,10 +1,15 @@
 name: Full Test Suite
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 jobs:
   lint-and-invariants:
@@ -40,22 +45,6 @@ jobs:
           npm run test:validate-contract
           npm run test:wiki-index
           npm run test:kb-file-back-lint
-
-  unit-and-contract-tests:
-    name: Unit & Contract Tests
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v7
-        with:
-          fetch-depth: 1
-      - name: Setup Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version: "24"
-          cache: "npm"
-      - name: Install dependencies
-        run: npm ci
       - name: Run pre-sync CI gate
         run: npm run test:pre-sync-gate
       - name: Run vitest suite
@@ -77,6 +66,14 @@ jobs:
           npm run test:path
           npm run test:perf
           npm run test:pipeline-freshness
+      - name: Setup TLA+ Tools
+        run: |
+          mkdir -p ~/.tla
+          if [ ! -f ~/.tla/tla2tools.jar ]; then
+            curl -fsSL -o ~/.tla/tla2tools.jar https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar
+          fi
+      - name: Run formal state machine verification
+        run: npm run test:formal
 
   discovered-tests:
     name: Discovered Tests
@@ -85,7 +82,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
         with:
-          fetch-depth: 0
+          fetch-depth: 1
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
@@ -93,11 +90,18 @@ jobs:
           cache: "npm"
       - name: Install dependencies
         run: npm ci
+      - name: Run changed discovered tests (PR)
+        if: github.event_name == 'pull_request' && vars.KB_SYNC_CI_SELECTION != 'full'
+        run: |
+          git fetch --no-tags --depth=1 origin "${{ github.base_ref }}"
+          node scripts/run-tests.mjs --changed --base="origin/${{ github.base_ref }}"
       - name: Run every test no other step names
+        if: github.event_name != 'pull_request' || vars.KB_SYNC_CI_SELECTION == 'full'
         run: npm run test:discovered
 
   windows-tests:
     name: Windows-only Tests
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'windows')
     runs-on: windows-latest
     steps:
       - name: Checkout code
@@ -149,25 +153,3 @@ jobs:
           npm run test:obsidian
           npm run test:incremental
           npm run test:notebooklm
-
-  formal-verification:
-    name: Formal Verification (TLA+/TLC)
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v7
-        with:
-          fetch-depth: 1
-      - name: Setup Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version: "24"
-          cache: "npm"
-      - name: Setup TLA+ Tools
-        run: |
-          mkdir -p ~/.tla
-          if [ ! -f ~/.tla/tla2tools.jar ]; then
-            curl -fsSL -o ~/.tla/tla2tools.jar https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar
-          fi
-      - name: Run formal state machine verification
-        run: npm run test:formal
