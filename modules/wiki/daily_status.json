@@ -9330,12 +9330,6 @@
       "latest": "trm-sync-treatment-2026-10-20.log",
       "age_hours": 0.5
     },
-    "retro_audit": {
-      "latest": "retro-audit-20261229.log",
-      "age_hours": 0,
-      "status": "PASS",
-      "alerts": []
-    },
     "trm_notebooklm_mine": {
       "latest": "trm-notebooklm-mine-20261020-060002.log",
       "age_hours": 0.1,

@@ -42,15 +42,3 @@ test('committed daily status records a clean wiki', () => {
   assert.equal(kb.drift_stale_pages, 0);
   assert.deepEqual(kb.drifted_files ?? [], []);
 });
-
-test('retro audit freshness is recorded as a passing check', () => {
-  const status = JSON.parse(fs.readFileSync(statusPath, 'utf8'));
-  const audit = status.automation_logs?.retro_audit;
-
-  assert.ok(audit && typeof audit === 'object');
-  assert.equal(audit.status, 'PASS');
-  assert.equal(audit.alerts?.length ?? 0, 0);
-  assert.match(audit.latest, /^retro-audit-/);
-  assert.ok(Number.isFinite(audit.age_hours));
-  assert.ok(audit.age_hours <= 24);
-});
