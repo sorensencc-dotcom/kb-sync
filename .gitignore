@@ -63,6 +63,20 @@ test-vault-perf/
 **/.*.json.tmp-*
 **/drift-triage-report.json.tmp-*
 
+# Per-file locks and temp files from acquireLock / writeFileAtomic (PR 290).
+# A run killed mid-write can leave one beside a note; untracked, it makes the
+# autoheal dirty-tree check refuse to run until someone deletes it by hand.
+**/*.md.lock
+**/*.md.tmp-*
+**/*.json.lock
+**/*.json.tmp-*
+**/*.yaml.lock
+**/*.yaml.tmp-*
+**/.abstract.lock
+**/.abstract.tmp-*
+**/.overview.lock
+**/.overview.tmp-*
+
 # Local runtime state and locks
 state/rolling-ledgers-state.json
 .nlm-replace-*.lock
