@@ -4,7 +4,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { listenWithDynamicPort, removeEndpointFileIfOwned } from '../server.mjs';
+import { listenWithDynamicPort, removeEndpointFileIfOwned } from '../core/server-endpoint.mjs';
 import { listenCacheDaemonWithDynamicPort, removeCacheDaemonEndpointIfOwned } from '../scripts/mcp-memory-daemon.mjs';
 
 test('listenWithDynamicPort falls back to an ephemeral port on EADDRINUSE and writes endpoint file', async () => {
