@@ -1,0 +1,19 @@
+modules/trm/gap-triage-engine.mjs
+  s_1a6c70a831d2a8::t_3c1b1d08bde693 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7201d7ab9d4a6226928eeaeec55dd06469534df9",
+  "prompts": {},
+  "sessions": {
+    "s_1a6c70a831d2a8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2c8bdb7d-ee5c-415f-8cc2-e5cd4d9ec720",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
