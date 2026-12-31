@@ -5,7 +5,7 @@ import os from 'node:os';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { getDatabase, DEFAULT_DB_PATH } from '../cache/db-schema.mjs';
-import { handleQueryContextCache, handleFetchTopicNote } from '../../scripts/mcp-memory-server.mjs';
+import { handleQueryContextCache, handleFetchTopicNote } from '../cache/context-queries.mjs';
 import {
   generateEmbedding,
   searchDenseVectors,
