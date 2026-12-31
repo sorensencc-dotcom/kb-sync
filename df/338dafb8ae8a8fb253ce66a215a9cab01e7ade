@@ -1,0 +1,16 @@
+scripts/mcp-memory-daemon.mjs
+  h_5c172e9b435f5a 12-13,300-370,374-375,382,408-411,413-416
+tests/server-dynamic-port.test.mjs
+  h_5c172e9b435f5a 8,49-84
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "df338dafb8ae8a8fb253ce66a215a9cab01e7ade",
+  "prompts": {},
+  "humans": {
+    "h_5c172e9b435f5a": {
+      "author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
