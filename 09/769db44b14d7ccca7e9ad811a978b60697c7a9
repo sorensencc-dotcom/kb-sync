@@ -1,0 +1,14 @@
+tests/trm-ACT-20261230-kbsync-unit-tests-and-trm-mine-exit-1.test.mjs
+  h_5c172e9b435f5a 2,4-7,12-14,16-96
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "09769db44b14d7ccca7e9ad811a978b60697c7a9",
+  "prompts": {},
+  "humans": {
+    "h_5c172e9b435f5a": {
+      "author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
