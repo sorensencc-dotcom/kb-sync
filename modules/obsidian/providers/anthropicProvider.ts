@@ -10,7 +10,7 @@ export class AnthropicProvider implements SynthesisProvider {
   public name = "anthropic";
   private model: string;
 
-  constructor(model = process.env.ANTHROPIC_MODEL || "claude-3-5-sonnet-20241022") {
+  constructor(model = process.env.ANTHROPIC_MODEL || "claude-sonnet-4-6") {
     this.model = model;
   }
 
