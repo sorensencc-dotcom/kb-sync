@@ -204,7 +204,7 @@
     "@nanonets/graft": "^0.10.1",
     "@types/node": "^24.19.5",
     "js-tiktoken": "1.0.21",
-    "js-yaml": "^4.3.2",
+    "js-yaml": "^4.3.3",
     "playwright": "^1.62.1",
     "pngjs": "^7.0.0",
     "tsx": "^4.0.0",
