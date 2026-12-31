@@ -1,0 +1,31 @@
+tests/chat-injection-runner.test.mjs
+  s_1a6c70a831d2a8::t_5d4eebc363ad64 34,42,52,106-108,232
+scripts/run-tests.mjs
+  s_7fce84c3ab5867::t_309e53ecc0b4dd 16-124,174-175,177,182-192
+tests/run-tests.test.mjs
+  s_7fce84c3ab5867::t_cceaf43befba4e 3,47-85
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3b6dba445cb63a57a8fedf87e8cac0637cdfd797",
+  "prompts": {},
+  "sessions": {
+    "s_1a6c70a831d2a8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2c8bdb7d-ee5c-415f-8cc2-e5cd4d9ec720",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    },
+    "s_7fce84c3ab5867": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d7d403c-c998-4389-9dd3-aa44f1b3e438",
+        "model": "unknown"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
