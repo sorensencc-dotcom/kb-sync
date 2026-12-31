@@ -1,0 +1,40 @@
+CLAUDE.md
+  h_5c172e9b435f5a 36
+modules/compactor/secret-pii-sanitizer.mjs
+  h_5c172e9b435f5a 70
+modules/obsidian/synthesize-wiki.ts
+  h_5c172e9b435f5a 600-607,609-622,632
+modules/trm/storage/transaction-manager.mjs
+  h_5c172e9b435f5a 128-195
+modules/wiki/pipeline-runner.ts
+  h_5c172e9b435f5a 39,457-458
+package.json
+  h_5c172e9b435f5a 130
+scripts/generate-hot-cache.mjs
+  h_5c172e9b435f5a 1-460
+scripts/generate-wiki-index.mjs
+  h_5c172e9b435f5a 7
+scripts/kb-content-lint.mjs
+  h_5c172e9b435f5a 17,34-58,109
+tests/generate-hot-cache.test.mjs
+  h_5c172e9b435f5a 1-210
+tests/kb-file-back-and-lint.test.mjs
+  h_5c172e9b435f5a 51-77
+tests/synthesize-worker-verification.ts
+  h_5c172e9b435f5a 5,333-383,396,400,421
+tests/trm/transaction-manager.test.mjs
+  h_5c172e9b435f5a 10-13,68-118
+wiki/hot.md
+  h_5c172e9b435f5a 1-38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "11f4c65cb0f1e8faaae70acc926fbdeb6386ca8d",
+  "prompts": {},
+  "humans": {
+    "h_5c172e9b435f5a": {
+      "author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
