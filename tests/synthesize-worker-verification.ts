@@ -413,6 +413,9 @@ async function test11_IndexDropsDeletedPages() {
     const alphaPage = path.join(wikiDir, "kb-sync", "wiki", "Alpha.md");
     if (!fs.existsSync(alphaPage)) throw new Error(`fixture did not create ${alphaPage}`);
     fs.rmSync(alphaPage);
+    // A link that climbs out of the wiki root must be dropped even though its target file exists.
+    fs.writeFileSync(path.join(tempVault, "outside.md"), "# outside\n");
+    fs.appendFileSync(path.join(wikiDir, "Index.md"), "- [[../outside]]\n");
     run(staging2);
 
     for (const relIndex of ["Index.md", "kb-sync/wiki/Index.md"]) {
@@ -422,6 +425,9 @@ async function test11_IndexDropsDeletedPages() {
       }
       if (!content.includes("[[kb-sync/wiki/Gamma]]") || !content.includes("[[kb-sync/wiki/Beta]]")) {
         throw new Error(`${relIndex} lost a live entry:\n${content}`);
+      }
+      if (content.includes("[[../outside]]")) {
+        throw new Error(`${relIndex} kept a link that leaves the wiki root:\n${content}`);
       }
     }
 

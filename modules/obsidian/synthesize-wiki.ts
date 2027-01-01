@@ -616,11 +616,16 @@ ${(prop.citations || []).map((c) => `- Staged: \`${c}\``).join("\n")}
   };
   // Keep an existing entry only while its page still exists (in the transaction copy, or in the live
   // wiki for dot-named pages the copy skips); otherwise deleted or renamed pages linger as dead links forever.
+  // Targets resolve inside a wiki root only, so an index entry can never probe files outside it.
+  const indexRoots = [transactWikiRoot, wikiDir].map((root) => path.resolve(root));
   const pageStillExists = (target: string): boolean => {
-    const rel = target.split("|")[0].split("#")[0].trim();
-    if (!rel) return false;
-    const file = rel.endsWith(".md") ? rel : `${rel}.md`;
-    return [transactWikiRoot, wikiDir].some((root) => fs.existsSync(path.join(root, file)));
+    const rel = target.split("|")[0].split("#")[0].trim().replace(/\\/g, "/");
+    if (!rel || path.isAbsolute(rel) || rel.split("/").includes("..")) return false;
+    const file = rel.toLowerCase().endsWith(".md") ? rel : `${rel}.md`;
+    return indexRoots.some((root) => {
+      const full = path.resolve(root, file);
+      return full.startsWith(root + path.sep) && fs.existsSync(full);
+    });
   };
   for (const existing of extractIndexLinks(indexFilePath)) if (pageStillExists(existing)) addLink(existing);
   for (const existing of extractIndexLinks(nestedIndexFilePath)) if (pageStillExists(existing)) addLink(existing);
