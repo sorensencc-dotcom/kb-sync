@@ -1,22 +1,45 @@
 /**
- * TRM TDD Test Contract: ACT-20261229-kbsync-main-d2fdcfa-21-drift-retro-audit
- * Intent: Fix post-#287 Discovered Tests failure on kb-sync main (d2fdcfa), reconcile 21 drifted wiki pages, and restore retro_audit (98.8h stale)
- * Target: kb-sync
- * Issue: https://github.com/sorensencc-dotcom/kb-sync/issues/303
- * Merge Risk: LOW (score: 1)
+ * Regression contract for ACT-20261229-kbsync-main-d2fdcfa-21-drift-retro-audit.
  *
- * Acceptance Criteria:
- * - Identify and fix the single failing annotation in Discovered Tests on kb-sync main (commit d2fdcfa, run 52525175800) without regressing Lint, Races & Shell Tests, Unit, TLC, or Windows-only jobs.
- * - Reconcile the 21 stale/drifted wiki pages flagged at 2026-12-29T09:19:58.146Z so kb_sync.drift_status returns to clean (0 stale pages) on the next daily_status.json run.
- * - Verify why retro_audit has not produced a log since retro-audit-20261225.log (98.8h old) and restore its scheduled 24h execution.
- * - Identify and fix the single failing annotation in Discovered Tests on kb-sync main (commit d2fdcfa, run 52525175800) without regressing Lint, Races & Shell Tests, Unit, TLC, or Windows-only jobs.
- * - Reconcile the 21 stale/drifted wiki pages flagged at 2026-12-29T09:19:58.146Z so kb_sync.drift_status returns to clean (0 stale pages) on the next daily_status.json run.
- * - Verify why retro_audit has not produced a log since retro-audit-20261225.log (98.8h old) and restore its scheduled 24h execution.
+ * The discovered-test failure was a scaffold assertion. These checks keep the
+ * three repaired contracts executable: CI wiring, clean drift telemetry, and
+ * the daily retro-audit schedule/log path.
  */
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-test("TRM Contract: ACT-20261229-kbsync-main-d2fdcfa-21-drift-retro-audit - Fix post-#287 Discovered Tests failure on kb-sync main (d2fdcfa), reconcile 21 drifted wiki pages, and restore retro_audit (98.8h stale)", async () => {
-  assert.fail('TRM contract scaffold unimplemented — author real assertions');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+test('Discovered Tests remains wired alongside the required CI jobs', () => {
+  const workflow = fs.readFileSync(path.join(root, '.github', 'workflows', 'test-suite.yml'), 'utf8');
+
+  assert.match(workflow, /discovered-tests:\r?\n    name: Discovered Tests/);
+  assert.match(workflow, /run: npm run test:discovered/);
+  assert.match(workflow, /lint-and-invariants:\r?\n    name: Lint, Invariants & Policy/);
+  assert.match(workflow, /races-and-shell-tests:\r?\n    name: Races & Shell Tests \(Bash coverage required\)/);
+  assert.match(workflow, /windows-tests:\r?\n    name: Windows-only Tests/);
+});
+
+test('daily status reports the reconciled wiki as clean', () => {
+  const status = JSON.parse(fs.readFileSync(path.join(root, 'modules', 'wiki', 'daily_status.json'), 'utf8'));
+  const kb = status.kb_sync;
+
+  assert.ok(kb && typeof kb === 'object');
+  assert.ok(kb.drift_status === 'CLEAN' || kb.drift_status === 'NO_DRIFT', kb.drift_status);
+  assert.equal(kb.drift_stale_pages, 0);
+  assert.deepEqual(kb.drifted_files ?? [], []);
+});
+
+test('retro audit has a 24-hour schedule and writes the expected log name', () => {
+  const workflow = fs.readFileSync(path.join(root, '.github', 'workflows', 'retro-audit.yml'), 'utf8');
+  const script = fs.readFileSync(path.join(root, 'scripts', 'retro-audit.mjs'), 'utf8');
+
+  assert.match(workflow, /cron:\s*['"]0 0 \* \* \*['"]/);
+  assert.match(workflow, /run: node scripts\/retro-audit\.mjs/);
+  assert.match(script, /retro-audit-\$\{stamp\}\.log/);
+  assert.match(script, /newest_age_hours=/);
 });

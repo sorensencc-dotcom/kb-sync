@@ -1,0 +1,35 @@
+name: Retro Audit
+
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: retro-audit
+  cancel-in-progress: false
+
+jobs:
+  retro-audit:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Run retro audit
+        run: node scripts/retro-audit.mjs
+      - name: Upload retro audit log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: retro-audit-log
+          path: logs/retro-audit-*.log
+          if-no-files-found: warn
+          retention-days: 30
