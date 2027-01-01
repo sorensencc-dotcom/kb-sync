@@ -2,8 +2,9 @@
  * Regression contract for ACT-20261229-kbsync-main-d2fdcfa-21-drift-retro-audit.
  *
  * The discovered-test failure was a scaffold assertion. These checks keep the
- * three repaired contracts executable: CI wiring, clean drift telemetry, and
- * the daily retro-audit schedule/log path.
+ * CI wiring and clean drift telemetry contracts executable. The retro-audit
+ * workflow this card added was removed: toolforge retired retro_audit on
+ * 2026-12-28 (b63d1e6b) and kb-sync has no retros after 2026-08-12.
  */
 
 import test from 'node:test';
@@ -32,14 +33,4 @@ test('daily status reports the reconciled wiki as clean', () => {
   assert.ok(kb.drift_status === 'CLEAN' || kb.drift_status === 'NO_DRIFT', kb.drift_status);
   assert.equal(kb.drift_stale_pages, 0);
   assert.deepEqual(kb.drifted_files ?? [], []);
-});
-
-test('retro audit has a 24-hour schedule and writes the expected log name', () => {
-  const workflow = fs.readFileSync(path.join(root, '.github', 'workflows', 'retro-audit.yml'), 'utf8');
-  const script = fs.readFileSync(path.join(root, 'scripts', 'retro-audit.mjs'), 'utf8');
-
-  assert.match(workflow, /cron:\s*['"]0 0 \* \* \*['"]/);
-  assert.match(workflow, /run: node scripts\/retro-audit\.mjs/);
-  assert.match(script, /retro-audit-\$\{stamp\}\.log/);
-  assert.match(script, /newest_age_hours=/);
 });
