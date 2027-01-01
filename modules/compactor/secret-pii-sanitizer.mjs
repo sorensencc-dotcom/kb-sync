@@ -18,7 +18,7 @@ const SECRET_PATTERNS = [
   { name: 'RSA/EC/PEM Private Key', regex: /-----BEGIN (?:RSA|EC|OPENSSH|DSA|PGP)? PRIVATE KEY BLOCK-----[\s\S]*?-----END (?:RSA|EC|OPENSSH|DSA|PGP)? PRIVATE KEY BLOCK-----/g },
   { name: 'PEM Private Key Header', regex: /-----BEGIN (?:RSA|EC|OPENSSH|DSA|PGP)? PRIVATE KEY-----[\s\S]*?-----END (?:RSA|EC|OPENSSH|DSA|PGP)? PRIVATE KEY-----/g },
   { name: 'JWT Token', regex: /\beyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b/g },
-  { name: 'AWS Access Key ID', regex: /\b(AKIA|ASIA)[0-9A-Z]{16}\b/g },
+  { name: 'AWS Access Key ID', regex: /\b(?:AKIA|ASIA)[0-9A-Z]{16}\b/g },
   { name: 'Generic Secret Variable', regex: /(?:secret|password|passwd|api_key|token|auth_key|master_token)\s*[:=]\s*["']?([A-Za-z0-9_\-\.\/]{16,})["']?/gi }
 ];
 

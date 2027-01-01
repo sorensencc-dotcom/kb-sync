@@ -614,8 +614,16 @@ ${(prop.citations || []).map((c) => `- Staged: \`${c}\``).join("\n")}
     seenLinks.add(target);
     mergedLinks.push(target);
   };
-  for (const existing of extractIndexLinks(indexFilePath)) addLink(existing);
-  for (const existing of extractIndexLinks(nestedIndexFilePath)) addLink(existing);
+  // Keep an existing entry only while its page still exists (in the transaction copy, or in the live
+  // wiki for dot-named pages the copy skips); otherwise deleted or renamed pages linger as dead links forever.
+  const pageStillExists = (target: string): boolean => {
+    const rel = target.split("|")[0].split("#")[0].trim();
+    if (!rel) return false;
+    const file = rel.endsWith(".md") ? rel : `${rel}.md`;
+    return [transactWikiRoot, wikiDir].some((root) => fs.existsSync(path.join(root, file)));
+  };
+  for (const existing of extractIndexLinks(indexFilePath)) if (pageStillExists(existing)) addLink(existing);
+  for (const existing of extractIndexLinks(nestedIndexFilePath)) if (pageStillExists(existing)) addLink(existing);
   for (const p of createdOrModifiedPaths) {
     const cleanP = p.replace(/\.md$/, "");
     addLink(cleanP.startsWith("kb-sync/") ? cleanP : `kb-sync/${cleanP}`);
