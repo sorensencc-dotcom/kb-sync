@@ -381,6 +381,62 @@ async function test10_IndexPreservesExistingEntries() {
   }
 }
 
+async function test11_IndexDropsDeletedPages() {
+  const tempVault = path.join(REPO_ROOT, ".test_worker_index_prune_vault");
+  const staging1 = path.join(tempVault, "_kb-sync-staging", "20261231-130001");
+  const staging2 = path.join(tempVault, "_kb-sync-staging", "20261231-130002");
+  const wikiDir = path.join(tempVault, "wiki");
+
+  if (fs.existsSync(tempVault)) fs.rmSync(tempVault, { recursive: true, force: true });
+
+  fs.mkdirSync(path.join(staging1, "core"), { recursive: true });
+  fs.mkdirSync(path.join(staging2, "core"), { recursive: true });
+  fs.mkdirSync(wikiDir, { recursive: true });
+
+  fs.writeFileSync(path.join(staging1, "core/alpha.ts"), "// Alpha");
+  fs.writeFileSync(path.join(staging1, "core/gamma.ts"), "// Gamma");
+  fs.writeFileSync(path.join(staging1, "FILES.manifest.txt"), "core/alpha.ts\ncore/gamma.ts\n");
+
+  fs.writeFileSync(path.join(staging2, "core/beta.ts"), "// Beta");
+  fs.writeFileSync(path.join(staging2, "FILES.manifest.txt"), "core/beta.ts\n");
+
+  const scriptPath = path.join(REPO_ROOT, "modules/obsidian/synthesize-wiki.ts");
+  const run = (staging: string) =>
+    execSync(`node --import tsx "${scriptPath}" --offline-template --staging-path "${staging}" --vault-root "${tempVault}"`, {
+      cwd: REPO_ROOT,
+      encoding: "utf-8",
+      maxBuffer: CLI_MAX_BUFFER,
+    });
+
+  try {
+    run(staging1);
+    const alphaPage = path.join(wikiDir, "kb-sync", "wiki", "Alpha.md");
+    if (!fs.existsSync(alphaPage)) throw new Error(`fixture did not create ${alphaPage}`);
+    fs.rmSync(alphaPage);
+    // A link that climbs out of the wiki root must be dropped even though its target file exists.
+    fs.writeFileSync(path.join(tempVault, "outside.md"), "# outside\n");
+    fs.appendFileSync(path.join(wikiDir, "Index.md"), "- [[../outside]]\n");
+    run(staging2);
+
+    for (const relIndex of ["Index.md", "kb-sync/wiki/Index.md"]) {
+      const content = fs.readFileSync(path.join(wikiDir, relIndex), "utf-8");
+      if (content.includes("[[kb-sync/wiki/Alpha]]")) {
+        throw new Error(`${relIndex} still lists deleted page [[kb-sync/wiki/Alpha]]:\n${content}`);
+      }
+      if (!content.includes("[[kb-sync/wiki/Gamma]]") || !content.includes("[[kb-sync/wiki/Beta]]")) {
+        throw new Error(`${relIndex} lost a live entry:\n${content}`);
+      }
+      if (content.includes("[[../outside]]")) {
+        throw new Error(`${relIndex} kept a link that leaves the wiki root:\n${content}`);
+      }
+    }
+
+    console.log("  Index.md drops entries whose page was deleted and keeps live ones.");
+  } finally {
+    if (fs.existsSync(tempVault)) fs.rmSync(tempVault, { recursive: true, force: true });
+  }
+}
+
 async function runAsyncTests() {
   console.log("================================================================================");
   console.log("Headless Wiki Synthesis Worker Verification Tests");
@@ -394,10 +450,11 @@ async function runAsyncTests() {
   await runTest("Unmanifested citation rejection (rejects proposals referencing unmanifested files)", test7_UnmanifestedCitationRejection);
   await runTest("Startup recovery: restores valid COMMITTING_PROMOTION and quarantines unmarked backups", test9_StartupRecoveryInterruption);
   await runTest("Index.md merges and preserves existing entries across consecutive synthesis runs", test10_IndexPreservesExistingEntries);
+  await runTest("Index.md drops entries for deleted pages on the next synthesis run", test11_IndexDropsDeletedPages);
 
   console.log("================================================================================");
   if (allTestsPassed) {
-    console.log("SUCCESS: All 8 Headless Wiki Synthesis Worker tests passed!");
+    console.log("SUCCESS: All 9 Headless Wiki Synthesis Worker tests passed!");
     console.log("================================================================================");
   } else {
     console.log("FAILURE: One or more worker verification tests failed.");
@@ -419,6 +476,7 @@ if (typeof process.env.VITEST !== "undefined") {
     it("Unmanifested citation rejection (rejects proposals referencing unmanifested files)", test7_UnmanifestedCitationRejection);
     it("Startup recovery: restores valid COMMITTING_PROMOTION and quarantines unmarked backups", test9_StartupRecoveryInterruption);
     it("Index.md merges and preserves existing entries across consecutive synthesis runs", test10_IndexPreservesExistingEntries);
+    it("Index.md drops entries for deleted pages on the next synthesis run", test11_IndexDropsDeletedPages);
   });
 } else {
   runAsyncTests().then(() => {
