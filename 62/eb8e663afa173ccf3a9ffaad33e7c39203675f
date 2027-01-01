@@ -1,0 +1,26 @@
+tests/trm-ACT-20261229-kbsync-main-d2fdcfa-21-drift-retro-audit.test.mjs
+  s_0772a90db66ec1::t_623cdaa17091a0 41
+  s_0772a90db66ec1::t_2685e17f0ab8c7 20,22-24
+  s_0772a90db66ec1::t_2e45a17ec48dd8 1-19,21,25-40,42-45
+scripts/retro-audit.mjs
+  s_0772a90db66ec1::t_f96029b633af12 1-30
+.github/workflows/retro-audit.yml
+  s_0772a90db66ec1::t_fa4f2deb43e511 5
+  s_0772a90db66ec1::t_f370cd1ec52333 1-4,6-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "62eb8e663afa173ccf3a9ffaad33e7c39203675f",
+  "prompts": {},
+  "sessions": {
+    "s_0772a90db66ec1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2d02f-a9cd-7040-8de0-7ac892eefed2",
+        "model": "gpt-5.6-luna"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
