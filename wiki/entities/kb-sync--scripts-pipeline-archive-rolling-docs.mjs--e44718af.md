@@ -8,10 +8,10 @@ entityId: kb-sync--scripts-pipeline-archive-rolling-docs.mjs--e44718af
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 7c3477349a198f261ca50e279b29e33db5fcac6a0e8878bb88cbe4e5dc90a0b8
-sha256: 702e1abb4ba7bdb9702ae8568182b9a0986f7688b39f9a862c8f8e0378aa31e2
-lastCommit: 2026-12-21T12:07:02-05:00
-summary: Metadata inventory for scripts/pipeline/archive-rolling-docs.mjs in kb-sync (206 lines). Exports: DEFAULT_RETENTION_DAYS, DEFAULT_ROLLING_DOCS, parseRollingDocEntries, archiveFilenameFor, archiveRollingDoc, runRollingDocsRetention.
+inputHash: bffcdd19615dd1ede2c350f22f5125a816f0da292e4eec870d3135e3faca7c8a
+sha256: d80e820fec4103842c38844dc9dfd4d4c5deb8a568c3d7fe6cbd0d1baed283e1
+lastCommit: 2026-12-28T23:02:51-05:00
+summary: Metadata inventory for scripts/pipeline/archive-rolling-docs.mjs in kb-sync (221 lines). Exports: DEFAULT_RETENTION_DAYS, DEFAULT_ROLLING_DOCS, parseRollingDocEntries, archiveFilenameFor, archiveRollingDoc, runRollingDocsRetention.
 ---
 
 # archive-rolling-docs.mjs
@@ -25,9 +25,9 @@ summary: Metadata inventory for scripts/pipeline/archive-rolling-docs.mjs in kb-
 Metadata inventory for `scripts/pipeline/archive-rolling-docs.mjs` in **kb-sync**.
 
 - **File Path:** `scripts/pipeline/archive-rolling-docs.mjs`
-- **Lines of Code:** 206
-- **Last Modified:** `2026-12-21T12:07:02-05:00`
-- **SHA-256:** `702e1abb4ba7bdb9702ae8568182b9a0986f7688b39f9a862c8f8e0378aa31e2`
+- **Lines of Code:** 221
+- **Last Modified:** `2026-12-28T23:02:51-05:00`
+- **SHA-256:** `d80e820fec4103842c38844dc9dfd4d4c5deb8a568c3d7fe6cbd0d1baed283e1`
 
 ## Exported Symbols & API
 - `DEFAULT_RETENTION_DAYS`

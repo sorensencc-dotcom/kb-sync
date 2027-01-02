@@ -8,10 +8,10 @@ entityId: kb-sync--core-pid-lock.mjs--c6b274e6
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 52a3f0284abe0c6c52c9daae9f9381636fd721c5a51924f7f851548b8bd4b58f
-sha256: 11de815f35fac27557c723115bc918e60670cfef5092647b7b8edd1262d702f2
-lastCommit: 2026-12-09T15:37:59-05:00
-summary: Metadata inventory for core/pid-lock.mjs in kb-sync (227 lines). Exports: isPidAlive, processStartToken, ownProcessStartToken, isSameOwner, createLockFile, removeLockIfUnchanged, removeDeadLockFile.
+inputHash: 56aaa7139fb7a2a4dbad673621784ad809099ebe5e41f5ece142ee2ba7c18ec8
+sha256: 241292da3b563561d6911e7fac7aaa9312c1c23c8a988b9b2be88e184f987b53
+lastCommit: 2026-12-28T23:02:51-05:00
+summary: Metadata inventory for core/pid-lock.mjs in kb-sync (230 lines). Exports: isPidAlive, processStartToken, ownProcessStartToken, isSameOwner, createLockFile, removeLockIfUnchanged, removeDeadLockFile.
 ---
 
 # pid-lock.mjs
@@ -25,9 +25,9 @@ summary: Metadata inventory for core/pid-lock.mjs in kb-sync (227 lines). Export
 Metadata inventory for `core/pid-lock.mjs` in **kb-sync**.
 
 - **File Path:** `core/pid-lock.mjs`
-- **Lines of Code:** 227
-- **Last Modified:** `2026-12-09T15:37:59-05:00`
-- **SHA-256:** `11de815f35fac27557c723115bc918e60670cfef5092647b7b8edd1262d702f2`
+- **Lines of Code:** 230
+- **Last Modified:** `2026-12-28T23:02:51-05:00`
+- **SHA-256:** `241292da3b563561d6911e7fac7aaa9312c1c23c8a988b9b2be88e184f987b53`
 
 ## Exported Symbols & API
 - `isPidAlive`

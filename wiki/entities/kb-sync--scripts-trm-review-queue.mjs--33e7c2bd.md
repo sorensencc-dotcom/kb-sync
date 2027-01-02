@@ -8,10 +8,10 @@ entityId: kb-sync--scripts-trm-review-queue.mjs--33e7c2bd
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 6696d03d579418099e7a5db3ba9ec360942de25c9cf5f8afb7562e7f65bc8607
-sha256: d8e5f4df5703f7b35b672795f1924b170b3e82220083a59e5585b5c35db4de3a
-lastCommit: 2026-09-22T12:20:40-04:00
-summary: Metadata inventory for scripts/trm-review-queue.mjs in kb-sync (64 lines). Exports: listCandidateEvidence, promoteCandidateEvidence.
+inputHash: fdac199c07d4c0405026b771ab598dd36ea1acab8d87ff0fd105801deccfd4ab
+sha256: cb5eef32215e3b3194f9bc803d68cf40cd0fff940d201b9108f0a887b2b75862
+lastCommit: 2026-12-30T09:44:45-05:00
+summary: Metadata inventory for scripts/trm-review-queue.mjs in kb-sync (71 lines). Exports: listCandidateEvidence, promoteCandidateEvidence.
 ---
 
 # trm-review-queue.mjs
@@ -25,9 +25,9 @@ summary: Metadata inventory for scripts/trm-review-queue.mjs in kb-sync (64 line
 Metadata inventory for `scripts/trm-review-queue.mjs` in **kb-sync**.
 
 - **File Path:** `scripts/trm-review-queue.mjs`
-- **Lines of Code:** 64
-- **Last Modified:** `2026-09-22T12:20:40-04:00`
-- **SHA-256:** `d8e5f4df5703f7b35b672795f1924b170b3e82220083a59e5585b5c35db4de3a`
+- **Lines of Code:** 71
+- **Last Modified:** `2026-12-30T09:44:45-05:00`
+- **SHA-256:** `cb5eef32215e3b3194f9bc803d68cf40cd0fff940d201b9108f0a887b2b75862`
 
 ## Exported Symbols & API
 - `listCandidateEvidence`

@@ -8,10 +8,10 @@ entityId: kb-sync--tests-harness-safeguards-verification.ts--2ad89ef1
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 53c2479689a46d7114674e108c11cd3fdfe7d264104314014243cb759fe4f00c
-sha256: 050575f28bd2175a4b130fc72a8f23f791b9fd6a387a61843e482d69b3f2efe7
-lastCommit: 2026-10-13T07:43:22-04:00
-summary: Metadata inventory for tests/harness-safeguards-verification.ts in kb-sync (99 lines).
+inputHash: 7beb2b8afe97df22f1b92ada4fb28325ae1967452b127f6d3b6ab7967d92959f
+sha256: bf35c44ad9168556f905500d503cacf5854080239ee871637bb55ca17dbe6341
+lastCommit: 2026-12-25T12:20:30-05:00
+summary: Metadata inventory for tests/harness-safeguards-verification.ts in kb-sync (57 lines).
 ---
 
 # harness-safeguards-verification.ts
@@ -25,9 +25,9 @@ summary: Metadata inventory for tests/harness-safeguards-verification.ts in kb-s
 Metadata inventory for `tests/harness-safeguards-verification.ts` in **kb-sync**.
 
 - **File Path:** `tests/harness-safeguards-verification.ts`
-- **Lines of Code:** 99
-- **Last Modified:** `2026-10-13T07:43:22-04:00`
-- **SHA-256:** `050575f28bd2175a4b130fc72a8f23f791b9fd6a387a61843e482d69b3f2efe7`
+- **Lines of Code:** 57
+- **Last Modified:** `2026-12-25T12:20:30-05:00`
+- **SHA-256:** `bf35c44ad9168556f905500d503cacf5854080239ee871637bb55ca17dbe6341`
 
 ## Source Citations
 - Source: `tests/harness-safeguards-verification.ts`

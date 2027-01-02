@@ -8,8 +8,8 @@ entityId: kb-sync--tests-gated-climb-lock-security.test.js--d7bc42fb
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: ffd15d2cf386e56e41518fa0bfc366920ee7dfb555055c5e3f4887e0147fa0b5
-sha256: 8d8125f23da76ae034a92dc8f7853bced5da76e03dea8866cd66c4dd46f1872c
+inputHash: 4bd4fdf0ebdbfcc72a74f724cc4a92f0a98c9c957b0acafd783a39a830ea2cb7
+sha256: ff86ecbd1c3f771d734403d197249c22d2fd3f5c45e479b1cd25f681966dc781
 lastCommit: 2026-08-08T21:35:33-04:00
 summary: Metadata inventory for tests/gated-climb-lock-security.test.js in kb-sync (137 lines).
 ---
@@ -27,7 +27,7 @@ Metadata inventory for `tests/gated-climb-lock-security.test.js` in **kb-sync**.
 - **File Path:** `tests/gated-climb-lock-security.test.js`
 - **Lines of Code:** 137
 - **Last Modified:** `2026-08-08T21:35:33-04:00`
-- **SHA-256:** `8d8125f23da76ae034a92dc8f7853bced5da76e03dea8866cd66c4dd46f1872c`
+- **SHA-256:** `ff86ecbd1c3f771d734403d197249c22d2fd3f5c45e479b1cd25f681966dc781`
 
 ## Source Citations
 - Source: `tests/gated-climb-lock-security.test.js`

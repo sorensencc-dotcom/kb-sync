@@ -8,8 +8,8 @@ entityId: kb-sync--tests-incremental-delta-sync.test.ts--d7f41d79
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 8db6d7e25add39039000266513af8ab0334db6b29d8aebe775ce088786e89be1
-sha256: 63aeaaeb816f77ad05e2350a27c80185bc55ee25f6789219b7ba141fe8acbdd7
+inputHash: 3c89a2aa7f837229bc518b5d41065042a8449228317121ad57ca47be7ef4ce1f
+sha256: d3f73aa916a9f78adfc0b4933b817d82ae1c956ec8bfb56fe304c4f1130d018f
 lastCommit: 2026-08-06T23:37:12-04:00
 summary: Metadata inventory for tests/incremental-delta-sync.test.ts in kb-sync (231 lines).
 ---
@@ -27,7 +27,7 @@ Metadata inventory for `tests/incremental-delta-sync.test.ts` in **kb-sync**.
 - **File Path:** `tests/incremental-delta-sync.test.ts`
 - **Lines of Code:** 231
 - **Last Modified:** `2026-08-06T23:37:12-04:00`
-- **SHA-256:** `63aeaaeb816f77ad05e2350a27c80185bc55ee25f6789219b7ba141fe8acbdd7`
+- **SHA-256:** `d3f73aa916a9f78adfc0b4933b817d82ae1c956ec8bfb56fe304c4f1130d018f`
 
 ## Source Citations
 - Source: `tests/incremental-delta-sync.test.ts`

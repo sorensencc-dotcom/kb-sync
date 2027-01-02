@@ -8,9 +8,9 @@ entityId: kb-sync--scripts-generate-wiki-index.mjs--e2f20494
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 19fce29c6c68e50b45cb881cde03f08ac337a04e715c93d806da4609d6b2c527
-sha256: 9a85ff0aba334a848f4947df5a676b731a67d3a287862bfe0b167dff6130d2ff
-lastCommit: 2026-11-03T19:10:57-05:00
+inputHash: 793f4f6558fc0ddf6db62b38ad3519379e9a629f9a4fa8460a6f6403764034c8
+sha256: 68a11f1d1a998ffc7feed711adbcb7219fc16a4a20cb9c988154c0534c7a8ad5
+lastCommit: 2026-12-31T14:06:03-05:00
 summary: Metadata inventory for scripts/generate-wiki-index.mjs in kb-sync (86 lines). Exports: generateWikiIndex.
 ---
 
@@ -26,8 +26,8 @@ Metadata inventory for `scripts/generate-wiki-index.mjs` in **kb-sync**.
 
 - **File Path:** `scripts/generate-wiki-index.mjs`
 - **Lines of Code:** 86
-- **Last Modified:** `2026-11-03T19:10:57-05:00`
-- **SHA-256:** `9a85ff0aba334a848f4947df5a676b731a67d3a287862bfe0b167dff6130d2ff`
+- **Last Modified:** `2026-12-31T14:06:03-05:00`
+- **SHA-256:** `68a11f1d1a998ffc7feed711adbcb7219fc16a4a20cb9c988154c0534c7a8ad5`
 
 ## Exported Symbols & API
 - `generateWikiIndex`

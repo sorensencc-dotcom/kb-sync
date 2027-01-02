@@ -8,10 +8,10 @@ entityId: kb-sync--modules-trm-web-search-fallback.mjs--70c95f48
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 9647b38c8bbed0da8019bcce8663119278b532691ba7611f4246d08df097900b
-sha256: 46e80ea7c1734de417e17b10f9d6680077d3f3110c78500ec9c474e3735a514e
-lastCommit: 2026-09-06T19:45:35-04:00
-summary: Metadata inventory for modules/trm/web-search-fallback.mjs in kb-sync (138 lines). Exports: searchWebFallback.
+inputHash: d2b1bbd031a84928f0d0645672c7094a957ba2202a858d6f69b4545ab04b5508
+sha256: a68e8e3625fddd6923e1271c205606f6e77052f8b2d1742ccf63c69682607708
+lastCommit: 2026-12-27T07:33:52-05:00
+summary: Metadata inventory for modules/trm/web-search-fallback.mjs in kb-sync (167 lines). Exports: searchWebFallback.
 ---
 
 # web-search-fallback.mjs
@@ -25,9 +25,9 @@ summary: Metadata inventory for modules/trm/web-search-fallback.mjs in kb-sync (
 Metadata inventory for `modules/trm/web-search-fallback.mjs` in **kb-sync**.
 
 - **File Path:** `modules/trm/web-search-fallback.mjs`
-- **Lines of Code:** 138
-- **Last Modified:** `2026-09-06T19:45:35-04:00`
-- **SHA-256:** `46e80ea7c1734de417e17b10f9d6680077d3f3110c78500ec9c474e3735a514e`
+- **Lines of Code:** 167
+- **Last Modified:** `2026-12-27T07:33:52-05:00`
+- **SHA-256:** `a68e8e3625fddd6923e1271c205606f6e77052f8b2d1742ccf63c69682607708`
 
 ## Exported Symbols & API
 - `searchWebFallback`

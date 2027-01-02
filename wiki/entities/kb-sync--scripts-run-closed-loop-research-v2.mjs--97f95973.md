@@ -8,10 +8,10 @@ entityId: kb-sync--scripts-run-closed-loop-research-v2.mjs--97f95973
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 1abfc085daa7dd04e10f4f2f2a961060648091505328c1507449e43795fd30c4
-sha256: 8879f74ecf04075389870ae940c42f1b24205287aa1068afec7340086ea6548c
-lastCommit: 2026-12-18T11:19:45-05:00
-summary: Metadata inventory for scripts/run-closed-loop-research-v2.mjs in kb-sync (659 lines). Exports: computeManifestHash, evaluateSourceDelta, cascadeSourceDeletion, writeNotebookCadence, getRealSourcesForNotebook, getRealGapForNotebook, runClosedLoopResearch.
+inputHash: dc95d040f0ed528b3873bb348ceb8e8ee5306ac52400a72ab8f4ed98bd975ca3
+sha256: a441a4dd381d8dc48d5b4649c65d9d3ba9451d6df075526f86f603495b7490a1
+lastCommit: 2026-12-30T15:27:07-05:00
+summary: Metadata inventory for scripts/run-closed-loop-research-v2.mjs in kb-sync (720 lines). Exports: DEFAULT_RESEARCH_STEP_CAP, decomposeGapAngles, loadWikiSlugIndex, repointWikilinks, computeManifestHash, evaluateSourceDelta, cascadeSourceDeletion, writeNotebookCadence, getRealSourcesForNotebook, getRealGapForNotebook, runClosedLoopResearch.
 ---
 
 # run-closed-loop-research-v2.mjs
@@ -25,11 +25,15 @@ summary: Metadata inventory for scripts/run-closed-loop-research-v2.mjs in kb-sy
 Metadata inventory for `scripts/run-closed-loop-research-v2.mjs` in **kb-sync**.
 
 - **File Path:** `scripts/run-closed-loop-research-v2.mjs`
-- **Lines of Code:** 659
-- **Last Modified:** `2026-12-18T11:19:45-05:00`
-- **SHA-256:** `8879f74ecf04075389870ae940c42f1b24205287aa1068afec7340086ea6548c`
+- **Lines of Code:** 720
+- **Last Modified:** `2026-12-30T15:27:07-05:00`
+- **SHA-256:** `a441a4dd381d8dc48d5b4649c65d9d3ba9451d6df075526f86f603495b7490a1`
 
 ## Exported Symbols & API
+- `DEFAULT_RESEARCH_STEP_CAP`
+- `decomposeGapAngles`
+- `loadWikiSlugIndex`
+- `repointWikilinks`
 - `computeManifestHash`
 - `evaluateSourceDelta`
 - `cascadeSourceDeletion`

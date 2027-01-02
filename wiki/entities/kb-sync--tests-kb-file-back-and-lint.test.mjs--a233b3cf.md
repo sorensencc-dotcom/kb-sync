@@ -8,10 +8,10 @@ entityId: kb-sync--tests-kb-file-back-and-lint.test.mjs--a233b3cf
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: d7b09a36a70619e3a14b75252dd9b8384ef5840dbc56c756b1ad66423aa39ed4
-sha256: 2b61c3c4dcc4c07a85fcf666f3ab8bda47a65a362eb8434d05680606ec6959ba
-lastCommit: 2026-11-03T19:10:57-05:00
-summary: Metadata inventory for tests/kb-file-back-and-lint.test.mjs in kb-sync (51 lines).
+inputHash: 4ef4775f54d6702f68e4cfc5271f4bf36ebb88e5d51bfb23c79b20e2bf99112c
+sha256: 3d2f1b26d2e6d7589cbc70599a43a3538416558d7a0e57408cad55d7395aa62b
+lastCommit: 2026-12-31T14:06:03-05:00
+summary: Metadata inventory for tests/kb-file-back-and-lint.test.mjs in kb-sync (78 lines).
 ---
 
 # kb-file-back-and-lint.test.mjs
@@ -25,9 +25,9 @@ summary: Metadata inventory for tests/kb-file-back-and-lint.test.mjs in kb-sync 
 Metadata inventory for `tests/kb-file-back-and-lint.test.mjs` in **kb-sync**.
 
 - **File Path:** `tests/kb-file-back-and-lint.test.mjs`
-- **Lines of Code:** 51
-- **Last Modified:** `2026-11-03T19:10:57-05:00`
-- **SHA-256:** `2b61c3c4dcc4c07a85fcf666f3ab8bda47a65a362eb8434d05680606ec6959ba`
+- **Lines of Code:** 78
+- **Last Modified:** `2026-12-31T14:06:03-05:00`
+- **SHA-256:** `3d2f1b26d2e6d7589cbc70599a43a3538416558d7a0e57408cad55d7395aa62b`
 
 ## Source Citations
 - Source: `tests/kb-file-back-and-lint.test.mjs`

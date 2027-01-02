@@ -8,10 +8,10 @@ entityId: kb-sync--modules-wiki-link-sanitizer.ts--0bf99ca1
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: db14f1be28ab272db475a7b385cfbe474fc41da8f8a29a6005d3a1a9fb2da947
-sha256: 23e8406510c3605edc1b30c1e7e46dda1a60404c20ed5f5583c4a220d9ec2451
-lastCommit: 2026-08-29T23:24:06-04:00
-summary: Metadata inventory for modules/wiki/link-sanitizer.ts in kb-sync (162 lines). Exports: LinkValidationFinding, LinkSanitizerResult, sanitizeMarkdownContent, auditAndSanitizeWikiDirectory.
+inputHash: 9904dcb20b7326c6a3d7ef35a3b819adbda1c900e42adde73e2f9076e57fb785
+sha256: 13b8e320708216436ed59a39770ef8f2b82b0fc784dcaf77e6944ca9104ebced
+lastCommit: 2026-12-30T09:44:45-05:00
+summary: Metadata inventory for modules/wiki/link-sanitizer.ts in kb-sync (169 lines). Exports: LinkValidationFinding, LinkSanitizerResult, sanitizeMarkdownContent, auditAndSanitizeWikiDirectory.
 ---
 
 # link-sanitizer.ts
@@ -25,9 +25,9 @@ summary: Metadata inventory for modules/wiki/link-sanitizer.ts in kb-sync (162 l
 Metadata inventory for `modules/wiki/link-sanitizer.ts` in **kb-sync**.
 
 - **File Path:** `modules/wiki/link-sanitizer.ts`
-- **Lines of Code:** 162
-- **Last Modified:** `2026-08-29T23:24:06-04:00`
-- **SHA-256:** `23e8406510c3605edc1b30c1e7e46dda1a60404c20ed5f5583c4a220d9ec2451`
+- **Lines of Code:** 169
+- **Last Modified:** `2026-12-30T09:44:45-05:00`
+- **SHA-256:** `13b8e320708216436ed59a39770ef8f2b82b0fc784dcaf77e6944ca9104ebced`
 
 ## Exported Symbols & API
 - `LinkValidationFinding`

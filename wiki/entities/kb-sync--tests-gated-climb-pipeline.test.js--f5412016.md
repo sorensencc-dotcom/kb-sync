@@ -8,8 +8,8 @@ entityId: kb-sync--tests-gated-climb-pipeline.test.js--f5412016
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 5d20aa91c4918e84f2499d47d804da882058b3f95ddff702caa1e20f346ad856
-sha256: 8858b62ea0b93d807a5265cb42129f11b8faf00781a627fde9fe3f7f0fd208f0
+inputHash: fb36d5bcb1d4eba6b126ec1ce29f1feb097d565521e3ce4bc1d044f0ce349bb6
+sha256: 327e0a51c8542f8f109d0f8f02d711b08abbedb929329fe72b6453c49906a513
 lastCommit: 2026-08-08T21:42:08-04:00
 summary: Metadata inventory for tests/gated-climb-pipeline.test.js in kb-sync (239 lines).
 ---
@@ -27,7 +27,7 @@ Metadata inventory for `tests/gated-climb-pipeline.test.js` in **kb-sync**.
 - **File Path:** `tests/gated-climb-pipeline.test.js`
 - **Lines of Code:** 239
 - **Last Modified:** `2026-08-08T21:42:08-04:00`
-- **SHA-256:** `8858b62ea0b93d807a5265cb42129f11b8faf00781a627fde9fe3f7f0fd208f0`
+- **SHA-256:** `327e0a51c8542f8f109d0f8f02d711b08abbedb929329fe72b6453c49906a513`
 
 ## Source Citations
 - Source: `tests/gated-climb-pipeline.test.js`

@@ -8,10 +8,10 @@ entityId: kb-sync--scripts-lint-invariants.mjs--aa74ea88
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 8387a4dbeae69b6ee3501f647ab280950bed8d4939999bd1efc2858bd2d87136
-sha256: 9a565e877f6217a436eeec04dc1beab62cda9667eede5c4c3dbdb5b3734ef3f5
-lastCommit: 2026-12-22T21:10:21Z
-summary: Metadata inventory for scripts/lint-invariants.mjs in kb-sync (775 lines). Exports: lintSourceFile, lintFiles, collectDefaultFiles, checkImmutableStagingChanges, checkRuntimeStateStaging, checkTrackedGeneratedWikiStubs, checkRepoTrackedGeneratedWikiStubs, checkDuplicateNotebookTargets, checkUnreferencedPackExports, checkRepoUnreferencedPackExports.
+inputHash: 7ae1ec99534a2e0bde49b09eb1b204a42350683a095ac1ef912aa9fd23cdd35c
+sha256: 2c0f54e8de231bb67e0bb956fdf81c39fa8ca4e2f5f41fb000cc364811071bf0
+lastCommit: 2026-12-28T12:39:16-05:00
+summary: Metadata inventory for scripts/lint-invariants.mjs in kb-sync (947 lines). Exports: lintSourceFile, lintRatchetedFiles, collectRatchetedViolations, lintFiles, collectDefaultFiles, checkImmutableStagingChanges, checkRuntimeStateStaging, checkTrackedGeneratedWikiStubs, checkRepoTrackedGeneratedWikiStubs, checkDuplicateNotebookTargets, checkUnreferencedPackExports, checkRepoUnreferencedPackExports.
 ---
 
 # lint-invariants.mjs
@@ -25,12 +25,14 @@ summary: Metadata inventory for scripts/lint-invariants.mjs in kb-sync (775 line
 Metadata inventory for `scripts/lint-invariants.mjs` in **kb-sync**.
 
 - **File Path:** `scripts/lint-invariants.mjs`
-- **Lines of Code:** 775
-- **Last Modified:** `2026-12-22T21:10:21Z`
-- **SHA-256:** `9a565e877f6217a436eeec04dc1beab62cda9667eede5c4c3dbdb5b3734ef3f5`
+- **Lines of Code:** 947
+- **Last Modified:** `2026-12-28T12:39:16-05:00`
+- **SHA-256:** `2c0f54e8de231bb67e0bb956fdf81c39fa8ca4e2f5f41fb000cc364811071bf0`
 
 ## Exported Symbols & API
 - `lintSourceFile`
+- `lintRatchetedFiles`
+- `collectRatchetedViolations`
 - `lintFiles`
 - `collectDefaultFiles`
 - `checkImmutableStagingChanges`
@@ -40,6 +42,8 @@ Metadata inventory for `scripts/lint-invariants.mjs` in **kb-sync**.
 - `checkDuplicateNotebookTargets`
 - `checkUnreferencedPackExports`
 - `checkRepoUnreferencedPackExports`
+- `checkUndeclaredImports`
+- `checkRepoUndeclaredImports`
 
 ## Source Citations
 - Source: `scripts/lint-invariants.mjs`

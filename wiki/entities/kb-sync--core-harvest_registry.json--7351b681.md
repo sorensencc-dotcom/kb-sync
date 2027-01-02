@@ -8,9 +8,9 @@ entityId: kb-sync--core-harvest_registry.json--7351b681
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 3aa1c1290595d396f13fa3e1b91a5807124da8476448c37d774bfadbe4c3bd39
-sha256: d112c45d0b2cf8ad82595bd2a7a72a9ce19a1e9acd0418073127c9e1295593b3
-lastCommit: 2026-12-18T11:19:45-05:00
+inputHash: 6ca53c854c30a97585e226a550d0c19b4639d3a6769bd09d83235b1e1fad5572
+sha256: 6563d5e5b976b074dd4969e6b753aa7cb8d33491261c2d32e73c1239aa276ac3
+lastCommit: 2026-12-23T20:14:31-05:00
 summary: Metadata inventory for core/harvest_registry.json in kb-sync (60 lines).
 ---
 
@@ -26,8 +26,8 @@ Metadata inventory for `core/harvest_registry.json` in **kb-sync**.
 
 - **File Path:** `core/harvest_registry.json`
 - **Lines of Code:** 60
-- **Last Modified:** `2026-12-18T11:19:45-05:00`
-- **SHA-256:** `d112c45d0b2cf8ad82595bd2a7a72a9ce19a1e9acd0418073127c9e1295593b3`
+- **Last Modified:** `2026-12-23T20:14:31-05:00`
+- **SHA-256:** `6563d5e5b976b074dd4969e6b753aa7cb8d33491261c2d32e73c1239aa276ac3`
 
 ## Source Citations
 - Source: `core/harvest_registry.json`

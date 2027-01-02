@@ -8,8 +8,8 @@ entityId: kb-sync--modules-review-capacity-scripts-compute-weekly-metrics.ps1--7
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 34383ac5b160ff68b158f597cc09105bb7400007efac299a63d038f9d1b76339
-sha256: 0280be6a1fa7470a05b954cea95d8318f1740d83f9d47ce213af923a7ded30ff
+inputHash: ba16d77b64eb7c343b3358f8835fefc8fbe036af7c81091d781931faaf38f60e
+sha256: 4c05f63c76c1d0066135ec50fcaa0e09ea9f95b972d9f0b5c0303afb185a25bf
 lastCommit: 2026-08-08T23:55:00-04:00
 summary: Metadata inventory for modules/review-capacity/scripts/compute-weekly-metrics.ps1 in kb-sync (70 lines).
 ---
@@ -27,7 +27,7 @@ Metadata inventory for `modules/review-capacity/scripts/compute-weekly-metrics.p
 - **File Path:** `modules/review-capacity/scripts/compute-weekly-metrics.ps1`
 - **Lines of Code:** 70
 - **Last Modified:** `2026-08-08T23:55:00-04:00`
-- **SHA-256:** `0280be6a1fa7470a05b954cea95d8318f1740d83f9d47ce213af923a7ded30ff`
+- **SHA-256:** `4c05f63c76c1d0066135ec50fcaa0e09ea9f95b972d9f0b5c0303afb185a25bf`
 
 ## Source Citations
 - Source: `modules/review-capacity/scripts/compute-weekly-metrics.ps1`

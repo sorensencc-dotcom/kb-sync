@@ -8,10 +8,10 @@ entityId: kb-sync--tests-watch-competitors.test.ts--76360e06
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: b4f180bbadffeefaa735dcfd3b07ec3fd44436a2bea263557ff1943cded21246
-sha256: f639e103420847008d519409723dd901b368cacdab888c141d470beee5eea10e
-lastCommit: 2026-08-23T16:10:42-04:00
-summary: Metadata inventory for tests/watch-competitors.test.ts in kb-sync (545 lines).
+inputHash: d7197cc92e6755e24a81c872ffe093931c01bca3017c381d5d19bea3a3e7d9a5
+sha256: d665cc4ba0ae2dcdfe666527b79f1ed52e17110631c044a1ee4609015c766731
+lastCommit: 2026-12-28T11:14:48-05:00
+summary: Metadata inventory for tests/watch-competitors.test.ts in kb-sync (547 lines).
 ---
 
 # watch-competitors.test.ts
@@ -25,9 +25,9 @@ summary: Metadata inventory for tests/watch-competitors.test.ts in kb-sync (545 
 Metadata inventory for `tests/watch-competitors.test.ts` in **kb-sync**.
 
 - **File Path:** `tests/watch-competitors.test.ts`
-- **Lines of Code:** 545
-- **Last Modified:** `2026-08-23T16:10:42-04:00`
-- **SHA-256:** `f639e103420847008d519409723dd901b368cacdab888c141d470beee5eea10e`
+- **Lines of Code:** 547
+- **Last Modified:** `2026-12-28T11:14:48-05:00`
+- **SHA-256:** `d665cc4ba0ae2dcdfe666527b79f1ed52e17110631c044a1ee4609015c766731`
 
 ## Source Citations
 - Source: `tests/watch-competitors.test.ts`

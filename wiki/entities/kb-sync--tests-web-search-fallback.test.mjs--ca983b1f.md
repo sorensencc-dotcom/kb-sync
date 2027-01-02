@@ -8,10 +8,10 @@ entityId: kb-sync--tests-web-search-fallback.test.mjs--ca983b1f
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 5c51c01e7e2dda44f9bc28034deea70592051b6934bd09800e0c0fe9fd702764
-sha256: 8d46eb16b9d034724cc2286a40e8e5d707df7d606e6ed2bff3f38b74b1a80e08
-lastCommit: 2026-09-06T19:45:35-04:00
-summary: Metadata inventory for tests/web-search-fallback.test.mjs in kb-sync (173 lines).
+inputHash: 53bc0e66341522f3cd29f7fcdf3e8ef42883a4ef7b0e66b8e3dbf0971f2f2ac3
+sha256: fd527ea1b62885cf23808cd9463d8c74bc6b02f555c857e1639897bf9f2a1c19
+lastCommit: 2026-12-27T07:33:52-05:00
+summary: Metadata inventory for tests/web-search-fallback.test.mjs in kb-sync (230 lines).
 ---
 
 # web-search-fallback.test.mjs
@@ -25,9 +25,9 @@ summary: Metadata inventory for tests/web-search-fallback.test.mjs in kb-sync (1
 Metadata inventory for `tests/web-search-fallback.test.mjs` in **kb-sync**.
 
 - **File Path:** `tests/web-search-fallback.test.mjs`
-- **Lines of Code:** 173
-- **Last Modified:** `2026-09-06T19:45:35-04:00`
-- **SHA-256:** `8d46eb16b9d034724cc2286a40e8e5d707df7d606e6ed2bff3f38b74b1a80e08`
+- **Lines of Code:** 230
+- **Last Modified:** `2026-12-27T07:33:52-05:00`
+- **SHA-256:** `fd527ea1b62885cf23808cd9463d8c74bc6b02f555c857e1639897bf9f2a1c19`
 
 ## Source Citations
 - Source: `tests/web-search-fallback.test.mjs`

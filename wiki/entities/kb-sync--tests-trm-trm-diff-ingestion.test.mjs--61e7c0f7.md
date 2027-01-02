@@ -8,10 +8,10 @@ entityId: kb-sync--tests-trm-trm-diff-ingestion.test.mjs--61e7c0f7
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 81fb90bfb01df9efac3f1080dd9e1870f4a1ec61d2462d88ef9bb52c6d0fdfda
-sha256: 2437438564cc4a015e9456e975606e51b09ef998772e307fa110f2b8bc7b6396
-lastCommit: 2026-12-18T11:19:45-05:00
-summary: Metadata inventory for tests/trm/trm-diff-ingestion.test.mjs in kb-sync (368 lines).
+inputHash: d5f1f793ca250fc5acc209d1cd7e7384234a4871d1bf6afef1ba7757b76c3a3d
+sha256: b9a3bceb3521840326009ed5594e28f7ab782ace6e67c1ddd6a8a35abf3225ab
+lastCommit: 2026-12-27T21:08:07-05:00
+summary: Metadata inventory for tests/trm/trm-diff-ingestion.test.mjs in kb-sync (391 lines).
 ---
 
 # trm-diff-ingestion.test.mjs
@@ -25,9 +25,9 @@ summary: Metadata inventory for tests/trm/trm-diff-ingestion.test.mjs in kb-sync
 Metadata inventory for `tests/trm/trm-diff-ingestion.test.mjs` in **kb-sync**.
 
 - **File Path:** `tests/trm/trm-diff-ingestion.test.mjs`
-- **Lines of Code:** 368
-- **Last Modified:** `2026-12-18T11:19:45-05:00`
-- **SHA-256:** `2437438564cc4a015e9456e975606e51b09ef998772e307fa110f2b8bc7b6396`
+- **Lines of Code:** 391
+- **Last Modified:** `2026-12-27T21:08:07-05:00`
+- **SHA-256:** `b9a3bceb3521840326009ed5594e28f7ab782ace6e67c1ddd6a8a35abf3225ab`
 
 ## Source Citations
 - Source: `tests/trm/trm-diff-ingestion.test.mjs`

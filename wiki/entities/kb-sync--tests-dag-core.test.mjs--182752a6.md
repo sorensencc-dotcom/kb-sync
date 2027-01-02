@@ -8,8 +8,8 @@ entityId: kb-sync--tests-dag-core.test.mjs--182752a6
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 54d5292e21313be878871445f323fbbed70d6b01587ac3335587139f165b3c55
-sha256: e8e10ed6119c821035999e80c6c5ea845d0016b5bed595e02db7bddca9c9d50a
+inputHash: e83c1c5c1d02227cbc96a8cb5cd736f58dbf91a6f2d37c915e7841e3a45423a2
+sha256: e918fb9226ae95687fe151498f22bb8dbed97ac3b7e4d46d5a1d02088e34932c
 lastCommit: 2026-08-08T14:22:31-04:00
 summary: Metadata inventory for tests/dag-core.test.mjs in kb-sync (194 lines).
 ---
@@ -27,7 +27,7 @@ Metadata inventory for `tests/dag-core.test.mjs` in **kb-sync**.
 - **File Path:** `tests/dag-core.test.mjs`
 - **Lines of Code:** 194
 - **Last Modified:** `2026-08-08T14:22:31-04:00`
-- **SHA-256:** `e8e10ed6119c821035999e80c6c5ea845d0016b5bed595e02db7bddca9c9d50a`
+- **SHA-256:** `e918fb9226ae95687fe151498f22bb8dbed97ac3b7e4d46d5a1d02088e34932c`
 
 ## Source Citations
 - Source: `tests/dag-core.test.mjs`

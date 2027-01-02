@@ -8,10 +8,10 @@ entityId: kb-sync--scripts-test-frontier-rescue.ts--990f4abd
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 8d5400c2ae0bd0700cc8afe5e9b077977aef797389da5713bc0bd55b9de1b2fa
-sha256: dc5866b5760f1c1f226a4aaa088bfef9d2e1021bab246207171b101ed0eaf41f
-lastCommit: 2026-08-15T13:26:14-04:00
-summary: Metadata inventory for scripts/test-frontier-rescue.ts in kb-sync (63 lines).
+inputHash: 110effa6ec8629dadcfb7a95fe6c1ac5730e843a0f5ba67665e590348258d10b
+sha256: 8a37f9b445dfffc3b51ec77fb7a4be2532bf90ce58be3c210aa4a279e3d16d56
+lastCommit: 2026-12-30T09:44:45-05:00
+summary: Metadata inventory for scripts/test-frontier-rescue.ts in kb-sync (70 lines).
 ---
 
 # test-frontier-rescue.ts
@@ -25,9 +25,9 @@ summary: Metadata inventory for scripts/test-frontier-rescue.ts in kb-sync (63 l
 Metadata inventory for `scripts/test-frontier-rescue.ts` in **kb-sync**.
 
 - **File Path:** `scripts/test-frontier-rescue.ts`
-- **Lines of Code:** 63
-- **Last Modified:** `2026-08-15T13:26:14-04:00`
-- **SHA-256:** `dc5866b5760f1c1f226a4aaa088bfef9d2e1021bab246207171b101ed0eaf41f`
+- **Lines of Code:** 70
+- **Last Modified:** `2026-12-30T09:44:45-05:00`
+- **SHA-256:** `8a37f9b445dfffc3b51ec77fb7a4be2532bf90ce58be3c210aa4a279e3d16d56`
 
 ## Source Citations
 - Source: `scripts/test-frontier-rescue.ts`

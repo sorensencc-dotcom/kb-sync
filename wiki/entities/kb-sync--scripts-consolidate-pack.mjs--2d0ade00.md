@@ -8,10 +8,10 @@ entityId: kb-sync--scripts-consolidate-pack.mjs--2d0ade00
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 2448ba0b47bdc250b8ad29e7d1264588c36b9c2f6a503388b5338d1018aef28e
-sha256: 1ebac9fe3e491579d6b60e18707c342a7a4f9962020ce02b195976331d4a1bf9
-lastCommit: 2026-12-21T12:07:02-05:00
-summary: Metadata inventory for scripts/consolidate-pack.mjs in kb-sync (618 lines). Exports: MAX_FACT_REGISTRY_BYTES, MAX_PACK_BYTES, THEMATIC_PACK_MAP, isSoftwareEntityReference, isSoftwareDomainContamination, passesMasterKbPromotionGates, isSoftwareEntityLeak, resolveFilenameBuckets, computeSha256, formatFactEntry, formatFactRegistrySection, loadScopedFacts.
+inputHash: c669b921da91d78561fbbc211371019fc6a621f1a279a10de226400008825c0e
+sha256: 8a01cdb5b97b594752e9714daa629c1e90e7c0f2a4ba74b3ac9e97d4ea8c662c
+lastCommit: 2026-12-30T15:27:07-05:00
+summary: Metadata inventory for scripts/consolidate-pack.mjs in kb-sync (755 lines). Exports: THEMATIC_PACK_MAP, isSoftwareEntityReference, isSoftwareDomainContamination, isDocumentaryTargetForMasterKb, passesMasterKbPromotionGates, isSoftwareEntityLeak, resolveFilenameBuckets, computeSha256, formatFactEntry, formatFactRegistrySection, loadScopedFacts, extractFrontmatter.
 ---
 
 # consolidate-pack.mjs
@@ -25,16 +25,15 @@ summary: Metadata inventory for scripts/consolidate-pack.mjs in kb-sync (618 lin
 Metadata inventory for `scripts/consolidate-pack.mjs` in **kb-sync**.
 
 - **File Path:** `scripts/consolidate-pack.mjs`
-- **Lines of Code:** 618
-- **Last Modified:** `2026-12-21T12:07:02-05:00`
-- **SHA-256:** `1ebac9fe3e491579d6b60e18707c342a7a4f9962020ce02b195976331d4a1bf9`
+- **Lines of Code:** 755
+- **Last Modified:** `2026-12-30T15:27:07-05:00`
+- **SHA-256:** `8a01cdb5b97b594752e9714daa629c1e90e7c0f2a4ba74b3ac9e97d4ea8c662c`
 
 ## Exported Symbols & API
-- `MAX_FACT_REGISTRY_BYTES`
-- `MAX_PACK_BYTES`
 - `THEMATIC_PACK_MAP`
 - `isSoftwareEntityReference`
 - `isSoftwareDomainContamination`
+- `isDocumentaryTargetForMasterKb`
 - `passesMasterKbPromotionGates`
 - `isSoftwareEntityLeak`
 - `resolveFilenameBuckets`

@@ -8,10 +8,10 @@ entityId: kb-sync--tests-test_wsl_path_normalization.sh--d936f4e7
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 37466290f01733cda2f5df8677d35cbe66c49c9b9864f04c3aa8fd8c2d32b23e
-sha256: 046362ca03ba494cdd2726d7a528497e057b26b4435ae0ada2e7d302c62f7168
-lastCommit: 2026-08-06T09:29:21-04:00
-summary: Metadata inventory for tests/test_wsl_path_normalization.sh in kb-sync (136 lines).
+inputHash: 6c117f39140c84f0ad6de55bd9fb7ba9718964194bd3c1dab4c2039ea1874985
+sha256: 45aff4d2e72f3d6b76ce7da4fe00ee2ae706ec9bfd1d0ba0e0d4930908247011
+lastCommit: 2026-12-27T21:08:07-05:00
+summary: Metadata inventory for tests/test_wsl_path_normalization.sh in kb-sync (52 lines).
 ---
 
 # test_wsl_path_normalization.sh
@@ -25,9 +25,9 @@ summary: Metadata inventory for tests/test_wsl_path_normalization.sh in kb-sync 
 Metadata inventory for `tests/test_wsl_path_normalization.sh` in **kb-sync**.
 
 - **File Path:** `tests/test_wsl_path_normalization.sh`
-- **Lines of Code:** 136
-- **Last Modified:** `2026-08-06T09:29:21-04:00`
-- **SHA-256:** `046362ca03ba494cdd2726d7a528497e057b26b4435ae0ada2e7d302c62f7168`
+- **Lines of Code:** 52
+- **Last Modified:** `2026-12-27T21:08:07-05:00`
+- **SHA-256:** `45aff4d2e72f3d6b76ce7da4fe00ee2ae706ec9bfd1d0ba0e0d4930908247011`
 
 ## Source Citations
 - Source: `tests/test_wsl_path_normalization.sh`

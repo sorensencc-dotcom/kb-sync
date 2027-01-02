@@ -8,10 +8,10 @@ entityId: kb-sync--modules-wiki-audit-coverage.ts--53a81a6a
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 56361d35e94a8f5bd578bcfd39bea51020f3639ec10c6830a02c766e2f5b4188
-sha256: d5bc23534dfadc9768d6c8e66b3779bd54df7c3b2ae118182c0f2e9db523d7d2
-lastCommit: 2026-08-18T14:08:27-04:00
-summary: Metadata inventory for modules/wiki/audit-coverage.ts in kb-sync (328 lines). Exports: CoverageReport, runCoverageAudit.
+inputHash: 464eb7513db9531e25df0fd3f5dc17fd63c1cd620d3a8f112878760adb7c122f
+sha256: 5be21eb46a50d6b93100e9cb755183027a4edaf0c7a0f7fe21cea3f5c1cde5d6
+lastCommit: 2026-12-30T09:44:45-05:00
+summary: Metadata inventory for modules/wiki/audit-coverage.ts in kb-sync (335 lines). Exports: CoverageReport, runCoverageAudit.
 ---
 
 # audit-coverage.ts
@@ -25,9 +25,9 @@ summary: Metadata inventory for modules/wiki/audit-coverage.ts in kb-sync (328 l
 Metadata inventory for `modules/wiki/audit-coverage.ts` in **kb-sync**.
 
 - **File Path:** `modules/wiki/audit-coverage.ts`
-- **Lines of Code:** 328
-- **Last Modified:** `2026-08-18T14:08:27-04:00`
-- **SHA-256:** `d5bc23534dfadc9768d6c8e66b3779bd54df7c3b2ae118182c0f2e9db523d7d2`
+- **Lines of Code:** 335
+- **Last Modified:** `2026-12-30T09:44:45-05:00`
+- **SHA-256:** `5be21eb46a50d6b93100e9cb755183027a4edaf0c7a0f7fe21cea3f5c1cde5d6`
 
 ## Exported Symbols & API
 - `CoverageReport`

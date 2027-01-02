@@ -8,10 +8,10 @@ entityId: kb-sync--tests-scheduled-cluster-sync-stale-guide.test.mjs--de5bc6b0
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 64ca323d76a44f4ebc50c912fa476c2e4e00757d18eadb09918ab4861933c014
-sha256: a7908c2f4fb5730378d46420bc1a82b861826f6fb4bdfc99e1731424489938f5
-lastCommit: 2026-11-25T11:31:15-05:00
-summary: Metadata inventory for tests/scheduled-cluster-sync-stale-guide.test.mjs in kb-sync (29 lines).
+inputHash: 2b9da420f6d8a76ad9f98baf48c85cb9f35becc17cf7004b0aa14faf5a279c89
+sha256: a06b5caa0e58981c288bae984324a2d95ea321e20a3c42e95808884f8db8c080
+lastCommit: 2026-12-27T21:08:07-05:00
+summary: Metadata inventory for tests/scheduled-cluster-sync-stale-guide.test.mjs in kb-sync (34 lines).
 ---
 
 # scheduled-cluster-sync-stale-guide.test.mjs
@@ -25,9 +25,9 @@ summary: Metadata inventory for tests/scheduled-cluster-sync-stale-guide.test.mj
 Metadata inventory for `tests/scheduled-cluster-sync-stale-guide.test.mjs` in **kb-sync**.
 
 - **File Path:** `tests/scheduled-cluster-sync-stale-guide.test.mjs`
-- **Lines of Code:** 29
-- **Last Modified:** `2026-11-25T11:31:15-05:00`
-- **SHA-256:** `a7908c2f4fb5730378d46420bc1a82b861826f6fb4bdfc99e1731424489938f5`
+- **Lines of Code:** 34
+- **Last Modified:** `2026-12-27T21:08:07-05:00`
+- **SHA-256:** `a06b5caa0e58981c288bae984324a2d95ea321e20a3c42e95808884f8db8c080`
 
 ## Source Citations
 - Source: `tests/scheduled-cluster-sync-stale-guide.test.mjs`
