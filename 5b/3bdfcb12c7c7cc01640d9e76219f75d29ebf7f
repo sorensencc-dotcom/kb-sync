@@ -1,0 +1,35 @@
+wiki/.generated-manifest.json
+  s_0d1539b1664e32::t_54993fbab87b3c 1-1368,1370-1508,1510-3601,3603-5863,5865-5871
+  s_0d1539b1664e32::t_f072fbf7d41d5f 1369,1509,3602
+  s_0d1539b1664e32::t_4e570c0c397253 5864
+tests/trm-ACT-20270101-kbsync-post-304-pr-aed2faf-drift-and-mine-demotion.test.mjs
+  s_0d1539b1664e32::t_0cc7054f5a3fb0 3-43
+wiki/entities/kb-sync--tests-secret-pii-sanitizer.test.mjs--889cc935.md
+  s_0d1539b1664e32::t_ce222c77c03c03 11-22
+  s_0d1539b1664e32::t_af12a0078410b5 1-10
+wiki/entities/kb-sync--modules-compactor-secret-pii-sanitizer.mjs--0a4dae31.md
+  s_0d1539b1664e32::t_b0713505a9b849 1-39
+wiki/entities/kb-sync--modules-obsidian-synthesize-wiki.ts--90e04332.md
+  s_0d1539b1664e32::t_b0713505a9b849 1-42
+wiki/entities/kb-sync--tests-synthesize-worker-verification.ts--6194af24.md
+  s_0d1539b1664e32::t_65c1cebb23af97 11-29
+  s_0d1539b1664e32::t_5acbd9a17dba9c 1-10
+scripts/pipeline/cluster-sync-runner.mjs
+  s_0d1539b1664e32::t_9fc24e42f5358d 1-748
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5b3bdfcb12c7c7cc01640d9e76219f75d29ebf7f",
+  "prompts": {},
+  "sessions": {
+    "s_0d1539b1664e32": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2d55c-c6e0-7ed1-9592-aa6ffcbc547b",
+        "model": "gpt-5.6-luna"
+      },
+      "human_author": "Chris Sorensen <sorensencc@gmail.com>"
+    }
+  }
+}
