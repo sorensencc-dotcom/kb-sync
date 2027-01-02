@@ -8,27 +8,22 @@ entityId: kb-sync--tests-synthesize-worker-verification.ts--6194af24
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 851cacc768eaed33f9ec4824a16c52389c30d90532037edf33f0f12024980ebd
-sha256: f7b1ebb98230e81ef365f91abe0505b4737c9904ff0b8b264da6aac92b86d5c3
-lastCommit: 2026-08-08T21:32:41-04:00
-summary: Metadata inventory for tests/synthesize-worker-verification.ts in kb-sync (411 lines).
+inputHash: 7ad5f6f4722a4fb7c60cb07b3f0ecdc30e1f42ffbb0229b7dd069830ef5341fd
+sha256: 743e2508045e767cb6dd328f81ca86f9e48202a653d15c65a0c71e37301b748e
+lastCommit: 2027-01-02T00:00:00.000Z
+summary: Metadata inventory for tests/synthesize-worker-verification.ts in kb-sync (489 lines).
 ---
 
 # synthesize-worker-verification.ts
 
-> **Generated metadata inventory, not an explanation.** This page is produced
-> automatically from file metadata (path, size, hash, exported symbol names). It
-> does not describe behaviour or intent, and refreshing it does not mean the
-> explanatory documentation for this file was re-synthesized.
+Generated metadata inventory for tests/synthesize-worker-verification.ts in kb-sync.
 
 ## Overview
-Metadata inventory for `tests/synthesize-worker-verification.ts` in **kb-sync**.
 
-- **File Path:** `tests/synthesize-worker-verification.ts`
-- **Lines of Code:** 411
-- **Last Modified:** `2026-08-08T21:32:41-04:00`
-- **SHA-256:** `f7b1ebb98230e81ef365f91abe0505b4737c9904ff0b8b264da6aac92b86d5c3`
+- File Path: tests/synthesize-worker-verification.ts
+- Lines of Code: 489
+- SHA-256: 743e2508045e767cb6dd328f81ca86f9e48202a653d15c65a0c71e37301b748e
 
 ## Source Citations
-- Source: `tests/synthesize-worker-verification.ts`
-- Repository: `kb-sync`
+- Source: tests/synthesize-worker-verification.ts
+- Repository: kb-sync

@@ -1366,11 +1366,11 @@
       "inputHash": "0ea1e0c52f702fcc20aa01cf06356340a637ad131d88af00a30b0c12ab323584"
     },
     "entities/kb-sync--modules-compactor-secret-pii-sanitizer.mjs--0a4dae31.md": {
-      "sha256": "4bbf79d6b002f11f4ab87e6e297f53104abbca0bb9f45919c1c3ce4eaefe1fe9",
+      "sha256": "83d838ebf0fe09b561a73bc8a92318280c053b0090b2b69e32b591324b5eaa9b",
       "kind": "entity",
       "sourceFile": "modules/compactor/secret-pii-sanitizer.mjs",
-      "sourceSha256": "a0d534f9b909ff4c3aa086f06efac27f9b7e9d8479dc2b23780f071c012ccafa",
-      "inputHash": "cd00bd3a7a4dc360e3b6aa30afbde6f797d3ac0824cdc1e378ed6635ca893c6a"
+      "sourceSha256": "af726b7537d4f3a665a9c9e57276b7577ffe3ab19bdce4d355f4a116d1c07b51",
+      "inputHash": "7c2f0153a81aa2a8592e4749bb1d93b68b07f1372fc1584236f45892cd9a12d0"
     },
     "entities/kb-sync--modules-compactor-skeletonizer.mjs--f99e6e6d.md": {
       "sha256": "f3fcb20b5f1e85a9da14c99426cd71c650fc6a4ae7a296138af6e06a0a6ee68c",
@@ -1506,11 +1506,11 @@
       "inputHash": "e7e0a82fe8ed97a5c15b202a60cf155347bf1a056f71f1acb28156a955cab288"
     },
     "entities/kb-sync--modules-obsidian-synthesize-wiki.ts--90e04332.md": {
-      "sha256": "2267b7a49e6209f2471d174b78bd803c411b005221e3da06f94c6fa651eec11c",
+      "sha256": "1d523897659dc8ed2564e3a446357c893c6deb3a9095a5c916e1d45cbcda009f",
       "kind": "entity",
       "sourceFile": "modules/obsidian/synthesize-wiki.ts",
-      "sourceSha256": "2a4952695363a58e12fdfb4a8f32e2f0774345f9ea30fb0ef28620aba336bdb9",
-      "inputHash": "d2437a61c19b3c65741eb2c2197febbcd62ff5db590a963a38991d280342f8f6"
+      "sourceSha256": "8aebe8d0708bb00640f42fd1aee9187459e785b632532a6513056457a9c6b9c8",
+      "inputHash": "8e2b3ab2d03c2413f4dc68fd7a481316af245794f32d222806c68b59f240abd6"
     },
     "entities/kb-sync--modules-review-capacity-scripts-compute-weekly-metrics.ps1--76110de8.md": {
       "sha256": "5c0d3bc7a5b7635e0b007949f3035c60592a6ed6c10b2247d95bc7867f0c3efb",
@@ -3599,11 +3599,11 @@
       "inputHash": "6bc0ed9c158c45abb3ca307ee0d36d805027e16ad12d47f3274d32d2a01c6e28"
     },
     "entities/kb-sync--tests-synthesize-worker-verification.ts--6194af24.md": {
-      "sha256": "5d12b86ae354a388ceaa0f53c8fbf1ac1b7318e2692f556873ae2c1261662657",
+      "sha256": "9d7db29fae231d3ea3832de148199c58d8875cea69cf5e5b66fe5a247bf29b37",
       "kind": "entity",
       "sourceFile": "tests/synthesize-worker-verification.ts",
-      "sourceSha256": "f7b1ebb98230e81ef365f91abe0505b4737c9904ff0b8b264da6aac92b86d5c3",
-      "inputHash": "851cacc768eaed33f9ec4824a16c52389c30d90532037edf33f0f12024980ebd"
+      "sourceSha256": "743e2508045e767cb6dd328f81ca86f9e48202a653d15c65a0c71e37301b748e",
+      "inputHash": "7ad5f6f4722a4fb7c60cb07b3f0ecdc30e1f42ffbb0229b7dd069830ef5341fd"
     },
     "entities/kb-sync--tests-targets.test.mjs--1d15c3cf.md": {
       "sha256": "efb1a2904e1a9fee4e72c0dffff028285d83864f1e56edeca6c325f3c5808633",
@@ -5859,6 +5859,13 @@
       "targets": [
         "kb-sync--tests-wiki-vault-root-default.test.mjs--45b3e0a8"
       ]
+    },
+    "entities/kb-sync--tests-secret-pii-sanitizer.test.mjs--889cc935.md": {
+      "sha256": "f89a30c1ffa61251ddc6d61a0d935799b3926a1c24e85a6960fcf893ad5b6d0c",
+      "kind": "entity",
+      "sourceFile": "tests/secret-pii-sanitizer.test.mjs",
+      "sourceSha256": "f4c423a2822030db027c3020a8c942bf0e86320d115d2da8b59a0ea77ba054b8",
+      "inputHash": "1ea9f9224d4641d167f96cc7485bb73b64c21938d97aaf074554ddbb9bd8f183"
     }
   }
 }
