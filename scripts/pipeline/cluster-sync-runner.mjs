@@ -409,7 +409,7 @@ export async function runNotebookSweep(notebook, options = {}) {
     packDispatched: false,
     questionsMined: 0,
     questionsInjected: 0,
-    sources_processed: 0,
+    sources_processed: null,
     status: 'SUCCESS',
     error: null,
   };
@@ -489,7 +489,8 @@ export async function runNotebookSweep(notebook, options = {}) {
       })
       : rawQuestionsList;
     summary.questionsMined = questionsList.length;
-    summary.sources_processed = Number.isFinite(Number(battery.sources_processed)) ? Number(battery.sources_processed) : 0;
+    // null = the battery gave no count; 0 would falsely report that nothing was processed.
+    summary.sources_processed = Number.isFinite(battery.sources_processed) ? battery.sources_processed : null;
     summary.batteryEntropy = battery.entropy;
     logInfo(`Mined ${summary.questionsMined} question(s) with entropy ${battery.entropy} (source: ${battery.source})`);
 
