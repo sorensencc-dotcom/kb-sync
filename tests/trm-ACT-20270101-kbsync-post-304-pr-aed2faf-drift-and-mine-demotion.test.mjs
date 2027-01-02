@@ -40,11 +40,24 @@ test('daily status reports no wiki drift', () => {
   assert.equal(kb.drift_stale_pages, 0);
   assert.deepEqual(kb.drifted_files, []);
 });
+// A made-up notebook id and a temp quarantine file, so a local run never
+// touches the real Research Logs notebook's quarantine entry.
+const TEST_NOTEBOOK = { key: 'research-logs', uuid: 'test-research-logs-notebook', has_pack: false };
+function isolatedSweepDir(t) {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'kbsync-research-logs-'));
+  const prevQuarantine = process.env.NLM_QUARANTINE_FILE;
+  process.env.NLM_QUARANTINE_FILE = path.join(tmp, 'quarantine.json');
+  t.after(() => {
+    if (prevQuarantine === undefined) delete process.env.NLM_QUARANTINE_FILE;
+    else process.env.NLM_QUARANTINE_FILE = prevQuarantine;
+    fs.rmSync(tmp, { recursive: true, force: true });
+  });
+  return tmp;
+}
 test('the next Research Logs mining pass processes a source', async (t) => {
   // Fresh manifest per run: a reused one already holds this question's key, so nothing would be injected.
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'kbsync-research-logs-'));
-  t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
-  const result = await runNotebookSweep({ key: 'research-logs', uuid: 'b8bc161d-495f-42f9-a7d1-ed8692141f6b', has_pack: false }, {
+  const tmp = isolatedSweepDir(t);
+  const result = await runNotebookSweep(TEST_NOTEBOOK, {
     generateQuestionBattery: () => ({ source: 'research-logs-regression', entropy: 1, sources_processed: 1, questions: [{ id: 'research-logs-source-1', text: 'Verify the next Research Logs source is processed.' }] }),
     queryNotebookFn: async () => ({ ok: true, stdout: '{"answer":"processed"}', stderr: '' }),
     questionManifestPath: path.join(tmp, 'questions.json'),
@@ -54,9 +67,8 @@ test('the next Research Logs mining pass processes a source', async (t) => {
   assert.equal(result.questionsInjected, 1);
 });
 test('a battery without a source count reports it as unknown, not zero', async (t) => {
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'kbsync-research-logs-'));
-  t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
-  const result = await runNotebookSweep({ key: 'research-logs', uuid: 'b8bc161d-495f-42f9-a7d1-ed8692141f6b', has_pack: false }, {
+  const tmp = isolatedSweepDir(t);
+  const result = await runNotebookSweep(TEST_NOTEBOOK, {
     generateQuestionBattery: () => ({ source: 'research-logs-regression', entropy: 1, questions: [{ id: 'research-logs-source-2', text: 'Verify an uncounted battery.' }] }),
     queryNotebookFn: async () => ({ ok: true, stdout: '{"answer":"processed"}', stderr: '' }),
     questionManifestPath: path.join(tmp, 'questions.json'),
