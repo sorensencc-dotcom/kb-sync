@@ -8,10 +8,10 @@ entityId: kb-sync--tests-modules-test-notebooklm-ingest.sh--3b60c961
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 388af60e65ddf20a5f8c29ade30991c4c772c15f440a8c294bbf17bf661d5a72
-sha256: 8d9742adcdec4474120c380844d3442e284947cd8ee7be142f9f334bf0cc4fb7
-lastCommit: 2026-10-15T16:06:03-04:00
-summary: Metadata inventory for tests/modules/test-notebooklm-ingest.sh in kb-sync (267 lines).
+inputHash: 4c0cbeb2d7118b610863a15141b1e0ed6dfdd49b347b449cc006758dc1f311e3
+sha256: 086de331da204c30d703f229cc0924fafa79cc4ba07af6acd7c1e73c0cfdbfdd
+lastCommit: 2026-12-27T22:18:24-05:00
+summary: Metadata inventory for tests/modules/test-notebooklm-ingest.sh in kb-sync (271 lines).
 ---
 
 # test-notebooklm-ingest.sh
@@ -25,9 +25,9 @@ summary: Metadata inventory for tests/modules/test-notebooklm-ingest.sh in kb-sy
 Metadata inventory for `tests/modules/test-notebooklm-ingest.sh` in **kb-sync**.
 
 - **File Path:** `tests/modules/test-notebooklm-ingest.sh`
-- **Lines of Code:** 267
-- **Last Modified:** `2026-10-15T16:06:03-04:00`
-- **SHA-256:** `8d9742adcdec4474120c380844d3442e284947cd8ee7be142f9f334bf0cc4fb7`
+- **Lines of Code:** 271
+- **Last Modified:** `2026-12-27T22:18:24-05:00`
+- **SHA-256:** `086de331da204c30d703f229cc0924fafa79cc4ba07af6acd7c1e73c0cfdbfdd`
 
 ## Source Citations
 - Source: `tests/modules/test-notebooklm-ingest.sh`

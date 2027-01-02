@@ -8,8 +8,8 @@ entityId: kb-sync--tests-wiki-contract-cleanup-verification.ts--b5ffd7f0
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 989974cd5c74573b62c2b410b91bba42c5995c65c3910c524bde2b20fc80d55e
-sha256: 5f4e98b9e0f0122757f89a9a965bb59d92450e8f37d91108f6dd106932e97a1c
+inputHash: f0fcdcb2a0612119194dba8143fd66f589901b75243e0c0bd986e1eec70b0402
+sha256: 4cdc5361b18be1346df5f33c0fe0a314bedc9257bfe9ae277dd7a49ae00127a9
 lastCommit: 2026-07-31T09:11:27-04:00
 summary: Metadata inventory for tests/wiki-contract-cleanup-verification.ts in kb-sync (521 lines).
 ---
@@ -27,7 +27,7 @@ Metadata inventory for `tests/wiki-contract-cleanup-verification.ts` in **kb-syn
 - **File Path:** `tests/wiki-contract-cleanup-verification.ts`
 - **Lines of Code:** 521
 - **Last Modified:** `2026-07-31T09:11:27-04:00`
-- **SHA-256:** `5f4e98b9e0f0122757f89a9a965bb59d92450e8f37d91108f6dd106932e97a1c`
+- **SHA-256:** `4cdc5361b18be1346df5f33c0fe0a314bedc9257bfe9ae277dd7a49ae00127a9`
 
 ## Source Citations
 - Source: `tests/wiki-contract-cleanup-verification.ts`

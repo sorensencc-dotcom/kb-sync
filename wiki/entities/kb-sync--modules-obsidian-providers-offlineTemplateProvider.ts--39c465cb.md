@@ -8,8 +8,8 @@ entityId: kb-sync--modules-obsidian-providers-offlineTemplateProvider.ts--39c465
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: e7e0a82fe8ed97a5c15b202a60cf155347bf1a056f71f1acb28156a955cab288
-sha256: ae8e692f2a8be7e8124ebfef400cd6d12bfeffc2bcf5c0be932968be22fff2d9
+inputHash: 64fd253fa6e450eca1551745a53666a55362531bc8c328cf1299cbe741448c05
+sha256: e40f3b8768a6b2398b1cde2f1d722c350820076faab4510534499cb1c604037b
 lastCommit: 2026-08-09T16:56:43-04:00
 summary: Metadata inventory for modules/obsidian/providers/offlineTemplateProvider.ts in kb-sync (95 lines). Exports: OfflineTemplateProvider.
 ---
@@ -27,7 +27,7 @@ Metadata inventory for `modules/obsidian/providers/offlineTemplateProvider.ts` i
 - **File Path:** `modules/obsidian/providers/offlineTemplateProvider.ts`
 - **Lines of Code:** 95
 - **Last Modified:** `2026-08-09T16:56:43-04:00`
-- **SHA-256:** `ae8e692f2a8be7e8124ebfef400cd6d12bfeffc2bcf5c0be932968be22fff2d9`
+- **SHA-256:** `e40f3b8768a6b2398b1cde2f1d722c350820076faab4510534499cb1c604037b`
 
 ## Exported Symbols & API
 - `OfflineTemplateProvider`

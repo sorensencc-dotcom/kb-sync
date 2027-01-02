@@ -8,10 +8,10 @@ entityId: kb-sync--scripts-secret-scan.mjs--4e399018
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 21af3b0221f94fc67d448b4fd98b4c63c5499901d94dec90bbd3e1d9d00e7053
-sha256: 0b62fd799dd33b852a9ecc711c0fb319bac38a8dcec9338266d08a1f979ae1cd
-lastCommit: 2026-08-25T10:28:21-04:00
-summary: Metadata inventory for scripts/secret-scan.mjs in kb-sync (51 lines).
+inputHash: d2941f72ff78bd89b1bda617301d326451501fbca24d7ba6190578f0543e3abc
+sha256: 956810e059c590f88050579fe6534327ebec330112400ecb565f9efa0e1896fa
+lastCommit: 2026-12-27T04:48:18+00:00
+summary: Metadata inventory for scripts/secret-scan.mjs in kb-sync (49 lines).
 ---
 
 # secret-scan.mjs
@@ -25,9 +25,9 @@ summary: Metadata inventory for scripts/secret-scan.mjs in kb-sync (51 lines).
 Metadata inventory for `scripts/secret-scan.mjs` in **kb-sync**.
 
 - **File Path:** `scripts/secret-scan.mjs`
-- **Lines of Code:** 51
-- **Last Modified:** `2026-08-25T10:28:21-04:00`
-- **SHA-256:** `0b62fd799dd33b852a9ecc711c0fb319bac38a8dcec9338266d08a1f979ae1cd`
+- **Lines of Code:** 49
+- **Last Modified:** `2026-12-27T04:48:18+00:00`
+- **SHA-256:** `956810e059c590f88050579fe6534327ebec330112400ecb565f9efa0e1896fa`
 
 ## Source Citations
 - Source: `scripts/secret-scan.mjs`

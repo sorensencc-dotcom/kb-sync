@@ -8,10 +8,10 @@ entityId: kb-sync--core-flatten-manifest.mjs--ea9696a5
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 2c7e2b4fe93149fb445104a7732aa22b75fed415577c5025c06194c06cf82f92
-sha256: 700bc543d7344f084e52f84473e1bedcbd13ce43a0130fb8c7b2ebbf5921be03
-lastCommit: 2026-10-13T07:43:22-04:00
-summary: Metadata inventory for core/flatten-manifest.mjs in kb-sync (210 lines). Exports: globToRegExp, generateManifest.
+inputHash: db85e4023092ce52bc080901f11f7e52ed7f5110bb38696f364e0579a091ba9c
+sha256: 83bc782c1fecab38b6f93a3a32bf343c05666bad5551359d81508b1507493350
+lastCommit: 2026-12-25T13:01:10-05:00
+summary: Metadata inventory for core/flatten-manifest.mjs in kb-sync (217 lines). Exports: globToRegExp, generateManifest.
 ---
 
 # flatten-manifest.mjs
@@ -25,9 +25,9 @@ summary: Metadata inventory for core/flatten-manifest.mjs in kb-sync (210 lines)
 Metadata inventory for `core/flatten-manifest.mjs` in **kb-sync**.
 
 - **File Path:** `core/flatten-manifest.mjs`
-- **Lines of Code:** 210
-- **Last Modified:** `2026-10-13T07:43:22-04:00`
-- **SHA-256:** `700bc543d7344f084e52f84473e1bedcbd13ce43a0130fb8c7b2ebbf5921be03`
+- **Lines of Code:** 217
+- **Last Modified:** `2026-12-25T13:01:10-05:00`
+- **SHA-256:** `83bc782c1fecab38b6f93a3a32bf343c05666bad5551359d81508b1507493350`
 
 ## Exported Symbols & API
 - `globToRegExp`

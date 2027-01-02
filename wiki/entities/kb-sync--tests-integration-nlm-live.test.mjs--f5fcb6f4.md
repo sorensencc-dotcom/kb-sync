@@ -8,9 +8,9 @@ entityId: kb-sync--tests-integration-nlm-live.test.mjs--f5fcb6f4
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 6fb7cdcfca83917917499c82e198bdb49f8ef0e7bceea31283d66e89edd06880
-sha256: 7eabb79b0db5af4fd955286b97fd390b69eea393cd5e45da73d80d99a74ff82a
-lastCommit: 2026-10-25T22:20:08-04:00
+inputHash: 767736f77577203a81759a130bcdb61799545389d2cdb5be471b826b90e5e8cd
+sha256: 04016aa993dac7f313969d443577fdff7a3ea43152a7c24b6d80a85dee52b988
+lastCommit: 2026-12-24T06:35:06-05:00
 summary: Metadata inventory for tests/integration/nlm-live.test.mjs in kb-sync (337 lines).
 ---
 
@@ -26,8 +26,8 @@ Metadata inventory for `tests/integration/nlm-live.test.mjs` in **kb-sync**.
 
 - **File Path:** `tests/integration/nlm-live.test.mjs`
 - **Lines of Code:** 337
-- **Last Modified:** `2026-10-25T22:20:08-04:00`
-- **SHA-256:** `7eabb79b0db5af4fd955286b97fd390b69eea393cd5e45da73d80d99a74ff82a`
+- **Last Modified:** `2026-12-24T06:35:06-05:00`
+- **SHA-256:** `04016aa993dac7f313969d443577fdff7a3ea43152a7c24b6d80a85dee52b988`
 
 ## Source Citations
 - Source: `tests/integration/nlm-live.test.mjs`

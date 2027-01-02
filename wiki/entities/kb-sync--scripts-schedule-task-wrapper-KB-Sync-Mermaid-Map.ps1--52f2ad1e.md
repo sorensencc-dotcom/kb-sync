@@ -8,10 +8,10 @@ entityId: kb-sync--scripts-schedule-task-wrapper-KB-Sync-Mermaid-Map.ps1--52f2ad
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 811568a35fd185c3a7371d6d6a462d146352ac3fe19a37f63e338f875f48dc3b
-sha256: facde19707ce959d7b902e2a3e5e572f40f1d1946e3670fa5a262350c4767289
-lastCommit: 2026-08-15T13:57:40-04:00
-summary: Metadata inventory for scripts/schedule-task-wrapper-KB-Sync-Mermaid-Map.ps1 in kb-sync (32 lines).
+inputHash: dbe97dddcd12596a86b4e81771d81540cdb3f0d2c4be119bc058cd1c44d5a181
+sha256: 57fd806cd24f37dda2f2e80e209e2300a97965702e9a2d08334be18e1281d95b
+lastCommit: 2026-12-27T21:08:07-05:00
+summary: Metadata inventory for scripts/schedule-task-wrapper-KB-Sync-Mermaid-Map.ps1 in kb-sync (37 lines).
 ---
 
 # schedule-task-wrapper-KB-Sync-Mermaid-Map.ps1
@@ -25,9 +25,9 @@ summary: Metadata inventory for scripts/schedule-task-wrapper-KB-Sync-Mermaid-Ma
 Metadata inventory for `scripts/schedule-task-wrapper-KB-Sync-Mermaid-Map.ps1` in **kb-sync**.
 
 - **File Path:** `scripts/schedule-task-wrapper-KB-Sync-Mermaid-Map.ps1`
-- **Lines of Code:** 32
-- **Last Modified:** `2026-08-15T13:57:40-04:00`
-- **SHA-256:** `facde19707ce959d7b902e2a3e5e572f40f1d1946e3670fa5a262350c4767289`
+- **Lines of Code:** 37
+- **Last Modified:** `2026-12-27T21:08:07-05:00`
+- **SHA-256:** `57fd806cd24f37dda2f2e80e209e2300a97965702e9a2d08334be18e1281d95b`
 
 ## Source Citations
 - Source: `scripts/schedule-task-wrapper-KB-Sync-Mermaid-Map.ps1`

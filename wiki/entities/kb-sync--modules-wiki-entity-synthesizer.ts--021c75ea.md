@@ -8,10 +8,10 @@ entityId: kb-sync--modules-wiki-entity-synthesizer.ts--021c75ea
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: e44b59d070bb42353feebd3094ba6949ddb3f307b61b247a3194d6414187379f
-sha256: d7a6eddd814047ceaa56e390ccbeeac63b17b0fa79ce2c91312bdf8b19ea58ef
-lastCommit: 2026-12-18T11:19:45-05:00
-summary: Metadata inventory for modules/wiki/entity-synthesizer.ts in kb-sync (614 lines). Exports: ENTITY_GENERATOR_VERSION, ENTITY_SCAN_DIRS, ENTITY_GENERATION_KIND, EntitySynthesisFailure, EntitySynthesisResult, SynthesizeOptions, entityPageId, entityPageRelPath, legacyEntityRelPath, collectEntitySources, entityInputHash, SourceInputs.
+inputHash: 3082f5f032288c992bd6f762b9e1a010ea683078ead5d50b7dd09527ce630364
+sha256: 803beabea8b4ce099e26c1f53d1ba6ebfe3d5ccdc703077aea08638a43823be7
+lastCommit: 2026-12-25T13:01:10-05:00
+summary: Metadata inventory for modules/wiki/entity-synthesizer.ts in kb-sync (615 lines). Exports: ENTITY_GENERATOR_VERSION, ENTITY_SCAN_DIRS, ENTITY_GENERATION_KIND, EntitySynthesisFailure, EntitySynthesisResult, SynthesizeOptions, entityPageId, entityPageRelPath, legacyEntityRelPath, collectEntitySources, entityInputHash, SourceInputs.
 ---
 
 # entity-synthesizer.ts
@@ -25,9 +25,9 @@ summary: Metadata inventory for modules/wiki/entity-synthesizer.ts in kb-sync (6
 Metadata inventory for `modules/wiki/entity-synthesizer.ts` in **kb-sync**.
 
 - **File Path:** `modules/wiki/entity-synthesizer.ts`
-- **Lines of Code:** 614
-- **Last Modified:** `2026-12-18T11:19:45-05:00`
-- **SHA-256:** `d7a6eddd814047ceaa56e390ccbeeac63b17b0fa79ce2c91312bdf8b19ea58ef`
+- **Lines of Code:** 615
+- **Last Modified:** `2026-12-25T13:01:10-05:00`
+- **SHA-256:** `803beabea8b4ce099e26c1f53d1ba6ebfe3d5ccdc703077aea08638a43823be7`
 
 ## Exported Symbols & API
 - `ENTITY_GENERATOR_VERSION`

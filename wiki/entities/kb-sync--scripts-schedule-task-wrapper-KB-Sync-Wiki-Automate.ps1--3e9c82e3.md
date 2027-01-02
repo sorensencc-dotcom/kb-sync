@@ -8,10 +8,10 @@ entityId: kb-sync--scripts-schedule-task-wrapper-KB-Sync-Wiki-Automate.ps1--3e9c
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: bf274743732befb6d8f61fba2c01f6a63161116cf2c3422af37c19e1530ffb7e
-sha256: 02322dac3e6437a3558cb4ed678fdbea17b3f8d49ec1091aaceee0fa8e10cfb0
-lastCommit: 2026-07-25T20:51:28-04:00
-summary: Metadata inventory for scripts/schedule-task-wrapper-KB-Sync-Wiki-Automate.ps1 in kb-sync (46 lines).
+inputHash: 479fe4a3c1a37c4f5a20bebfc1496705bc0a24fb634fb786382c0d111f62a0c9
+sha256: 5bdb36b3805e3069c91c8914f1c1ae5c70265e4caa933d86fd3dbf5cab605108
+lastCommit: 2026-12-27T21:08:07-05:00
+summary: Metadata inventory for scripts/schedule-task-wrapper-KB-Sync-Wiki-Automate.ps1 in kb-sync (53 lines).
 ---
 
 # schedule-task-wrapper-KB-Sync-Wiki-Automate.ps1
@@ -25,9 +25,9 @@ summary: Metadata inventory for scripts/schedule-task-wrapper-KB-Sync-Wiki-Autom
 Metadata inventory for `scripts/schedule-task-wrapper-KB-Sync-Wiki-Automate.ps1` in **kb-sync**.
 
 - **File Path:** `scripts/schedule-task-wrapper-KB-Sync-Wiki-Automate.ps1`
-- **Lines of Code:** 46
-- **Last Modified:** `2026-07-25T20:51:28-04:00`
-- **SHA-256:** `02322dac3e6437a3558cb4ed678fdbea17b3f8d49ec1091aaceee0fa8e10cfb0`
+- **Lines of Code:** 53
+- **Last Modified:** `2026-12-27T21:08:07-05:00`
+- **SHA-256:** `5bdb36b3805e3069c91c8914f1c1ae5c70265e4caa933d86fd3dbf5cab605108`
 
 ## Source Citations
 - Source: `scripts/schedule-task-wrapper-KB-Sync-Wiki-Automate.ps1`

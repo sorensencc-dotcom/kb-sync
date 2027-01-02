@@ -8,10 +8,10 @@ entityId: kb-sync--scripts-mcp-memory-daemon.mjs--882034a3
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 81c201310331073be4ed7dfbeeb07c4022919836f6037379f669590bb9ff027e
-sha256: c917da96d3669ebf50e9419fade74003bc1524be8b8260dcd8fd8f670b954f12
-lastCommit: 2026-12-18T10:38:28-05:00
-summary: Metadata inventory for scripts/mcp-memory-daemon.mjs in kb-sync (369 lines). Exports: CALLER_SUBJECT, assertDaemonAuth, createHealthResponse, copyCacheDatabase, loadOptionalSkillsCatalog, loadDaemon, mountedFetch, createHttpServer, closeDaemonDatabase.
+inputHash: 8168f9b0700d383b8f7f5c337f825fa0696736e083e6434546db400da375640b
+sha256: a8cf6c51331cc7554c93be79125a28d9afac9595720628ecde265f4952b6ab97
+lastCommit: 2026-12-31T09:00:30-05:00
+summary: Metadata inventory for scripts/mcp-memory-daemon.mjs in kb-sync (418 lines). Exports: CALLER_SUBJECT, assertDaemonAuth, createHealthResponse, loadOptionalSkillsCatalog, loadDaemon, mountedFetch, createHttpServer, closeDaemonDatabase, resolveCacheDaemonEndpointPath, writeCacheDaemonEndpointFile, removeCacheDaemonEndpointIfOwned, listenCacheDaemonWithDynamicPort.
 ---
 
 # mcp-memory-daemon.mjs
@@ -25,20 +25,23 @@ summary: Metadata inventory for scripts/mcp-memory-daemon.mjs in kb-sync (369 li
 Metadata inventory for `scripts/mcp-memory-daemon.mjs` in **kb-sync**.
 
 - **File Path:** `scripts/mcp-memory-daemon.mjs`
-- **Lines of Code:** 369
-- **Last Modified:** `2026-12-18T10:38:28-05:00`
-- **SHA-256:** `c917da96d3669ebf50e9419fade74003bc1524be8b8260dcd8fd8f670b954f12`
+- **Lines of Code:** 418
+- **Last Modified:** `2026-12-31T09:00:30-05:00`
+- **SHA-256:** `a8cf6c51331cc7554c93be79125a28d9afac9595720628ecde265f4952b6ab97`
 
 ## Exported Symbols & API
 - `CALLER_SUBJECT`
 - `assertDaemonAuth`
 - `createHealthResponse`
-- `copyCacheDatabase`
 - `loadOptionalSkillsCatalog`
 - `loadDaemon`
 - `mountedFetch`
 - `createHttpServer`
 - `closeDaemonDatabase`
+- `resolveCacheDaemonEndpointPath`
+- `writeCacheDaemonEndpointFile`
+- `removeCacheDaemonEndpointIfOwned`
+- `listenCacheDaemonWithDynamicPort`
 
 ## Source Citations
 - Source: `scripts/mcp-memory-daemon.mjs`

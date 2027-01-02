@@ -8,10 +8,10 @@ entityId: kb-sync--scripts-notebooklm-scan-nlm-deletion-policy.mjs--69b1ef1b
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 36272b05a40df30601a422ac53c0fad8d759840094c80b82c7dc0888a306e8cb
-sha256: 9723ea63127382fdb66e325ac0769fdd42ccd4288900a07aee5246e601bb8f7e
-lastCommit: 2026-12-18T11:19:45-05:00
-summary: Metadata inventory for scripts/notebooklm/scan-nlm-deletion-policy.mjs in kb-sync (42 lines). Exports: scanDeletionPolicy.
+inputHash: ed6cbf3fb8b82d457ee2a52526a8399d1d5d709251c7ea466b3f88f8ab6427f9
+sha256: a19c4b029533311d1a37e54ba143c11f4458ab7f46f226d0b1fa6a01c0e994c7
+lastCommit: 2026-12-25T13:01:10-05:00
+summary: Metadata inventory for scripts/notebooklm/scan-nlm-deletion-policy.mjs in kb-sync (43 lines). Exports: scanDeletionPolicy.
 ---
 
 # scan-nlm-deletion-policy.mjs
@@ -25,9 +25,9 @@ summary: Metadata inventory for scripts/notebooklm/scan-nlm-deletion-policy.mjs 
 Metadata inventory for `scripts/notebooklm/scan-nlm-deletion-policy.mjs` in **kb-sync**.
 
 - **File Path:** `scripts/notebooklm/scan-nlm-deletion-policy.mjs`
-- **Lines of Code:** 42
-- **Last Modified:** `2026-12-18T11:19:45-05:00`
-- **SHA-256:** `9723ea63127382fdb66e325ac0769fdd42ccd4288900a07aee5246e601bb8f7e`
+- **Lines of Code:** 43
+- **Last Modified:** `2026-12-25T13:01:10-05:00`
+- **SHA-256:** `a19c4b029533311d1a37e54ba143c11f4458ab7f46f226d0b1fa6a01c0e994c7`
 
 ## Exported Symbols & API
 - `scanDeletionPolicy`

@@ -8,10 +8,10 @@ entityId: kb-sync--modules-wiki-fleet-wiki-reconciler.ts--128dc843
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: a80b51c2d5058958f7cd8a66c230390fff7e958fa382fe2c4fd01441a6d7ce98
-sha256: bb019c2a2e69787407a4b299fd14dcdbedce8485a37375f3ead8a1279ff08c4c
-lastCommit: 2026-12-19T07:17:36-05:00
-summary: Metadata inventory for modules/wiki/fleet-wiki-reconciler.ts in kb-sync (718 lines). Exports: PRODUCT_SIDEBAR_ALLOWLISTS, KB_SYNC_ONLY_SIDEBAR_TARGETS, FleetRepoSyncResult, FleetReconcileReport, deriveRepoWikiUrl, extractSidebarLinkTarget, listExistingWikiPageSlugs, isForeignSidebarFragment, sanitizeSidebarContent, applyGuardedSidebar, DocCopyResult, copyDocsCollisionSafe.
+inputHash: b0a308b6bd655614a7272edacec8103cb6bce1c634d4e7ff4b587a85f34f1593
+sha256: 3180b43a761c1797097e4a8b0d90929e49c0198e63cd43d73585eacc5c6a46ed
+lastCommit: 2026-12-28T23:02:51-05:00
+summary: Metadata inventory for modules/wiki/fleet-wiki-reconciler.ts in kb-sync (725 lines). Exports: PRODUCT_SIDEBAR_ALLOWLISTS, KB_SYNC_ONLY_SIDEBAR_TARGETS, FleetRepoSyncResult, FleetReconcileReport, deriveRepoWikiUrl, extractSidebarLinkTarget, listExistingWikiPageSlugs, isForeignSidebarFragment, sanitizeSidebarContent, applyGuardedSidebar, DocCopyResult, copyDocsCollisionSafe.
 ---
 
 # fleet-wiki-reconciler.ts
@@ -25,9 +25,9 @@ summary: Metadata inventory for modules/wiki/fleet-wiki-reconciler.ts in kb-sync
 Metadata inventory for `modules/wiki/fleet-wiki-reconciler.ts` in **kb-sync**.
 
 - **File Path:** `modules/wiki/fleet-wiki-reconciler.ts`
-- **Lines of Code:** 718
-- **Last Modified:** `2026-12-19T07:17:36-05:00`
-- **SHA-256:** `bb019c2a2e69787407a4b299fd14dcdbedce8485a37375f3ead8a1279ff08c4c`
+- **Lines of Code:** 725
+- **Last Modified:** `2026-12-28T23:02:51-05:00`
+- **SHA-256:** `3180b43a761c1797097e4a8b0d90929e49c0198e63cd43d73585eacc5c6a46ed`
 
 ## Exported Symbols & API
 - `PRODUCT_SIDEBAR_ALLOWLISTS`

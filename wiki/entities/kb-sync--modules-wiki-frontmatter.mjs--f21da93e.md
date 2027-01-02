@@ -8,10 +8,10 @@ entityId: kb-sync--modules-wiki-frontmatter.mjs--f21da93e
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 8641bd95cd008b8932da67e4157e07e8dc8bbec386118ef55e2f3b4c4480415c
-sha256: a3660a0e2c40b8b4d5073a10d148434194b6ab306a62f13f83632ef8d8676f1c
-lastCommit: 2026-12-18T11:19:45-05:00
-summary: Metadata inventory for modules/wiki/frontmatter.mjs in kb-sync (159 lines). Exports: ALLOWED_CATEGORIES, ALLOWED_STATUSES, parseWikiFrontmatter, formatWikiFrontmatter, normalizeLegacyFrontmatterContent, sanitizeDirectoryFrontmatter.
+inputHash: d889d5600b34603c8bc20e94b57359f9ff4de352fb4f86bce45670ebf68fc0de
+sha256: a3d69af42b048ad968e5e71ea206547baa21b8672fc379d3ea567532efdba7fe
+lastCommit: 2026-12-30T09:44:45-05:00
+summary: Metadata inventory for modules/wiki/frontmatter.mjs in kb-sync (174 lines). Exports: ALLOWED_CATEGORIES, ALLOWED_STATUSES, SYNTHESIS_CATEGORIES, SYNTHESIS_STATUSES, promptUnion, parseWikiFrontmatter, formatWikiFrontmatter, normalizeLegacyFrontmatterContent, sanitizeDirectoryFrontmatter.
 ---
 
 # frontmatter.mjs
@@ -25,13 +25,16 @@ summary: Metadata inventory for modules/wiki/frontmatter.mjs in kb-sync (159 lin
 Metadata inventory for `modules/wiki/frontmatter.mjs` in **kb-sync**.
 
 - **File Path:** `modules/wiki/frontmatter.mjs`
-- **Lines of Code:** 159
-- **Last Modified:** `2026-12-18T11:19:45-05:00`
-- **SHA-256:** `a3660a0e2c40b8b4d5073a10d148434194b6ab306a62f13f83632ef8d8676f1c`
+- **Lines of Code:** 174
+- **Last Modified:** `2026-12-30T09:44:45-05:00`
+- **SHA-256:** `a3d69af42b048ad968e5e71ea206547baa21b8672fc379d3ea567532efdba7fe`
 
 ## Exported Symbols & API
 - `ALLOWED_CATEGORIES`
 - `ALLOWED_STATUSES`
+- `SYNTHESIS_CATEGORIES`
+- `SYNTHESIS_STATUSES`
+- `promptUnion`
 - `parseWikiFrontmatter`
 - `formatWikiFrontmatter`
 - `normalizeLegacyFrontmatterContent`

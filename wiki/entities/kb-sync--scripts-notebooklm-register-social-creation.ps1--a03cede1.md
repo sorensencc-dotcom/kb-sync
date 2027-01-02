@@ -8,10 +8,10 @@ entityId: kb-sync--scripts-notebooklm-register-social-creation.ps1--a03cede1
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: bcc8d8ce0b1bf136a0791418e699a26248c908111dd8ae8a97416c5c1ac1f02e
-sha256: 1f6dc53445e928f86321452c34e11b40c7e3541a3df71d6c1d5cc4965d0f5cda
-lastCommit: 2026-12-21T16:04:23-05:00
-summary: Metadata inventory for scripts/notebooklm/register-social-creation.ps1 in kb-sync (23 lines).
+inputHash: 4b038500913d643a8e53299c977fabb9da04568404654e8afe627c8f2e55f622
+sha256: 9f6d702967e060945be0e10eccecff7b38e9e1f32be54b4332ab70fda9ea594c
+lastCommit: 2026-12-25T17:51:19-05:00
+summary: Metadata inventory for scripts/notebooklm/register-social-creation.ps1 in kb-sync (30 lines).
 ---
 
 # register-social-creation.ps1
@@ -25,9 +25,9 @@ summary: Metadata inventory for scripts/notebooklm/register-social-creation.ps1 
 Metadata inventory for `scripts/notebooklm/register-social-creation.ps1` in **kb-sync**.
 
 - **File Path:** `scripts/notebooklm/register-social-creation.ps1`
-- **Lines of Code:** 23
-- **Last Modified:** `2026-12-21T16:04:23-05:00`
-- **SHA-256:** `1f6dc53445e928f86321452c34e11b40c7e3541a3df71d6c1d5cc4965d0f5cda`
+- **Lines of Code:** 30
+- **Last Modified:** `2026-12-25T17:51:19-05:00`
+- **SHA-256:** `9f6d702967e060945be0e10eccecff7b38e9e1f32be54b4332ab70fda9ea594c`
 
 ## Source Citations
 - Source: `scripts/notebooklm/register-social-creation.ps1`

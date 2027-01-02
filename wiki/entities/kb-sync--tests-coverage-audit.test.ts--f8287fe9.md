@@ -8,10 +8,10 @@ entityId: kb-sync--tests-coverage-audit.test.ts--f8287fe9
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: cc29ca5b0f7f064fb86d946000eb8f270ecc888d715452bdf87d184298de0f59
-sha256: d849132fa7ceb426efc99d0cead85d45929524ca9c6a90b8119121466dd8f222
-lastCommit: 2026-08-01T18:10:15-04:00
-summary: Metadata inventory for tests/coverage-audit.test.ts in kb-sync (42 lines).
+inputHash: 7fc0df8adaa665de4812b8567e2f7f332dc6718a3ffa2c2f1c0bf90577060430
+sha256: a30d154bc2bba07a976ac9b45b1d806efcf8a89ef8ff883bd50247724fe87145
+lastCommit: 2026-12-27T21:08:07-05:00
+summary: Metadata inventory for tests/coverage-audit.test.ts in kb-sync (46 lines).
 ---
 
 # coverage-audit.test.ts
@@ -25,9 +25,9 @@ summary: Metadata inventory for tests/coverage-audit.test.ts in kb-sync (42 line
 Metadata inventory for `tests/coverage-audit.test.ts` in **kb-sync**.
 
 - **File Path:** `tests/coverage-audit.test.ts`
-- **Lines of Code:** 42
-- **Last Modified:** `2026-08-01T18:10:15-04:00`
-- **SHA-256:** `d849132fa7ceb426efc99d0cead85d45929524ca9c6a90b8119121466dd8f222`
+- **Lines of Code:** 46
+- **Last Modified:** `2026-12-27T21:08:07-05:00`
+- **SHA-256:** `a30d154bc2bba07a976ac9b45b1d806efcf8a89ef8ff883bd50247724fe87145`
 
 ## Source Citations
 - Source: `tests/coverage-audit.test.ts`

@@ -8,10 +8,10 @@ entityId: kb-sync--tests-build-dag-cli.test.mjs--e3c11691
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 414b61c1d9faf82734d3f1cc68446003817e4b29b760ea789a8566a3609fedb3
-sha256: e47d570d28b978ea5c207d77987a2e0e00b78aea68a319a249428eee2e00e84b
-lastCommit: 2026-08-08T14:22:31-04:00
-summary: Metadata inventory for tests/build-dag-cli.test.mjs in kb-sync (73 lines).
+inputHash: 5ce82944cbf2f4919e85dd0329abb62e395182fc4a1a47965c93b493a97cffdd
+sha256: fecffd8f92dabcb9d79f338c6c8b947616155243602f0b9d4bb6f673dbb13742
+lastCommit: 2026-12-27T21:08:07-05:00
+summary: Metadata inventory for tests/build-dag-cli.test.mjs in kb-sync (71 lines).
 ---
 
 # build-dag-cli.test.mjs
@@ -25,9 +25,9 @@ summary: Metadata inventory for tests/build-dag-cli.test.mjs in kb-sync (73 line
 Metadata inventory for `tests/build-dag-cli.test.mjs` in **kb-sync**.
 
 - **File Path:** `tests/build-dag-cli.test.mjs`
-- **Lines of Code:** 73
-- **Last Modified:** `2026-08-08T14:22:31-04:00`
-- **SHA-256:** `e47d570d28b978ea5c207d77987a2e0e00b78aea68a319a249428eee2e00e84b`
+- **Lines of Code:** 71
+- **Last Modified:** `2026-12-27T21:08:07-05:00`
+- **SHA-256:** `fecffd8f92dabcb9d79f338c6c8b947616155243602f0b9d4bb6f673dbb13742`
 
 ## Source Citations
 - Source: `tests/build-dag-cli.test.mjs`

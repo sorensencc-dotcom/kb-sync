@@ -8,10 +8,10 @@ entityId: kb-sync--modules-compactor-overrides-manager.mjs--4e95e146
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 61630c42bb1c6b91c3ae8479206a0e004f0616ec3c041d2033bdd97a9a732c2e
-sha256: 61116a0b92d228ca3f64510d4a3820ce72a9f2b891e4ca71b167fb24c9316773
-lastCommit: 2026-08-11T18:34:22-04:00
-summary: Metadata inventory for modules/compactor/overrides-manager.mjs in kb-sync (75 lines). Exports: loadActiveOverrides, saveOverrides.
+inputHash: 9e88f131d07f15cbddf769b1ff49a3ccf3b3b348545e47a6f59dfcd18d02f260
+sha256: b1ca69be2235d5866d522b36335e15ecd6a99603c28f8d9f55d96ed9b149f2e3
+lastCommit: 2026-12-30T09:44:45-05:00
+summary: Metadata inventory for modules/compactor/overrides-manager.mjs in kb-sync (82 lines). Exports: loadActiveOverrides, saveOverrides.
 ---
 
 # overrides-manager.mjs
@@ -25,9 +25,9 @@ summary: Metadata inventory for modules/compactor/overrides-manager.mjs in kb-sy
 Metadata inventory for `modules/compactor/overrides-manager.mjs` in **kb-sync**.
 
 - **File Path:** `modules/compactor/overrides-manager.mjs`
-- **Lines of Code:** 75
-- **Last Modified:** `2026-08-11T18:34:22-04:00`
-- **SHA-256:** `61116a0b92d228ca3f64510d4a3820ce72a9f2b891e4ca71b167fb24c9316773`
+- **Lines of Code:** 82
+- **Last Modified:** `2026-12-30T09:44:45-05:00`
+- **SHA-256:** `b1ca69be2235d5866d522b36335e15ecd6a99603c28f8d9f55d96ed9b149f2e3`
 
 ## Exported Symbols & API
 - `loadActiveOverrides`

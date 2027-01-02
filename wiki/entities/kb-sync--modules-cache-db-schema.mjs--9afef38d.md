@@ -8,10 +8,10 @@ entityId: kb-sync--modules-cache-db-schema.mjs--9afef38d
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 0c749669afd59ddc266edb97449ab58d9cdb6c59693492dba4c3916b3d29f409
-sha256: 42bf715ce1de2add7180694c1cb6d738e0d01ceffd7426dc36be305ea156cc59
-lastCommit: 2026-10-10T21:58:22-04:00
-summary: Metadata inventory for modules/cache/db-schema.mjs in kb-sync (152 lines). Exports: DEFAULT_DB_PATH, SCHEMA_SQL, getDatabase, walCheckpoint, compactDatabase.
+inputHash: bbebbd097d32b1478588e54bfc990ede31eb1789418418b7cfd8df9ac00664f6
+sha256: fe70cadc5023c823aabe9f0b11fedc789eb1f0b1ec0c50993d2800d146509b31
+lastCommit: 2026-12-28T09:44:08-05:00
+summary: Metadata inventory for modules/cache/db-schema.mjs in kb-sync (174 lines). Exports: DEFAULT_DB_PATH, SCHEMA_SQL, getDatabase, walCheckpoint, compactDatabase.
 ---
 
 # db-schema.mjs
@@ -25,9 +25,9 @@ summary: Metadata inventory for modules/cache/db-schema.mjs in kb-sync (152 line
 Metadata inventory for `modules/cache/db-schema.mjs` in **kb-sync**.
 
 - **File Path:** `modules/cache/db-schema.mjs`
-- **Lines of Code:** 152
-- **Last Modified:** `2026-10-10T21:58:22-04:00`
-- **SHA-256:** `42bf715ce1de2add7180694c1cb6d738e0d01ceffd7426dc36be305ea156cc59`
+- **Lines of Code:** 174
+- **Last Modified:** `2026-12-28T09:44:08-05:00`
+- **SHA-256:** `fe70cadc5023c823aabe9f0b11fedc789eb1f0b1ec0c50993d2800d146509b31`
 
 ## Exported Symbols & API
 - `DEFAULT_DB_PATH`

@@ -8,10 +8,10 @@ entityId: kb-sync--tests-core-scripts-verification.ts--95f858eb
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: b5d7ac58923748d41b181f7f1c0c39c9f87478d160c2375f473ad58f77982caf
-sha256: 763bc4d02121c4fd4424639b0dcb4f202caa942882c0617a8b498a577ae6858e
-lastCommit: 2026-10-20T06:57:27-04:00
-summary: Metadata inventory for tests/core-scripts-verification.ts in kb-sync (704 lines). Exports: isBashAvailable, HAS_BASH, runTest.
+inputHash: 59e7cc064f7accb1c6fd61526e2a8f25180855b6069f7b2b95e0b4b08937ae0d
+sha256: 4c8bf323183021a5583206746ff1e79619a84047c81d0867262a295a029a93da
+lastCommit: 2026-12-24T13:38:31-05:00
+summary: Metadata inventory for tests/core-scripts-verification.ts in kb-sync (716 lines). Exports: isBashAvailable, HAS_BASH, runTest.
 ---
 
 # core-scripts-verification.ts
@@ -25,9 +25,9 @@ summary: Metadata inventory for tests/core-scripts-verification.ts in kb-sync (7
 Metadata inventory for `tests/core-scripts-verification.ts` in **kb-sync**.
 
 - **File Path:** `tests/core-scripts-verification.ts`
-- **Lines of Code:** 704
-- **Last Modified:** `2026-10-20T06:57:27-04:00`
-- **SHA-256:** `763bc4d02121c4fd4424639b0dcb4f202caa942882c0617a8b498a577ae6858e`
+- **Lines of Code:** 716
+- **Last Modified:** `2026-12-24T13:38:31-05:00`
+- **SHA-256:** `4c8bf323183021a5583206746ff1e79619a84047c81d0867262a295a029a93da`
 
 ## Exported Symbols & API
 - `isBashAvailable`

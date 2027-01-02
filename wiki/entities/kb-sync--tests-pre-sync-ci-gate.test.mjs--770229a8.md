@@ -8,10 +8,10 @@ entityId: kb-sync--tests-pre-sync-ci-gate.test.mjs--770229a8
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 60436910680e47c9b99d3bbd249ac88284fb1df186eadaa719441b23da86f321
-sha256: 578bf80bbd9ad8c462900cad49eaddefdf03759b407b81f66b31e653b53e0cda
-lastCommit: 2026-12-16T12:16:58-05:00
-summary: Metadata inventory for tests/pre-sync-ci-gate.test.mjs in kb-sync (192 lines).
+inputHash: 1093d66e49c537ddd1f921723986930bf70a877a89f5dbcf6c2ee2afa7e1a2bb
+sha256: 70d0957b034918e4076eaf533c9e8b0776c1010d262c7fe44949d89895fa4ec1
+lastCommit: 2026-12-28T23:02:51-05:00
+summary: Metadata inventory for tests/pre-sync-ci-gate.test.mjs in kb-sync (139 lines).
 ---
 
 # pre-sync-ci-gate.test.mjs
@@ -25,9 +25,9 @@ summary: Metadata inventory for tests/pre-sync-ci-gate.test.mjs in kb-sync (192 
 Metadata inventory for `tests/pre-sync-ci-gate.test.mjs` in **kb-sync**.
 
 - **File Path:** `tests/pre-sync-ci-gate.test.mjs`
-- **Lines of Code:** 192
-- **Last Modified:** `2026-12-16T12:16:58-05:00`
-- **SHA-256:** `578bf80bbd9ad8c462900cad49eaddefdf03759b407b81f66b31e653b53e0cda`
+- **Lines of Code:** 139
+- **Last Modified:** `2026-12-28T23:02:51-05:00`
+- **SHA-256:** `70d0957b034918e4076eaf533c9e8b0776c1010d262c7fe44949d89895fa4ec1`
 
 ## Source Citations
 - Source: `tests/pre-sync-ci-gate.test.mjs`

@@ -8,9 +8,9 @@ entityId: kb-sync--tests-kb-sync-cli-integration.test.ts--8179068e
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 62794126aba4ad7a710d92fe33982ecc1dc8ec3d9f3b8b8e01e965c27f1a3a55
-sha256: 8cd86fc26d91c948f7cbe669324a3a8d61516ca64ce4615a952100f8f2653cd4
-lastCommit: 2026-08-21T19:58:22-04:00
+inputHash: e41cf84ddebdab7c4b219211bbbd634268863c7f559379a32085809379330d41
+sha256: 51289f68f9abf8122ab7fa2fe2ef8f9a879324d803dae3a53a795d6763324566
+lastCommit: 2026-12-27T21:08:07-05:00
 summary: Metadata inventory for tests/kb-sync-cli-integration.test.ts in kb-sync (191 lines).
 ---
 
@@ -26,8 +26,8 @@ Metadata inventory for `tests/kb-sync-cli-integration.test.ts` in **kb-sync**.
 
 - **File Path:** `tests/kb-sync-cli-integration.test.ts`
 - **Lines of Code:** 191
-- **Last Modified:** `2026-08-21T19:58:22-04:00`
-- **SHA-256:** `8cd86fc26d91c948f7cbe669324a3a8d61516ca64ce4615a952100f8f2653cd4`
+- **Last Modified:** `2026-12-27T21:08:07-05:00`
+- **SHA-256:** `51289f68f9abf8122ab7fa2fe2ef8f9a879324d803dae3a53a795d6763324566`
 
 ## Source Citations
 - Source: `tests/kb-sync-cli-integration.test.ts`

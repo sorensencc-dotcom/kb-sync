@@ -8,8 +8,8 @@ entityId: kb-sync--tests-synthesize-lessons-enrichment.test.ts--21b650ee
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 6bc0ed9c158c45abb3ca307ee0d36d805027e16ad12d47f3274d32d2a01c6e28
-sha256: c579f688e281e35642226385b668eca1df050f6df4fc98a1ed48f94c2e7e72db
+inputHash: 06fcfc2692e3537cf42d6ac0d6d1e8eb09b7483d8a10c435b6dda1c95be9e010
+sha256: 4353ea1c35f9eaecb002eb98d8e94504428e1108b07b9c93f7d6817a8bf47efa
 lastCommit: 2026-08-11T12:14:17-04:00
 summary: Metadata inventory for tests/synthesize-lessons-enrichment.test.ts in kb-sync (221 lines).
 ---
@@ -27,7 +27,7 @@ Metadata inventory for `tests/synthesize-lessons-enrichment.test.ts` in **kb-syn
 - **File Path:** `tests/synthesize-lessons-enrichment.test.ts`
 - **Lines of Code:** 221
 - **Last Modified:** `2026-08-11T12:14:17-04:00`
-- **SHA-256:** `c579f688e281e35642226385b668eca1df050f6df4fc98a1ed48f94c2e7e72db`
+- **SHA-256:** `4353ea1c35f9eaecb002eb98d8e94504428e1108b07b9c93f7d6817a8bf47efa`
 
 ## Source Citations
 - Source: `tests/synthesize-lessons-enrichment.test.ts`

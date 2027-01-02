@@ -8,9 +8,9 @@ entityId: kb-sync--modules-wiki-credential-redaction.mjs--69e834e6
 generator: entity-synthesizer@2
 generationKind: metadata-inventory
 semanticContent: false
-inputHash: 11caacb2c1a8dbcfcc59d66fdc7d26af3efc9f2fecb301e3b4a30bcfd1778901
-sha256: c87fb2e7b80bdc7482ac80db44a7bc43970c3f016b1880ad9252e28846c62de5
-lastCommit: 2026-10-17T12:01:42-04:00
+inputHash: e616fd925bebc7efa6d7ff86a342190d848a889557959c2f53e8850a66415225
+sha256: 45fb88b865b746cee8321e2d68d9ba2b0dce64a74dc8a5e9e117a59639a92e8e
+lastCommit: 2026-12-27T21:08:07-05:00
 summary: Metadata inventory for modules/wiki/credential-redaction.mjs in kb-sync (45 lines). Exports: redactRemoteUrl, redactCredentialsInText.
 ---
 
@@ -26,8 +26,8 @@ Metadata inventory for `modules/wiki/credential-redaction.mjs` in **kb-sync**.
 
 - **File Path:** `modules/wiki/credential-redaction.mjs`
 - **Lines of Code:** 45
-- **Last Modified:** `2026-10-17T12:01:42-04:00`
-- **SHA-256:** `c87fb2e7b80bdc7482ac80db44a7bc43970c3f016b1880ad9252e28846c62de5`
+- **Last Modified:** `2026-12-27T21:08:07-05:00`
+- **SHA-256:** `45fb88b865b746cee8321e2d68d9ba2b0dce64a74dc8a5e9e117a59639a92e8e`
 
 ## Exported Symbols & API
 - `redactRemoteUrl`
