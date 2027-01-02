@@ -10,11 +10,14 @@ const folders = {
 const defaultDriveRoot = 'G:/My Drive/Admin/Notebook Social Assets';
 const root =
   process.env.NOTEBOOK_SOCIAL_DRIVE_DIR ||
-  (fs.existsSync('G:/My Drive')
+  (fs.existsSync(defaultDriveRoot)
     ? defaultDriveRoot
     : (() => {
         const fallback = path.resolve('.kb_cache/notebook-social-assets');
-        console.warn(`[SOCIAL-CREATION] G:/My Drive is not mounted; staging assets in ${fallback}`);
+        const reason = fs.existsSync('G:/My Drive')
+          ? `${defaultDriveRoot} is missing (Drive mounted before bridge folder synced)`
+          : 'G:/My Drive is not mounted';
+        console.warn(`[SOCIAL-CREATION] ${reason}; staging assets in ${fallback}`);
         return fallback;
       })());
 const cic = 'cast-iron-charlie';
